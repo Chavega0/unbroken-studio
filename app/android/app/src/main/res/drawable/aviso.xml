@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo escribe marca/hace-iconos.mjs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <group android:scaleX="0.1848" android:scaleY="0.1848" android:translateX="-8.7463" android:translateY="-35.182">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M73.31 201.48H84.58V242.55H73.31zM140.17 201.48H151.24V242.55H140.17zM73.31 269.8V272.26A38.97 36.93 0 0 0 151.24 272.26V269.8H140.17V272.87A27.8 26.35 0 0 1 84.58 272.87V269.8z" />
+  </group>
+</vector>

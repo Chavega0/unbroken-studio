@@ -198,6 +198,25 @@ input[type=radio]:checked::before { content: ''; width: 12px; height: 12px; bord
 .avisos { position: absolute; z-index: 3; inset: calc(10px + env(safe-area-inset-top)) 16px auto; display: grid; pointer-events: none; }
 .avisos p { justify-self: center; padding: 12px 18px; border-radius: 12px; background: var(--tinta); color: #fff; font-weight: 600; font-size: .9375rem; text-align: center; box-shadow: 0 4px 18px rgb(0 0 0 / .28); animation: baja .22s both; } .oscuro .avisos p { background: #fff; color: #161616; }
 @keyframes aparece { from { opacity: 0 } } @keyframes baja { from { transform: translateY(-24px); opacity: 0 } } @keyframes sube { from { transform: translateY(24px); opacity: 0 } }
+/* Pantallas anchas: celular acostado, plegables y tabletas. El fondo llena todo y el texto se queda a un ancho cómodo. */
+@media (min-width: 600px) {
+  .marco { --orilla: max(24px, calc((100% - 640px) / 2)); max-width: none; }
+  .pantalla, .bienvenida, .banda, .familia { padding-inline: var(--orilla); }
+  .menu { padding-inline: calc(var(--orilla) - 24px); }
+  .pie { margin-top: 8px; }
+  .hoja { width: 100%; max-width: 640px; margin-inline: auto; }
+  .bienvenida h1 { font-size: 3.375rem; }
+}
+/* Con más espacio, el menú se va a la izquierda. */
+@media (min-width: 840px) {
+  .marco:has(> .menu) { display: grid; grid-template: auto auto minmax(0, 1fr) / 208px minmax(0, 1fr); }
+  .marco:has(> .menu) > .banda { grid-area: 1 / 1 / 2 / -1; padding-inline: 24px; }
+  .marco:has(> .menu) > .familia { grid-area: 2 / 2; }
+  .marco:has(> .menu) > .contenido { grid-area: 3 / 2; }
+  .menu { grid-area: 2 / 1 / -1 / 2; flex-direction: column; gap: 4px; overflow-y: auto; border-top: 0; border-right: 1px solid var(--linea); padding: 20px 12px; }
+  .menu button { flex: none; height: 48px; margin: 0; border: 0; border-radius: 10px; padding-inline: 14px; text-align: left; font-size: 1rem; }
+  .menu button[aria-current] { background: var(--gris); }
+}
 @media (max-width: 350px) { .pantalla, .bienvenida { padding-inline: 18px; } .dias { margin-inline: -18px; padding-inline: 18px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (forced-colors: active) { .corazones svg.lleno { fill: Highlight; } .barra i { background: Highlight; } }

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Enciende un Android simulado en un servidor de GitHub y recorre la app con android.mjs.
+set -eo pipefail
+mkdir -p salida && cp app/android/app/build/outputs/apk/release/app-release.apk salida/unbroken-ejemplo.apk
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+CEL='system-images;android-36;google_apis;x86_64'
+(yes || true) | sdkmanager --install emulator platform-tools "$CEL" > /dev/null
+echo no | avdmanager create avd -n celular -k "$CEL" -d pixel_7 --force > /dev/null
+emulator -avd celular -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back emulated > /tmp/emulador.txt 2>&1 &
+timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -20 /tmp/emulador.txt; exit 1; }
+adb shell settings put global window_animation_scale 0 && adb shell settings put global transition_animation_scale 0 && adb shell settings put global animator_duration_scale 0
+node herramientas/celular/android.mjs
+adb emu kill || true
