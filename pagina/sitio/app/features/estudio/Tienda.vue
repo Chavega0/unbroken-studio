@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { TIENDA } from '@/assets/estudio'
+  import { HAY_FECHA, TIENDA } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Heading from '@/design-system/atoms/Heading.vue'
   import Section from '@/design-system/atoms/Section.vue'
@@ -9,7 +9,7 @@
 
   const GRUPOS = [
     { titulo: 'Se gana', texto: 'Cada clase suma 12 HITs. Al llegar a los que pide, te la entregamos en recepción.', lista: TIENDA.filter(p => p.seGana), columnas: 'sm:grid-cols-2' },
-    { titulo: 'Se compra', texto: 'Lo encuentras en recepción, de lunes a sábado.', lista: TIENDA.filter(p => !p.seGana), columnas: 'sm:grid-cols-3' },
+    { titulo: 'Se compra', texto: HAY_FECHA ? 'Lo encuentras en recepción, de lunes a sábado.' : 'Lo encuentras en recepción desde que abramos.', lista: TIENDA.filter(p => !p.seGana), columnas: 'sm:grid-cols-3' },
   ]
 </script>
 

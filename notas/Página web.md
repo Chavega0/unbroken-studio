@@ -5,9 +5,26 @@ Es lo principal del proyecto y vive dentro de Go High Level, en su constructor d
 ## Cómo está
 
 - Está escrita y subida al proyecto «Unbroken Studio» de Go High Level, como borrador. La revisión de Go High Level no marca nada por corregir.
-- Se revisó en celular y computadora. Con la versión que arma Go High Level se hicieron 14 recorridos: crear cuenta, entrar, apartar la clase de prueba, apartar como socio, cancelar y las fallas posibles. Las respuestas del portal fueron de ejemplo.
+- Funciona con fecha de apertura y sin ella. Hoy no hay fecha: dice «Abrimos en enero de 2027», enseña precios y horario y deja crear la cuenta. Las reservas se abren al poner la fecha.
+- Se revisó en celular y computadora, y con la versión que arma Go High Level se recorrió completa en los dos casos: crear cuenta, entrar, ver las clases, apartar, cancelar y las fallas posibles. Las respuestas del portal fueron de ejemplo.
 - Los cinco calendarios de clase ya aceptan reservas desde la cuenta de cada persona.
 - **No se publica sin que el estudio la vea antes.**
+
+## Cómo abrirla en Go High Level
+
+1. En Settings, Labs, se enciende «Client App Builder».
+2. En el menú, Memberships y luego Client App Builder. En algunas cuentas está en Client Apps.
+3. Se abre «Unbroken Studio».
+
+No está en Sites. El proyecto se creó por medio de la conexión con Claude: si no aparece en la lista, se abre con la liga de la vista previa.
+
+## Qué falta para publicarla
+
+- El nombre legal de la empresa o de la persona responsable, para el aviso de privacidad.
+- Un correo para las solicitudes sobre datos personales.
+- Que el estudio la vea y dé su visto bueno, sabiendo que Go High Level no dice si publicar tiene costo.
+
+La fecha de apertura no la detiene.
 
 ## Por confirmar
 
@@ -19,13 +36,25 @@ Es lo principal del proyecto y vive dentro de Go High Level, en su constructor d
 
 Están escritos en la página:
 
-- El primer día para apartar es el lunes 4 de enero de 2027.
+- Abre en enero de 2027.
+- La oferta de socio fundador termina el 31 de enero de 2027.
 - También en Kids se prestan guantes.
 - Cada socio puede pausar dos veces al año y lo pide en recepción.
 - Los productos se compran en recepción, de lunes a sábado.
 - Quien se va y regresa conserva sus HITs.
 - Al borrar una cuenta, sus datos se eliminan en 30 días como máximo.
 - El sábado se cierra a las 11:00 am.
+
+## Con fecha y sin fecha de apertura
+
+| Lugar | Sin fecha | Con fecha |
+| --- | --- | --- |
+| Botón principal | Quiero mi primera clase | Agenda tu primera clase |
+| Clase de prueba | «Abrimos en enero de 2027» y **Crear mi cuenta** | Elige su día y su hora |
+| Agenda | El horario de la semana | Las clases de los próximos siete días, para apartar |
+| Mi cuenta | «En cuanto se pueda apartar, aquí ves tus clases» | Sus clases y **Aparta tu lugar** |
+
+Quien crea su cuenta antes de la apertura deja su nombre y su correo. No recibe avisos mientras las automatizaciones estén apagadas.
 
 ## Qué pasa al apartar la clase de prueba
 

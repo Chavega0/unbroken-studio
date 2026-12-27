@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed } from 'vue'
 
-  import { CLASES } from '@/assets/estudio'
+  import { APERTURA, BOTON, CLASES, HAY_FECHA } from '@/assets/estudio'
   import { mayus, textoDia, textoHora } from '@/assets/fechas'
   import { Button } from '@/design-system/primitives/button'
 
@@ -22,8 +22,9 @@
         <Liberar :clase="c" :abre="abre" @listo="emit('cambio')" />
       </li>
     </ul>
+    <p v-else-if="!HAY_FECHA">{{ APERTURA }}. En cuanto se pueda apartar, aquí ves tus clases.</p>
     <p v-else>{{ nueva ? 'Tu primera clase es gratis. Elige tu día y tu hora.' : 'Todavía no apartas tu siguiente clase.' }}</p>
-    <Button class="mt-6" as-child><NuxtLink :to="nueva ? '/clase-de-prueba' : '/agenda'">{{ nueva ? 'Agenda tu primera clase' : 'Aparta tu lugar' }}</NuxtLink></Button>
+    <Button class="mt-6" as-child><NuxtLink :to="nueva && HAY_FECHA ? '/clase-de-prueba' : '/agenda'">{{ nueva && HAY_FECHA ? BOTON.prueba : BOTON.agenda }}</NuxtLink></Button>
     <template v-if="pasadas.length">
       <h3 class="mt-10 font-semibold">Tus últimas clases</h3>
       <ul class="mt-2">

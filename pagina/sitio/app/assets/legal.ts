@@ -1,10 +1,11 @@
 /** El aviso de privacidad y los términos. El aviso dice lo mismo que el de la app. */
 import { ESTUDIO } from './estudio'
 
+const quien = ESTUDIO.legal ? `${ESTUDIO.legal} (${ESTUDIO.nombre})` : ESTUDIO.nombre
 const donde = ESTUDIO.correo ? `por correo a ${ESTUDIO.correo}` : 'por escrito en la recepción del estudio'
 
 export const PRIVACIDAD = [
-  { titulo: 'Quién cuida tus datos', parrafos: ['Unbroken Studio, con domicilio en Av. División del Norte 3396, Xotepingo, Coyoacán, Ciudad de México, es responsable de tus datos personales.'] },
+  { titulo: 'Quién cuida tus datos', parrafos: [`${quien}, con domicilio en Av. División del Norte 3396, Xotepingo, Coyoacán, Ciudad de México, es responsable de tus datos personales.`] },
   { titulo: 'Qué guardamos', parrafos: [
     'Tu nombre, correo, WhatsApp, meta, talla, clases y pagos, y lo que escribas, fotografíes o grabes en tu carta. Si inscribes a un menor, también su nombre y su fecha de nacimiento.',
     'No guardamos el número de tu tarjeta. Lo procesa la empresa que hace el cobro.',

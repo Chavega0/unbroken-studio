@@ -3,7 +3,7 @@
   import { toast } from 'vue-sonner'
 
   import { CLASES, type TipoClase } from '@/assets/estudio'
-  import { DIAS, diaSemana, mayus, numero, textoCorto, textoDia, textoHora, textoLargo } from '@/assets/fechas'
+  import { DIAS, diaSemana, hoy, mayus, numero, textoCorto, textoDia, textoHora, textoLargo } from '@/assets/fechas'
   import Heading from '@/design-system/atoms/Heading.vue'
   import Text from '@/design-system/atoms/Text.vue'
   import { Button } from '@/design-system/primitives/button'
@@ -108,7 +108,7 @@
       <Heading :level="3" as="p" class="mb-3">Aparta tus clases con nosotros</Heading>
       <Recepcion mensaje="Hola, quiero apartar mis clases de la semana." />
     </div>
-    <ul v-else class="mt-4" :aria-label="`Clases del ${textoLargo(dia || '2027-01-04')}`">
+    <ul v-else class="mt-4" :aria-label="`Clases del ${textoLargo(dia || hoy())}`">
       <li v-for="l in delDia" :key="l.clase.id" class="border-border grid grid-cols-[6rem_1fr_auto] items-center gap-x-3 border-b py-3.5 sm:grid-cols-[9rem_1fr_auto] sm:py-5">
         <span class="font-heading text-lg font-extrabold tabular-nums sm:text-2xl">{{ textoHora(l.clase.hora) }}</span>
         <span class="min-w-0"><span class="block font-semibold sm:text-lg">{{ CLASES[l.clase.tipo].nombre }}</span><span class="text-muted-foreground hidden text-[0.9375rem] sm:block">{{ CLASES[l.clase.tipo].nota }}</span></span>

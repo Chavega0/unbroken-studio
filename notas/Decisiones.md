@@ -8,6 +8,7 @@
 | La app es el apoyo y es solo para clientes | El equipo trabaja en Go High Level |
 | La página se construye con el constructor de apps para clientes de Go High Level | Las páginas y embudos clásicos no se pueden crear desde fuera de su editor |
 | La página se enseña al estudio antes de publicarse | Es la cara del estudio |
+| La página funciona sin fecha de apertura | Puede salir antes: enseña precios y horario y deja crear la cuenta. Las reservas se abren al poner la fecha |
 | La app sale para iPhone y Android | La misma app también abre como página en el navegador |
 | Página y app comparten calendarios y contacto | Las dos reconocen a la persona por su correo |
 

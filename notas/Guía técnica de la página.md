@@ -30,6 +30,16 @@ En `pagina`:
 
 Precios, horarios, fechas y ligas están en un solo archivo: `sitio/app/assets/estudio.ts`.
 
+| Dato | Qué hace |
+| --- | --- |
+| `PRIMER_DIA` | La fecha de apertura, como `'2027-01-18'`. En `null`, la página no ofrece horas |
+| `APERTURA` | Lo que dice mientras no hay fecha: «Abrimos en enero de 2027» |
+| `BOTON` | El texto de los dos botones que más se repiten, con fecha y sin ella |
+| `ESTUDIO.legal` | El nombre legal. Sale en el aviso de privacidad |
+| `ESTUDIO.correo` | El correo de contacto. Sale en el aviso de privacidad y en soporte |
+
+Para probar las reservas sin cambiar ese archivo: `PRIMER_DIA=2027-01-04 node vista/arma.mjs carpeta`.
+
 Se corren desde `pagina` con `NODE_USE_ENV_PROXY=1`.
 
 Para volver a tener la base completa:
@@ -49,7 +59,7 @@ Además hacen falta `.ai-builder/elements` (`INDEX.md`, `skills/*.md`, `types`),
 3. Correr la revisión: `POST /projects/{P}/runs` con `{prompt, externalAgent: true, productTarget: 'landing_page', summary: {title, outcomes}}` y encabezado `Idempotency-Key`. `outcomes` admite seis.
 4. Leer `GET /projects/{P}/runs/{id}` hasta `ready` o `failed`, y corregir `checkProblems`.
 5. Ver si se puede publicar: `GET /projects/{P}/publishability`.
-6. **Solo con el visto bueno del estudio:** `POST /projects/{P}/infra/promote-to-production` con `{sourceRunId, idempotencyKey}`, y leer `/infra/publish-jobs/{id}`.
+6. **Solo con el visto bueno del estudio:** `POST /projects/{P}/infra/promote-to-production` con `{sourceRunId, idempotencyKey}`, y leer `/infra/publish-jobs/{id}`. La API no tiene cómo retirarla: eso se hace en el constructor.
 7. Dominio: `POST /projects/{P}/changes/plan` con `{kind: 'domain', change: {host, trafficType}}` y después `/changes/apply` con `{planId}`. Devuelve los registros DNS.
 
 Otros tipos de cambio: `records`, `modules`, `appearance`, `mobile` y `assets`. `modules` cambia el portal de toda la cuenta: no se usa sin permiso.

@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { useMember } from '@ghl/clientportal-elements/clientportal'
 
-  import { ESTUDIO, whatsapp } from '@/assets/estudio'
+  import { BOTON, ESTUDIO, whatsapp } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Heading from '@/design-system/atoms/Heading.vue'
   import Marca from '@/design-system/molecules/Marca.vue'
@@ -22,7 +22,7 @@
       <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <Heading :level="2" as="p" class="max-w-[14ch] text-4xl sm:text-6xl lg:text-7xl">{{ ESTUDIO.eslogan }}</Heading>
         <div class="flex flex-wrap gap-3">
-          <Button variant="band" size="lg" as-child><NuxtLink :to="signedIn ? '/agenda' : '/clase-de-prueba'">{{ signedIn ? 'Aparta tu lugar' : 'Agenda tu primera clase' }}</NuxtLink></Button>
+          <Button variant="band" size="lg" as-child><NuxtLink :to="signedIn ? '/agenda' : '/clase-de-prueba'">{{ signedIn ? BOTON.agenda : BOTON.prueba }}</NuxtLink></Button>
           <Button v-if="platica" variant="band-outline" size="lg" as-child><a :href="platica" target="_blank" rel="noopener">WhatsApp</a></Button>
         </div>
       </div>

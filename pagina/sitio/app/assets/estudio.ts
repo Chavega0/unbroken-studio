@@ -4,6 +4,8 @@
  */
 export const ESTUDIO = {
   nombre: 'Unbroken Studio',
+  /** El nombre legal de la empresa o de la persona responsable. Va en el aviso de privacidad. */
+  legal: null as string | null,
   calle: 'Av. División del Norte 3396',
   colonia: 'Xotepingo, Coyoacán',
   ciudad: 'Ciudad de México',
@@ -16,8 +18,18 @@ export const ESTUDIO = {
   instagram: null as string | null,
 } as const
 
-/** Desde qué día se puede apartar. Antes de publicar se pone la fecha de apertura. */
-export const PRIMER_DIA = '2027-01-04'
+/** Cuándo abre, como se dice mientras no hay una fecha exacta. */
+export const APERTURA = 'Abrimos en enero de 2027'
+/**
+ * Desde qué día se puede apartar, como 'AAAA-MM-DD'. Mientras es `null`, la página dice cuándo abre,
+ * enseña el horario de la semana, deja crear la cuenta y no ofrece horas.
+ */
+export const PRIMER_DIA = null as string | null
+export const HAY_FECHA = PRIMER_DIA !== null
+/** Los dos botones que más se repiten: el de la clase de prueba y el de la agenda. */
+export const BOTON = HAY_FECHA
+  ? { prueba: 'Agenda tu primera clase', agenda: 'Aparta tu lugar' }
+  : { prueba: 'Quiero mi primera clase', agenda: 'Ver las clases' }
 /** Días en que no hay clase, como 'AAAA-MM-DD'. */
 export const CERRADO: readonly string[] = []
 /** Con cuántos días de anticipación se aparta. */

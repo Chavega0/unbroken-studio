@@ -1,11 +1,12 @@
 <script setup lang="ts">
+  import { APERTURA, HAY_FECHA } from '@/assets/estudio'
   import Prueba from '@/features/cuenta/Prueba.vue'
   import Llegada from '@/features/estudio/Llegada.vue'
   import { pagina } from '@/features/estudio/pagina'
 
   pagina({
     titulo: 'Tu primera clase es gratis | Unbroken Studio',
-    descripcion: 'Una hora de box, muay thai y kickboxing a tu nivel, en Coyoacán. Te prestamos guantes. Elige tu día y tu hora.',
+    descripcion: `Una hora de box, muay thai y kickboxing a tu nivel, en Coyoacán. Te prestamos guantes. ${HAY_FECHA ? 'Elige tu día y tu hora' : APERTURA}.`,
   })
   const DATOS = [
     { dato: '12 HITs en 60 minutos', nota: 'Puños, patadas, rodillazos y acondicionamiento.' },

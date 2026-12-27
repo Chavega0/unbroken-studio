@@ -10,9 +10,9 @@ Al 27 de diciembre de 2026.
 
 | Parte | Cómo está | Qué sigue |
 | --- | --- | --- |
-| [Página web](Página%20web.md) | Escrita, revisada y subida al borrador de Go High Level. Sin publicar | Que el estudio la vea y dé su visto bueno |
+| [Página web](Página%20web.md) | Escrita, revisada y subida al borrador de Go High Level. Sin publicar. Funciona sin fecha de apertura | El nombre legal, el correo de privacidad y el visto bueno del estudio |
 | [App de clientes](App%20de%20clientes.md) | Pantallas, pagos y servidor hechos y probados de punta a punta con datos de mentira. Las versiones de iPhone y Android ya se arman y se probaron en celulares simulados | Subir el servidor a internet y probarla en celulares de verdad |
-| [Go High Level](Go%20High%20Level.md) | Campos, etiquetas, calendarios y productos creados y revisados. Los cinco calendarios ya se pueden apartar desde la página | Encender el permiso para crear automatizaciones |
+| [Go High Level](Go%20High%20Level.md) | Campos, etiquetas, calendarios y productos creados y revisados. Los cinco calendarios están listos para apartar desde la página cuando haya fecha | Encender el permiso para crear automatizaciones |
 | [Automatizaciones](Automatizaciones.md) | Las 28 están escritas | Crearlas como borrador |
 | [Mercado Pago](Mercado%20Pago.md) | Se conecta dentro de Go High Level | Conectarlo y crear las cinco ligas de pago |
 | [App Store y Google Play](App%20Store%20y%20Google%20Play.md) | [Textos](Textos%20para%20las%20tiendas.md), respuestas e imágenes listos | Las cuentas de Apple y de Google a nombre del estudio |

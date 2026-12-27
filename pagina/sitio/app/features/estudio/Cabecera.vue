@@ -5,7 +5,7 @@
 
   import { useRoute } from '#imports'
 
-  import { MENU } from '@/assets/estudio'
+  import { BOTON, MENU } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Icon from '@/design-system/atoms/Icon.vue'
   import Marca from '@/design-system/molecules/Marca.vue'
@@ -41,7 +41,7 @@
           <NuxtLink :to="cuenta.ruta">{{ cuenta.texto }}</NuxtLink>
         </Button>
         <Button v-if="!signedIn" variant="band" size="sm" class="hidden lg:inline-flex" as-child>
-          <NuxtLink to="/clase-de-prueba">Agenda tu primera clase</NuxtLink>
+          <NuxtLink to="/clase-de-prueba">{{ BOTON.prueba }}</NuxtLink>
         </Button>
         <Sheet v-model:open="abierto">
           <SheetTrigger as-child>
@@ -69,7 +69,7 @@
             <div class="grid gap-3 p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
               <Button variant="band-outline" as-child @click="abierto = false"><NuxtLink :to="cuenta.ruta">{{ cuenta.texto }}</NuxtLink></Button>
               <Button variant="band" as-child @click="abierto = false">
-                <NuxtLink :to="signedIn ? '/agenda' : '/clase-de-prueba'">{{ signedIn ? 'Aparta tu lugar' : 'Agenda tu primera clase' }}</NuxtLink>
+                <NuxtLink :to="signedIn ? '/agenda' : '/clase-de-prueba'">{{ signedIn ? BOTON.agenda : BOTON.prueba }}</NuxtLink>
               </Button>
             </div>
           </SheetContent>

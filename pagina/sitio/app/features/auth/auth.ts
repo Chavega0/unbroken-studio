@@ -32,7 +32,7 @@ export function motivoDe(redirect: unknown): string {
   const ruta = afterSignIn(redirect)
   const [, fecha, hora] = /[?&]clase=(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(ruta) ?? []
   if (fecha && hora) return `Para apartar ${ruta.startsWith('/kids') ? 'su' : 'tu'} lugar del ${textoDia(fecha)}, ${textoHora(hora)}.`
-  if (/^\/(planes|2x1|socio-fundador|kids)/.test(ruta)) return 'Para que tu plan quede a tu nombre.'
+  if (/^\/(planes|2x1|socio-fundador|kids)/.test(ruta) && !ruta.endsWith('#aparta')) return 'Para que tu plan quede a tu nombre.'
   return ''
 }
 

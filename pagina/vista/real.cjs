@@ -3,6 +3,7 @@
  *   node baja-armada.mjs                       baja la última versión armada a pagina/armada
  *   node vista/real.cjs [carpeta] [filtro]     recorre las páginas y las reservas
  * Nada sale de esta computadora: ninguna llamada llega a la cuenta real.
+ * Ve sola si la página armada tiene fecha de apertura y corre los recorridos que le tocan.
  */
 const http = require('http')
 const fs = require('fs')
@@ -45,10 +46,11 @@ const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url')
 const llave = `${b64({ alg: 'none' })}.${b64({ exp: Math.floor(Date.UTC(2028, 0, 1) / 1000) })}.x`
 
 const pasos = []
-const prueba = (nombre, opciones, f) => pasos.push({ nombre, f, cuando: ANTES, entro: true, citas: [], nativa: true, falla: 0, ancho: 390, marca: {}, ...opciones })
+/** `con` dice cuándo le toca: con la fecha de apertura puesta, sin ella, o siempre. */
+const prueba = (nombre, opciones, f) => pasos.push({ nombre, f, con: 'fecha', cuando: ANTES, entro: true, citas: [], nativa: true, falla: 0, ancho: 390, marca: {}, ...opciones })
 const ve = (cond, que) => { if (!cond) throw new Error(que) }
 
-prueba('Todas las páginas abren con su título y sin errores', { entro: false }, async x => {
+prueba('Todas las páginas abren con su título y sin errores', { con: 'siempre', entro: false }, async x => {
   const titulos = new Map()
   for (const r of ['/', '/quienes-somos', '/agenda', '/clase-de-prueba', '/kids', '/planes', '/2x1', '/socio-fundador', '/promociones', '/tienda', '/contacto', '/cuenta', '/soporte', '/borrar-cuenta', '/sign-in', '/sign-up', '/forgot-password', '/legal/privacy-policy', '/legal/terms-of-service', '/no-existe']) {
     await x.abre(r)
@@ -63,7 +65,7 @@ prueba('Todas las páginas abren con su título y sin errores', { entro: false }
   // Nuxt anota en la consola toda dirección que no existe: es lo esperado en la última.
   x.fallas.splice(0, x.fallas.length, ...x.fallas.filter(f => !/NUXT_E1005/.test(f)))
 })
-prueba('El color y el nombre del portal no cambian la página', { entro: false, marca: { brandColor1: '#ff00aa', brandColor2: '#00ffaa', portalBannerText: 'OTRO NOMBRE' } }, async x => {
+prueba('El color y el nombre del portal no cambian la página', { con: 'siempre', entro: false, marca: { brandColor1: '#ff00aa', brandColor2: '#00ffaa', portalBannerText: 'OTRO NOMBRE' } }, async x => {
   await x.abre('/planes')
   await x.p.locator('h1').first().waitFor()
   ve(!/OTRO NOMBRE/.test(await x.p.title()), `el título cambió a «${await x.p.title()}»`)
@@ -99,7 +101,7 @@ prueba('De visita a clase apartada, creando su cuenta', { entro: false }, async 
   await x.t('Tu lugar está apartado')
   ve(x.pidio.find(q => q.ruta.endsWith('/bookings'))?.cuerpo.startTime === local(5, 18), 'apartó otra hora')
 })
-prueba('Entra con contraseña mala y luego bien', { entro: false }, async x => {
+prueba('Entra con contraseña mala y luego bien', { con: 'siempre', entro: false }, async x => {
   await x.abre('/sign-in')
   await x.p.getByLabel('Correo').fill('sofia@example.com')
   await x.p.getByLabel('Contraseña').fill('mal')
@@ -147,7 +149,7 @@ prueba('Libera su lugar', { citas: [cita(6, 19)] }, async x => {
   await x.t('Elige tu día y tu hora')
   ve(x.pidio.some(q => q.ruta.endsWith('/ev-6-19/cancel')), 'no canceló la cita correcta')
 })
-prueba('Solo cuenta la asistencia que se registró', { cuando: ENERO, citas: [cita(18, 19, 'showed'), cita(19, 19, 'confirmed'), cita(13, 19, 'noshow'), cita(21, 19)] }, async x => {
+prueba('Solo cuenta la asistencia que se registró', { con: 'siempre', cuando: ENERO, citas: [cita(18, 19, 'showed'), cita(19, 19, 'confirmed'), cita(13, 19, 'noshow'), cita(21, 19)] }, async x => {
   await x.abre('/cuenta')
   await x.t('1 de 5 corazones esta semana')
   await x.t('Por registrar')
@@ -166,7 +168,43 @@ for (const [codigo, dice] of [[409, /se está guardando/], [500, /No se pudo apa
   ve(dice.test(await x.texto()), (await x.texto()).slice(0, 600))
 })
 
-async function corre(b, puerto, { nombre, f, cuando, entro, citas, nativa, falla, ancho, marca }) {
+prueba('Sin fecha: crea su cuenta y sabe cuándo abre', { con: 'sin', entro: false }, async x => {
+  await x.abre('/')
+  await x.t('Abrimos en enero de 2027.')
+  await x.p.getByRole('main').getByRole('link', { name: 'Quiero mi primera clase' }).first().click()
+  await x.p.getByRole('link', { name: 'Crear mi cuenta' }).click()
+  await x.p.waitForURL(/sign-up/)
+  await x.p.getByLabel('Tu nombre').fill('Leo Ejemplo')
+  await x.p.getByLabel('Correo').fill('leo@example.com')
+  await x.p.getByLabel('Contraseña').fill('Hoy1gano!')
+  await x.p.getByRole('button', { name: 'Continuar' }).click()
+  const codigo = x.p.locator('input[autocomplete="one-time-code"], [data-slot=input-otp] input, input[inputmode=numeric]').first()
+  await codigo.waitFor()
+  await codigo.click()
+  await x.p.keyboard.type('123456')
+  const manda = x.p.getByRole('button', { name: /Crear mi cuenta|Confirmar|Verificar/ })
+  if (await manda.count()) await manda.first().click()
+  await x.p.waitForURL(/clase-de-prueba/)
+  await x.t('Tu cuenta está lista')
+  await x.p.getByRole('main').getByRole('link', { name: 'Ver las clases' }).click()
+  await x.t('Clases de la semana')
+})
+for (const entro of [false, true]) for (const ancho of [390, 1440]) prueba(`Sin fecha: ninguna página ofrece horas (${entro ? 'con cuenta' : 'visita'}, ${ancho})`, { con: 'sin', entro, ancho }, async x => {
+  for (const ruta of ['/', '/agenda', '/clase-de-prueba', '/kids', '/planes', '/2x1', '/socio-fundador', '/promociones', '/tienda', '/contacto', '/soporte', '/cuenta', '/quienes-somos']) {
+    await x.abre(ruta)
+    await x.p.locator('main h1').first().waitFor()
+    await x.p.waitForTimeout(400)
+    const malo = /Aparta tu lugar|Agenda tu primera|Elige (tu|su) día|\bApartar\b|4 de enero|Invalid|undefined|null/.exec(await x.texto())
+    ve(!malo && !(await x.p.locator('a[href*="clase="]').count()), `${ruta} ofrece horas: «${malo?.[0] ?? 'una liga'}»`)
+  }
+})
+prueba('Sin fecha: quien ya tiene su lugar lo ve', { con: 'sin', citas: [cita(6, 19)] }, async x => {
+  await x.abre('/clase-de-prueba')
+  await x.t('Tu lugar está apartado')
+  await x.t('Miércoles 6 de enero, 7:00 pm')
+})
+
+async function corre(b, puerto, { nombre, f, cuando, entro, citas, nativa, falla, ancho, marca, callado }) {
   const base = `http://127.0.0.1:${puerto}`
   const c = await b.newContext({ viewport: { width: ancho, height: 844 }, locale: 'es-MX', timezoneId: 'America/Mexico_City', hasTouch: ancho < 700, isMobile: ancho < 700 })
   if (entro) await c.addCookies([{ name: 'catv2', value: Buffer.from(JSON.stringify({ token: llave, refreshToken: llave, userId: 'usr', contactId: 'con', locationId: 'loc' })).toString('base64'), url: base }])
@@ -228,6 +266,7 @@ async function corre(b, puerto, { nombre, f, cuando, entro, citas, nativa, falla
   try {
     await f({ p, c, pidio, fallas, t, texto, abre: ruta => p.goto(base + ruta) })
     ve(!fallas.length, `errores: ${fallas.slice(0, 2).join(' | ').slice(0, 400)}`)
+    if (callado) return 0
     console.log(`bien  ${nombre}`)
     if (process.env.LLAMADAS) console.log(pidio.filter(q => q.metodo !== 'GET').map(q => `      ${q.metodo} ${q.ruta} ${JSON.stringify(q.cuerpo).slice(0, 260)}`).join('\n'))
     if (process.env.LLAMADAS) console.log([...new Set(nuevas)].map(n => `      sin respuesta de ejemplo: ${n}`).join('\n'))
@@ -244,7 +283,15 @@ async function corre(b, puerto, { nombre, f, cuando, entro, citas, nativa, falla
 ;(async () => {
   await new Promise(listo => servidor.listen(0, '127.0.0.1', listo))
   const b = await chromium.launch()
-  const fila = pasos.filter(x => !FILTRO || new RegExp(FILTRO, 'i').test(x.nombre)), total = fila.length
+  let con = 'fecha'
+  prueba('Ver si tiene fecha de apertura', { con: 'nunca', entro: false, callado: true }, async x => {
+    await x.abre('/agenda')
+    await x.p.locator('main h1').first().waitFor()
+    if (/Clases de la semana/.test(await x.p.locator('main h1').first().innerText())) con = 'sin'
+  })
+  if (await corre(b, servidor.address().port, pasos.at(-1))) process.exit(1)
+  console.log(con === 'sin' ? 'La página armada no tiene fecha de apertura.' : 'La página armada tiene fecha de apertura.')
+  const fila = pasos.filter(x => ['siempre', con].includes(x.con) && (!FILTRO || new RegExp(FILTRO, 'i').test(x.nombre))), total = fila.length
   let mal = 0
   await Promise.all(Array.from({ length: 4 }, async () => {
     for (let x; (x = fila.shift());) {

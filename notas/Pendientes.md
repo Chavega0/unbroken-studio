@@ -10,10 +10,12 @@ Está escrita y subida al borrador de Go High Level, sin publicar. Qué lleva: [
 - [x] Revisarla en celular y computadora.
 - [x] Subirla al borrador y corregir lo que marcó la revisión de Go High Level.
 - [x] Encender en los cinco calendarios la reserva desde la página.
-- [ ] Apartar y cancelar una clase de verdad: una persona del estudio entra al borrador con su correo.
-- [ ] Visto bueno del estudio.
-- [ ] Poner la fecha de apertura en `PRIMER_DIA`, en `pagina/sitio/app/assets/estudio.ts`. Hoy dice lunes 4 de enero de 2027.
-- [ ] Publicarla y conectar el dominio.
+- [x] Hacer que funcione sin fecha de apertura.
+- [ ] Poner el nombre legal y el correo de privacidad: `legal` y `correo`, en `pagina/sitio/app/assets/estudio.ts`.
+- [ ] Visto bueno del estudio para publicar la versión sin fecha. Go High Level no dice si publicar tiene costo.
+- [ ] Publicarla y conectar el dominio. Ese día se pone la fecha del aviso de privacidad: `FECHA_LEGAL`, en `pagina/sitio/app/assets/legal.ts`.
+- [ ] Con la fecha de apertura: escribirla en `PRIMER_DIA`, en el mismo archivo, y volver a subir. Ahí se abren las reservas.
+- [ ] Con la fecha puesta: apartar y cancelar una clase de verdad. Una persona del estudio entra con su correo.
 - [ ] Ya publicada: agregar `sitemap.xml` y revisar cómo se ve el enlace en WhatsApp.
 
 ## 2. Pagos en la app
@@ -59,7 +61,7 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las cinco ligas de
 
 - [ ] Encender en Go High Level, Settings, Labs, la opción «Workflows API & MCP». Si no aparece, la enciende alguien con cuenta de administrador de la agencia.
 - [ ] Conectar [Mercado Pago](Mercado%20Pago.md) en Go High Level y crear las cinco ligas de pago.
-- [ ] Fecha exacta de apertura. Los calendarios ya aceptan reservas desde el lunes 28 de diciembre: con la fecha se cierran los días anteriores.
+- [ ] Fecha exacta de apertura. Los calendarios ya aceptan reservas desde el lunes 28 de diciembre: con la fecha se cierran los días anteriores. También hay que revisar si la oferta de socio fundador sigue hasta el 31 de enero.
 - [ ] Quién da cada clase.
 - [ ] WhatsApp del estudio.
 - [ ] Dominio de la página.

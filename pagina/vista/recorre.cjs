@@ -2,13 +2,18 @@
  * Recorre la página como lo haría una persona: aparta su clase de prueba, crea su cuenta, ve su plan, cancela y usa el menú.
  *   node vista/recorre.cjs
  * Necesita la copia encendida (ver LEEME.md). Nadie real recibe nada: todo pasa con personas de ejemplo.
+ * Ve sola si la copia tiene fecha de apertura y corre los recorridos que le tocan.
  */
 const { chromium } = require('playwright')
 const BASE = process.env.VISTA_URL ?? 'http://127.0.0.1:4123'
 const ANTES = '2026-12-30T17:00:00Z'
 const ENERO = '2027-01-20T16:00:00Z'
 const pasos = []
-const prueba = (nombre, quien, cuando, f, modo = '', ancho = 390) => pasos.push({ nombre, quien, cuando, f, modo, ancho })
+const prueba = (nombre, quien, cuando, f, modo = '', ancho = 390) => pasos.push({ nombre, quien, cuando, f, modo, ancho, con: 'fecha' })
+/** Recorridos de la página cuando todavía no hay fecha de apertura. */
+const sinFecha = (nombre, quien, f, ancho = 390) => pasos.push({ nombre: `Sin fecha: ${nombre}`, quien, cuando: ANTES, f, modo: '', ancho, con: 'sin' })
+/** Los que se prueban igual con fecha o sin ella. */
+const SIEMPRE = /calendario a la hora|contraseña mala|Ve su plan|Guarda su nombre|Cierra sesión|El menú del celular|Las preguntas|Una liga a la misma/
 const ve = (cond, que) => { if (!cond) throw new Error(que) }
 
 prueba('De visita a clase apartada, con cuenta nueva', 'visita', ANTES, async (p, t) => {
@@ -153,16 +158,71 @@ prueba('Las preguntas abren y cierran con teclado', 'visita', ANTES, async (p, t
   await p.keyboard.press('Enter')
   ve((await b.getAttribute('aria-expanded')) === 'true', 'no abre')
 })
+prueba('Una liga a la misma página sube hasta arriba', 'visita', ANTES, async p => {
+  // Con el reloj detenido, Vue descarta el segundo aviso de un mismo toque. Aquí el tiempo corre.
+  await p.clock.setSystemTime(new Date(ANTES))
+  for (const [ruta, liga] of [['/planes', 'Planes'], ['/agenda', 'Agenda'], ['/clase-de-prueba', /primera clase/]]) {
+    await p.goto(BASE + ruta)
+    const a = p.locator('footer').getByRole('link', { name: liga, exact: true }).first()
+    await a.scrollIntoViewIfNeeded()
+    ve((await p.evaluate(() => scrollY)) > 100, `${ruta}: no bajó`)
+    await a.click()
+    // Sube con un movimiento suave: en una página larga tarda casi un segundo.
+    for (let i = 0; i < 30 && (await p.evaluate(() => scrollY)); i++) await p.waitForTimeout(100)
+    ve((await p.evaluate(() => scrollY)) === 0, `${ruta}: la liga del pie no hace nada`)
+  }
+})
 prueba('Los horarios de la semana llevan a su clase', 'visita', ANTES, async p => {
   await p.goto(`${BASE}/`)
   await p.getByRole('row', { name: /7:00\s*pm/ }).getByRole('link').first().click()
   await p.waitForURL(/clase=2027-01-04T19:00/)
 }, '', 1440)
 
+sinFecha('crea su cuenta y sabe cuándo abre', 'visita', async (p, t) => {
+  await p.goto(`${BASE}/`)
+  await t('Abrimos en enero de 2027.')
+  await p.getByRole('main').getByRole('link', { name: 'Quiero mi primera clase' }).first().click()
+  await p.waitForURL(/clase-de-prueba/)
+  await t('En cuanto se pueda apartar, aquí eliges tu día y tu hora.')
+  await p.getByRole('link', { name: 'Crear mi cuenta' }).click()
+  await p.waitForURL(/sign-up/)
+  await p.getByLabel('Tu nombre').fill('Leo Ejemplo')
+  await p.getByLabel('Correo').fill('leo@ejemplo.mx')
+  await p.getByLabel('Contraseña').fill('Hoy1gano!')
+  await p.getByRole('button', { name: 'Continuar' }).click()
+  const codigo = p.locator('input[autocomplete="one-time-code"], [data-slot=input-otp] input, input[inputmode=numeric]').first()
+  await codigo.waitFor()
+  await codigo.click()
+  await p.keyboard.type('123456')
+  const manda = p.getByRole('button', { name: /Crear mi cuenta|Confirmar|Continuar|Verificar/ })
+  if (await manda.count()) await manda.first().click()
+  await p.waitForURL(/clase-de-prueba/)
+  await t('Tu cuenta está lista')
+  await p.getByRole('main').getByRole('link', { name: 'Ver las clases' }).click()
+  await p.waitForURL(/agenda/)
+  await t('Clases de la semana')
+})
+for (const quien of ['visita', 'nueva', 'socio']) for (const ancho of [390, 1440]) sinFecha(`ninguna página ofrece horas (${quien}, ${ancho})`, quien, async p => {
+  for (const ruta of ['/', '/agenda', '/clase-de-prueba', '/kids', '/planes', '/2x1', '/socio-fundador', '/promociones', '/tienda', '/contacto', '/soporte', '/cuenta', '/quienes-somos']) {
+    await p.goto(BASE + ruta)
+    await p.locator('main h1').first().waitFor()
+    await p.waitForTimeout(500)
+    const x = (await p.locator('body').innerText()).replace(/\u00a0/g, ' '), h = await p.locator('a[href*="clase="]').count()
+    const malo = /Aparta tu lugar|Agenda tu primera|Elige (tu|su) día|\bApartar\b|4 de enero|Invalid|undefined|null/.exec(x)
+    ve(!malo && !h, `${ruta}: «${malo?.[0] ?? `${h} ligas a una hora`}»`)
+  }
+}, ancho)
+
 ;(async () => {
   const b = await chromium.launch()
   const filtro = process.argv[2]
-  const fila = pasos.filter(x => !filtro || new RegExp(filtro, 'i').test(x.nombre))
+  const q = await b.newPage()
+  await q.goto(`${BASE}/agenda`)
+  await q.locator('main h1').first().waitFor({ timeout: 60000 })
+  const con = /Clases de la semana/.test(await q.locator('main h1').first().innerText()) ? 'sin' : 'fecha'
+  await q.close()
+  console.log(con === 'sin' ? 'La copia no tiene fecha de apertura.' : 'La copia tiene fecha de apertura.')
+  const fila = pasos.filter(x => (x.con === con || SIEMPRE.test(x.nombre)) && (!filtro || new RegExp(filtro, 'i').test(x.nombre)))
   const total = fila.length
   let mal = 0
   async function uno({ nombre, quien, cuando, f, modo, ancho }) {

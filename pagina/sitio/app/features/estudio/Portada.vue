@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { APERTURA, BOTON, HAY_FECHA } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Section from '@/design-system/atoms/Section.vue'
   import Text from '@/design-system/atoms/Text.vue'
@@ -17,8 +18,8 @@
         </Corte>
       </div>
       <div class="mt-10 flex flex-col items-center gap-6 text-center sm:mt-12">
-        <Text size="xl" class="text-balance sm:text-2xl">60 minutos. Tú decides hasta dónde llegas.</Text>
-        <Button variant="band" size="lg" class="w-full sm:w-auto" as-child><NuxtLink to="/clase-de-prueba">Agenda tu primera clase</NuxtLink></Button>
+        <Text size="xl" class="text-balance sm:text-2xl">60 minutos. Tú decides hasta dónde llegas.<template v-if="!HAY_FECHA"><br ><strong class="font-semibold">{{ APERTURA }}.</strong></template></Text>
+        <Button variant="band" size="lg" class="w-full sm:w-auto" as-child><NuxtLink to="/clase-de-prueba">{{ BOTON.prueba }}</NuxtLink></Button>
       </div>
     </Container>
   </Section>

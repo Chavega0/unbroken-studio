@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue'
 
-  import { textoCorto, textoHora, textoLargo, numero, type ClaseConFecha } from '@/assets/fechas'
+  import { hoy, textoCorto, textoHora, textoLargo, numero, type ClaseConFecha } from '@/assets/fechas'
   import { ToggleGroup, ToggleGroupItem } from '@/design-system/primitives/toggle-group'
 
   /** Primero el día y luego la hora. */
@@ -42,7 +42,7 @@
         <span class="text-lg font-semibold tabular-nums">{{ numero(f) }}</span>
       </ToggleGroupItem>
     </ToggleGroup>
-    <ToggleGroup type="single" :model-value="elegida" :spacing="1" class="grid w-full grid-cols-2 gap-2 sm:grid-cols-3" :aria-label="`Hora del ${textoLargo(dia || fechas[0] || '2027-01-04')}`" @update:model-value="eligeHora">
+    <ToggleGroup type="single" :model-value="elegida" :spacing="1" class="grid w-full grid-cols-2 gap-2 sm:grid-cols-3" :aria-label="`Hora del ${textoLargo(dia || fechas[0] || hoy())}`" @update:model-value="eligeHora">
       <ToggleGroupItem
         v-for="o in horas"
         :key="o.clase.id"

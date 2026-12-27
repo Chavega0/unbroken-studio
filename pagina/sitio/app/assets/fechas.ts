@@ -1,5 +1,5 @@
 /** Fechas del calendario de la Ciudad de México. Una fecha es 'AAAA-MM-DD' y una hora es 'HH:MM'. */
-import { ANTICIPACION, CERRADO, FUNDADOR, PRIMER_DIA, SEMANA, type ClaseSemanal } from './estudio'
+import { ANTICIPACION, CERRADO, FUNDADOR, HAY_FECHA, PRIMER_DIA, SEMANA, type ClaseSemanal } from './estudio'
 
 export const ZONA = 'America/Mexico_City'
 const formato = new Intl.DateTimeFormat('en-CA', {
@@ -52,9 +52,10 @@ export interface ClaseConFecha extends ClaseSemanal {
 }
 export const claveDe = (fecha: string, hora: string) => `${fecha}T${hora}`
 /** El primer día que se puede apartar: hoy, o el de apertura si todavía no llega. */
-export const desdeCuando = () => (hoy() < PRIMER_DIA ? PRIMER_DIA : hoy())
-/** Las clases que se pueden apartar: las de los próximos siete días que todavía no empiezan. */
+export const desdeCuando = () => (PRIMER_DIA && hoy() < PRIMER_DIA ? PRIMER_DIA : hoy())
+/** Las clases que se pueden apartar: las de los próximos siete días que todavía no empiezan. Sin fecha de apertura no hay ninguna. */
 export function proximas(ahora = new Date()): ClaseConFecha[] {
+  if (!HAY_FECHA) return []
   const desde = desdeCuando()
   return Array.from({ length: ANTICIPACION }, (_, i) => masDias(desde, i))
     .filter(f => !CERRADO.includes(f))

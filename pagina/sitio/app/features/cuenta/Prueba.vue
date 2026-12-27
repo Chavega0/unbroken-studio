@@ -6,7 +6,7 @@
 
   import { navigateTo, useRoute } from '#imports'
 
-  import { METAS } from '@/assets/estudio'
+  import { APERTURA, BOTON, HAY_FECHA, METAS } from '@/assets/estudio'
   import { telefono, textoDia, textoHora } from '@/assets/fechas'
   import Heading from '@/design-system/atoms/Heading.vue'
   import Text from '@/design-system/atoms/Text.vue'
@@ -94,7 +94,7 @@
 
 <template>
   <div id="aparta" ref="tarjeta" class="bg-card text-card-foreground scroll-mt-24 rounded-xl p-5 sm:p-8">
-    <div v-if="estadoCitas === 'cargando' || (signedIn && como === 'libre' && estadoLugares === 'cargando')" class="grid gap-4" role="status" aria-label="Cargando">
+    <div v-if="estadoCitas === 'cargando' || (HAY_FECHA && signedIn && como === 'libre' && estadoLugares === 'cargando')" class="grid gap-4" role="status" aria-label="Cargando">
       <Skeleton class="h-8 w-2/3" /><Skeleton class="h-16 w-full" /><Skeleton class="h-14 w-full" /><Skeleton class="h-14 w-full" />
     </div>
 
@@ -121,6 +121,16 @@
       <Heading :level="2">{{ kids ? 'Los esperamos otro día' : 'Te esperamos otro día' }}</Heading>
       <Text class="mt-3 mb-6">A todos se nos cruza algo. Te apartamos otra clase.</Text>
       <Recepcion :mensaje="`Hola, soy ${member?.name ?? ''}. No pude llegar a mi clase de prueba y quiero otro día.`" />
+    </div>
+
+    <div v-else-if="!HAY_FECHA">
+      <Heading :level="2" class="text-2xl sm:text-3xl">{{ signedIn ? 'Tu cuenta está lista' : APERTURA }}</Heading>
+      <Text class="mt-3 text-lg">{{ signedIn ? `${APERTURA}. ` : kids ? 'Crea tu cuenta de mamá, papá o tutor. ' : 'Crea tu cuenta. ' }}En cuanto se pueda apartar, aquí eliges {{ kids ? 'su día y su hora' : 'tu día y tu hora' }}.</Text>
+      <Button size="lg" class="mt-6 w-full" as-child>
+        <NuxtLink v-if="signedIn" to="/agenda">{{ BOTON.agenda }}</NuxtLink>
+        <NuxtLink v-else :to="signUpPath(`${route.path}#aparta`)">Crear mi cuenta</NuxtLink>
+      </Button>
+      <Text v-if="!signedIn" size="sm" tone="muted" class="mt-3">Es gratis. Pide nombre, correo y contraseña.</Text>
     </div>
 
     <div v-else-if="signedIn && (estadoLugares === 'cerrado' || estadoLugares === 'error')">

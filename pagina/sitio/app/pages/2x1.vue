@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { BOTON } from '@/assets/estudio'
   import BotonPlan from '@/features/estudio/BotonPlan.vue'
   import { pagina } from '@/features/estudio/pagina'
   import Oferta from '@/features/estudio/Oferta.vue'
@@ -11,6 +12,6 @@
 
 <template>
   <Oferta plan="2x1" titulo="Inscríbanse juntos." texto="Tú y alguien más entrenan por $1,300 al mes cada quien.">
-    <BotonPlan plan="2x1" negro prueba="Agenda tu primera clase" />
+    <BotonPlan plan="2x1" negro :prueba="BOTON.prueba" />
   </Oferta>
 </template>
