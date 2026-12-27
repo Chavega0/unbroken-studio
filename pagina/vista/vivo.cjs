@@ -24,7 +24,7 @@ async function lista(p) {
   await p.evaluate(() => document.fonts.ready.then(() => {}))
 }
 
-/** Renglones claros, de lado a lado, entre dos partes negras: son huecos que no deberían verse. */
+/** Renglones más claros que lo de arriba y lo de abajo, de lado a lado, entre dos partes negras: son huecos que no deberían verse. */
 async function lineas(p, hoja) {
   const png = (await p.screenshot({ fullPage: true, animations: 'disabled' })).toString('base64')
   return hoja.evaluate(async d => {
@@ -40,9 +40,10 @@ async function lineas(p, hoja) {
     for (let y = 0; y < m.height; y++) {
       let lo = 255, hi = 0
       for (let k = 1; k < m.width - 1; k += 7) { const v = data[(y * m.width + k) * 4]; lo = Math.min(lo, v); hi = Math.max(hi, v) }
-      renglon.push(hi - lo < 10 ? hi : -1)
+      renglon.push([lo, hi])
     }
-    return renglon.flatMap((v, y) => { const a = renglon[y - 3] ?? -1, b = renglon[y + 3] ?? -1; return v >= 0 && a >= 0 && b >= 0 && a < 60 && Math.abs(a - b) < 6 && v - a > 8 ? [y] : [] })
+    const negro = r => r && r[1] < 60 && r[1] - r[0] < 10
+    return renglon.flatMap(([lo], y) => { const a = renglon[y - 3], b = renglon[y + 3]; return negro(a) && negro(b) && lo - Math.max(a[1], b[1]) > 8 ? [y] : [] })
   }, png)
 }
 
