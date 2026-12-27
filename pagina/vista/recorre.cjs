@@ -185,7 +185,7 @@ prueba('Los horarios de la semana llevan a su clase', 'visita', ANTES, async p =
 sinFecha('crea su cuenta y sabe cuándo abre', 'visita', async (p, t) => {
   await p.goto(`${BASE}/`)
   await t('Abrimos en enero de 2027.')
-  await p.getByRole('main').getByRole('link', { name: 'Quiero mi primera clase' }).first().click()
+  await p.getByRole('main').getByRole('link', { name: 'Agenda tu primera clase' }).first().click()
   await p.waitForURL(/clase-de-prueba/)
   await t('En cuanto se pueda apartar, aquí eliges tu día y tu hora.')
   await p.getByRole('link', { name: 'Crear mi cuenta' }).click()
@@ -212,7 +212,7 @@ for (const quien of ['visita', 'nueva', 'socio']) for (const ancho of [390, 1440
     await p.locator('main h1').first().waitFor()
     await p.waitForTimeout(500)
     const x = (await p.locator('body').innerText()).replace(/\u00a0/g, ' '), h = await p.locator('a[href*="clase="]').count()
-    const malo = /Aparta tu lugar|Agenda tu primera|Elige (tu|su) día|\bApartar\b|4 de enero|Invalid|undefined|null/.exec(x)
+    const malo = /Aparta tu lugar|(Conoce|Quiero) (tu|mi) primera|Elige (tu|su) día|\bApartar\b|4 de enero|Invalid|undefined|null/.exec(x)
     ve(!malo && !h, `${ruta}: «${malo?.[0] ?? `${h} ligas a una hora`}»`)
   }
 }, ancho)
@@ -223,6 +223,7 @@ sinCuentas('las páginas de cuenta llevan a otra, aunque ya haya entrado', 'soci
 sinCuentas('toda liga abre una página que existe', 'visita', cerrada.ligas, 1440)
 sinCuentas('de la portada a cómo llegar', 'visita', cerrada.camino)
 sinCuentas('el menú del celular no lleva a cuentas', 'visita', cerrada.menu)
+for (const ancho of [390, 1440]) sinCuentas(`doce golpes al costal llenan un corazón (${ancho})`, 'visita', cerrada.costal, ancho)
 
 ;(async () => {
   const b = await chromium.launch()

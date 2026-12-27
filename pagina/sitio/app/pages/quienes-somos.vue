@@ -11,6 +11,7 @@
 
 <template>
   <Encabezado
+    imagen="cadena"
     titulo="Nadie se hace inquebrantable solo."
     texto="Unbroken Studio es una hora de box, muay thai, kickboxing y acondicionamiento en Coyoacán. Está avalado por peleadores profesionales."
   />

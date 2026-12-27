@@ -34,9 +34,7 @@ export const PRIMER_DIA = null as string | null
 /** Si ya se puede apartar: hace falta la fecha y que haya cuentas. */
 export const HAY_FECHA = HAY_CUENTAS && PRIMER_DIA !== null
 /** Los dos botones que más se repiten: el de la clase de prueba y el de la agenda. */
-export const BOTON = HAY_FECHA
-  ? { prueba: 'Agenda tu primera clase', agenda: 'Aparta tu lugar' }
-  : { prueba: HAY_CUENTAS ? 'Quiero mi primera clase' : 'Conoce tu primera clase', agenda: 'Ver las clases' }
+export const BOTON = { prueba: 'Agenda tu primera clase', agenda: HAY_FECHA ? 'Aparta tu lugar' : 'Ver las clases' } as const
 /** Días en que no hay clase, como 'AAAA-MM-DD'. */
 export const CERRADO: readonly string[] = []
 /** Con cuántos días de anticipación se aparta. */

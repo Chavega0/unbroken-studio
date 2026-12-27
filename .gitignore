@@ -27,3 +27,6 @@ pagina/subido.local.json
 pagina/revision.local.json
 pagina/publicado.local.json
 pagina/*.png
+
+# Las imágenes 3D se hacen con Blender dentro de Python
+pagina/imagenes/v/

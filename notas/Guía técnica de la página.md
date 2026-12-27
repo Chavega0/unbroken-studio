@@ -87,6 +87,17 @@ Otros tipos de cambio: `records`, `modules`, `appearance`, `mobile` y `assets`. 
 - Tipografías en `app/assets/fonts.ts`: exporta `fonts`, una lista con la liga de Google Fonts de Montserrat e Inter.
 - Los valores están en [Reglas de marca y textos](Reglas%20de%20marca%20y%20textos.md). El rojo es un color aparte y solo va en los corazones.
 
+## Imágenes y movimiento
+
+- `design-system/organisms/Costal.vue`: el costal de la portada. Cuelga como péndulo y responde al mouse, al dedo y al teclado. Si la persona pidió menos movimiento en su aparato, se queda quieto.
+- `design-system/molecules/`: `Quiebre.vue` es el título que se parte y se cierra con cada golpe; `Doce.vue`, la tira de 12 HITs; `Reloj.vue`, el anillo que se llena al bajar; `Foto.vue`, una imagen en AVIF con WebP de respaldo.
+- `features/estudio/Encabezado.vue`: así abre cada página. `imagen` dice qué cuelga arriba.
+- La pared es un fondo de `app.css`: `.muro` en la portada y `.muro-lado` en las demás. La pantalla de carga pinta la misma pared en el mismo lugar, para que ya esté puesta cuando la página abre.
+- En `Heading`, la clase del tamaño va antes que la de `leading`. Al revés, la base borra el `leading`. Los tamaños de los títulos están en `design-system/atoms/scale.ts`.
+- Las imágenes salen de `pagina/imagenes`. Cómo se hacen: `pagina/imagenes/LEEME.md`.
+
+En un celular sencillo simulado, con internet lento y desde una copia local, la portada nueva saca 76 de 100 en velocidad y enseña lo principal a los 4.5 segundos. En accesibilidad y en búsqueda saca 100. La medición de la página publicada se hace en GitHub y no se compara con esta.
+
 ## Componentes
 
 | Componente | Opciones |

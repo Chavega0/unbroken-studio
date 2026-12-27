@@ -1,27 +1,38 @@
 <script setup lang="ts">
-  import { HAY_FECHA, TIENDA } from '@/assets/estudio'
+  import { HAY_CUENTAS, HAY_FECHA, TIENDA } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
-  import Heading from '@/design-system/atoms/Heading.vue'
   import Section from '@/design-system/atoms/Section.vue'
   import Text from '@/design-system/atoms/Text.vue'
+  import { Button } from '@/design-system/primitives/button'
 
   import Producto from './Producto.vue'
+  import Titulo from './Titulo.vue'
 
-  const GRUPOS = [
-    { titulo: 'Se gana', texto: 'Cada clase suma 12 HITs. Al llegar a los que pide, te la entregamos en recepción.', lista: TIENDA.filter(p => p.seGana), columnas: 'sm:grid-cols-2' },
-    { titulo: 'Se compra', texto: HAY_FECHA ? 'Lo encuentras en recepción, de lunes a sábado.' : 'Lo encuentras en recepción desde que abramos.', lista: TIENDA.filter(p => !p.seGana), columnas: 'sm:grid-cols-3' },
-  ]
+  const seGana = TIENDA.filter(p => p.seGana && p.foto)
+  const seCompra = TIENDA.filter(p => !p.seGana)
+  const conFoto = seCompra.filter(p => p.foto)
+  /** Lo que todavía no tiene foto se anota en una lista, sin recuadros vacíos. */
+  const sinFoto = seCompra.filter(p => !p.foto)
 </script>
 
 <template>
-  <Section class="pt-12 pb-20 sm:pt-16 sm:pb-28">
-    <Container class="grid gap-20">
-      <section v-for="g in GRUPOS" :key="g.titulo">
-        <Heading :level="2">{{ g.titulo }}</Heading>
-        <Text size="lg" class="mt-3">{{ g.texto }}</Text>
-        <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6" :class="g.columnas">
-          <!-- En celular, si son nones, el primero ocupa todo lo ancho. -->
-          <Producto v-for="(p, i) in g.lista" :key="p.nombre" :producto="p" :sin-nota="!p.seGana" :class="i === 0 && g.lista.length % 2 ? 'col-span-2 sm:col-span-1' : ''" />
+  <Section class="pt-16 pb-20 sm:pt-28 sm:pb-32">
+    <Container class="grid gap-24 sm:gap-32">
+      <section>
+        <Titulo titulo="Se gana"><Text size="lg" class="max-w-[34ch] sm:text-xl">Cada clase suma 12 HITs. Al llegar a los que pide, te la entregamos en recepción.</Text></Titulo>
+        <div class="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-14 sm:gap-x-8"><Producto v-for="p in seGana" :key="p.nombre" :producto="p" /></div>
+      </section>
+      <section>
+        <Titulo titulo="Se compra"><Text size="lg" class="max-w-[34ch] sm:text-xl">{{ HAY_FECHA ? 'Lo encuentras en recepción, de lunes a sábado.' : 'Lo encuentras en recepción desde que abramos.' }}</Text></Titulo>
+        <div class="mt-10 grid gap-x-8 gap-y-10 sm:mt-14 sm:grid-cols-2">
+          <Producto v-for="p in conFoto" :key="p.nombre" :producto="p" sin-nota />
+          <ul v-if="sinFoto.length" class="border-foreground self-start border-t-2">
+            <li v-for="p in sinFoto" :key="p.nombre" class="border-border flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b py-6">
+              <h3 class="font-heading text-2xl font-extrabold tracking-tight sm:text-4xl">{{ p.nombre }}</h3>
+              <span v-if="p.precio" class="text-lg">{{ p.precio }}</span>
+              <Button v-if="HAY_CUENTAS && p.liga" as-child><a :href="p.liga">Comprar</a></Button>
+            </li>
+          </ul>
         </div>
       </section>
     </Container>

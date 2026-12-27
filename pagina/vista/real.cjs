@@ -16,7 +16,7 @@ const FILTRO = process.argv[3] ?? ''
 const FOTOS = process.env.FOTOS ?? ''
 const ANTES = '2026-12-30T17:00:00Z'
 const ENERO = '2027-01-20T16:00:00Z'
-const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.txt': 'text/plain' }
+const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.txt': 'text/plain' }
 
 /** Cada dirección recibe su index.html o, si no existe, el 200.html, igual que en internet. */
 const servidor = http.createServer((q, r) => {
@@ -174,7 +174,7 @@ for (const [codigo, dice] of [[409, /se está guardando/], [500, /No se pudo apa
 prueba('Sin fecha: crea su cuenta y sabe cuándo abre', { con: 'sin', entro: false }, async x => {
   await x.abre('/')
   await x.t('Abrimos en enero de 2027.')
-  await x.p.getByRole('main').getByRole('link', { name: 'Quiero mi primera clase' }).first().click()
+  await x.p.getByRole('main').getByRole('link', { name: 'Agenda tu primera clase' }).first().click()
   await x.p.getByRole('link', { name: 'Crear mi cuenta' }).click()
   await x.p.waitForURL(/sign-up/)
   await x.p.getByLabel('Tu nombre').fill('Leo Ejemplo')
@@ -197,7 +197,7 @@ for (const entro of [false, true]) for (const ancho of [390, 1440]) prueba(`Sin 
     await x.abre(ruta)
     await x.p.locator('main h1').first().waitFor()
     await x.p.waitForTimeout(400)
-    const malo = /Aparta tu lugar|Agenda tu primera|Elige (tu|su) día|\bApartar\b|4 de enero|Invalid|undefined|null/.exec(await x.texto())
+    const malo = /Aparta tu lugar|(Conoce|Quiero) (tu|mi) primera|Elige (tu|su) día|\bApartar\b|4 de enero|Invalid|undefined|null/.exec(await x.texto())
     ve(!malo && !(await x.p.locator('a[href*="clase="]').count()), `${ruta} ofrece horas: «${malo?.[0] ?? 'una liga'}»`)
   }
 })
@@ -232,6 +232,7 @@ sinCuentas('las páginas de cuenta llevan a otra', cerrada.llevan)
 sinCuentas('toda liga abre una página que existe', cerrada.ligas, { ancho: 1440 })
 sinCuentas('de la portada a cómo llegar', cerrada.camino)
 sinCuentas('el menú del celular no lleva a cuentas', cerrada.menu)
+for (const ancho of [390, 1440]) sinCuentas(`doce golpes al costal llenan un corazón (${ancho})`, cerrada.costal, { ancho })
 
 async function corre(b, puerto, { nombre, f, cuando, entro, citas, nativa, falla, lento, ancho, marca, callado }) {
   const base = `http://127.0.0.1:${puerto}`

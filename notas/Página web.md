@@ -12,7 +12,13 @@ Es lo principal del proyecto y vive dentro de Go High Level, en su constructor d
 - En un celular sencillo y con internet lento tarda de 5 a 6 segundos en abrir. Con buena conexión, alrededor de 2.
 - Si Go High Level contesta con error al abrir, la página se ve igual.
 
-**En el borrador, sin publicar:** mientras la página abre se ve el logo sobre negro, en lugar de un círculo gris sobre blanco. Está probado y espera el visto bueno del estudio.
+**En el borrador, sin publicar:** el diseño nuevo. Está probado y espera el visto bueno del estudio.
+
+- La portada es un costal negro de Unbroken que cuelga y se mueve al tocarlo. Doce golpes son 12 HITs y llenan un corazón.
+- Al bajar, un anillo de doce partes llena otro corazón. Siguen las playeras que se ganan, los planes, el horario y cómo llegar.
+- Cada página abre en negro, con su propia imagen.
+- El botón principal dice «Agenda tu primera clase».
+- Mientras carga se ve el logo sobre negro.
 
 ## Cómo abrirla en Go High Level
 
@@ -54,12 +60,13 @@ Están escritos en la página:
 
 | Lugar | Hoy | Con nombre legal y correo | Además, con fecha de apertura |
 | --- | --- | --- | --- |
-| Botón principal | Conoce tu primera clase | Quiero mi primera clase | Agenda tu primera clase |
-| Clase de prueba | «Abrimos en enero de 2027» y **Cómo llegar** | «Abrimos en enero de 2027» y **Crear mi cuenta** | Elige su día y su hora |
+| Clase de prueba | «Abrimos en enero de 2027. En cuanto se pueda apartar, aquí eliges tu día y tu hora» y **Cómo llegar** | «Abrimos en enero de 2027» y **Crear mi cuenta** | Elige su día y su hora |
 | Agenda | El horario de la semana | El horario de la semana | Las clases de los próximos siete días, para apartar |
 | Entrar y Mi cuenta | No aparecen | «En cuanto se pueda apartar, aquí ves tus clases» | Sus clases y **Aparta tu lugar** |
 | Planes y tienda | Precios y qué incluye | Ligas de pago, cuando existan | Ligas de pago, cuando existan |
 | Aviso de privacidad | Dice que la página no pide datos | El aviso completo | El aviso completo |
+
+El botón principal siempre dice **Agenda tu primera clase** y lleva a la clase de prueba.
 
 Quien crea su cuenta antes de la apertura deja su nombre y su correo. No recibe avisos mientras las automatizaciones estén apagadas.
 
@@ -72,16 +79,17 @@ Quien crea su cuenta antes de la apertura deja su nombre y su correo. No recibe 
 
 ## Página de inicio
 
-Es la que se aprobó en el wireframe.
-
 | Sección | Contenido |
 | --- | --- |
-| Encabezado | Logo. Menú: Quiénes somos, Agenda, Planes, Tienda y Promociones. Botón **Entrar** |
-| Portada, en negro | «Ven y conoce el sistema inquebrantable.» «60 minutos. Tú decides hasta dónde llegas.» Botón **Agenda tu primera clase** |
-| Planes | Comercial, 2x1, Kids y Élite, que va destacado. Botón **Inscríbete** |
-| Clases de la semana | El horario completo. Botón **Aparta tu lugar** |
-| Tienda | Guantes, playera Unbroken y shorts blancos se compran. Playera UBKN y playera negra se ganan con HITs. Botón **Comprar** |
-| Pie | «Av. División del Norte 3396, Coyoacán. Avalado por peleadores profesionales.» y WhatsApp |
+| Encabezado | Logo. Menú: Quiénes somos, Agenda, Planes, Tienda y Promociones. Botón **Agenda tu primera clase** y, con cuentas abiertas, **Entrar** |
+| Portada, en negro | «Hoy le ganas al de ayer.» «Box, muay thai y kickboxing en Coyoacán.» El costal y sus 12 HITs. Botón **Agenda tu primera clase** |
+| Doce HITs en 60 minutos | El anillo y los corazones de la semana. Entrenas, te acompañan y perteneces |
+| Esto se gana entrenando | Playera UBKN con 100 HITs, reconocimiento con 500 y playera negra con 1,000. Botón **Ver la tienda** |
+| Tu primera clase es gratis | Guantes colgados, qué llevar y el botón **Agenda tu primera clase** |
+| Planes | Élite, que va destacado, Comercial, 2x1 y Kids. Botón **Ver planes** |
+| Clases de la semana | El horario completo. Con fecha de apertura, botón **Aparta tu lugar** |
+| Te queda de paso | La dirección entre las dos estaciones del Tren Ligero. Botón **Cómo llegar** |
+| Pie | «Nadie se hace inquebrantable solo.» Dirección, horario, ligas, «Avalado por peleadores profesionales.» y WhatsApp |
 
 Precios, horarios y premios: [Planes y horarios](Planes%20y%20horarios.md).
 
@@ -90,7 +98,7 @@ Precios, horarios y premios: [Planes y horarios](Planes%20y%20horarios.md).
 | Botón | Hace |
 | --- | --- |
 | Entrar | Abre su cuenta: estatus, pagos, pase, HITs y corazones |
-| Agenda tu primera clase | Crea su cuenta y aparta su única clase de prueba |
+| Agenda tu primera clase | Lleva a la clase de prueba. Con fecha de apertura, ahí crea su cuenta y aparta su única clase |
 | Inscríbete | Cobra y abre todas las clases |
 | Aparta tu lugar | Reserva desde su cuenta |
 | Comprar | Cobra, baja el inventario y avisa a recepción |
@@ -152,4 +160,8 @@ App Store y Google Play piden las cuatro últimas. El blog se agrega cuando haya
 
 ## Imágenes
 
-Hay logo, icono y fotos de producto de las tres playeras, en `documentos/sistema` y `documentos/plan`. No hay fotos del estudio, de los coaches ni de las clases.
+- El costal, los guantes, la cadena, el logo en cuero y la pared son imágenes 3D hechas para la página. No son fotos del estudio.
+- Las playeras son las fotos de los productos.
+- Faltan fotos del estudio, de los coaches y de las clases. En cuanto existan, entran en lugar de las imágenes 3D.
+
+Cómo se hacen y se cambian: `pagina/imagenes/LEEME.md`.

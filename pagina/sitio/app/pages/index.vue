@@ -5,9 +5,11 @@
   import { datosDelEstudio } from '@/features/estudio/negocio'
   import { pagina } from '@/features/estudio/pagina'
   import Portada from '@/features/estudio/Portada.vue'
+  import PrimeraClase from '@/features/estudio/PrimeraClase.vue'
   import SeccionSemana from '@/features/estudio/SeccionSemana.vue'
+  import SeGana from '@/features/estudio/SeGana.vue'
   import TablaPlanes from '@/features/estudio/TablaPlanes.vue'
-  import Vitrina from '@/features/estudio/Vitrina.vue'
+  import Ubicacion from '@/features/estudio/Ubicacion.vue'
 
   pagina({
     titulo: 'Unbroken Studio | Muay thai, box y kickboxing en Coyoacán',
@@ -19,7 +21,9 @@
 <template>
   <Portada />
   <DoceHits />
+  <SeGana />
+  <PrimeraClase />
   <TablaPlanes />
   <SeccionSemana />
-  <Vitrina />
+  <Ubicacion />
 </template>

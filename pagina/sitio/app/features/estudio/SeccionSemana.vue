@@ -10,13 +10,13 @@
 </script>
 
 <template>
-  <Section class="pt-4 pb-16 sm:pb-24">
+  <Section tone="band" class="py-20 sm:py-32">
     <Container>
       <Titulo titulo="Clases de la semana">
-        <Button v-if="HAY_FECHA" as-child><NuxtLink to="/agenda">{{ BOTON.agenda }}</NuxtLink></Button>
-        <Text v-else size="lg" class="font-semibold">{{ APERTURA }}</Text>
+        <Button v-if="HAY_FECHA" variant="band" size="lg" class="w-full sm:w-auto" as-child><NuxtLink to="/agenda">{{ BOTON.agenda }}</NuxtLink></Button>
+        <Text v-else size="lg" class="font-semibold sm:text-xl">{{ APERTURA }}</Text>
       </Titulo>
-      <div class="mt-8 sm:mt-10"><Semana /></div>
+      <div class="mt-10 sm:mt-14"><Semana sobre-negro /></div>
     </Container>
   </Section>
 </template>

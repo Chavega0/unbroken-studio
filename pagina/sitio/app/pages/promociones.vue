@@ -10,6 +10,6 @@
 </script>
 
 <template>
-  <Encabezado titulo="Promociones" texto="Tu primera clase es gratis. Después, elige cómo entrar." />
+  <Encabezado titulo="Promociones" imagen="guantes-dos" texto="Tu primera clase es gratis. Después, elige cómo entrar." />
   <Promociones />
 </template>

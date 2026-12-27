@@ -15,9 +15,9 @@
 </script>
 
 <template>
-  <Encabezado v-if="HAY_FECHA" titulo="Aparta tu lugar" texto="Cada clase dura una hora. Puedes apartar con hasta siete días de anticipación." />
-  <Encabezado v-else titulo="Clases de la semana" :texto="`${APERTURA}. Cada clase dura una hora.`">
+  <Encabezado v-if="HAY_FECHA" titulo="Aparta tu lugar" imagen="costal" texto="Cada clase dura una hora. Puedes apartar con hasta siete días de anticipación." />
+  <Encabezado v-else titulo="Clases de la semana" imagen="costal" :texto="`${APERTURA}. Cada clase dura una hora.`">
     <Button variant="band" size="lg" as-child><NuxtLink to="/clase-de-prueba">{{ BOTON.prueba }}</NuxtLink></Button>
   </Encabezado>
-  <Section class="pt-8 pb-20 sm:pt-12"><Container><Agenda v-if="HAY_FECHA" /><Semana v-else /></Container></Section>
+  <Section class="pt-10 pb-20 sm:pt-16 sm:pb-28"><Container><Agenda v-if="HAY_FECHA" /><Semana v-else /></Container></Section>
 </template>

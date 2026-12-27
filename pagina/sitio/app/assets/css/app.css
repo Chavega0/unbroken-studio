@@ -104,10 +104,42 @@
   }
 }
 
+/* La pared de concreto detrás del costal de la portada. */
+.muro {
+  background: url("/img/muro.webp") 50% 0 / auto 100% no-repeat;
+  background-image: image-set(url("/img/muro.avif") type("image/avif"), url("/img/muro.webp") type("image/webp"));
+}
+
+/* La misma pared en las demás páginas: se pierde hacia la izquierda, donde va el texto.
+   Quien la usa dice con `left` dónde cae la luz y con `height` de qué tamaño es. */
+.muro-lado {
+  position: absolute;
+  top: 0;
+  aspect-ratio: 1400 / 952;
+  transform: translateX(-50%);
+  background: url("/img/muro-lado.webp") 0 0 / 100% 100% no-repeat;
+  background-image: image-set(url("/img/muro-lado.avif") type("image/avif"), url("/img/muro-lado.webp") type("image/webp"));
+}
+
 /* Mientras carga: el logo sobre el negro de la portada, en lugar del blanco de la base.
    Va fuera de las capas: dentro de una, gana el estilo de la base. */
 #__nuxt-loader .kernel-loading-surface {
-  background: var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='73.31 201.48 364.78 107.8'%3E%3Cpath fill='white' d='M73.31 201.48H84.58V242.55H73.31zM140.17 201.48H151.24V242.55H140.17zM73.31 269.8V272.26A38.97 36.93 0 0 0 151.24 272.26V269.8H140.17V272.87A27.8 26.35 0 0 1 84.58 272.87V269.8zM172.13 201.48H218.53A24.38 25.02 0 0 1 237.23 242.55H221.87A15.96 15.95 0 0 0 215.81 211.8H183.22V242.55H172.13zM172.13 269.8H183.22V296.47H216.14A20.78 19.72 0 0 0 235.6 269.8H247.06A32.2 29.75 0 0 1 215.8 306.75H172.13zM262.86 201.48H273.97V242.55H262.86zM262.86 269.8H273.97V306.75H262.86zM327.64 201.48L342.12 201.48L301.05 242.55L286.57 242.55zM305.74 269.8L319.41 269.8L344.82 306.75L330.64 306.75zM358.61 201.48L373.56 201.48L397.65 242.55L385.42 242.55L369.78 216.15L369.78 242.55L358.61 242.55zM426.98 201.48H438.09V242.55H426.98zM358.61 269.8H369.78V306.75H358.61zM401.56 269.8L413.61 269.8L426.98 292.3L426.98 269.8L438.09 269.8L438.09 306.75L423.29 306.75z'/%3E%3C/svg%3E") center / 10rem auto no-repeat;
+  --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='73.31 201.48 364.78 107.8'%3E%3Cpath fill='white' d='M73.31 201.48H84.58V242.55H73.31zM140.17 201.48H151.24V242.55H140.17zM73.31 269.8V272.26A38.97 36.93 0 0 0 151.24 272.26V269.8H140.17V272.87A27.8 26.35 0 0 1 84.58 272.87V269.8zM172.13 201.48H218.53A24.38 25.02 0 0 1 237.23 242.55H221.87A15.96 15.95 0 0 0 215.81 211.8H183.22V242.55H172.13zM172.13 269.8H183.22V296.47H216.14A20.78 19.72 0 0 0 235.6 269.8H247.06A32.2 29.75 0 0 1 215.8 306.75H172.13zM262.86 201.48H273.97V242.55H262.86zM262.86 269.8H273.97V306.75H262.86zM327.64 201.48L342.12 201.48L301.05 242.55L286.57 242.55zM305.74 269.8L319.41 269.8L344.82 306.75L330.64 306.75zM358.61 201.48L373.56 201.48L397.65 242.55L385.42 242.55L369.78 216.15L369.78 242.55L358.61 242.55zM426.98 201.48H438.09V242.55H426.98zM358.61 269.8H369.78V306.75H358.61zM401.56 269.8L413.61 269.8L426.98 292.3L426.98 269.8L438.09 269.8L438.09 306.75L423.29 306.75z'/%3E%3C/svg%3E");
+  background: var(--band) var(--logo) center / 10rem auto no-repeat;
+}
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  /* Detrás del logo, la pared de la portada en su mismo lugar: así ya está puesta cuando la página abre. */
+  #__nuxt-loader .kernel-loading-surface {
+    background-image: var(--logo), image-set(url("/img/muro.avif") type("image/avif"), url("/img/muro.webp") type("image/webp"));
+    background-position: center, 50% 4.5rem;
+    background-size: 10rem auto, auto calc(100% - 4.5rem);
+  }
+  @media (min-width: 64rem) {
+    #__nuxt-loader .kernel-loading-surface {
+      background-position: center, calc(77vw - 0.8235 * (100vh - 4.5rem)) 4.5rem;
+      background-size: 10rem auto, auto calc(1.12 * (100vh - 4.5rem));
+    }
+  }
 }
 #__nuxt-loader #kernel-loading {
   margin-top: 9rem;

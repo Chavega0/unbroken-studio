@@ -17,5 +17,5 @@
 </script>
 
 <template>
-  <Llegada titulo="Tu primera clase es gratis." texto="Es una hora, a tu nivel y con un coach que no te suelta." :datos="DATOS"><Prueba v-if="HAY_CUENTAS" /><Apertura v-else /></Llegada>
+  <Llegada titulo="Tu primera clase es gratis." texto="Es una hora, a tu nivel y con un coach que no te suelta." guantes="guantes-par" :datos="DATOS"><Prueba v-if="HAY_CUENTAS" /><Apertura v-else /></Llegada>
 </template>

@@ -2,9 +2,13 @@
   import { useMember } from '@ghl/clientportal-elements/clientportal'
   import { computed } from 'vue'
 
+  import { useRoute } from '#imports'
+
   import { APERTURA, BOTON, ESTUDIO, HAY_CUENTAS, HAY_FECHA, whatsapp } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Heading from '@/design-system/atoms/Heading.vue'
+  import { TITULAR } from '@/design-system/atoms/scale'
+  import Foto from '@/design-system/molecules/Foto.vue'
   import Marca from '@/design-system/molecules/Marca.vue'
   import { Button } from '@/design-system/primitives/button'
 
@@ -18,18 +22,22 @@
         { titulo: 'El estudio', ligas: [['Quiénes somos', '/quienes-somos'], ['Kids', '/kids'], ['Contacto', '/contacto'], ['Aviso de privacidad', '/legal/privacy-policy']] },
         { titulo: 'Entrena', ligas: [['Agenda', '/agenda'], ['Planes', '/planes'], ['Promociones', '/promociones'], ['Tienda', '/tienda']] },
       ]
+  const route = useRoute()
+  /** La portada ya dice el eslogan: ahí se cierra con la otra frase. */
+  const frase = computed(() => (route.path === '/' ? 'Nadie se hace inquebrantable solo.' : ESTUDIO.eslogan))
   const { signedIn } = useMember()
   const adentro = computed(() => HAY_CUENTAS && signedIn.value)
   const platica = whatsapp('Hola, llegué por la página de Unbroken Studio.')
 </script>
 
 <template>
-  <footer class="bg-band text-band-foreground">
-    <Container class="pt-16 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pt-24">
+  <footer class="bg-band text-band-foreground relative isolate overflow-hidden">
+    <div v-if="route.path === '/'" class="pie-cadena absolute top-0 right-0 -z-10" aria-hidden="true"><Foto nombre="cadena" :ancho="1000" :alto="620" /></div>
+    <Container class="pt-20 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pt-32">
       <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <Heading :level="2" as="p" class="max-w-[14ch] text-4xl sm:text-6xl lg:text-7xl">{{ ESTUDIO.eslogan }}</Heading>
+        <Heading :level="2" as="p" :class="route.path === '/' ? `max-w-[13ch] ${TITULAR.palabra}` : `max-w-[9ch] ${TITULAR.frase}`">{{ frase }}</Heading>
         <div class="flex flex-wrap gap-3">
-          <Button variant="band" size="lg" as-child><NuxtLink :to="adentro ? '/agenda' : '/clase-de-prueba'">{{ adentro ? BOTON.agenda : BOTON.prueba }}</NuxtLink></Button>
+          <Button variant="band" size="lg" class="w-full sm:w-auto" as-child><NuxtLink :to="adentro ? '/agenda' : '/clase-de-prueba'">{{ adentro ? BOTON.agenda : BOTON.prueba }}</NuxtLink></Button>
           <Button v-if="platica" variant="band-outline" size="lg" as-child><a :href="platica" target="_blank" rel="noopener">WhatsApp</a></Button>
         </div>
       </div>
@@ -61,3 +69,19 @@
     </Container>
   </footer>
 </template>
+
+<style scoped>
+  .pie-cadena {
+    width: 150%;
+    opacity: 0.3;
+    mask-image: linear-gradient(to bottom, var(--band) 30%, transparent 92%);
+  }
+  @media (min-width: 64rem) {
+    .pie-cadena {
+      right: -13rem;
+      width: min(58vw, 62rem);
+      opacity: 1;
+      mask-image: linear-gradient(to bottom, var(--band) 45%, transparent 96%);
+    }
+  }
+</style>

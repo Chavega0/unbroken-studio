@@ -167,6 +167,8 @@ async function foto(b, ruta, ancho) {
     ['Toda liga abre una página que existe', 1440, x => cerrada.ligas(x.p, x.abre)],
     ['De la portada a cómo llegar', 390, x => cerrada.camino(x.p, x.abre, x.t)],
     ['El menú del celular no lleva a cuentas', 390, x => cerrada.menu(x.p, x.abre)],
+    ['Doce golpes al costal llenan un corazón (celular)', 390, x => cerrada.costal(x.p, x.abre, x.t)],
+    ['Doce golpes al costal llenan un corazón (computadora)', 1440, x => cerrada.costal(x.p, x.abre, x.t)],
   )
   if (con) await Promise.all(Array.from({ length: 3 }, async () => { for (let x; (x = fila.shift());) await corre(...x) }))
   await b.close()

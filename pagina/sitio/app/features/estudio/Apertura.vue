@@ -12,6 +12,7 @@
 <template>
   <div class="bg-card text-card-foreground rounded-xl p-5 sm:p-8">
     <Heading :level="2" class="text-2xl sm:text-3xl">{{ APERTURA }}</Heading>
+    <Text class="mt-3 text-lg">En cuanto se pueda apartar, aquí eliges {{ kids ? 'su día y su hora' : 'tu día y tu hora' }}.</Text>
     <Text class="mt-3 text-lg">{{ kids ? 'Los' : 'Te' }} esperamos en {{ ESTUDIO.calle }}, {{ ESTUDIO.colonia }}.</Text>
     <div class="mt-6 grid gap-3">
       <Button v-if="platica" size="lg" as-child><a :href="platica" target="_blank" rel="noopener">Escribir por WhatsApp</a></Button>

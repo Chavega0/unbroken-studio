@@ -12,7 +12,7 @@ const CERRADAS = {
   '/reset-password': '/clase-de-prueba', '/reset-password?userId=x&token=y': '/clase-de-prueba', '/borrar-cuenta': '/clase-de-prueba',
   '/soporte': '/contacto', '/legal/terms-of-service': '/planes',
 }
-const OFRECE = /\bEntrar\b|\b[Cc]re(a|ar) (mi|tu|su) cuenta|\bMi cuenta\b|[Cc]ontraseña|\bAparta[r]?\b|\bInscríbete\b|\bComprar\b|Elige (tu|su) día|Quiero mi primera|Agenda tu primera|undefined|null|NaN|Invalid/
+const OFRECE = /\bEntrar\b|\b[Cc]re(a|ar) (mi|tu|su) cuenta|\bMi cuenta\b|[Cc]ontraseña|\bAparta[r]?\b|\bInscríbete\b|\bComprar\b|Elige (tu|su) día|Quiero mi primera|Conoce tu primera|undefined|null|NaN|Invalid/
 const plano = x => x.replace(/\u00a0/g, ' ')
 
 /** Revisa la página que está abierta y devuelve sus ligas. */
@@ -60,9 +60,10 @@ module.exports = {
   async camino(p, abre, t) {
     await abre('/')
     await t('Abrimos en enero de 2027.')
-    await p.getByRole('main').getByRole('link', { name: 'Conoce tu primera clase' }).first().click()
+    await p.getByRole('main').getByRole('link', { name: 'Agenda tu primera clase' }).first().click()
     await p.waitForURL(/clase-de-prueba/)
     await t('Tu primera clase es gratis.')
+    await t('En cuanto se pueda apartar, aquí eliges tu día y tu hora.')
     await t('Te esperamos en Av. División del Norte 3396, Xotepingo, Coyoacán.')
     const mapa = p.getByRole('main').getByRole('link', { name: 'Cómo llegar' })
     ve(/División del Norte 3396/.test(decodeURIComponent(await mapa.getAttribute('href'))) && (await mapa.getAttribute('target')) === '_blank', 'el mapa no lleva a la dirección')
@@ -70,11 +71,27 @@ module.exports = {
     await p.waitForURL(/agenda/)
     await t('Clases de la semana')
   },
+  async costal(p, abre, t) {
+    await abre('/')
+    await t('Pégale al costal')
+    const costal = p.getByRole('button', { name: 'Pégale al costal' }), caja = await costal.boundingBox()
+    // Se le pega donde se ve: en celular el título tapa la parte de abajo. El costal nunca está quieto, así que se le pega por su lugar.
+    const x = caja.x + caja.width * 0.6, y = p.viewportSize().height * 0.35
+    for (let n = 1; n <= 12; n++) {
+      await p.mouse.click(x, y)
+      await t(n < 12 ? `HIT ${n}` : '12 HITs, un corazón')
+    }
+    await t('Eso es una clase')
+    // Con teclado también: el que sigue empieza otro corazón.
+    await costal.focus()
+    await p.keyboard.press('Enter')
+    await t('Faltan 11')
+  },
   async menu(p, abre) {
     await abre('/')
     await p.getByRole('button', { name: /menú/i }).click()
     const menu = p.getByRole('dialog')
-    await menu.getByRole('link', { name: 'Conoce tu primera clase' }).waitFor()
+    await menu.getByRole('link', { name: 'Agenda tu primera clase' }).waitFor()
     const malo = OFRECE.exec(plano(await menu.innerText()))
     ve(!malo, `el menú dice «${malo?.[0]}»`)
     await menu.getByRole('link', { name: 'Contacto' }).click()

@@ -9,6 +9,7 @@
 | La página se construye con el constructor de apps para clientes de Go High Level | Las páginas y embudos clásicos no se pueden crear desde fuera de su editor |
 | La página se publica sin crear cuentas | Enseña precios, horario y ubicación desde antes. Las cuentas se abren con el nombre legal y el correo, porque el aviso de privacidad los necesita |
 | Las reservas se abren al poner la fecha de apertura | Nadie aparta una clase que todavía no existe |
+| El botón principal dice «Agenda tu primera clase» desde antes de abrir | Lleva a la clase de prueba, donde se elige el día en cuanto haya fecha |
 | La app sale para iPhone y Android | La misma app también abre como página en el navegador |
 | Página y app comparten calendarios y contacto | Las dos reconocen a la persona por su correo |
 

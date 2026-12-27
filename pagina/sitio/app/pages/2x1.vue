@@ -11,7 +11,7 @@
 </script>
 
 <template>
-  <Oferta plan="2x1" titulo="Inscríbanse juntos." texto="Tú y alguien más entrenan por $1,300 al mes cada quien.">
+  <Oferta plan="2x1" imagen="guantes-dos" titulo="Inscríbanse juntos." texto="Tú y alguien más entrenan por $1,300 al mes cada quien.">
     <BotonPlan plan="2x1" negro :prueba="BOTON.prueba" />
   </Oferta>
 </template>

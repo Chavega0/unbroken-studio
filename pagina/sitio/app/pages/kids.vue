@@ -20,6 +20,6 @@
 </script>
 
 <template>
-  <Llegada titulo="Disciplina y confianza desde chicos." texto="Kids tiene su propia clase, su propio grupo y un coach que conoce su avance." :datos="DATOS"><Prueba v-if="HAY_CUENTAS" kids /><Apertura v-else kids /></Llegada>
+  <Llegada titulo="Disciplina y confianza desde chicos." texto="Kids tiene su propia clase, su propio grupo y un coach que conoce su avance." guantes="guantes-kids" :datos="DATOS"><Prueba v-if="HAY_CUENTAS" kids /><Apertura v-else kids /></Llegada>
   <Section class="pb-10"><Container><PlanDetalle :plan="PLANES.kids" /></Container></Section>
 </template>

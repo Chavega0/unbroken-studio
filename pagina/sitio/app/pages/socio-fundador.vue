@@ -18,6 +18,7 @@
   <Oferta
     v-if="abierto"
     plan="fundador"
+    imagen="logo-cuero"
     titulo="Sé socio fundador."
     :texto="`Son ${FUNDADOR.lugares} lugares, hasta el ${textoFecha(FUNDADOR.hasta)}. Tu precio no cambia en doce meses.`"
     nota="Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos la inscripción."

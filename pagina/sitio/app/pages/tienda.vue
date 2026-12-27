@@ -10,6 +10,6 @@
 </script>
 
 <template>
-  <Encabezado titulo="Hay playeras que se compran y playeras que se ganan." />
+  <Encabezado imagen="playeras" titulo="Hay playeras que se compran y playeras que se ganan." />
   <Tienda />
 </template>

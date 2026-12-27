@@ -13,7 +13,9 @@ Está publicada, sin crear cuentas todavía. Dirección y qué lleva: [Página w
 - [x] Hacer que funcione sin fecha de apertura.
 - [x] Publicarla con planes, horario y ubicación, sin crear cuentas.
 - [x] Revisarla ya publicada en Chrome y en el navegador de Safari, en celular y computadora.
-- [ ] Publicar la pantalla de carga con el logo. Está en el borrador y probada; falta el visto bueno del estudio.
+- [x] Rediseñarla con imagen y movimiento: el costal, los doce HITs y una imagen en cada página.
+- [x] Poner «Agenda tu primera clase» en el botón principal.
+- [ ] Publicar el diseño nuevo, con la pantalla de carga con el logo. Está en el borrador y probado; falta el visto bueno del estudio.
 - [ ] Abrir las cuentas: `legal` y `correo`, en `pagina/sitio/app/assets/estudio.ts`, y la fecha de ese día en `FECHA_LEGAL`, en `pagina/sitio/app/assets/legal.ts`. También van en la app, en `app/compartido/privacidad.ts`. El estudio ya aprobó publicarla así en cuanto dé los dos datos.
 - [ ] Conectar el dominio.
 - [ ] Cambiar «Abrimos en enero de 2027», `APERTURA` en `estudio.ts`, si la apertura se mueve de mes.

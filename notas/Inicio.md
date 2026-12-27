@@ -10,7 +10,7 @@ Al 27 de diciembre de 2026.
 
 | Parte | Cómo está | Qué sigue |
 | --- | --- | --- |
-| [Página web](Página%20web.md) | Publicada, con planes, horario y ubicación. Todavía no se crean cuentas | El nombre legal y el correo de privacidad, para abrir las cuentas |
+| [Página web](Página%20web.md) | Publicada, con planes, horario y ubicación. El diseño nuevo está listo en el borrador. Todavía no se crean cuentas | Publicar el diseño nuevo. Después, el nombre legal y el correo de privacidad, para abrir las cuentas |
 | [App de clientes](App%20de%20clientes.md) | Pantallas, pagos y servidor hechos y probados de punta a punta con datos de mentira. Las versiones de iPhone y Android ya se arman y se probaron en celulares simulados | Subir el servidor a internet y probarla en celulares de verdad |
 | [Go High Level](Go%20High%20Level.md) | Campos, etiquetas, calendarios y productos creados y revisados. Los cinco calendarios están listos para apartar desde la página cuando haya fecha | Encender el permiso para crear automatizaciones |
 | [Automatizaciones](Automatizaciones.md) | Las 28 están escritas | Crearlas como borrador |

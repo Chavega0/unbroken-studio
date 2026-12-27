@@ -17,7 +17,7 @@
 </script>
 
 <template>
-  <Encabezado titulo="Planes" :texto="`${HAY_FECHA ? '' : `${APERTURA}. `}Tu primera clase es gratis. Ahí platicas tu meta y te inscribes. Precios en pesos mexicanos.`">
+  <Encabezado titulo="Planes" imagen="guantes-par" :texto="`${HAY_FECHA ? '' : `${APERTURA}. `}Tu primera clase es gratis. Ahí platicas tu meta y te inscribes. Precios en pesos mexicanos.`">
     <Button variant="band" size="lg" as-child><NuxtLink to="/clase-de-prueba">{{ BOTON.prueba }}</NuxtLink></Button>
   </Encabezado>
   <Section class="pt-8 sm:pt-12"><Container><ListaPlanes /></Container></Section>
