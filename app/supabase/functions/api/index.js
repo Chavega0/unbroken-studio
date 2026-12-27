@@ -1345,7 +1345,7 @@ function crearEntrada(v2, x = {}) {
 }
 
 // servidor/postgres.ts
-import postgres from "npm:postgres@3.4.12";
+import postgres from "npm:postgres@3.4.11";
 function enPostgres(url, ahora = () => /* @__PURE__ */ new Date()) {
   const u = new URL(url), enCasa = ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
   u.search = "";

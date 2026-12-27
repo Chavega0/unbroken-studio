@@ -1,5 +1,5 @@
 // El plan, los pagos y lo que se puede pedir. El cobro lo hace Go High Level en su propia página.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { pesos } from '../compartido/fechas.ts'
 import { primerNombre } from '../compartido/reglas.ts'
 import type { Pago, Pagos as TipoPagos, Panel } from '../compartido/tipos.ts'
@@ -11,22 +11,23 @@ import { fecha, nueva, plural, saluda, textoPago } from './textos.ts'
 import { Boton, CampoLargo, Espera, Hoja, Opcion, Pantalla, Renglon, SinRed, useApp, useHaz, usePide } from './ui.tsx'
 
 export function Pagos() {
-  const { hoy } = useApp(), { dato: p, error: e1, recarga: r1 } = usePide('panel'), { dato: d, error: e2, recarga: r2 } = usePide('pagos'), [hecho, setHecho] = useState<'pago' | 'espera' | null>(null)
+  const { hoy } = useApp(), { dato: p, error: e1, recarga: r1 } = usePide('panel'), { dato: d, error: e2, recarga: r2 } = usePide('pagos'), [hecho, setHecho] = useState<{ que: 'pago' | 'espera'; antes: string } | null>(null)
   if (!p || !d) return <Pantalla titulo="Tu plan" derecha={<Yo />}><Espera error={e1 ?? e2} recarga={() => Promise.all([r1(), r2()])} /></Pantalla>
   const e = p.estatus, sinPlan = e.clave === 'prueba', aviso = sinPlan ? null : textoPago(p, hoy), kid = p.persona.kid, dia = e.proximo && fecha(e.proximo, hoy)
+  const regresa = (que: 'pago' | 'espera') => setHecho({ que, antes: e.clave })
   // Se renueva a mano: es un solo pago, pagó en recepción o su plan ya terminó.
   const renueva = !sinPlan && !e.fallo && !e.automatico && ['baja', 'vencido', 'pendiente', 'por_vencer'].includes(e.clave)
   const nota = !dia || e.fallo ? null : e.clave === 'baja' ? `Terminó el ${dia}` : e.clave === 'pausa' ? (e.automatico ? 'Sin cobros durante la pausa' : null) : aviso ? null : e.automatico ? `Se cobra solo el ${dia}` : `Termina el ${dia}. No se renueva solo`
   return (
     <Pantalla titulo={sinPlan ? (kid ? 'Elige su plan' : 'Elige tu plan') : kid ? 'Su plan' : 'Tu plan'} derecha={nueva(p) ? undefined : <Yo />} regresa={nueva(p)}>
       <SinRed error={e1 ?? e2} />
-      {hecho && <Regreso listo={e.clave === 'corriente'} pagado={hecho === 'pago'} kid={kid} cierra={() => setHecho(null)} />}
+      {hecho && <Regreso listo={e.clave === 'corriente'} nuevo={hecho.que === 'pago' || hecho.antes !== 'corriente'} kid={kid} cierra={() => setHecho(null)} />}
       {aviso && <section className="tarjeta gris"><h2>{aviso.titulo}</h2><p>{aviso.nota}</p></section>}
       {!sinPlan && p.plan && <section className="tarjeta fuerte"><p className="entre"><b className="grande">{p.plan.nombre}</b><b>{p.plan.precio}</b></p>{nota && <p>{nota}</p>}{d.tarjeta && !e.fallo && e.automatico && <p className="suave">{d.tarjeta}</p>}</section>}
       {e.fallo && <Arregla p={p} d={d} />}
       {e.clave === 'pausa' && <div className="acciones"><Escribe tipo="linea" texto={`${saluda(p)} Quiero terminar la pausa.`}>Quiero regresar</Escribe></div>}
-      {renueva && <Renovar p={p} d={d} hecho={setHecho} />}
-      {sinPlan && <Planes p={p} d={d} hecho={setHecho} />}
+      {renueva && <Renovar p={p} d={d} hecho={regresa} />}
+      {sinPlan && <Planes p={p} d={d} hecho={regresa} />}
       {!sinPlan && e.clave !== 'baja' && <Necesitas p={p} />}
       {d.hechos.length > 0 && <Historia l={d.hechos} hoy={hoy} />}
     </Pantalla>
@@ -45,9 +46,16 @@ function usePaga(hecho: (x: 'pago' | 'espera') => void) {
     hecho(d.hechos.length > antes ? 'pago' : 'espera')
   }
 }
-function Regreso({ listo, pagado, kid, cierra }: { listo: boolean; pagado: boolean; kid: boolean; cierra: () => void }) {
+/** El cobro puede tardar en verse: mientras, se revisa solo cada quince segundos, tres minutos como máximo. */
+function Regreso({ listo, nuevo, kid, cierra }: { listo: boolean; nuevo: boolean; kid: boolean; cierra: () => void }) {
   const { cli, ir } = useApp(), haz = useHaz()
-  if (listo && pagado) return <section className="tarjeta fuerte"><h2>{kid ? 'Listo. Ya puedes apartar sus clases' : 'Listo. Ya puedes apartar tus clases'}</h2><p>Tu recibo te llega por correo.</p><div className="juntos"><Boton tipo="chico" className="negro" hace={() => { cierra(); ir('clases') }}>{kid ? 'Apartar sus clases' : 'Apartar mis clases'}</Boton><Boton tipo="chico" hace={() => { cierra(); ir('cuenta/dias') }}>{kid ? 'Elegir sus dos días' : 'Elegir mis dos días'}</Boton></div></section>
+  useEffect(() => {
+    if (listo) return
+    let n = 0
+    const t = setInterval(() => { if (++n > 12) clearInterval(t); else haz('pagos', { fresco: true }).then(() => cli.avisa(), () => {}) }, 15_000)
+    return () => clearInterval(t)
+  }, [listo, haz, cli])
+  if (listo && nuevo) return <section className="tarjeta fuerte"><h2>{kid ? 'Listo. Ya puedes apartar sus clases' : 'Listo. Ya puedes apartar tus clases'}</h2><p>Tu recibo te llega por correo.</p><div className="juntos"><Boton tipo="chico" className="negro" hace={() => { cierra(); ir('clases') }}>{kid ? 'Apartar sus clases' : 'Apartar mis clases'}</Boton><Boton tipo="chico" hace={() => { cierra(); ir('cuenta/dias') }}>{kid ? 'Elegir sus dos días' : 'Elegir mis dos días'}</Boton></div></section>
   if (listo) return null
   return <section className="tarjeta fuerte"><h2>Si ya pagaste, en unos minutos se ve aquí</h2><p>No pagues dos veces. Si tarda más, escríbenos.</p><Boton tipo="chico" className="negro" hace={async () => { await haz('pagos', { fresco: true }); cli.avisa() }}>Revisar otra vez</Boton></section>
 }

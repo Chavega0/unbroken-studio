@@ -7,7 +7,8 @@ Está en `app`. Qué hace: [App de clientes](App%20de%20clientes.md).
 - Capacitor 9, React 19, Vite 8 y TypeScript 7. Node 24 o más nuevo.
 - Servidor pequeño como función de Supabase (Deno). Se arma en `supabase/functions/api/index.js`.
 - Límites de Supabase: 256 MB, 2 segundos de procesador y, en el plan gratis, 150 segundos por llamada. Usa `SUPABASE_DB_URL`, `prepare: false` y `verify_jwt = false`.
-- Una tarea cada diez minutos llama a `/reloj` con `pg_cron` y `pg_net`. Falta escribir ese SQL.
+- Una tarea cada diez minutos llama a `/reloj` con `pg_cron` y `pg_net`. Está en `supabase/reloj.sql` y se corre una sola vez, después de subir el servidor.
+- `postgres` se queda en la versión 3.4.11: el servidor no acepta piezas publicadas hace menos de un día.
 
 | Carpeta | Contiene |
 | --- | --- |
@@ -60,6 +61,10 @@ La app no cobra: abre la liga de pago de Go High Level y lee ahí mismo quién p
 
 - `marca/hace-logo.py` dibuja `logo.svg` e `icono.svg` con trazos exactos. El logo se copia a `src/logo.svg`.
 - `marca/hace-iconos.mjs` saca de ahí los iconos de `public` y el de 1024 que piden las tiendas.
+
+## Prueba de punta a punta
+
+`herramientas/servidor/prueba.mjs` levanta el servidor ya armado en Deno, con Postgres y un Go High Level de mentira, y recorre la app de verdad en un celular simulado: crea la cuenta con su código, aparta la prueba, paga, aparta como socio, sube su carta, se queda sin internet, inscribe a su hijo, cancela y vuelve a entrar. También revisa que nadie entre sin permiso y que la base no guarde nombres, correos ni teléfonos. Pide `BASE` (una base de prueba de la misma computadora) y `DENO`.
 
 ## Revisión visual
 

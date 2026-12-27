@@ -34,8 +34,10 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las cinco ligas de
 - [x] Alinear el logo de la bienvenida.
 - [x] Poner en `app/public` el icono y el archivo de instalación para la versión en navegador.
 - [x] Probar una cuenta de Kids con plan.
-- [ ] Probar la app sin internet.
-- [ ] Armar de nuevo el servidor y probarlo de punta a punta.
+- [x] Probar la app sin internet.
+- [x] Armar de nuevo el servidor y probarlo de punta a punta, con un Go High Level de mentira.
+- [x] Escribir la tarea que corre sola cada diez minutos.
+- [ ] Subir el servidor a Supabase. Falta el visto bueno del estudio para crear ahí el proyecto.
 - [ ] Preparar la versión de Android y la de iPhone.
 - [ ] Preparar lo que piden [App Store y Google Play](App%20Store%20y%20Google%20Play.md).
 

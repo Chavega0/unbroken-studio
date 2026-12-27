@@ -14,7 +14,7 @@ Deno.serve({ port: Number(v('PORT') ?? 8000) }, atiende)`,
     resolveDir: process.cwd(), loader: 'ts',
   },
   bundle: true, format: 'esm', platform: 'neutral', target: 'es2022', outfile: 'supabase/functions/api/index.js',
-  plugins: [{ name: 'npm', setup(b) { b.onResolve({ filter: /^postgres$/ }, () => ({ path: 'npm:postgres@3.4.12', external: true })) } }],
+  plugins: [{ name: 'npm', setup(b) { b.onResolve({ filter: /^postgres$/ }, () => ({ path: 'npm:postgres@3.4.11', external: true })) } }],
   banner: { js: '// Se genera con «npm run servidor». El código que se edita está en la carpeta servidor.' },
 })
 console.log('Listo: supabase/functions/api/index.js')
