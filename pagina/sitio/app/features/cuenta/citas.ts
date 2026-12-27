@@ -5,7 +5,10 @@ import { computed, ref, watch } from 'vue'
 import { CORAZONES, HITS_POR_CLASE, PREMIOS, SEMANA, type TipoClase } from '@/assets/estudio'
 import { claveDe, diaSemana, fechaDe, horaDe, hoy, lunesDe, masDias } from '@/assets/fechas'
 
-/** «paso»: la clase ya fue y nadie ha marcado si la persona llegó. */
+/**
+ * «paso»: la clase ya fue y nadie ha marcado si la persona llegó. Go High Level llama «completed» a
+ * toda clase apartada que ya terminó, así que solo «showed» dice que vino.
+ */
 export type EstadoClase = 'apartada' | 'vino' | 'falto' | 'paso'
 export interface MiClase {
   readonly id: string
@@ -38,7 +41,7 @@ function claseDe(cita: AppointmentCalendarEventItem): MiClase | null {
   const tipo = tipoDe(fecha, hora)
   if (!tipo) return null
   const estado: EstadoClase =
-    cita.state === 'showed' || cita.state === 'completed' ? 'vino' : cita.state === 'noshow' ? 'falto' : inicia.getTime() + 75 * 6e4 < Date.now() ? 'paso' : 'apartada'
+    cita.state === 'showed' ? 'vino' : cita.state === 'noshow' ? 'falto' : cita.state === 'completed' || inicia.getTime() + 75 * 6e4 < Date.now() ? 'paso' : 'apartada'
   return { id: cita.id, clave: claveDe(fecha, hora), fecha, hora, inicia, tipo, estado, cita }
 }
 

@@ -1,7 +1,7 @@
 /**
  * Personas de ejemplo para ver la página sin tocar la cuenta real. Quién es se elige con
  * localStorage.vista = '{"quien":"socio"}', o agregando ?vista=socio a la dirección.
- * quien: visita, nueva, apartada, tomada, no_llego, socio, kids, admin
+ * quien: visita, nueva, apartada, tomada, no_llego, socio, porregistrar, kids, admin
  * modo: ventana (sin reserva dentro de la página), cerrado, falla, llena, lento
  */
 import { computed, ref } from 'vue'
@@ -42,6 +42,8 @@ let folio = 0
 export function cita(fecha, hora, state = 'confirmed') {
   const startAt = enHora(fecha, hora)
   const fin = new Date(new Date(startAt).getTime() + 3600e3).toISOString()
+  // Igual que el portal: una clase apartada que ya terminó llega como «completed», aunque nadie haya marcado si vino.
+  if (state === 'confirmed' && new Date(fin) < new Date()) state = 'completed'
   return {
     id: `cita-${++folio}`, title: 'Clase', state, startAt, endAt: fin, location: '', attendeeName: '', attendeeEmail: '', attendeePhone: '', guestNames: [],
     totalGuestsCount: 0, joinUrl: null, cancelUrl: 'about:blank#cancelar', rescheduleUrl: null, allDay: false,
@@ -58,6 +60,7 @@ const CITAS = {
       ['2027-01-12', '19:00'], ['2027-01-14', '19:00'], ['2027-01-16', '10:00'], ['2027-01-18', '19:00'], ['2027-01-19', '07:00']),
     cita('2027-01-13', '19:00', 'noshow'), cita('2027-01-20', '19:00'), cita('2027-01-22', '19:00'),
   ],
+  porregistrar: [...vino(['2027-01-18', '19:00']), cita('2027-01-19', '19:00'), cita('2027-01-22', '19:00')],
   kids: [...vino(['2027-01-11', '17:00'], ['2027-01-12', '17:00'], ['2027-01-14', '17:00'], ['2027-01-18', '17:00']), cita('2027-01-20', '17:00')],
 }
 export const citas = ref(CITAS[quien] ?? [])

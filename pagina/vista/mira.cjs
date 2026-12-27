@@ -45,6 +45,7 @@ const CASOS = [
   ['cuenta-nueva', '/cuenta', 'nueva', ANTES],
   ['cuenta-socio', '/cuenta', 'socio', ENERO],
   ['cuenta-kids', '/cuenta', 'kids', ENERO],
+  ['cuenta-porregistrar', '/cuenta', 'porregistrar', ENERO],
   ['cuenta-error', '/cuenta', 'socio', ENERO, 'error'],
   ['entrar', '/sign-in', 'visita', ANTES],
   ['crear', '/sign-up?redirect=%2Fclase-de-prueba%3Fclase%3D2027-01-05T07%3A00%23aparta', 'visita', ANTES],

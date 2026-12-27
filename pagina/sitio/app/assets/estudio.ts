@@ -65,7 +65,7 @@ export interface Plan {
   /** La liga de pago de Go High Level. */
   readonly liga: string | null
 }
-const SIEMPRE = ['Clases ilimitadas de UBKN 12', 'Un coach que conoce tu meta', 'Tu carta', 'Running club y eventos'] as const
+const SIEMPRE = ['Clases ilimitadas de UBKN 12', 'Un coach que conoce tu meta', 'Tu carta para dentro de un año', 'Running club y eventos'] as const
 export const PLANES: Record<ClavePlan, Plan> = {
   elite: {
     clave: 'elite', nombre: 'Élite', precio: '$1,500', cada: 'al mes', resumen: 'Pagas diez meses y entrenas doce.',

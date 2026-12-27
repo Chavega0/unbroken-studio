@@ -10,7 +10,8 @@
 
   const props = defineProps<{ proximas: readonly MiClase[]; clases: readonly MiClase[]; nueva: boolean; abre: (cita: MiClase['cita']) => void }>()
   const emit = defineEmits<{ cambio: [] }>()
-  const tomadas = computed(() => props.clases.filter(c => c.estado === 'vino').slice(-5).reverse())
+  const pasadas = computed(() => props.clases.filter(c => c.estado === 'vino' || c.estado === 'paso').slice(-5).reverse())
+  const falta = computed(() => pasadas.value.some(c => c.estado === 'paso'))
 </script>
 
 <template>
@@ -23,11 +24,12 @@
     </ul>
     <p v-else>{{ nueva ? 'Tu primera clase es gratis. Elige tu día y tu hora.' : 'Todavía no apartas tu siguiente clase.' }}</p>
     <Button class="mt-6" as-child><NuxtLink :to="nueva ? '/clase-de-prueba' : '/agenda'">{{ nueva ? 'Agenda tu primera clase' : 'Aparta tu lugar' }}</NuxtLink></Button>
-    <template v-if="tomadas.length">
+    <template v-if="pasadas.length">
       <h3 class="mt-10 font-semibold">Tus últimas clases</h3>
       <ul class="mt-2">
-        <li v-for="c in tomadas" :key="c.id" class="flex justify-between gap-4 py-1.5"><span>{{ mayus(textoDia(c.fecha)) }}, {{ textoHora(c.hora) }}</span><span class="text-muted-foreground tabular-nums">12 HITs</span></li>
+        <li v-for="c in pasadas" :key="c.id" class="flex justify-between gap-4 py-1.5"><span>{{ mayus(textoDia(c.fecha)) }}, {{ textoHora(c.hora) }}</span><span class="text-muted-foreground tabular-nums">{{ c.estado === 'vino' ? '12 HITs' : 'Por registrar' }}</span></li>
       </ul>
+      <p v-if="falta" class="text-muted-foreground mt-3 text-[0.9375rem]">Si viniste, pide en recepción que registren tu clase para sumar tus HITs.</p>
     </template>
   </div>
 </template>

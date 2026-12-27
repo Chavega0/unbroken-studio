@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue'
 
-  import { clearError } from '#imports'
+  import { clearError, useHead } from '#imports'
 
   import Heading from '@/design-system/atoms/Heading.vue'
   import Inline from '@/design-system/atoms/Inline.vue'
@@ -72,6 +72,12 @@
         reason: 'link' as const,
       }
     return { title: notFound.value ? 'Esta página no existe' : 'Algo falló' }
+  })
+  useHead({
+    title: () => `${view.value.title || 'Un momento'} · Unbroken Studio`,
+    htmlAttrs: { lang: 'es-MX' },
+    meta: [{ name: 'robots', content: 'noindex' }, { name: 'theme-color', content: 'rgb(22, 22, 22)' }],
+    link: [{ rel: 'icon', type: 'image/svg+xml', href: '/img/icono.svg' }],
   })
 </script>
 
