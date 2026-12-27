@@ -12,7 +12,7 @@ Son 28: 8 para vender, 11 para cuidar y 9 para cobrar y para volver. Los nombres
 - Los textos los escribe el equipo y WhatsApp los aprueba antes.
 - Cuestan unos 18 centavos por aviso y 64 por promoción.
 - Usan los embudos «Ventas» y «Miembros» y no repiten «01 Lista de espera» ni «02 Nuevo interesado».
-- Las faltas, los HITs y los corazones salen de la asistencia registrada: [cómo se registra](Go%20High%20Level.md#lo-que-hace-recepción).
+- Las faltas, los HITs y los corazones salen de la asistencia registrada: [cómo se registra](Go%20High%20Level.md).
 
 ## Para vender
 

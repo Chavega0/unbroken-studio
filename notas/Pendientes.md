@@ -59,6 +59,6 @@ Las reglas y la lectura de los cobros ya están y pasan sus pruebas. Falta lo qu
 - [ ] Precios y ligas de guantes, shorts y playeras.
 - [ ] Fecha del reto anual y del evento de apertura.
 - [ ] Razón social y correo de contacto para el aviso de privacidad. El aviso y los términos son un borrador: los revisa alguien de confianza antes de publicar.
-- [ ] Confirmar los datos escritos en la página: [lista](Página%20web.md#datos-que-confirma-el-estudio).
+- [ ] Confirmar los datos escritos en la página. La lista está en [Página web](Página%20web.md).
 - [ ] Cuentas de Apple Developer y Google Play a nombre del estudio.
 - [ ] Confirmar el identificador de la app, `com.unbrokenstudio.app`. No se puede cambiar después de publicarla.
