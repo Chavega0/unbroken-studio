@@ -441,6 +441,40 @@
 "calendars.write"
 ]
 },
+"PUT /calendars/{calendarId}": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "calendarId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "calendars.CalendarUpdateDTO"
+},
+"respuestas": {
+"200": {
+"$ref": "calendars.CalendarByIdSuccessfulResponseDTO"
+}
+},
+"permisos": [
+"calendars.write"
+]
+},
 "GET /calendars/{calendarId}/free-slots": {
 "parametros": [
 {
@@ -8924,6 +8958,264 @@
 ]
 },
 "error": {
+"type": "string"
+}
+}
+},
+"calendars.CalendarUpdateDTO": {
+"type": "object",
+"properties": {
+"notifications": {
+"type": "array",
+"items": {
+"$ref": "calendars.CalendarNotification"
+}
+},
+"groupId": {
+"type": "string"
+},
+"teamMembers": {
+"type": "array",
+"items": {
+"$ref": "calendars.TeamMember"
+}
+},
+"eventType": {
+"type": "string",
+"enum": [
+"RoundRobin_OptimizeForAvailability",
+"RoundRobin_OptimizeForEqualDistribution"
+]
+},
+"name": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"slug": {
+"type": "string"
+},
+"widgetSlug": {
+"type": "string"
+},
+"widgetType": {
+"type": "string",
+"enum": [
+"default",
+"classic"
+]
+},
+"eventTitle": {
+"type": "string"
+},
+"eventColor": {
+"type": "string"
+},
+"locationConfigurations": {
+"type": "array",
+"items": {
+"$ref": "calendars.LocationConfiguration"
+}
+},
+"meetingLocation": {
+"type": "string"
+},
+"slotDuration": {
+"type": "number"
+},
+"slotDurationUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"preBufferUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"slotInterval": {
+"type": "number"
+},
+"slotIntervalUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"slotBuffer": {
+"type": "number"
+},
+"preBuffer": {
+"type": "number"
+},
+"appoinmentPerSlot": {
+"type": "number"
+},
+"appoinmentPerDay": {
+"type": "number"
+},
+"allowBookingAfter": {
+"type": "number"
+},
+"allowBookingAfterUnit": {
+"type": "string",
+"enum": [
+"hours",
+"days",
+"weeks",
+"months",
+"mins"
+]
+},
+"allowBookingFor": {
+"type": "number"
+},
+"allowBookingForUnit": {
+"type": "string",
+"enum": [
+"days",
+"weeks",
+"months"
+]
+},
+"openHours": {
+"type": "array",
+"items": {
+"$ref": "calendars.OpenHour"
+}
+},
+"enableRecurring": {
+"type": "boolean"
+},
+"recurring": {
+"allOf": [
+{
+"$ref": "calendars.Recurring"
+}
+]
+},
+"formId": {
+"type": "string"
+},
+"stickyContact": {
+"type": "boolean"
+},
+"isLivePaymentMode": {
+"type": "boolean"
+},
+"autoConfirm": {
+"type": "boolean"
+},
+"shouldSendAlertEmailsToAssignedMember": {
+"type": "boolean"
+},
+"alertEmail": {
+"type": "string"
+},
+"googleInvitationEmails": {
+"type": "boolean"
+},
+"allowReschedule": {
+"type": "boolean"
+},
+"allowCancellation": {
+"type": "boolean"
+},
+"shouldAssignContactToTeamMember": {
+"type": "boolean"
+},
+"shouldSkipAssigningContactForExisting": {
+"type": "boolean"
+},
+"notes": {
+"type": "string"
+},
+"pixelId": {
+"type": "string"
+},
+"formSubmitType": {
+"type": "string",
+"enum": [
+"RedirectURL",
+"ThankYouMessage"
+]
+},
+"formSubmitRedirectURL": {
+"type": "string"
+},
+"formSubmitThanksMessage": {
+"type": "string"
+},
+"availabilityType": {
+"type": "number",
+"enum": [
+0,
+1
+]
+},
+"availabilities": {
+"type": "array",
+"items": {
+"$ref": "calendars.UpdateAvailability"
+}
+},
+"guestType": {
+"type": "string",
+"enum": [
+"count_only",
+"collect_detail"
+]
+},
+"consentLabel": {
+"type": "string"
+},
+"calendarCoverImage": {
+"type": "string"
+},
+"lookBusyConfig": {
+"allOf": [
+{
+"$ref": "calendars.LookBusyConfiguration"
+}
+]
+},
+"isActive": {
+"type": "boolean"
+},
+"appointmentPerSlot": {
+"type": "number"
+},
+"appointmentPerDay": {
+"type": "number"
+}
+}
+},
+"calendars.UpdateAvailability": {
+"type": "object",
+"required": [
+"date",
+"hours"
+],
+"properties": {
+"date": {
+"type": "string"
+},
+"hours": {
+"type": "array",
+"items": {
+"$ref": "calendars.Hour"
+}
+},
+"deleted": {
+"type": "boolean"
+},
+"id": {
 "type": "string"
 }
 }

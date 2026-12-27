@@ -69,6 +69,8 @@ Sin opciones solo dice qué falta. Con `--crea --coach=ID` lo crea y con `--hora
 ## Aprendido
 
 - `openHours`: un día por registro.
+- Para apartar desde la página o desde la cuenta de cada persona, el calendario necesita «Client Portal booking». Nace apagado. Está en el calendario, Advanced settings, Booking channels. Por API es `enableClientPortalBooking` en `PUT /calendars/{id}`: la documentación no lo menciona, pero la cuenta lo acepta.
+- **`PUT /calendars/{id}` nunca lleva `openHours`.** Si lo lleva, borra el horario ligado al calendario y deja de abrir. `prepara --horarios` lo detecta y `prepara --crea` lo repone.
 - Los formatos que acepta un campo de archivo son .pdf, .docx, .doc, .jpg, .jpeg, .png, .gif, .csv, .xlsx, .xls y `all`.
 - Un calendario de clase abre según el horario de la persona que va al frente. Si cambia el coach, se vuelve a correr `prepara --crea`.
 - Al editar un contacto, `tags` reemplaza todas las etiquetas. Un campo se vacía con `null` o texto vacío.
@@ -87,4 +89,7 @@ Sin opciones solo dice qué falta. Con `--crea --coach=ID` lo crea y con `--hora
 - [Automatizaciones por API](https://help.gohighlevel.com/support/solutions/articles/155000009502-workflows-api-create-publish-and-monitor-workflows-by-api) y [el permiso en Labs](https://ideas.gohighlevel.com/announcements/workflows-api-mcp-now-in-labs-turn-it-on-and-let-ai-build-your-workflows)
 - [Conexión MCP](https://help.gohighlevel.com/support/solutions/articles/155000005741-how-to-setup-and-use-the-highlevel-mcp-server)
 - [Calendarios de clase](https://help.gohighlevel.com/support/solutions/articles/155000003554)
+- [Citas en el portal del cliente](https://help.gohighlevel.com/support/solutions/articles/155000008569-client-portal-appointments-book-and-manage-meetings)
+- [Estados de una cita](https://help.gohighlevel.com/support/solutions/articles/155000002619)
+- [Sacar un dato de un texto con IA](https://help.gohighlevel.com/support/solutions/articles/155000007992-workflow-action-ai-extract-data)
 - [Paso con IA en una automatización](https://help.gohighlevel.com/support/solutions/articles/155000000209-workflow-action-gpt-powered-by-openai)

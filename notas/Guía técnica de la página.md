@@ -9,7 +9,7 @@ Contenido y textos: [Página web](Página%20web.md).
 | Nombre | Unbroken Studio |
 | Id | No va en este repositorio. Se lee con `GET /projects` y se guarda en `pagina/proyecto.local`, que Git ignora |
 | Base | `nuxt_clientportal_vibe_v1`, producto `landing_page`, alojamiento `managed` |
-| Primera corrida | Terminó en `ready` |
+| Estado | Borrador. La última revisión terminó en `ready`, sin nada por corregir |
 | Vista previa | La da el mismo proyecto, en `*.app.clientclub.net` |
 | API | `https://services.leadconnectorhq.com/ai-builder-api`, encabezado `Version: v3` |
 
@@ -24,6 +24,11 @@ En `pagina`:
 - `ghl.mjs`: `ls`, `cat`, `baja`, `busca` y `run`. Exporta `api`, `ve`, `busca`, `pon`, `quita`, `guarda` y `corrida`.
 - `bajatodo.mjs <carpetas>`: copia carpetas completas a `pagina/kernel`, que Git no guarda.
 - `sitio`: ahí van las páginas propias, con la misma ruta que tienen en el proyecto (`app/...`, `public/...`).
+- `sube.mjs`: sube lo que cambió en `sitio`, lo guarda y espera la revisión de Go High Level. No publica. Con `--lista` solo dice qué cambió.
+- `vista`: arma una copia local, la fotografía y recorre cada paso. Cómo se usa: `pagina/vista/LEEME.md`.
+- `baja-armada.mjs`: baja a `pagina/armada` la página ya armada por Go High Level. Git no la guarda. `vista/real.cjs` la prueba.
+
+Precios, horarios, fechas y ligas están en un solo archivo: `sitio/app/assets/estudio.ts`.
 
 Se corren desde `pagina` con `NODE_USE_ENV_PROXY=1`.
 
@@ -36,6 +41,8 @@ node bajatodo.mjs app/design-system app/features app/assets app/layouts app/lib 
 Además hacen falta `.ai-builder/elements` (`INDEX.md`, `skills/*.md`, `types`), `app/app.vue`, `app/error.vue`, `package.json`, `nuxt.config.ts`, `tsconfig.json`, `components.json` y `AGENTS.md`.
 
 ## Cómo se sube un cambio
+
+`node sube.mjs` hace los pasos 1 a 4.
 
 1. Escribir archivos: `POST /cli/projects/{P}/sandbox/edit` con `{path, action, content, encoding}`. `action` es `update`, `delete` o `patch`.
 2. Guardar: `POST /cli/projects/{P}/sandbox/checkpoint` con `{reason: 'turn_complete'}`.
@@ -90,7 +97,7 @@ Los textos en inglés por traducir están en `app/features/auth`, en las página
 
 - Toda página está abierta, salvo que un grupo de acceso la cierre.
 - `signInPath(route.fullPath)` y `signUpPath(...)` están en `@/lib/clientportal`. Al entrar regresa a `?redirect=`.
-- El enlace de `SignInFlow` a crear cuenta pierde ese `?redirect=`: hay que pasárselo para que siga el camino de la clase de prueba.
+- Entrar y crear cuenta se pasan ese `?redirect=` entre sí, para que quien venía a apartar termine de hacerlo. Sin ese dato, la persona llega a `/cuenta`.
 - `useMember()` da `signedIn`, `member`, `status` y `signOut`.
 
 ## Clases
@@ -101,9 +108,14 @@ De `@ghl/clientportal-elements/appointments`:
 - `useBookAppointment().book(calendarId, startTime, {notes})`. Errores: `ACCESS_REQUIRED`, `UNAVAILABLE`, `IN_PROGRESS`, `FAILED`.
 - `useCancelAppointment().cancel(id)`.
 - `useAppointments()`: próximas, de hoy y pasadas. Sirve para ver si ya usó su clase de prueba.
+- **Una clase `completed` no es una clase tomada:** es cualquier cita confirmada que ya pasó. Solo `showed` cuenta como asistencia y suma HITs.
 - `useAppointmentCalendars().openBooking`: abre la ventana de reservas de Go High Level.
 
-La guía dice que los calendarios colectivos y de servicio siguen usando esa ventana. Falta probar los de clase. Cómo leer los identificadores: [Guía técnica de Go High Level](Guía%20técnica%20de%20Go%20High%20Level.md).
+Los calendarios se buscan por su nombre, porque sus identificadores no van en este repositorio. Solo salen los que tienen encendido «Client Portal booking»: [Guía técnica de Go High Level](Guía%20técnica%20de%20Go%20High%20Level.md).
+
+La guía dice que los calendarios colectivos y de servicio siguen usando la ventana de reservas. De los de clase no dice nada: falta apartar una de verdad.
+
+El WhatsApp y la meta de la clase de prueba van en `notes` al apartar. El teléfono también se guarda en el perfil del portal, que no es el teléfono del contacto.
 
 ## Pagos y plan
 
@@ -113,7 +125,12 @@ La guía dice que los calendarios colectivos y de servicio siguen usando esa ven
 
 ## Verla antes de subirla
 
-Los paquetes `@ghl/*` son privados. Para una vista previa local se arma un proyecto de Vite con las mismas versiones de `kernel/package.json`, el alias `@` apuntando a la base, y sustitutos de `@ghl/clientportal-elements/*` y `#imports`. Se revisa con Playwright a 375, 390 y 1440 px.
+Los pasos están en `pagina/vista/LEEME.md`. Los paquetes `@ghl/*` son privados y no se guardan en este repositorio: la copia local usa sustitutos y la prueba con la página armada usa los verdaderos, bajados en el momento.
+
+## Límites de este constructor
+
+- La página se arma en el navegador. El archivo que recibe un buscador o WhatsApp no trae el título ni la imagen de cada página; se agregan al abrirla. El encabezado de ese archivo está protegido.
+- Los colores y el nombre configurados en el portal no cambian la página: mandan los de `app.css`.
 
 ## Fuentes
 

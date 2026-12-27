@@ -12,6 +12,7 @@ Son 28: 8 para vender, 11 para cuidar y 9 para cobrar y para volver. Los nombres
 - Los textos los escribe el equipo y WhatsApp los aprueba antes.
 - Cuestan unos 18 centavos por aviso y 64 por promoción.
 - Usan los embudos «Ventas» y «Miembros» y no repiten «01 Lista de espera» ni «02 Nuevo interesado».
+- Las faltas, los HITs y los corazones salen de la asistencia registrada: [cómo se registra](Go%20High%20Level.md#lo-que-hace-recepción).
 
 ## Para vender
 
@@ -25,6 +26,8 @@ Son 28: 8 para vender, 11 para cuidar y 9 para cobrar y para volver. Los nombres
 | No llega a su prueba | Hola, Sofía. Vimos que no llegaste a tu clase de prueba. Dinos qué día te queda y la reactivamos. | Charly le llama y le reactiva su clase. |  |
 | Toma la clase y no se inscribe | **Aviso a Charly:** Sofía ya tomó su clase de prueba. Su meta: aprender la técnica. Escríbele hoy. | Charly le escribe y deja fecha para volver a platicar. |  |
 | Se inscribe | Hola, Sofía. Tu plan Comercial ya está activo en Unbroken Studio. Tu precio de fundador queda fijo por doce meses. Aparta las clases de la semana en tu cuenta. | Recepción le da sus guantes. Meta y Google se enteran de que hay cliente nuevo. |  |
+
+**Primer paso de «Aparta su prueba»:** quien aparta desde la página deja su WhatsApp en las notas de la cita. Se saca con el paso «AI Extract Data» y se guarda en el teléfono del contacto. Sin ese dato no sale ningún mensaje.
 
 ## Para cuidar
 

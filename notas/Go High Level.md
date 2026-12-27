@@ -8,13 +8,13 @@ Todo se leyó de regreso después de crearlo.
 
 | Qué | Cuánto | Detalle |
 | --- | --- | --- |
-| Campos de contacto | 32 | Empiezan con «App»: meta, plan, HITs, corazones, carta, permisos, Kids y más |
+| Campos de contacto | 33 | Empiezan con «App»: meta, plan, cobro, HITs, corazones, carta, permisos, Kids y más |
 | Valores personalizados | 14 | Empiezan con «App»: código de entrada, fundador, ligas de pago, WhatsApp, página |
 | Etiquetas | 11 | Empiezan con `app-` y sirven para arrancar automatizaciones |
-| Calendarios de clase | 5 | UBKN 12 Mañanas, Tardes y Sábado; UBKN Kids; Running club |
+| Calendarios de clase | 5 | UBKN 12 Mañanas, Tardes y Sábado; UBKN Kids; Running club. Se pueden apartar desde la página |
 | Horarios de atención | 5 | Uno por calendario |
 | Productos con precio | 5 | Élite, Fundador, Comercial, 2x1 y Kids |
-| Proyecto de la página | 1 | Borrador, sin publicar |
+| Proyecto de la página | 1 | Escrita, en borrador y sin publicar |
 
 Cómo leerlo y crear lo que falte: [Guía técnica de Go High Level](Guía%20técnica%20de%20Go%20High%20Level.md).
 
@@ -28,9 +28,13 @@ Seis campos (Meta, Horario preferido, Experiencia previa, Origen, Camino y Plan)
 - [ ] **Mercado Pago** y las cinco ligas de pago: [cómo se hace](Mercado%20Pago.md).
 - [ ] Valores por llenar: App WhatsApp, App Tienda, App Página, App Cambiar tarjeta, App Apertura de cartas, App Días cerrados y las cinco App Liga.
 - [ ] Coach de cada clase. Se ve en la app si la descripción del calendario dice «Coach: Nombre».
-- [ ] Campo «App Cobro», del ajuste de pagos de la app.
 
 Los calendarios aceptan reservas desde el lunes 28 de diciembre de 2026. Con la fecha de apertura se llena «App Días cerrados».
+
+## Lo que hace recepción
+
+- **Registrar la asistencia.** En el calendario, abre la cita y cámbiala a «Showed». De ahí salen los HITs y los corazones. Una clase que pasó sin registrarse sale como «Por registrar» en la cuenta de la persona. Cuando la app esté publicada, se registra sola al leer el código QR de la entrada.
+- **Copiar el WhatsApp de quien aparta su prueba.** Llega en las notas de la cita. Se copia al teléfono del contacto hasta que lo haga la automatización; sin él no le llegan mensajes.
 
 ## Lo que se hace a mano
 

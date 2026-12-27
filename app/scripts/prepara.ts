@@ -19,6 +19,11 @@ export const HORARIOS: readonly Horario[] = [
   { nombre: 'UBKN Kids', asientos: 12, nota: 'Técnica, juego y disciplina.', horas: [[[1, 2, 3, 4], ['17:00']]] },
   { nombre: 'Running club', asientos: 100, nota: 'Corremos juntos. Salimos del estudio.', horas: [[[6], ['8:00']]] },
 ]
+/**
+ * Sin «Client Portal booking» nadie aparta desde la página ni desde su cuenta. La documentación no lo menciona, pero la cuenta lo acepta al cambiar un calendario.
+ * Nunca se manda junto con openHours: eso le quita al calendario su horario de clases.
+ */
+const PARA_CLIENTES = { enableClientPortalBooking: true, formSubmitThanksMessage: 'Listo, tu lugar quedó apartado. Llega diez minutos antes.', consentLabel: 'Acepto recibir mensajes de Unbroken Studio sobre mis clases y mi plan.' }
 /** Lo que ya se sabe. Lo demás se crea vacío para llenarlo en Go High Level. */
 const DATOS: Partial<Record<Valor, () => string>> = { codigo: () => `UBKN-${alAzar(6)}`, fundadorHasta: () => '2027-01-31', fundadorLugares: () => '50' }
 const SIN_CREAR = /^precio_/ // los precios ya vienen en la app; el valor se agrega solo si algún día cambian
@@ -82,6 +87,8 @@ export async function revisa(ghl: Ghl): Promise<Revision> {
     falta.horarios = HORARIOS.filter((h) => !n.has(plano(h.nombre)))
     const otras = cals.filter((c) => c.calendarType === 'class_booking' && c.isActive !== false && !HORARIOS.some((h) => plano(h.nombre) === plano(c.name)))
     falta.agendas = (await lee('los horarios del equipo', 'calendars.readonly', () => faltanAgendas(ghl, cals))) ?? []
+    const cerradas = cals.filter((c) => c.isActive !== false && c.enableClientPortalBooking === false && HORARIOS.some((h) => plano(h.nombre) === plano(c.name)))
+    if (cerradas.length) avisos.push(`Desde la página no se puede apartar en: ${cerradas.map((c) => c.name).join(', ')}. Se enciende en cada calendario, en Advanced settings, Booking channels, «Client Portal booking».`)
     if (otras.length) avisos.push(`Estos calendarios de clase ya existían y también se van a ver en la app: ${otras.map((c) => c.name).join(', ')}.`)
   }
   if (prods) { const p = new Set(prods.map((x) => planDe(x.name)?.clave)); falta.planes = PLANES.filter((x) => !p.has(x.clave)) }
@@ -107,11 +114,14 @@ export async function crea(ghl: Ghl, falta: Falta, coach: string | null, dice: (
   for (const k of falta.valores) { const value = DATOS[k]?.(); await uno('valores', `valor ${VALORES[k]}`, () => ghl.llama('POST', `/locations/${l}/customValues`, { cuerpo: { name: VALORES[k], ...(value ? { value } : {}) } })) }
   for (const name of falta.etiquetas) await uno('etiquetas', `etiqueta ${name}`, () => ghl.llama('POST', `/locations/${l}/tags`, { cuerpo: { name, description: QUE_ES[name] } }))
   if (falta.horarios.length && !coach) fallas.push('Las clases necesitan a una persona del equipo al frente. Vuelve a correrlo con --coach=ID.')
-  else for (const h of falta.horarios) await uno('calendarios', `clases ${h.nombre}`, () => ghl.llama('POST', '/calendars/', { cuerpo: {
+  else for (const h of falta.horarios) await uno('calendarios', `clases ${h.nombre}`, async () => {
+    const { calendar } = await ghl.llama<{ calendar: CalendarioGhl }>('POST', '/calendars/', { cuerpo: {
     locationId: l, name: h.nombre, description: h.nota, calendarType: 'class_booking', isActive: true, eventTitle: '{{contact.name}}', autoConfirm: true, allowReschedule: true, allowCancellation: true, shouldAssignContactToTeamMember: false,
     teamMembers: [{ userId: coach, priority: 0.5, isPrimary: true, locationConfigurations: [{ kind: 'custom', location: 'Av. División del Norte 3396, Xotepingo, Coyoacán' }] }],
     slotDuration: 60, slotDurationUnit: 'mins', slotInterval: 60, slotIntervalUnit: 'mins', appointmentPerSlot: h.asientos, allowBookingAfter: 0, allowBookingAfterUnit: 'hours', allowBookingFor: 14, allowBookingForUnit: 'days', openHours: abre(h),
-  } }))
+    } })
+    await ghl.llama('PUT', `/calendars/${calendar.id}`, { cuerpo: PARA_CLIENTES })
+  })
   // Los calendarios recién creados también necesitan el suyo, por eso se vuelve a preguntar.
   if (falta.horarios.length || falta.agendas.length) for (const a of await faltanAgendas(ghl, await ghl.calendarios())) await uno('agendas', `horario de ${a.horario.nombre}`, () => ghl.llama('POST', '/calendars/schedules', { cuerpo: { locationId: l, name: a.horario.nombre, userId: a.persona, timezone: ZONA, rules: reglasAgenda(a.horario), calendarIds: [a.calendario] } }))
   for (const p of falta.planes) await uno('productos', `plan ${p.nombre}`, async () => {

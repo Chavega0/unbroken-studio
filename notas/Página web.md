@@ -4,17 +4,35 @@ Es lo principal del proyecto y vive dentro de Go High Level, en su constructor d
 
 ## Cómo está
 
-- El proyecto «Unbroken Studio» existe en la cuenta del estudio, como borrador y sin publicar.
-- La base trae cuentas con nombre, correo y código, y las piezas para apartar y cancelar clases.
-- Todavía no hay páginas escritas.
+- Está escrita y subida al proyecto «Unbroken Studio» de Go High Level, como borrador. La revisión de Go High Level no marca nada por corregir.
+- Se revisó en celular y computadora. Con la versión que arma Go High Level se hicieron 14 recorridos: crear cuenta, entrar, apartar la clase de prueba, apartar como socio, cancelar y las fallas posibles. Las respuestas del portal fueron de ejemplo.
+- Los cinco calendarios de clase ya aceptan reservas desde la cuenta de cada persona.
 - **No se publica sin que el estudio la vea antes.**
 
 ## Por confirmar
 
-- Apartar clases dentro de la página con los calendarios de clase del estudio. La documentación de Go High Level lo describe; falta probarlo. Si no se puede, se abre la ventana de reservas de Go High Level.
-- Ver los horarios libres sin iniciar sesión.
+- Apartar y cancelar una clase de verdad, con una persona que entre con su correo. Si Go High Level no deja apartar dentro de la página, se abre su ventana de reservas.
 - Cuánto cuesta publicar con este constructor. Go High Level no lo dice en las páginas de precios revisadas.
-- Cómo se ven los enlaces al compartirlos por WhatsApp. La página se arma en el navegador, así que el título y la imagen pueden ser los mismos en todas.
+- Cómo se ven los enlaces al compartirlos por WhatsApp. La página se arma en el navegador: lo más probable es que el mensaje salga sin título ni imagen.
+
+## Datos que confirma el estudio
+
+Están escritos en la página:
+
+- El primer día para apartar es el lunes 4 de enero de 2027.
+- También en Kids se prestan guantes.
+- Cada socio puede pausar dos veces al año y lo pide en recepción.
+- Los productos se compran en recepción, de lunes a sábado.
+- Quien se va y regresa conserva sus HITs.
+- Al borrar una cuenta, sus datos se eliminan en 30 días como máximo.
+- El sábado se cierra a las 11:00 am.
+
+## Qué pasa al apartar la clase de prueba
+
+1. La persona elige día y hora, crea su cuenta y deja su WhatsApp y su meta.
+2. Ve su confirmación en la página.
+3. En Go High Level queda la cita. Su WhatsApp y su meta van en las notas.
+4. No recibe mensajes mientras las [automatizaciones](Automatizaciones.md) estén apagadas.
 
 ## Página de inicio
 
@@ -22,7 +40,7 @@ Es la que se aprobó en el wireframe.
 
 | Sección | Contenido |
 | --- | --- |
-| Encabezado | Logo. Menú: Quiénes somos, Agenda, Planes, Tienda, Promociones, Blog. Botón **Entrar** |
+| Encabezado | Logo. Menú: Quiénes somos, Agenda, Planes, Tienda y Promociones. Botón **Entrar** |
 | Portada, en negro | «Ven y conoce el sistema inquebrantable.» «60 minutos. Tú decides hasta dónde llegas.» Botón **Agenda tu primera clase** |
 | Planes | Comercial, 2x1, Kids y Élite, que va destacado. Botón **Inscríbete** |
 | Clases de la semana | El horario completo. Botón **Aparta tu lugar** |
@@ -59,13 +77,20 @@ Quien ya tomó o apartó una clase no ve otra prueba: ve los planes.
 | --- | --- | --- |
 | Primera clase | Agenda tu primera clase | Siempre |
 | Socio fundador | Paga $2,498 | Hasta 50 lugares o el 31 de enero de 2027 |
-| Evento de apertura | Aparta tu hora | Antes del evento, en grupos de diez. Falta la fecha |
+| Evento de apertura | Aparta tu hora | Antes del evento, en grupos de diez. Se escribe cuando haya fecha |
 | 2x1 | Inscríbanse juntos | Siempre |
 | Kids | Agenda su primera clase | Cuando haya horario y coach |
 
 ## Mapa de páginas
 
-Inicio, quiénes somos y el sistema, clases y horario, planes, socio fundador, 2x1, Kids, clase de prueba, tienda, contacto, mi cuenta (clases y plan), aviso de privacidad, términos, soporte y borrar cuenta. App Store y Google Play piden las tres últimas y el aviso de privacidad. El blog se agrega cuando haya contenido.
+| Para | Páginas |
+| --- | --- |
+| Conocer | Inicio, quiénes somos, agenda, Kids, contacto |
+| Inscribirse | Clase de prueba, planes, promociones, socio fundador, 2x1, tienda |
+| Su cuenta | Mi cuenta, entrar, crear cuenta, olvidé mi contraseña, contraseña nueva |
+| Avisos y ayuda | Aviso de privacidad, términos, soporte, borrar mi cuenta |
+
+App Store y Google Play piden las cuatro últimas. El blog se agrega cuando haya contenido.
 
 ## Textos del plan
 

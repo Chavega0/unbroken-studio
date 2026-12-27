@@ -114,7 +114,13 @@ export function ghlFalso(ahora: () => Date, lugar = LUGAR): Falso {
       // Así responde la cuenta de verdad, aunque su documentación enseñe varios días juntos.
       const malo = (b.openHours as Obj[] ?? []).findIndex((o) => o.daysOfTheWeek?.length !== 1); if (malo >= 0) return no(422, `openHours.${malo}.must be a valid day of week`)
       if (['class_booking', 'round_robin', 'collective', 'personal'].includes(b.calendarType) && !b.teamMembers?.length) return no(422, 'teamMembers must contain at least 1 elements')
-      const c = { id: id(), ...b }; f.calendarios.push(c); return si({ calendar: c })
+      const c = { id: id(), enableClientPortalBooking: false, ...b }; f.calendarios.push(c); return si({ calendar: c })
+    }
+    if ((m = en('PUT', /^\/calendars\/([\w-]+)$/))) {
+      // También así responde la de verdad: borra openHours si no viene, y si viene le quita al calendario su horario de clases.
+      const c = f.calendarios.find((x) => x.id === m![1]); if (!c) return no(400, 'Calendar not found')
+      if (b.openHours) for (const a of f.agendas) a.calendarIds = a.calendarIds.filter((x: string) => x !== c.id)
+      Object.assign(c, { openHours: [] }, b); return si({ calendar: c })
     }
     if (en('GET', /^\/calendars\/schedules\/search$/)) return si({ schedules: f.agendas.filter((a) => a.userId === q.get('userId')).map((a) => ({ locationId: lugar, timezone: 'America/Mexico_City', deleted: false, dateAdded: ahora().toISOString(), dateUpdated: ahora().toISOString(), ...a })) })
     if (en('POST', /^\/calendars\/schedules$/)) { const x = { id: id(), calendarIds: [], ...b }; f.agendas.push(x); return si({ schedule: { deleted: false, dateAdded: ahora().toISOString(), dateUpdated: ahora().toISOString(), ...x } }, 201) }

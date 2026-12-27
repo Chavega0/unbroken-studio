@@ -8,7 +8,7 @@ export interface ContactoGhl {
 }
 export interface CalendarioGhl {
   id: string; name: string; description?: string | null; calendarType?: string; isActive?: boolean; teamMembers?: { userId?: string }[]
-  slotDuration?: number; slotDurationUnit?: string; appointmentPerSlot?: number; appoinmentPerSlot?: number
+  slotDuration?: number; slotDurationUnit?: string; appointmentPerSlot?: number; appoinmentPerSlot?: number; enableClientPortalBooking?: boolean
 }
 export interface CitaGhl { id: string; calendarId: string; contactId?: string; appointmentStatus?: string; status?: string; title?: string; startTime: unknown; endTime?: unknown; deleted?: boolean }
 export interface SuscripcionGhl { _id: string; subscriptionId?: string; status: unknown; amount?: number | string; entitySourceName?: string; subscriptionSnapshot?: Record<string, unknown> | null; createdAt: string }

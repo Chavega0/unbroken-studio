@@ -28,7 +28,16 @@ describe('preparar Go High Level', () => {
       ['UBKN 12 · Mañanas', 1, 'dueno00000001', 'America/Mexico_City', 5, 'monday', '07:00-09:00'], ['UBKN 12 · Tardes', 1, 'dueno00000001', 'America/Mexico_City', 5, 'monday', '18:00-21:00'], ['UBKN 12 · Sábado', 1, 'dueno00000001', 'America/Mexico_City', 1, 'saturday', '10:00-11:00'],
       ['UBKN Kids', 1, 'dueno00000001', 'America/Mexico_City', 4, 'monday', '17:00-18:00'], ['Running club', 1, 'dueno00000001', 'America/Mexico_City', 1, 'saturday', '08:00-09:00'],
     ])
+    // y se puede apartar en ellos desde la página y desde la cuenta de cada persona
+    expect(falso.calendarios.every((c) => c.enableClientPortalBooking === true && c.formSubmitThanksMessage.startsWith('Listo'))).toBe(true)
     expect(errores).toEqual([])
+  })
+  it('avisa si un calendario que ya existía no se puede apartar desde la página, y no lo cambia', async () => {
+    const { falso, ghl } = cuenta()
+    await crea(ghl, (await revisa(ghl)).falta, 'dueno00000001', undefined, 0)
+    const kids = falso.calendarios.find((c) => c.name === 'UBKN Kids')!; kids.enableClientPortalBooking = false
+    const r = await revisa(ghl); expect(r.avisos.join(' ')).toMatch(/no se puede apartar en: UBKN Kids\./)
+    await crea(ghl, r.falta, 'dueno00000001', undefined, 0); expect(kids.enableClientPortalBooking).toBe(false)
   })
   it('si cambia quién está al frente, le agrega su horario de clases sin tocar el que ya tenía', async () => {
     const { falso, errores, ahora, ghl } = cuenta()

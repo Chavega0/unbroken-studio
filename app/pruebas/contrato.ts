@@ -7,6 +7,8 @@ type Esquema = { $ref?: string; type?: string; properties?: Record<string, Esque
 type Ruta = { parametros: { name: string; in: string; required: boolean; schema: Esquema }[]; cuerpo: Esquema | null; respuestas: Record<string, Esquema | null>; permisos: string[] }
 const { rutas, esquemas } = JSON.parse(readFileSync(new URL('./ghl-oficial/contrato.json', import.meta.url), 'utf8')) as { rutas: Record<string, Ruta>; esquemas: Record<string, Esquema> }
 const lista = Object.entries(rutas).map(([k, r]) => { const [metodo, p] = k.split(' ') as [string, string]; return { k, metodo, forma: new RegExp('^' + p.replace(/\{[^}]+\}/g, '([^/]+)') + '$'), fijas: !p.includes('{'), r } }).sort((a, b) => Number(b.fijas) - Number(a.fijas))
+/** Lo que la documentación no trae y se comprobó en la cuenta de verdad. */
+const COMPROBADO = new Set(['PUT /calendars/{calendarId}: cuerpo.enableClientPortalBooking'])
 export const permisosUsados = new Set<string>(), rutasUsadas = new Set<string>()
 
 function revisa(v: unknown, e: Esquema | null | undefined, donde: string, estricto: boolean): string[] {
@@ -45,7 +47,7 @@ export function conContrato(pide: Pide, errores: string[]): Pide {
       if (v !== null && v !== '' && p.schema.type === 'number' && !Number.isFinite(Number(v))) mal(`${p.name} debe ser un número`)
     }
     for (const k of u.searchParams.keys()) if (!x.r.parametros.some((p) => p.in === 'query' && p.name === k)) mal(`${k} no existe en la dirección`)
-    if (typeof o.body === 'string') { if (!x.r.cuerpo) mal('no lleva cuerpo'); for (const e of revisa(JSON.parse(o.body), x.r.cuerpo, 'cuerpo', true)) mal(e) }
+    if (typeof o.body === 'string') { if (!x.r.cuerpo) mal('no lleva cuerpo'); for (const e of revisa(JSON.parse(o.body), x.r.cuerpo, 'cuerpo', true)) if (!COMPROBADO.has(`${x.k}: ${e.split(' ')[0]}`)) mal(e) }
     else if (x.r.cuerpo) mal('falta el cuerpo')
     const r = await pide(url, o)
     if (r.ok) { const e = x.r.respuestas[String(r.status)]; if (!(String(r.status) in x.r.respuestas)) mal(`respuesta ${r.status} que no está en la documentación`); if (e) for (const z of revisa(await r.clone().json(), e, 'respuesta', false)) mal(z) }

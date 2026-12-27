@@ -10,9 +10,9 @@ Al 27 de diciembre de 2026.
 
 | Parte | Cómo está | Qué sigue |
 | --- | --- | --- |
-| [Página web](Página%20web.md) | La base está creada en Go High Level, sin publicar. Todavía no hay páginas escritas | Escribirlas y enseñarlas antes de publicar |
+| [Página web](Página%20web.md) | Escrita, revisada y subida al borrador de Go High Level. Sin publicar | Que el estudio la vea y dé su visto bueno |
 | [App de clientes](App%20de%20clientes.md) | Pantallas y servidor hechos. Del ajuste de pagos falta lo que ve la persona | Terminar el ajuste y volver a revisar las pantallas |
-| [Go High Level](Go%20High%20Level.md) | Campos, etiquetas, calendarios y productos creados y revisados | Encender el permiso para crear automatizaciones |
+| [Go High Level](Go%20High%20Level.md) | Campos, etiquetas, calendarios y productos creados y revisados. Los cinco calendarios ya se pueden apartar desde la página | Encender el permiso para crear automatizaciones |
 | [Automatizaciones](Automatizaciones.md) | Las 28 están escritas | Crearlas como borrador |
 | [Mercado Pago](Mercado%20Pago.md) | Se conecta dentro de Go High Level | Conectarlo y crear las cinco ligas de pago |
 | [App Store y Google Play](App%20Store%20y%20Google%20Play.md) | Investigado, sin preparar | Cuentas, versiones de iPhone y Android, textos e imágenes |

@@ -4,13 +4,17 @@ Al 27 de diciembre de 2026. Va en orden.
 
 ## 1. Página web
 
-- [ ] Escribir las páginas sobre la base. Qué lleva cada una: [Página web](Página%20web.md). Cómo se construye: [Guía técnica de la página](Guía%20técnica%20de%20la%20página.md).
-- [ ] Pasar al español los textos de entrar, crear cuenta y recuperar contraseña.
-- [ ] Verla en computadora y celular con una vista previa local.
-- [ ] Subirla al proyecto de Go High Level y corregir lo que marque su revisión.
-- [ ] Probar que una clase se aparta y se cancela con los calendarios del estudio.
-- [ ] Enseñarla al estudio.
-- [ ] Publicarla, solo con su visto bueno, y conectar el dominio.
+Está escrita y subida al borrador de Go High Level, sin publicar. Qué lleva: [Página web](Página%20web.md). Cómo se cambia: [Guía técnica de la página](Guía%20técnica%20de%20la%20página.md).
+
+- [x] Escribir las páginas y pasar al español entrar, crear cuenta y recuperar contraseña.
+- [x] Revisarla en celular y computadora.
+- [x] Subirla al borrador y corregir lo que marcó la revisión de Go High Level.
+- [x] Encender en los cinco calendarios la reserva desde la página.
+- [ ] Apartar y cancelar una clase de verdad: una persona del estudio entra al borrador con su correo.
+- [ ] Visto bueno del estudio.
+- [ ] Poner la fecha de apertura en `PRIMER_DIA`, en `pagina/sitio/app/assets/estudio.ts`. Hoy dice lunes 4 de enero de 2027.
+- [ ] Publicarla y conectar el dominio.
+- [ ] Ya publicada: agregar `sitemap.xml` y revisar cómo se ve el enlace en WhatsApp.
 
 ## 2. Pagos en la app
 
@@ -22,7 +26,7 @@ Las reglas y la lectura de los cobros ya están y pasan sus pruebas. Falta lo qu
 - [ ] Mostrar «Tu pago no pasó» con su fecha límite cuando la tarjeta falla.
 - [ ] Textos de Élite, de pausa y de cancelación.
 - [ ] Soltar las clases apartadas de quien está en pausa, venció o ya terminó.
-- [ ] Crear el campo «App Cobro» en Go High Level.
+- [x] Crear el campo «App Cobro» en Go High Level.
 
 ## 3. App
 
@@ -36,6 +40,7 @@ Las reglas y la lectura de los cobros ya están y pasan sus pruebas. Falta lo qu
 ## 4. Go High Level
 
 - [ ] Crear las 28 [automatizaciones](Automatizaciones.md) como borrador en cuanto se encienda el permiso.
+- [ ] Enseñar a recepción a registrar la asistencia y a copiar el WhatsApp de quien aparta su prueba: [Go High Level](Go%20High%20Level.md).
 - [ ] Hacer la hoja imprimible con el código QR de entrada.
 
 ## 5. Documentos
@@ -53,6 +58,7 @@ Las reglas y la lectura de los cobros ya están y pasan sus pruebas. Falta lo qu
 - [ ] Fotos reales del estudio, los coaches y las clases.
 - [ ] Precios y ligas de guantes, shorts y playeras.
 - [ ] Fecha del reto anual y del evento de apertura.
-- [ ] Razón social y correo de contacto para el aviso de privacidad.
+- [ ] Razón social y correo de contacto para el aviso de privacidad. El aviso y los términos son un borrador: los revisa alguien de confianza antes de publicar.
+- [ ] Confirmar los datos escritos en la página: [lista](Página%20web.md#datos-que-confirma-el-estudio).
 - [ ] Cuentas de Apple Developer y Google Play a nombre del estudio.
 - [ ] Confirmar el identificador de la app, `com.unbrokenstudio.app`. No se puede cambiar después de publicarla.
