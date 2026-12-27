@@ -28,6 +28,9 @@ describe('las reglas', () => {
     expect(de('2027-03-07', { cancelado: true })).toBe('baja false')
     expect(de('2027-03-06', { hasta: null })).toBe('prueba false')
   })
+  it('cada clase llena un corazón, también si son dos el mismo día', () => {
+    expect(semanas(['2027-02-08', '2027-02-08', '2027-02-10'], '2027-02-10', 1, 5)).toEqual([{ lunes: '2027-02-08', corazones: 3 }])
+  })
   it('da máximo cinco corazones por semana, de lunes a domingo', () => {
     expect(semanas(['2027-02-01', '2027-02-01', '2027-02-02', '2027-02-03', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-08'], '2027-02-09', 3, 5)).toEqual([{ lunes: '2027-02-08', corazones: 1 }, { lunes: '2027-02-01', corazones: 5 }, { lunes: '2027-01-25', corazones: 0 }])
   })

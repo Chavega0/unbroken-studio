@@ -366,10 +366,10 @@ function estatusDe(m, hoy) {
 }
 var lunesDe = (fecha) => masDias(fecha, 1 - diaSemana(fecha));
 function semanas(dias, hoy, cuantas, tope) {
-  const unicos = [...new Set(dias)], lunes = lunesDe(hoy);
+  const lunes = lunesDe(hoy);
   return Array.from({ length: cuantas }, (_, i) => {
     const a = masDias(lunes, -7 * i), b = masDias(a, 6);
-    return { lunes: a, corazones: Math.min(tope, unicos.filter((d) => d >= a && d <= b).length) };
+    return { lunes: a, corazones: Math.min(tope, dias.filter((d) => d >= a && d <= b).length) };
   });
 }
 function faltas(x) {

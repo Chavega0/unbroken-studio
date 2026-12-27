@@ -26,7 +26,7 @@
 | Decisión | Detalle |
 | --- | --- |
 | Área de socios desde la apertura | Cada persona tiene cuenta antes de su primera clase |
-| Cinco corazones por semana | Uno por cada día con clase |
+| Cinco corazones por semana | Cada corazón son 12 HITs, lo que suma una clase |
 | El coach lee la carta | También puede leerla cualquier usuario de Go High Level con acceso al contacto |
 | Las automatizaciones usan palabras de la carta | Con permiso de la persona y la frase aprobada por su coach |
 | El equipo recibe a quién marcarle | Dos faltas: su coach. Tres: ventas. Cuatro: dirección |

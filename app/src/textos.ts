@@ -23,9 +23,9 @@ export const nueva = (p: Panel) => p.estatus.clave === 'prueba' && p.prueba !== 
 export function textoCorazones(p: Panel, hoy: string): { titulo: string; nota: string } {
   const n = p.semanas[0]?.corazones ?? 0, fin = masDias(lunesDe(hoy), 6), otra = p.reservas.find((r) => r.fecha > hoy && r.fecha <= fin) ?? p.reservas.find((r) => r.fecha === hoy), dia = otra ? (otra.fecha === hoy ? 'la clase de hoy' : `el ${diaDe(otra.fecha)}`) : null
   if (n >= p.tope) return { titulo: 'Semana inquebrantable', nota: `Llenaste los ${NUMEROS[p.tope]}.` }
-  if (n === 0) return { titulo: `${mayus(NUMEROS[p.tope]!)} corazones nuevos`, nota: dia ? `Con ${dia} llenas el primero.` : 'Cada día que entrenas llenas uno.' }
-  if (n === 1) return { titulo: 'Llenaste el primero', nota: dia ? `Con ${dia} completas tus dos días.` : 'Con una clase más completas tus dos días.' }
-  if (n === 2) return { titulo: 'Vas bien', nota: 'Ya completaste tus dos días.' }
+  if (n === 0) return { titulo: `${mayus(NUMEROS[p.tope]!)} corazones nuevos`, nota: dia ? `Con ${dia} llenas el primero.` : 'Cada clase suma 12 HITs y llena uno.' }
+  if (n === 1) return { titulo: 'Llenaste el primero', nota: dia ? `Con ${dia} completas dos.` : 'Con una clase más completas dos.' }
+  if (n === 2) return { titulo: 'Vas bien', nota: 'Ya llenaste dos corazones.' }
   const faltan = p.tope - n
   return { titulo: `Llevas ${NUMEROS[n]}`, nota: `Te ${faltan === 1 ? 'falta uno' : `faltan ${NUMEROS[faltan]}`} para tu semana inquebrantable.` }
 }

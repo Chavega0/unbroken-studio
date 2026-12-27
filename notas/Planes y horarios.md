@@ -43,7 +43,7 @@ UBKN 12 son doce HITs en 60 minutos. Cada clase suma 12.
 
 ## Corazones
 
-Cinco por semana, de lunes a domingo. Cada día con clase llena uno. En Kids son cuatro.
+Cada corazón son 12 HITs, lo que suma una clase. Son cinco por semana, de lunes a domingo; en Kids, cuatro. Quien toma dos clases el mismo día llena dos. Cada lunes empiezan de cero; los HITs se acumulan siempre.
 
 ## La carta
 

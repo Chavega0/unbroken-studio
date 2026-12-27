@@ -2,6 +2,7 @@
 import { diasEntre, diaSemana, masDias } from './fechas.ts'
 
 export const HITS_POR_CLASE = 12
+/** Cada corazón son los doce HITs de una clase. Son cinco por semana. */
 export const CORAZONES = 5
 /** Kids tiene clase de lunes a jueves: su semana completa son cuatro. */
 export const CORAZONES_KIDS = 4
@@ -59,12 +60,12 @@ export function estatusDe(m: Pagado, hoy: string): Estatus {
 }
 
 export const lunesDe = (fecha: string) => masDias(fecha, 1 - diaSemana(fecha))
-/** Corazones por semana, de lunes a domingo. Uno por día con clase. La primera es la de hoy. */
+/** Corazones por semana, de lunes a domingo. Cada clase llena uno, también si son dos el mismo día. La primera semana es la de hoy. */
 export function semanas(dias: readonly string[], hoy: string, cuantas: number, tope: number) {
-  const unicos = [...new Set(dias)], lunes = lunesDe(hoy)
+  const lunes = lunesDe(hoy)
   return Array.from({ length: cuantas }, (_, i) => {
     const a = masDias(lunes, -7 * i), b = masDias(a, 6)
-    return { lunes: a, corazones: Math.min(tope, unicos.filter((d) => d >= a && d <= b).length) }
+    return { lunes: a, corazones: Math.min(tope, dias.filter((d) => d >= a && d <= b).length) }
   })
 }
 /** Faltas seguidas: días fijos que ya pasaron desde la última vez que vino. Venir a cualquier clase la regresa a cero. */

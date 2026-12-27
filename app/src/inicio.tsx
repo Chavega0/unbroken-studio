@@ -86,8 +86,8 @@ const ComoFuncionan = ({ p, cierra }: { p: Panel; cierra: () => void }) => (
   <Hoja titulo="Cómo funcionan" cierra={cierra}>
     <dl className="reglas">
       <div><dt>Cada lunes, {p.persona.kid ? 'cuatro' : 'cinco'} nuevos</dt><dd>Todos empezamos la semana igual, con {p.persona.kid ? 'cuatro' : 'cinco'} corazones por llenar.</dd></div>
-      <div><dt>Una clase, un corazón</dt><dd>Se llena cuando registras tu llegada, máximo uno al día.{!p.persona.kid && ' El running club del sábado también cuenta.'}</dd></div>
-      <div><dt>Con dos, vas bien</dt><dd>Son tus dos días fijos.</dd></div>
+      <div><dt>Cada corazón son 12 HITs</dt><dd>Es lo que suma una clase. Se llena cuando registras tu llegada.{!p.persona.kid && ' Si tomas dos clases el mismo día, llenas dos. El running club del sábado también cuenta.'}</dd></div>
+      <div><dt>Con dos, vas bien</dt><dd>Son las clases de tus dos días fijos.</dd></div>
       <div><dt>{p.persona.kid ? 'Cuatro' : 'Cinco'}, semana inquebrantable</dt><dd>Se reconoce en clase, frente al grupo.</dd></div>
       <div><dt>Tus HITs nunca bajan</dt><dd>Los corazones empiezan de cero cada lunes. Los HITs se quedan: sumas doce en cada clase.</dd></div>
     </dl>
