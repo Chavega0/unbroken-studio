@@ -36,3 +36,5 @@ Corre los recorridos con el código verdadero de Go High Level y respuestas de e
 ## La página publicada
 
 `vista/vivo.cjs` abre la dirección verdadera, la de `pagina/direccion.txt`, sin nada de ejemplo: revisa que cada página cargue con su título, sus letras y sus imágenes, y no llena ni manda nada. Corre en GitHub con Chrome y con el navegador de Safari: **Actions**, **Página publicada**, **Run workflow**. Las fotos quedan ahí mismo, en **Artifacts**.
+
+En la misma corrida, `vista/mide.cjs` mide con Lighthouse la velocidad de la portada, los planes y la clase de prueba en un celular sencillo con internet lento.

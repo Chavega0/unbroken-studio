@@ -13,7 +13,9 @@ Contenido y textos: [Página web](Página%20web.md).
 | Vista previa | La da el mismo proyecto, en `*.app.clientclub.net` |
 | API | `https://services.leadconnectorhq.com/ai-builder-api`, encabezado `Version: v3` |
 
-La vista previa y la página publicada no se abren desde el entorno de Claude: ese sitio no está en la lista de los permitidos. La publicada se revisa en GitHub: **Actions**, **Página publicada**.
+La vista previa y la página publicada no se abren desde el entorno de Claude: ese sitio no está en la lista de los permitidos. La publicada se revisa en GitHub: **Actions**, **Página publicada**. Ahí también se mide su velocidad.
+
+La pantalla de carga es de la base y no se edita. Su aspecto se cambia al final de `sitio/app/assets/css/app.css`, fuera de `@layer base`: dentro de una capa gana el estilo de la base.
 
 Los sitios y embudos clásicos no se pueden crear por API ni por MCP. El respaldo es pegar el HTML a mano en su editor.
 

@@ -49,7 +49,7 @@ const llave = `${b64({ alg: 'none' })}.${b64({ exp: Math.floor(Date.UTC(2028, 0,
 const pasos = []
 /** `con` dice cuándo le toca: con la fecha de apertura puesta, sin ella, con cuentas, sin cuentas o siempre. */
 let con = 'fecha'
-const prueba = (nombre, opciones, f) => pasos.push({ nombre, f, con: 'fecha', cuando: ANTES, entro: true, citas: [], nativa: true, falla: 0, ancho: 390, marca: {}, ...opciones })
+const prueba = (nombre, opciones, f) => pasos.push({ nombre, f, con: 'fecha', cuando: ANTES, entro: true, citas: [], nativa: true, falla: 0, lento: 0, ancho: 390, marca: {}, ...opciones })
 const ve = (cond, que) => { if (!cond) throw new Error(que) }
 
 prueba('Todas las páginas abren con su título y sin errores', { con: 'siempre', entro: false }, async x => {
@@ -207,6 +207,20 @@ prueba('Sin fecha: quien ya tiene su lugar lo ve', { con: 'sin', citas: [cita(6,
   await x.t('Miércoles 6 de enero, 7:00 pm')
 })
 
+prueba('Mientras carga se ve el logo sobre negro', { con: 'siempre', entro: false, lento: 1500 }, async x => {
+  await x.p.goto('about:blank')
+  const cargo = x.abre('/')
+  cargo.catch(() => {})
+  const carga = x.p.locator('.kernel-loading-surface')
+  await carga.waitFor()
+  await x.p.waitForTimeout(400)
+  const e = await carga.evaluate(n => { const s = getComputedStyle(n), c = getComputedStyle(n.querySelector('#kernel-loading')); return { fondo: s.backgroundColor, logo: s.backgroundImage.startsWith('url("data:image/svg+xml'), circulo: c.borderTopColor } })
+  ve(e.fondo === 'rgb(22, 22, 22)' && e.logo && e.circulo === 'rgb(255, 255, 255)', `la pantalla de carga es ${JSON.stringify(e)}`)
+  await cargo
+  await x.p.locator('main h1').first().waitFor()
+  await carga.waitFor({ state: 'detached' })
+})
+
 /** Mientras no hay cuentas, la página solo lee: no manda nada de quien la visita. */
 const sinCuentas = (nombre, f, opciones = {}) => prueba(`Sin cuentas: ${nombre}`, { con: 'cerrada', entro: false, ...opciones }, async x => {
   await f(x.p, x.abre, x.t)
@@ -219,14 +233,15 @@ sinCuentas('toda liga abre una página que existe', cerrada.ligas, { ancho: 1440
 sinCuentas('de la portada a cómo llegar', cerrada.camino)
 sinCuentas('el menú del celular no lleva a cuentas', cerrada.menu)
 
-async function corre(b, puerto, { nombre, f, cuando, entro, citas, nativa, falla, ancho, marca, callado }) {
+async function corre(b, puerto, { nombre, f, cuando, entro, citas, nativa, falla, lento, ancho, marca, callado }) {
   const base = `http://127.0.0.1:${puerto}`
   const c = await b.newContext({ viewport: { width: ancho, height: 844 }, locale: 'es-MX', timezoneId: 'America/Mexico_City', hasTouch: ancho < 700, isMobile: ancho < 700 })
   if (entro) await c.addCookies([{ name: 'catv2', value: Buffer.from(JSON.stringify({ token: llave, refreshToken: llave, userId: 'usr', contactId: 'con', locationId: 'loc' })).toString('base64'), url: base }])
   const pidio = [], fallas = [], nuevas = []
   let suyas = [...citas]
   await c.routeWebSocket(/.*/, w => w.close())
-  await c.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => {
+  await c.route(/^https?:\/\/(?!127\.0\.0\.1)/, async r => {
+    if (lento) await new Promise(listo => setTimeout(listo, lento))
     const q = r.request(), u = new URL(q.url())
     const cab = { 'access-control-allow-origin': base, 'access-control-allow-credentials': 'true', 'access-control-allow-headers': q.headers()['access-control-request-headers'] ?? '*', 'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE' }
     const da = (x, status = 200) => r.fulfill({ status, headers: cab, contentType: 'application/json', body: JSON.stringify(x) })

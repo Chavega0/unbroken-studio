@@ -103,3 +103,14 @@
     }
   }
 }
+
+/* Mientras carga: el logo sobre el negro de la portada, en lugar del blanco de la base.
+   Va fuera de las capas: dentro de una, gana el estilo de la base. */
+#__nuxt-loader .kernel-loading-surface {
+  background: var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='73.31 201.48 364.78 107.8'%3E%3Cpath fill='white' d='M73.31 201.48H84.58V242.55H73.31zM140.17 201.48H151.24V242.55H140.17zM73.31 269.8V272.26A38.97 36.93 0 0 0 151.24 272.26V269.8H140.17V272.87A27.8 26.35 0 0 1 84.58 272.87V269.8zM172.13 201.48H218.53A24.38 25.02 0 0 1 237.23 242.55H221.87A15.96 15.95 0 0 0 215.81 211.8H183.22V242.55H172.13zM172.13 269.8H183.22V296.47H216.14A20.78 19.72 0 0 0 235.6 269.8H247.06A32.2 29.75 0 0 1 215.8 306.75H172.13zM262.86 201.48H273.97V242.55H262.86zM262.86 269.8H273.97V306.75H262.86zM327.64 201.48L342.12 201.48L301.05 242.55L286.57 242.55zM305.74 269.8L319.41 269.8L344.82 306.75L330.64 306.75zM358.61 201.48L373.56 201.48L397.65 242.55L385.42 242.55L369.78 216.15L369.78 242.55L358.61 242.55zM426.98 201.48H438.09V242.55H426.98zM358.61 269.8H369.78V306.75H358.61zM401.56 269.8L413.61 269.8L426.98 292.3L426.98 269.8L438.09 269.8L438.09 306.75L423.29 306.75z'/%3E%3C/svg%3E") center / 10rem auto no-repeat;
+}
+#__nuxt-loader #kernel-loading {
+  margin-top: 9rem;
+  border-color: color-mix(in srgb, var(--band-foreground) 25%, transparent) !important;
+  border-top-color: var(--band-foreground) !important;
+}
