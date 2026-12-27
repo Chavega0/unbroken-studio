@@ -52,3 +52,16 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'fotos-${{ matrix.navegador }}', path: salida/, if-no-files-found: ignore }
+
+  mide:
+    name: Velocidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LIGHTHOUSE: /tmp/lh/node_modules/.bin/lighthouse
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund --prefix /tmp/lh lighthouse@12
+      - run: node pagina/vista/mide.cjs
