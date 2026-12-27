@@ -4,11 +4,11 @@ Es lo principal del proyecto y vive dentro de Go High Level, en su constructor d
 
 ## Cómo está
 
-- Está escrita y subida al proyecto «Unbroken Studio» de Go High Level, como borrador. La revisión de Go High Level no marca nada por corregir.
-- Funciona con fecha de apertura y sin ella. Hoy no hay fecha: dice «Abrimos en enero de 2027», enseña precios y horario y deja crear la cuenta. Las reservas se abren al poner la fecha.
-- Se revisó en celular y computadora, y con la versión que arma Go High Level se recorrió completa en los dos casos: crear cuenta, entrar, ver las clases, apartar, cancelar y las fallas posibles. Las respuestas del portal fueron de ejemplo.
+- **Está publicada desde el 27 de diciembre de 2026:** [0d72ca71-04e2-4364-b1dc-53085c040b01.app.clientclub.net](https://0d72ca71-04e2-4364-b1dc-53085c040b01.app.clientclub.net)
+- Enseña planes con precios, horario, ubicación, Kids, promociones y tienda. Dice «Abrimos en enero de 2027».
+- Todavía no pide datos: nadie puede crear cuenta, apartar ni pagar desde la página. Eso se abre con el nombre legal y el correo de privacidad.
+- Las cuentas y las reservas ya están hechas y probadas con respuestas de ejemplo: crear cuenta, entrar, apartar, cancelar y las fallas posibles.
 - Los cinco calendarios de clase ya aceptan reservas desde la cuenta de cada persona.
-- **No se publica sin que el estudio la vea antes.**
 
 ## Cómo abrirla en Go High Level
 
@@ -16,15 +16,16 @@ Es lo principal del proyecto y vive dentro de Go High Level, en su constructor d
 2. En el menú, Memberships y luego Client App Builder. En algunas cuentas está en Client Apps.
 3. Se abre «Unbroken Studio».
 
-No está en Sites. El proyecto se creó por medio de la conexión con Claude: si no aparece en la lista, se abre con la liga de la vista previa.
+No está en Sites. El proyecto se creó por medio de la conexión con Claude y puede no aparecer en la lista.
 
-## Qué falta para publicarla
+Desde ahí también se retira de internet.
+
+## Qué falta para abrir las cuentas
 
 - El nombre legal de la empresa o de la persona responsable, para el aviso de privacidad.
 - Un correo para las solicitudes sobre datos personales.
-- Que el estudio la vea y dé su visto bueno, sabiendo que Go High Level no dice si publicar tiene costo.
 
-La fecha de apertura no la detiene.
+Los dos quedan a la vista en la página. La fecha de apertura no las detiene: sin ella se puede crear la cuenta, pero no apartar.
 
 ## Por confirmar
 
@@ -45,14 +46,16 @@ Están escritos en la página:
 - Al borrar una cuenta, sus datos se eliminan en 30 días como máximo.
 - El sábado se cierra a las 11:00 am.
 
-## Con fecha y sin fecha de apertura
+## Cómo se abre por partes
 
-| Lugar | Sin fecha | Con fecha |
-| --- | --- | --- |
-| Botón principal | Quiero mi primera clase | Agenda tu primera clase |
-| Clase de prueba | «Abrimos en enero de 2027» y **Crear mi cuenta** | Elige su día y su hora |
-| Agenda | El horario de la semana | Las clases de los próximos siete días, para apartar |
-| Mi cuenta | «En cuanto se pueda apartar, aquí ves tus clases» | Sus clases y **Aparta tu lugar** |
+| Lugar | Hoy | Con nombre legal y correo | Además, con fecha de apertura |
+| --- | --- | --- | --- |
+| Botón principal | Conoce tu primera clase | Quiero mi primera clase | Agenda tu primera clase |
+| Clase de prueba | «Abrimos en enero de 2027» y **Cómo llegar** | «Abrimos en enero de 2027» y **Crear mi cuenta** | Elige su día y su hora |
+| Agenda | El horario de la semana | El horario de la semana | Las clases de los próximos siete días, para apartar |
+| Entrar y Mi cuenta | No aparecen | «En cuanto se pueda apartar, aquí ves tus clases» | Sus clases y **Aparta tu lugar** |
+| Planes y tienda | Precios y qué incluye | Ligas de pago, cuando existan | Ligas de pago, cuando existan |
+| Aviso de privacidad | Dice que la página no pide datos | El aviso completo | El aviso completo |
 
 Quien crea su cuenta antes de la apertura deja su nombre y su correo. No recibe avisos mientras las automatizaciones estén apagadas.
 

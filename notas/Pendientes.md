@@ -4,19 +4,20 @@ Al 27 de diciembre de 2026. Va en orden.
 
 ## 1. Página web
 
-Está escrita y subida al borrador de Go High Level, sin publicar. Qué lleva: [Página web](Página%20web.md). Cómo se cambia: [Guía técnica de la página](Guía%20técnica%20de%20la%20página.md).
+Está publicada, sin crear cuentas todavía. Dirección y qué lleva: [Página web](Página%20web.md). Cómo se cambia: [Guía técnica de la página](Guía%20técnica%20de%20la%20página.md).
 
 - [x] Escribir las páginas y pasar al español entrar, crear cuenta y recuperar contraseña.
 - [x] Revisarla en celular y computadora.
 - [x] Subirla al borrador y corregir lo que marcó la revisión de Go High Level.
 - [x] Encender en los cinco calendarios la reserva desde la página.
 - [x] Hacer que funcione sin fecha de apertura.
-- [ ] Poner el nombre legal y el correo de privacidad: `legal` y `correo`, en `pagina/sitio/app/assets/estudio.ts`.
-- [ ] Visto bueno del estudio para publicar la versión sin fecha. Go High Level no dice si publicar tiene costo.
-- [ ] Publicarla y conectar el dominio. Ese día se pone la fecha del aviso de privacidad: `FECHA_LEGAL`, en `pagina/sitio/app/assets/legal.ts`.
+- [x] Publicarla con planes, horario y ubicación, sin crear cuentas.
+- [ ] Abrir las cuentas: `legal` y `correo`, en `pagina/sitio/app/assets/estudio.ts`, y la fecha de ese día en `FECHA_LEGAL`, en `pagina/sitio/app/assets/legal.ts`. También van en la app, en `app/compartido/privacidad.ts`. El estudio ya aprobó publicarla así en cuanto dé los dos datos.
+- [ ] Conectar el dominio.
+- [ ] Cambiar «Abrimos en enero de 2027», `APERTURA` en `estudio.ts`, si la apertura se mueve de mes.
 - [ ] Con la fecha de apertura: escribirla en `PRIMER_DIA`, en `pagina/sitio/app/assets/estudio.ts`, y volver a subir. Ahí se abren las reservas.
 - [ ] Con la fecha puesta: apartar y cancelar una clase de verdad. Una persona del estudio entra con su correo.
-- [ ] Ya publicada: agregar `sitemap.xml` y revisar cómo se ve el enlace en WhatsApp.
+- [ ] Con el dominio puesto: agregar `sitemap.xml`. En WhatsApp el enlace sale sin título ni imagen, por un límite de Go High Level.
 
 ## 2. Pagos en la app
 
@@ -68,7 +69,7 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las cinco ligas de
 - [ ] Fotos reales del estudio, los coaches y las clases.
 - [ ] Precios y ligas de guantes, shorts y playeras.
 - [ ] Fecha del reto anual y del evento de apertura.
-- [ ] Razón social y correo de contacto para el aviso de privacidad. El aviso y los términos son un borrador: los revisa alguien de confianza antes de publicar.
+- [ ] **Nombre legal y correo de contacto.** Con eso se abren las cuentas en la página. El aviso y los términos completos son un borrador: los revisa alguien de confianza antes de abrirlas.
 - [ ] Confirmar los datos escritos en la página. La lista está en [Página web](Página%20web.md).
 - [ ] Cuentas de Apple Developer y Google Play a nombre del estudio.
 - [ ] Confirmar el identificador de la app, `com.unbrokenstudio.app`. No se puede cambiar después de publicarla.

@@ -7,8 +7,8 @@
 | La página web es lo principal y vive en Go High Level | Cada visita que deja sus datos queda en el CRM, con el mismo calendario y la misma cuenta |
 | La app es el apoyo y es solo para clientes | El equipo trabaja en Go High Level |
 | La página se construye con el constructor de apps para clientes de Go High Level | Las páginas y embudos clásicos no se pueden crear desde fuera de su editor |
-| La página se enseña al estudio antes de publicarse | Es la cara del estudio |
-| La página funciona sin fecha de apertura | Puede salir antes: enseña precios y horario y deja crear la cuenta. Las reservas se abren al poner la fecha |
+| La página se publica sin crear cuentas | Enseña precios, horario y ubicación desde antes. Las cuentas se abren con el nombre legal y el correo, porque el aviso de privacidad los necesita |
+| Las reservas se abren al poner la fecha de apertura | Nadie aparta una clase que todavía no existe |
 | La app sale para iPhone y Android | La misma app también abre como página en el navegador |
 | Página y app comparten calendarios y contacto | Las dos reconocen a la persona por su correo |
 

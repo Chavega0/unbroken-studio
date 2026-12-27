@@ -24,6 +24,28 @@ async function lista(p) {
   await p.evaluate(() => document.fonts.ready.then(() => {}))
 }
 
+/** Renglones claros, de lado a lado, entre dos partes negras: son huecos que no deberían verse. */
+async function lineas(p, hoja) {
+  const png = (await p.screenshot({ fullPage: true, animations: 'disabled' })).toString('base64')
+  return hoja.evaluate(async d => {
+    const i = new Image()
+    i.src = `data:image/png;base64,${d}`
+    await i.decode()
+    const m = document.createElement('canvas')
+    m.width = i.width
+    m.height = i.height
+    const x = m.getContext('2d', { willReadFrequently: true })
+    x.drawImage(i, 0, 0)
+    const { data } = x.getImageData(0, 0, m.width, m.height), renglon = []
+    for (let y = 0; y < m.height; y++) {
+      let lo = 255, hi = 0
+      for (let k = 1; k < m.width - 1; k += 7) { const v = data[(y * m.width + k) * 4]; lo = Math.min(lo, v); hi = Math.max(hi, v) }
+      renglon.push(hi - lo < 10 ? hi : -1)
+    }
+    return renglon.flatMap((v, y) => { const a = renglon[y - 3] ?? -1, b = renglon[y + 3] ?? -1; return v >= 0 && a >= 0 && b >= 0 && a < 60 && Math.abs(a - b) < 6 && v - a > 8 ? [y] : [] })
+  }, png)
+}
+
 /** Toma la foto. Si se pide en GitHub, la manda también como texto en los avisos. */
 async function foto(b, ruta, ancho) {
   const c = await una(b, ancho, 2), p = await c.newPage(), nombre = `${ruta.replace(/\W+/g, '-').replace(/^-|-$/g, '') || 'inicio'}-${ancho}-${NAVEGADOR}`
@@ -59,8 +81,8 @@ async function foto(b, ruta, ancho) {
   const suma = (m, k) => m.set(k, (m.get(k) ?? 0) + 1)
   const corto = u => { const d = new URL(u); return `${d.host}${d.pathname}`.replace(/[0-9a-f]{8}-[0-9a-f-]{20,}|[A-Za-z0-9]{18,}/g, '…').slice(0, 160) }
 
-  async function corre(nombre, ancho, f) {
-    const c = await una(b, ancho), p = await c.newPage(), antes = Date.now()
+  async function corre(nombre, ancho, f, escala = 1) {
+    const c = await una(b, ancho, escala), p = await c.newPage(), antes = Date.now()
     p.setDefaultTimeout(20000)
     p.on('request', q => { if (!/^https?:/.test(q.url())) return; suma(lugares, new URL(q.url()).host.replace(/^[0-9a-f-]{36}/, '…')); if (!['GET', 'OPTIONS', 'HEAD'].includes(q.method())) suma(mando, `${q.method()} ${corto(q.url())} ${(q.postData() ?? '').slice(0, 200)}`) })
     p.on('response', r => { if (r.status() >= 400) suma(malas, `${r.status()} ${corto(r.url())}`) })
@@ -94,6 +116,8 @@ async function foto(b, ruta, ancho) {
 
   const generales = ancho => async ({ p, abre }) => {
     const titulos = new Map(), estados = []
+    let espera = [0, '']
+    const rayas = [], hoja = await (await b.newContext()).newPage()
     for (const ruta of [...(con === 'cerrada' ? cerrada.ABIERTAS : CON_CUENTAS), '/no-existe']) {
       const r = await abre(ruta)
       estados.push(`${ruta} ${r.status()}`)
@@ -106,20 +130,27 @@ async function foto(b, ruta, ancho) {
       titulos.set(titulo, ruta)
       const x = await p.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise(s => setTimeout(s, 60)) }
-        await new Promise(s => setTimeout(s, 300))
+        // Las fotos se piden al acercarse a ellas: aquí se espera a que lleguen, y se anota cuánto tardaron.
+        const desde = performance.now(), faltan = () => [...document.images].filter(i => !i.complete || !i.naturalWidth)
+        while (faltan().length && performance.now() - desde < 15000) await new Promise(s => setTimeout(s, 50))
         return {
-          rotas: [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')),
+          fotos: Math.round(performance.now() - desde),
+          rotas: faltan().map(i => i.getAttribute('src')),
           letra: [['Montserrat', '800 32px Montserrat'], ['Inter', '400 16px Inter']].filter(([n, f]) => ![...document.fonts].some(k => k.family.replace(/["']/g, '') === n && k.status === 'loaded') || !document.fonts.check(f)).map(([n]) => n),
           seSale: document.documentElement.scrollWidth - innerWidth,
         }
       })
+      if (x.fotos > espera[0]) espera = [x.fotos, ruta]
       ve(!x.rotas.length, `${ruta}: no cargan ${x.rotas.slice(0, 3).join(', ')}`)
       ve(!x.letra.length, `${ruta}: no cargó la letra ${x.letra.join(' ni ')}`)
       ve(x.seSale <= 1, `${ruta}: se sale ${x.seSale} px a los lados`)
+      const claras = await lineas(p, hoja)
+      if (claras.length) rayas.push(`${ruta} (${claras.slice(0, 4).join(', ')})`)
     }
-    return ancho === 390 ? estados.join(', ') : ''
+    ve(!rayas.length, `se ve una línea clara entre dos partes negras en ${rayas.join(', ')}`)
+    return `la foto más lenta tardó ${(espera[0] / 1000).toFixed(1)} s en ${espera[1] || 'ninguna'}${ancho === 390 ? ` · ${estados.join(', ')}` : ''}`
   }
-  const fila = [390, 1440].map(a => [`Cada página abre con su título, sus letras y sus imágenes (${a})`, a, generales(a)])
+  const fila = [390, 1440].map(a => [`Cada página abre con su título, sus letras y sus imágenes (${a})`, a, generales(a), a < 700 ? 2 : 1])
   if (con === 'cerrada') fila.push(
     ['Ninguna página pide datos (celular)', 390, x => cerrada.noPide(x.p, x.abre)],
     ['Ninguna página pide datos (computadora)', 1440, x => cerrada.noPide(x.p, x.abre)],

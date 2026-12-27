@@ -14,7 +14,7 @@ Las guías técnicas son `notas/Guía técnica de la página.md`, `notas/Guía t
 
 - Respuestas en español de México, cortas, claras y sin tecnicismos. Todo texto del proyecto va en español.
 - La página web es lo principal y se construye dentro de Go High Level. La app es el apoyo.
-- Se pregunta antes de publicar la página, encender automatizaciones, mandar mensajes a personas, cambiar o borrar algo que ya existía en Go High Level, crear usuarios o gastar dinero.
+- La página ya está publicada. Se pregunta antes de publicar un cambio que el estudio no haya pedido, encender automatizaciones, mandar mensajes a personas, cambiar o borrar algo que ya existía en Go High Level, crear usuarios o gastar dinero.
 - Ninguna clave se escribe en el código, en las notas ni en el chat. La de Go High Level está guardada como secreto de red del entorno de Claude para `services.leadconnectorhq.com`; en los comandos va el texto `proxy-injected`.
 - La app y la página no se conectan con Mercado Pago. Esa conexión vive en Go High Level.
 - Este repositorio es público. No se guardan aquí claves, datos de clientes ni identificadores de cuentas.

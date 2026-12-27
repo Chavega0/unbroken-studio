@@ -9,11 +9,11 @@ Contenido y textos: [Página web](Página%20web.md).
 | Nombre | Unbroken Studio |
 | Id | No va en este repositorio. Se lee con `GET /projects` y se guarda en `pagina/proyecto.local`, que Git ignora |
 | Base | `nuxt_clientportal_vibe_v1`, producto `landing_page`, alojamiento `managed` |
-| Estado | Borrador. La última revisión terminó en `ready`, sin nada por corregir |
+| Estado | Publicada. La dirección está en `pagina/direccion.txt`; la escribe `publica.mjs` |
 | Vista previa | La da el mismo proyecto, en `*.app.clientclub.net` |
 | API | `https://services.leadconnectorhq.com/ai-builder-api`, encabezado `Version: v3` |
 
-La vista previa no se ha abierto desde el entorno de Claude: ese sitio no está en la lista de los permitidos.
+La vista previa y la página publicada no se abren desde el entorno de Claude: ese sitio no está en la lista de los permitidos. La publicada se revisa en GitHub: **Actions**, **Página publicada**.
 
 Los sitios y embudos clásicos no se pueden crear por API ni por MCP. El respaldo es pegar el HTML a mano en su editor.
 

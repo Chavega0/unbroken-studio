@@ -97,6 +97,11 @@
     -webkit-font-smoothing: antialiased;
     overflow-wrap: break-word;
   }
+  /* Dos partes negras seguidas se enciman un pixel. Sin esto, Safari deja ver una línea clara entre ellas. */
+  section.bg-band {
+    margin-bottom: -1px;
+    border-bottom: 1px solid var(--band);
+  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

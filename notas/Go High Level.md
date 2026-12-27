@@ -14,7 +14,7 @@ Todo se leyó de regreso después de crearlo.
 | Calendarios de clase | 5 | UBKN 12 Mañanas, Tardes y Sábado; UBKN Kids; Running club. Se pueden apartar desde la página |
 | Horarios de atención | 5 | Uno por calendario |
 | Productos con precio | 5 | Élite, Fundador, Comercial, 2x1 y Kids |
-| Proyecto de la página | 1 | Escrita, en borrador y sin publicar |
+| Proyecto de la página | 1 | Publicada, sin crear cuentas todavía |
 
 Cómo leerlo y crear lo que falte: [Guía técnica de Go High Level](Guía%20técnica%20de%20Go%20High%20Level.md).
 
