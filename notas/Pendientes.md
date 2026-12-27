@@ -18,21 +18,23 @@ Está escrita y subida al borrador de Go High Level, sin publicar. Qué lleva: [
 
 ## 2. Pagos en la app
 
-Las reglas y la lectura de los cobros ya están y pasan sus pruebas. Falta lo que ve la persona. El detalle está en la [Guía técnica de la app](Guía%20técnica%20de%20la%20app.md).
+Listo y con sus pruebas. Empieza a funcionar en cuanto estén las cinco ligas de pago. El detalle está en la [Guía técnica de la app](Guía%20técnica%20de%20la%20app.md).
 
 - [x] Decidir quién está al corriente con lo que de verdad se cobró.
-- [ ] Agregar las pruebas de los casos nuevos de cobro.
-- [ ] Abrir la liga de pago con los datos de la persona ya puestos.
-- [ ] Mostrar «Tu pago no pasó» con su fecha límite cuando la tarjeta falla.
-- [ ] Textos de Élite, de pausa y de cancelación.
-- [ ] Soltar las clases apartadas de quien está en pausa, venció o ya terminó.
+- [x] Agregar las pruebas de los casos nuevos de cobro.
+- [x] Abrir la liga de pago con los datos de la persona ya puestos.
+- [x] Mostrar «Tu pago no pasó» con su fecha límite cuando la tarjeta falla.
+- [x] Textos de Élite, de pausa y de cancelación.
+- [x] Soltar las clases apartadas de quien está en pausa, venció o ya terminó.
 - [x] Crear el campo «App Cobro» en Go High Level.
+- [ ] Hacer un pago real de prueba con Mercado Pago ya conectado y revisar que la app lo vea.
 
 ## 3. App
 
-- [ ] Alinear el logo de la bienvenida: está unos 13 px a la derecha del texto.
-- [ ] Poner en `app/public` el icono y el archivo de instalación para la versión en navegador.
-- [ ] Probar una cuenta de Kids con plan y la app sin internet.
+- [x] Alinear el logo de la bienvenida.
+- [x] Poner en `app/public` el icono y el archivo de instalación para la versión en navegador.
+- [x] Probar una cuenta de Kids con plan.
+- [ ] Probar la app sin internet.
 - [ ] Armar de nuevo el servidor y probarlo de punta a punta.
 - [ ] Preparar la versión de Android y la de iPhone.
 - [ ] Preparar lo que piden [App Store y Google Play](App%20Store%20y%20Google%20Play.md).

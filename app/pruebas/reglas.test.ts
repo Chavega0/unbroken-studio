@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { instante } from '../compartido/fechas.ts'
-import { avance, estatusDe, faltas, lugares, metasCruzadas, planDe, semanas, telefono, type Pagado } from '../compartido/reglas.ts'
+import { avance, cubre, estatusDe, faltas, lugares, metasCruzadas, planDe, semanas, telefono, type Pagado } from '../compartido/reglas.ts'
 import { momento } from '../servidor/ghl.ts'
 import { claseId, partesDe } from '../servidor/servicio.ts'
 
@@ -27,6 +27,18 @@ describe('las reglas', () => {
     expect(de('2027-03-06', { cancelado: true })).toBe('corriente true')
     expect(de('2027-03-07', { cancelado: true })).toBe('baja false')
     expect(de('2027-03-06', { hasta: null })).toBe('prueba false')
+  })
+  it('dice hasta qué clase alcanza su plan', () => {
+    const de = (hoy: string, fecha: string, x = {}) => cubre(estatusDe(p(x), hoy), fecha)
+    expect([de('2027-03-01', '2027-03-08'), de('2027-03-08', '2027-03-15')]).toEqual([true, true]) // todavía puede pagar a tiempo
+    expect(de('2027-03-12', '2027-03-13')).toBe(false)
+    expect([de('2027-03-01', '2027-03-06', { cancelado: true }), de('2027-03-01', '2027-03-07', { cancelado: true })]).toEqual([true, false])
+    expect([de('2027-02-20', '2027-02-26', { pausa: '2027-03-01' }), de('2027-02-26', '2027-03-01', { pausa: '2027-03-01' }), de('2027-03-07', '2027-03-08', { detenido: true })]).toEqual([false, true, false])
+    expect(de('2027-03-01', '2027-03-03', { hasta: null })).toBe(true) // su clase de prueba
+  })
+  it('dice que el pago no pasó solo mientras se puede arreglar', () => {
+    const de = (hoy: string, x = {}) => estatusDe(p({ fallo: true, ...x }), hoy).fallo
+    expect([de('2027-02-10'), de('2027-03-06'), de('2027-03-12'), de('2027-04-21'), de('2027-03-06', { cancelado: true }), de('2027-03-06', { fallo: false })]).toEqual([false, true, true, false, false, false])
   })
   it('cada clase llena un corazón, también si son dos el mismo día', () => {
     expect(semanas(['2027-02-08', '2027-02-08', '2027-02-10'], '2027-02-10', 1, 5)).toEqual([{ lunes: '2027-02-08', corazones: 3 }])

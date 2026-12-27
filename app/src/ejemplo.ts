@@ -22,7 +22,7 @@ export async function clienteEjemplo(que: 'socio' | 'nueva'): Promise<Cliente & 
     sal: async () => { await llama('sal'); ultimos.clear() },
     sube: (persona, a) => con(async () => { await e.servicio.sube(await e.quien(), { persona }, a); avisa() }),
     baja: (persona, n) => con(async () => { const { cuerpo, tipo } = await e.servicio.baja(await e.quien(), { persona, n }); return new Blob([await new Response(cuerpo).arrayBuffer()], { type: tipo }) }),
-    paga: async (_, plan) => { const p = PLANES.find((x) => x.clave === plan)!; await new Promise((s) => setTimeout(s, 700)); e.paga(p); await e.almacen.borra('cobros:' + (await e.quien()).contacto); avisa() },
+    paga: async (_, plan) => { const p = PLANES.find((x) => x.clave === plan); await new Promise((s) => setTimeout(s, 700)); if (p) e.paga(p); await e.almacen.borra('cobros:' + (await e.quien()).contacto); avisa() },
     adelanta: (i) => { e.adelanta(i); avisa() },
   }
 }

@@ -2,7 +2,7 @@
 import { ETIQUETAS, VALORES, type Campo, type Valor } from '../compartido/campos.ts'
 import { DIAS, diaSemana, fechaDe, horaDe, instante, masDias, masMeses, pesos, textoFecha, textoFechaAnio, textoHora, textoLargo } from '../compartido/fechas.ts'
 import {
-  ANTICIPACION, avance, CORAZONES, CORAZONES_KIDS, correoBien, ESPERA_MINIMA, estatusDe, faltas, HITS_POR_CLASE, LLEGADA, lugares, lunesDe, metasCruzadas, PLANES, planDe, PREMIOS, primerNombre, semanas, sinAcentos, telefono,
+  ANTICIPACION, avance, CORAZONES, CORAZONES_KIDS, correoBien, cubre, ESPERA_MINIMA, estatusDe, faltas, HITS_POR_CLASE, LLEGADA, lugares, lunesDe, metasCruzadas, PLANES, planDe, PREMIOS, primerNombre, semanas, sinAcentos, telefono,
   type Estatus, type Pagado,
 } from '../compartido/reglas.ts'
 import type { Carta, Clase, CodigoFallo, Cuenta, Llegada, Pago, Pagos, Panel, Permisos, Reserva } from '../compartido/tipos.ts'
@@ -48,10 +48,13 @@ const horaDeTexto = (x: string | undefined) => { const m = /^(\d{1,2}):(\d{2})\s
 const familiaDe = (x: string | undefined) => [...(x ?? '').matchAll(/([^,()]+)\(([\w-]+)\)/g)].map((m) => ({ nombre: m[1]!.trim(), id: m[2]! }))
 const numero = (x: string | undefined) => { const n = Number(x); return Number.isFinite(n) ? n : 0 }
 const mayor = (a: string | null | undefined, b: string | null | undefined) => (a && b ? (a > b ? a : b) : a || b || null)
-/** Los nombres que usa Go High Level para lo mismo, según con quién se cobra. Nulo: todavía no empieza. */
+/**
+ * Los nombres que usa Go High Level para lo mismo, según con quién se cobra. Nulo: todavía no empieza.
+ * Con past_due, unpaid o un nombre que no se conoce, cuentan solo los pagos que sí pasaron.
+ */
 function situacion(x: unknown): Cobro['estado'] | null {
   const s = String(x ?? '').toLowerCase().replace(/[\s-]+/g, '_')
-  return /^(active|trial|trialing)$/.test(s) ? 'activo' : /^paused?$/.test(s) ? 'pausado' : /^(past_due|overdue|unpaid|incomplete|suspended)$/.test(s) ? 'fallo' : /^(scheduled|pending)$/.test(s) ? null : 'terminado'
+  return /^(active|trial|trialing|authorized)$/.test(s) ? 'activo' : /^paused?$/.test(s) ? 'pausado' : /^(scheduled|pending)$/.test(s) ? null : /^(cancel|complete|delete|end|expire|finish|inactive|incomplete_expired|terminat)/.test(s) ? 'terminado' : 'fallo'
 }
 /** Los días de cobro se cuentan desde que se contrató: el primero que llega a esa fecha y el último que ya pasó. */
 function siguienteCobro(creado: string, meses: number, desde: string) { let n = meses; while (masMeses(creado, n) < desde) n += meses; return masMeses(creado, n) }
@@ -106,7 +109,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
       const por = new Map<string, Cruda>()
       const de = (d: Date) => { const id = claseId(c.id, d); if (!por.has(id)) por.set(id, { id, cal: c.id, inicia: d.toISOString(), fecha: fechaDe(d), hora: horaDe(d), socios: 0, pruebas: 0, abierta: false }); return por.get(id)! }
       for (const s of libres) de(momento(s)).abierta = true
-      for (const e of eventos) if (ocupa(e)) { const x = de(momento(e.startTime)); if (/^prueba\b/i.test(e.title ?? '')) x.pruebas++; else x.socios++ }
+      for (const e of eventos) if (ocupa(e)) { const x = de(momento(e.startTime)); if (/^prueba\b/i.test(e.title ?? '') || /^clase de prueba\b/i.test(e.notes ?? '')) x.pruebas++; else x.socios++ }
       return [...por.values()]
     }))
     return todas.flat().sort((a, b) => a.inicia.localeCompare(b.inicia) || a.cal.localeCompare(b.cal))
@@ -133,13 +136,13 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
     if (devuelto > 0 && devuelto < monto) return 'pagado'
     return devuelto > 0 || /^refund/.test(s) ? 'devuelto' : /^(succe|paid|complet|partial)/.test(s) ? 'pagado' : /^(fail|declin|cancel|reject|error)/.test(s) ? 'fallido' : 'pendiente'
   }
-  const ultimos = new Map<string, Cobro[]>()
+  const ultimos = new Map<string, Cobro[]>(), dudosos = new Set<string>()
   /** Lo que alguien contrató. Lo que vale es lo que sí se cobró: así funciona igual con cualquier forma de cobro conectada en Go High Level. */
   async function cobros(contacto: string): Promise<Cobro[]> {
     try {
       const r = await copia<Cobro[]>('cobros:' + contacto, 300, async () => {
         const [subs, tx] = await Promise.all([ghl.suscripciones(contacto), ghl.transacciones(contacto)]), h = hoy(), ids = new Set(subs.flatMap((s) => [s._id, s.subscriptionId ?? s._id]))
-        const hechos = tx.map((t) => ({ sub: t.subscriptionId ?? null, monto: Number(t.amount ?? 0), plan: planDe(t.entitySourceName, Number(t.amount ?? 0)), estado: estadoPago(t), cuando: new Date(t.fulfilledAt ?? t.createdAt).getTime(), id: t._id })).sort((a, b) => a.cuando - b.cuando)
+        const hechos = tx.map((t) => ({ sub: t.subscriptionId ?? null, monto: Number(t.amount ?? 0), plan: planDe(t.entitySourceName, Number(t.amount ?? 0)), estado: estadoPago(t), cuando: new Date(t.fulfilledAt || t.createdAt).getTime(), id: t._id })).sort((a, b) => a.cuando - b.cuando)
         const mensuales = subs.flatMap((s): Cobro[] => {
           let estado = situacion(s.status)
           if (!estado) return []
@@ -159,9 +162,9 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
         }
         return [...mensuales, ...anuales]
       })
-      ultimos.set(contacto, r)
+      ultimos.set(contacto, r); dudosos.delete(contacto)
       return r
-    } catch (e) { anota('cobros', e); return ultimos.get(contacto) ?? [] }
+    } catch (e) { anota('cobros', e); dudosos.add(contacto); return ultimos.get(contacto) ?? [] }
   }
   function pagadoDe(f: Ficha, cs: Cobro[]): Pick<Persona, 'suyo' | 'visto' | 'plan' | 'monto' | 'pagado'> {
     const x = f.campos, de = (e: Cobro['estado']) => cs.filter((c) => c.estado === e && c.hasta).sort((a, b) => b.hasta!.localeCompare(a.hasta!))[0]
@@ -274,10 +277,12 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
       if (x === 'no_llego') throw new Aviso('Tu clase de prueba ya pasó. Escríbenos y te damos otro día.')
       throw new Aviso(p.kid ? `${n} ya tomó su clase de prueba. Elige su plan para seguir.` : 'Ya tomaste tu clase de prueba. Elige tu plan para seguir.', 'pago')
     }
-    if (e.clave === 'pausa') throw new Aviso(`Tu pausa termina el ${textoFecha(e.pausa!)}. Si quieres regresar antes, escríbenos.`)
-    if (e.clave === 'baja') throw new Aviso('Elige tu plan para regresar. Tus HITs te esperan.', 'pago')
-    throw new Aviso(`Tu pago del ${textoFecha(e.proximo!)} está pendiente. Ponte al corriente y aparta tu lugar.`, 'pago')
+    if (e.clave === 'pausa') throw new Aviso(e.pausa ? `Tu pausa termina el ${textoFecha(e.pausa)}. Si quieres regresar antes, escríbenos.` : 'Tu plan está en pausa. Escríbenos cuando quieras regresar.')
+    if (e.clave === 'baja') throw new Aviso(p.kid ? `Activa el plan de ${n} para apartar. Sus HITs siguen aquí.` : 'Activa tu plan para apartar. Tus HITs te esperan.', 'pago')
+    throw new Aviso(e.fallo ? `Tu pago del ${textoFecha(e.proximo!)} no pasó. Arréglalo y aparta tu lugar.` : `Tu plan terminó el ${textoFecha(e.proximo!)}. Págalo y aparta tu lugar.`, 'pago')
   }
+  /** Quien ya canceló aparta hasta su último día. */
+  function alcanza(p: Persona, inicia: Date) { if (!cubre(p.estatus, fechaDe(inicia))) throw new Aviso(`Tu plan termina el ${textoFecha(p.estatus.termina!)}. Esa clase es después.`, 'dato') }
   async function busca(p: Persona, clase: unknown) {
     const y = typeof clase === 'string' ? partesDe(clase) : null, c = await comun(), cal = y && c.calendarios.find((x) => x.id === y.cal && x.activo)
     if (!y || !cal || cal.kids !== p.kid) throw new Aviso('Esa clase ya no está. Actualiza la lista.', 'dato')
@@ -307,6 +312,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
     const tipo = revisa(p), x = await busca(p, clase)
     if (p.citas.some((c) => c.clase === x.id && c.estado === 'apartada')) throw new Aviso('Ya tienes lugar en esa clase.')
     if (tipo === 'prueba' && x.cal.corre) throw new Aviso('Tu clase de prueba es de UBKN 12. Elige otra.', 'dato')
+    alcanza(p, x.inicia)
     const y = (await crudas()).find((c) => c.id === x.id)
     if (!y?.abierta || libresDe(y, x.cal.cupo, tipo === 'prueba') < 1) throw new Aviso('Esa clase se acaba de llenar.', 'llena')
     try { return await ponCita(p, x, tipo === 'prueba') } catch (e) { if (!seAcabo(e)) throw e; anota('aparta', e); await almacen.borra('clases'); throw new Aviso('Esa clase se acaba de llenar.', 'llena') }
@@ -324,7 +330,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
       for (const e of cola) {
         if (libres < 1) return
         const f = await ficha(e.contacto), t = f?.campos.titular ? await ficha(f.campos.titular) : null, p = f && (await arma(f, t, await ghl.citasDe(f.id)))
-        if (!p?.estatus.entra || p.citas.some((z) => z.clase === clase)) { await almacen.espera.quita(e.contacto, clase); continue }
+        if (!p?.estatus.entra || !cubre(p.estatus, fechaDe(y.inicia)) || p.citas.some((z) => z.clase === clase)) { await almacen.espera.quita(e.contacto, clase); continue }
         try { await ponCita(p, { cal: cal!, inicia: y.inicia }, false) } catch (err) { if (seAcabo(err)) return; throw err }
         await almacen.espera.quita(e.contacto, clase)
         libres--
@@ -333,6 +339,23 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
     } finally { await almacen.borra('reparte:' + clase) }
   }
   const reparteLuego = (clase: string) => reparte(clase).catch((e) => anota('reparte', e))
+  /** Suelta las clases que su plan ya no cubre, apartadas o en lista de espera, y le da esos lugares a quien sigue. */
+  async function suelta(p: Persona) {
+    const fuera = p.citas.filter((m) => m.estado === 'apartada' && m.inicia.getTime() > ahora().getTime() && !cubre(p.estatus, m.fecha))
+    for (const e of await almacen.espera.de(p.f.id)) { const y = partesDe(e.clase); if (y && !cubre(p.estatus, fechaDe(y.inicia))) await almacen.espera.quita(p.f.id, e.clase) }
+    for (const m of fuera) await ghl.estadoCita(m.cita, 'cancelled')
+    if (!fuera.length) return
+    p.citas = p.citas.filter((m) => !fuera.includes(m))
+    await almacen.borra('clases')
+    for (const m of fuera) await reparteLuego(m.clase)
+  }
+  /** Lo que el equipo tiene que arreglar en Go High Level para que a nadie se le cobre de más. */
+  async function revisaCobros(p: Persona) {
+    const c = p.f.campos.cancelo, vivos = p.cobros.filter((x) => x.estado !== 'terminado' && !x.termina), n = p.f.nombre
+    const sigue = c && c < hoy() ? vivos.filter((x) => x.solo && x.creado <= c && (x !== p.suyo || p.pagado.cancelado)) : []
+    if (sigue.length) { if (await almacen.candado('sigue:' + p.f.id, 20 * 3600)) await tarea(p, `Sigue activo el cobro de ${n}`, `Canceló el ${textoLargo(c!)} y su cobro de ${pesos(sigue[0]!.monto)} sigue activo. Quítalo hoy para que no se le vuelva a cobrar.`) }
+    else if (!p.kid && vivos.length > 1 && vivos.some((x) => x.solo) && (await almacen.candado('dos:' + vivos.map((x) => x.id).sort().join(), 90 * 86400))) await tarea(p, `${n} tiene dos cobros activos`, `${vivos.map((x) => `${x.plan ?? 'Plan'}, ${pesos(x.monto)}`).join('\n')}\nPregúntale si uno sobra. Si cambió de plan, quita el anterior.`)
+  }
 
   // ---------- Entrar ----------
   const limpio = (x: unknown) => { const c = texto(x, 200).toLowerCase(); if (!correoBien(c)) throw new Aviso('Revisa tu correo.', 'dato'); return c }
@@ -426,6 +449,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
       return (await crudas()).flatMap((x): Clase[] => {
         const cal = por.get(x.cal), cita = mias.get(x.id) ?? null
         if (!cal || Date.parse(x.inicia) <= t || (cal.kids !== p.kid && !cita) || (prueba && cal.corre && !cita)) return []
+        if (!cita && p.estatus.entra && !cubre(p.estatus, x.fecha)) return []
         const n = libresDe(x, cal.cupo, prueba), llena = x.socios + x.pruebas >= cal.cupo
         // Sin lugar libre en Go High Level y con lugares de sobra: el estudio cerró esa clase.
         if (!x.abierta && !llena && !cita) return []
@@ -452,6 +476,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
       if (revisa(p) === 'prueba') throw new Aviso('Para tu clase de prueba, elige una clase con lugar.', 'dato')
       const x = await busca(p, d.clase)
       if (p.citas.some((c) => c.clase === x.id && c.estado === 'apartada')) throw new Aviso('Ya tienes lugar en esa clase.')
+      alcanza(p, x.inicia)
       if (x.inicia.getTime() - ahora().getTime() < ESPERA_MINIMA * MIN) throw new Aviso('Falta muy poco para esa clase. Escríbenos y vemos si hay lugar.')
       if ((await almacen.espera.de(p.f.id)).length >= 10) throw new Aviso('Ya estás en diez listas de espera.')
       await almacen.espera.pon({ contacto: p.f.id, clase: x.id, inicia: x.inicia.toISOString() })
@@ -478,7 +503,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
       return solo(q, d, async () => {
         p.citas = misCitas(await ghl.citasDe(p.f.id), (await comun()).calendarios)
         const c = await comun(), por = new Map(c.calendarios.map((x) => [x.id, x]))
-        const suyas = (await crudas()).filter((x) => { const cal = por.get(x.cal)!; return fijos.includes(diaSemana(x.fecha)) && cal.kids === p.kid && !cal.corre })
+        const suyas = (await crudas()).filter((x) => { const cal = por.get(x.cal)!; return fijos.includes(diaSemana(x.fecha)) && cal.kids === p.kid && !cal.corre && cubre(p.estatus, x.fecha) })
         for (const x of suyas) {
           // Si ese día hay una sola clase, como el sábado, es esa aunque su hora sea otra.
           const cal = por.get(x.cal)!, suya = x.hora === h || (new Set(suyas.filter((y) => y.fecha === x.fecha).map((y) => y.hora)).size === 1 && diaSemana(x.fecha) === 6)
@@ -554,35 +579,44 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
     async pagos(q: Quien, d: Record<string, unknown>): Promise<Pagos> {
       if (d.fresco === true && q.contacto && (await almacen.candado('fresco:' + q.contacto, 8))) await almacen.borra('cobros:' + q.contacto)
       const p = await carga(q, d), c = await comun(), v = c.valores, paga = p.titular ?? p.f, h = hoy()
+      // Va a pagar. Se recuerda para quién, porque el cobro de un hijo llega a nombre de su mamá o su papá.
+      if (typeof d.abre === 'string') await almacen.pon('paga:' + p.f.id, true, 3 * 86400)
       const tx = await ghl.transacciones(paga.id).catch((e) => { anota('transacciones', e); return [] })
       const hechos = tx.map((x): Pago => {
         const t = x.paymentMethod?.card, monto = Number(x.amount ?? 0)
-        return { fecha: fechaDe(x.fulfilledAt ?? x.createdAt), monto, concepto: x.entitySourceName ?? planDe(null, monto)?.nombre ?? 'Pago', estado: estadoPago(x), forma: t?.last4 ? `${(t.brand ?? 'Tarjeta').replace(/^./, (y) => y.toUpperCase())} ${t.last4}` : null }
+        return { fecha: fechaDe(x.fulfilledAt || x.createdAt), monto, concepto: x.entitySourceName ?? planDe(null, monto)?.nombre ?? 'Pago', estado: estadoPago(x), forma: t?.last4 ? `${(t.brand ?? 'Tarjeta').replace(/^./, (y) => y.toUpperCase())} ${t.last4}` : null }
       }).filter((x) => x.estado !== 'pendiente' || x.fecha > masDias(h, -7)).sort((a, b) => b.fecha.localeCompare(a.fecha))
       const fin = (v.fundadorHasta ?? '2027-01-31').slice(0, 10), total = numero(v.fundadorLugares)
       const quedan = !p.kid && h <= fin && total ? Math.max(0, total - (await copia('fundadores', 600, async () => (await ghl.busca([{ field: `customFields.${c.ids.plan}`, operator: 'eq', value: 'Fundador' }], 1)).total ?? 0).catch((e) => { anota('fundadores', e); return 0 }))) : null
       const fundador = h <= fin && quedan !== 0
       return {
-        planes: PLANES.filter((x) => x.kids === p.kid && !(x.clave === 'fundador' && !fundador) && !(x.clave === 'comercial' && fundador)).map((x) => ({ ...x, precio: v[`precio_${x.clave}` as Valor] ?? x.precio, liga: liga(v[`liga_${x.clave}` as Valor]), quedan: x.clave === 'fundador' ? quedan : null })),
-        hechos, tarjeta: hechos.find((x) => x.estado === 'pagado' && x.forma)?.forma ?? null, cambiar: liga(v.tarjeta), cancela: p.pagado.cancelado, fallo: p.pagado.fallo,
+        planes: PLANES.filter((x) => x.kids === p.kid && !(x.clave === 'fundador' && !fundador) && !(x.clave === 'comercial' && fundador)).map((x) => ({ ...x, precio: v[`precio_${x.clave}` as Valor] ?? x.precio, liga: conDatos(liga(v[`liga_${x.clave}` as Valor]), paga), quedan: x.clave === 'fundador' ? quedan : null })),
+        hechos, tarjeta: hechos.find((x) => x.estado === 'pagado' && x.forma)?.forma ?? null, cambiar: liga(v.tarjeta),
       }
     },
     /** Lo que resuelve una persona del equipo: otro horario, una pausa, platicar o cancelar. */
-    async pide(q: Quien, d: Record<string, unknown>): Promise<{ hasta: string | null }> {
-      const p = await carga(q, d), que = texto(d.que, 20), detalle = texto(d.detalle, 600), n = p.f.nombre, a = (p.titular ?? p.f).id
+    async pide(q: Quien, d: Record<string, unknown>): Promise<{ hasta: string | null; activo: boolean }> {
+      const p = await carga(q, d), que = texto(d.que, 20), detalle = texto(d.detalle, 600), n = p.f.nombre, a = (p.titular ?? p.f).id, h = hoy()
+      // Quien se arrepiente de cancelar puede llegar cuando el equipo ya quitó su cobro.
+      const activo = !pagadoDe({ ...p.f, campos: { ...p.f.campos, cancelo: undefined } }, p.cobros).pagado.cancelado
       await tope('pide:' + p.f.id, 12, 3600)
       const pasos: Record<string, [string, string, string]> = {
-        horario: [ETIQUETAS.horario, `${n} pide otro horario`, detalle], pausa: [ETIQUETAS.pausa, `${n} pide una pausa de un mes`, `${detalle}\nPara darla, pausa su cobro y pon la fecha en que regresa en «App Pausa hasta».`],
-        platicar: [ETIQUETAS.platicar, `${n} quiere platicar`, detalle], sigue: [ETIQUETAS.platicar, `${n} ya no cancela`, 'Revisa que su cobro siga activo.'],
-        cancelar: [ETIQUETAS.cancelar, `Cancelar hoy el cobro de ${n}`, `${detalle}\nCanceló desde la app el ${textoLargo(hoy())}. Entrena hasta el ${p.pagado.hasta ? textoFecha(p.pagado.hasta) : 'fin de lo que pagó'}.`],
+        horario: [ETIQUETAS.horario, `${n} pide otro horario`, detalle], pausa: [ETIQUETAS.pausa, `${n} pide una pausa de un mes`, `${detalle}\n${p.pagado.automatico ? 'Para darla, pausa su cobro y pon' : `Para darla, recorre un mes «App Pagado hasta» y pon`} la fecha en que regresa en «App Pausa hasta».`],
+        platicar: [ETIQUETAS.platicar, `${n} quiere platicar`, detalle], sigue: [ETIQUETAS.platicar, `${n} ya no cancela`, activo ? 'Revisa que su cobro siga activo.' : 'Su cobro ya se había quitado. Mándale su liga, sin inscripción.'],
+        cancelar: [ETIQUETAS.cancelar, `Cancelar hoy el cobro de ${n}`, `${detalle}\nCanceló desde la app el ${textoLargo(h)}. ${p.pagado.hasta && p.pagado.hasta >= h ? `Entrena hasta el ${textoFecha(p.pagado.hasta)}.` : 'Su plan termina hoy.'}`],
       }
       const x = Object.hasOwn(pasos, que) ? pasos[que]! : null
       if (!x) throw new Aviso('Eso no existe.', 'dato')
-      if (que === 'cancelar') { if (!p.pagado.hasta) throw new Aviso('No tienes un plan activo.'); await anotando(p); if (!p.pagado.cancelado) await guarda(p.f.id, { cancelo: hoy() }) }
+      if (que === 'cancelar') {
+        if (!p.pagado.hasta) throw new Aviso('No tienes un plan activo.')
+        await anotando(p)
+        if (!p.pagado.cancelado) { await guarda(p.f.id, { cancelo: h }); p.f.campos.cancelo = h; Object.assign(p, pagadoDe(p.f, p.cobros)); p.estatus = estatusDe(p.pagado, h) }
+        await suelta(p)
+      }
       if (que === 'sigue') await guarda(p.f.id, { cancelo: null })
       await tarea(p, x[1], x[2].trim() || 'Lo pidió desde la app.')
       await avisa(a, x[0])
-      return { hasta: p.pagado.hasta }
+      return { hasta: p.pagado.hasta, activo }
     },
 
     // ---------- La cuenta ----------
@@ -621,7 +655,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
         await guarda(p.f.id, { carta: null, respuesta: null, archivo: null, frase: null, freno: null, meta: null, palabras: NO, mandar: NO, llamadas: NO, fotos: NO })
       }
       if (pendiente) {
-        await guarda(yo.f.id, { cancelo: hoy() })
+        for (const p of todos) if (p.pagado.hasta) await guarda(p.f.id, { cancelo: hoy() })
         await tarea(yo, `Borrar la cuenta de ${yo.f.nombre}`, 'La persona pidió borrar su cuenta desde la app. Cancela hoy su cobro y borra su ficha en máximo 30 días. Conserva solo los comprobantes de pago que pide la ley.')
         await avisa(yo.f.id, ETIQUETAS.borrar)
       } else for (const p of todos) await ghl.borraContacto(p.f.id)
@@ -631,7 +665,14 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
     },
   }
 
-  const liga = (x: string | undefined) => (x && /^https:\/\/[^\s]+$/.test(x) ? x : null)
+  const liga = (x: string | undefined) => (x && URL.canParse(x) && /^https:\/\/[^\s]+$/.test(x) ? x : null)
+  /** La página de pago de Go High Level se abre con los datos de quien paga ya escritos. A Mercado Pago directo no se le mandan. */
+  function conDatos(x: string | null, f: Ficha) {
+    if (!x) return null
+    const u = new URL(x), n = primerNombre(f.nombre)
+    if (!/(^|\.)(mercadopago|mpago)\./.test(u.hostname)) for (const [k, v] of Object.entries({ firstName: n, lastName: f.nombre.trim().slice(n.length).trim(), email: f.correo, phone: f.whatsapp })) if (v && !u.searchParams.has(k)) u.searchParams.set(k, v)
+    return u.href
+  }
   return {
     acciones,
     huella,
@@ -664,7 +705,12 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
         for (let i = 0; i < contacts.length; i += 4) {
           const t = Date.now()
           await Promise.all(contacts.slice(i, i + 4).map(async (k) => {
-            try { const f = fichaDe(k, ids), titular = f.campos.titular ? await ficha(f.campos.titular) : null; await escribe(await arma(f, titular, await ghl.citasDe(f.id))) } catch (e) { anota('revision', e) }
+            try {
+              const f = fichaDe(k, ids), titular = f.campos.titular ? await ficha(f.campos.titular) : null, p = await arma(f, titular, await ghl.citasDe(f.id))
+              // Si esa noche no se pudieron leer sus pagos, no se le quita nada.
+              if (!dudosos.has((titular ?? f).id)) { await suelta(p); await revisaCobros(p) }
+              await escribe(p)
+            } catch (e) { anota('revision', e) }
           }))
           const falta = ritmo - (Date.now() - t)
           if (falta > 0 && i + 4 < contacts.length) await new Promise((s) => setTimeout(s, falta))

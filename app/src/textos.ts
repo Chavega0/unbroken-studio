@@ -1,6 +1,6 @@
 // Frases que dependen de cómo va la persona.
 import { DIAS, diasEntre, diaSemana, masDias, textoFecha, textoFechaAnio, textoHora } from '../compartido/fechas.ts'
-import { clasesPara, lunesDe } from '../compartido/reglas.ts'
+import { clasesPara, lunesDe, primerNombre } from '../compartido/reglas.ts'
 import type { Panel } from '../compartido/tipos.ts'
 
 export const mayus = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
@@ -38,17 +38,20 @@ export function textoHits(p: Panel): { fuerte: string | null; nota: string } {
   const n = clasesPara(s.faltan)
   return { fuerte: null, nota: n === 1 ? `En tu próxima clase ganas ${tuPremio(s.nombre)}.` : `Te faltan ${n} clases para ${tuPremio(s.nombre)}.` }
 }
-/** El aviso de pago, solo cuando hay algo que hacer o que saber. */
-export function textoPago(p: Panel, hoy: string): { titulo: string; nota: string; boton: string | null } | null {
-  const e = p.estatus
-  if (e.clave === 'prueba') return { titulo: 'Elige tu plan', nota: 'Ya tomaste tu primera clase. Con tu plan apartas las que siguen.', boton: 'Ver los planes' }
-  if (e.termina) return e.entra ? { titulo: `Entrenas hasta el ${fecha(e.termina, hoy)}`, nota: 'Tu plan ya no se vuelve a cobrar.', boton: 'Ver mi plan' } : { titulo: 'Tus HITs te esperan', nota: 'Elige tu plan y regresa cuando quieras. No pagas inscripción.', boton: 'Elegir mi plan' }
-  if (e.clave === 'pausa') return { titulo: 'Estás en pausa', nota: `Regresas el ${textoFecha(e.pausa!)}.`, boton: null }
-  if (e.clave === 'baja') return { titulo: 'Tus HITs te esperan', nota: 'Elige tu plan y regresa cuando quieras. No pagas inscripción.', boton: 'Elegir mi plan' }
-  if (e.clave === 'vencido') return { titulo: 'Tu pago está pendiente', nota: `Era el ${textoFecha(e.proximo!)}. Ponte al corriente para apartar tu lugar.`, boton: 'Pagar' }
-  if (e.clave === 'pendiente') return { titulo: 'Tu pago está pendiente', nota: `Tienes hasta el ${textoFecha(e.limite!)}. Mientras, entrenas normal.`, boton: 'Pagar' }
-  if (e.clave === 'por_vencer' && !e.automatico) return { titulo: `Tu plan se renueva el ${textoFecha(e.proximo!)}`, nota: 'Págalo antes y no pierdes tu lugar.', boton: 'Pagar' }
+/** El aviso de pago, solo cuando hay algo que hacer o que saber. En la cuenta de un hijo se habla de él. */
+export function textoPago(p: Panel, hoy: string): { titulo: string; nota: string; boton: string } | null {
+  const e = p.estatus, n = p.persona.kid ? primerNombre(p.persona.nombre) : null, plan = n ? `El plan de ${n}` : 'Tu plan', mientras = n ? 'Mientras, entrena normal.' : 'Mientras, entrenas normal.', lugar = n ? 'su lugar' : 'tu lugar'
+  if (e.clave === 'prueba') return { titulo: n ? 'Elige su plan' : 'Elige tu plan', nota: n ? `${n} ya tomó su primera clase. Con su plan aparta las que siguen.` : 'Ya tomaste tu primera clase. Con tu plan apartas las que siguen.', boton: 'Ver los planes' }
+  if (e.clave === 'baja') return n ? { titulo: `Los HITs de ${n} siguen aquí`, nota: 'Puede regresar cuando quiera, sin pagar inscripción.', boton: 'Quiero que regrese' } : { titulo: 'Tus HITs te esperan', nota: 'Regresa cuando quieras, sin pagar inscripción.', boton: 'Quiero regresar' }
+  if (e.termina) return { titulo: `${n ? `${n} entrena` : 'Entrenas'} hasta el ${fecha(e.termina, hoy)}`, nota: `${plan} ya no se vuelve a cobrar.`, boton: 'Ver el plan' }
+  if (e.clave === 'pausa') return { titulo: n ? `${n} está en pausa` : 'Estás en pausa', nota: `${e.pausa ? `${n ? 'Regresa' : 'Regresas'} el ${textoFecha(e.pausa)}.` : `Escríbenos cuando ${n ? 'quiera' : 'quieras'} regresar.`} ${n ? 'Sus' : 'Tus'} HITs se conservan.`, boton: 'Ver el plan' }
+  if (e.fallo) return { titulo: n ? `El pago de ${n} no pasó` : 'Tu pago no pasó', nota: e.entra ? `Tienes hasta el ${textoFecha(e.limite!)} para arreglarlo. ${mientras}` : `Era el ${textoFecha(e.proximo!)}. Arréglalo para apartar ${lugar}.`, boton: 'Arreglar el pago' }
+  if (e.clave === 'vencido') return { titulo: `${plan} terminó el ${textoFecha(e.proximo!)}`, nota: `Págalo para apartar ${lugar}.`, boton: 'Pagar' }
+  if (e.clave === 'pendiente') return { titulo: `${plan} terminó el ${textoFecha(e.proximo!)}`, nota: `Tienes hasta el ${textoFecha(e.limite!)} para pagar. ${mientras}`, boton: 'Pagar' }
+  if (e.clave === 'por_vencer' && !e.automatico) return { titulo: `${plan} termina ${e.proximo === hoy ? 'hoy' : `el ${textoFecha(e.proximo!)}`}`, nota: `Págalo antes y no ${n ? 'pierde' : 'pierdes'} ${lugar}.`, boton: 'Pagar' }
   return null
 }
+/** Cómo empieza un mensaje de WhatsApp. Por un hijo escribe su mamá o su papá. */
+export const saluda = (p: Panel) => (p.persona.kid ? `Hola, escribo por ${p.persona.nombre}.` : `Hola, soy ${p.persona.nombre}.`)
 export const claseTexto = (r: { nombre: string; coach: string | null }) => r.nombre + (r.coach ? ` con ${r.coach}` : '')
 export const fechaHora = (r: { fecha: string; hora: string }, hoy: string) => `${cuando(r.fecha, hoy)}, ${textoHora(r.hora)}`

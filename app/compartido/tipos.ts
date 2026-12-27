@@ -36,6 +36,6 @@ export interface Panel {
 export interface Carta { texto: string; respuesta: string; fecha: string | null; archivos: { n: number; tipo: 'foto' | 'voz' }[]; permisos: Permisos }
 export interface Llegada { ya: boolean; antes: number; despues: number; corazones: number; tope: number; premio: { cosa: Cosa; nombre: string } | null; clase: string }
 export interface Pago { fecha: string; monto: number; concepto: string; estado: 'pagado' | 'pendiente' | 'fallido' | 'devuelto'; forma: string | null }
-export interface Pagos { planes: (Plan & { liga: string | null; quedan: number | null })[]; hechos: Pago[]; tarjeta: string | null; cambiar: string | null; cancela: boolean; fallo: boolean }
+export interface Pagos { planes: (Plan & { liga: string | null; quedan: number | null })[]; hechos: Pago[]; tarjeta: string | null; cambiar: string | null }
 /** Los errores que la persona puede leer tal cual. */
 export type CodigoFallo = 'aviso' | 'dato' | 'entra' | 'llena' | 'pago' | 'red' | 'falla' | 'espera'

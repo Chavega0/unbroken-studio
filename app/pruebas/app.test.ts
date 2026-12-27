@@ -125,6 +125,13 @@ describe('la clase de prueba', () => {
     m.falso.citas.get(r.cita)!.appointmentStatus = 'cancelled'
     expect((await c.llama('panel')).prueba).toBe('disponible')
   })
+  it('quien aparta su prueba desde la página ocupa un lugar de prueba, no de socio', async () => {
+    m = mundo()
+    const s = await m.socio('Sofia'), web = m.falso.id()
+    m.falso.contactos.set(web, { id: web, locationId: 'L', firstName: 'Web', tags: [], customFields: [], dateAdded: '2027-02-01T10:00:00Z' })
+    m.tomo(web, ['2027-02-10'], 'confirmed'); [...m.falso.citas.values()][0]!.notes = 'Clase de prueba. WhatsApp: +525500000000'
+    expect(clase(await s.llama('clases'), '2027-02-10', '07:00').libres).toBe(14)
+  })
   it('dos toques al mismo tiempo apartan una sola vez', async () => {
     m = mundo()
     const c = await new m.Celular('sofia@example.com').crea('Sofía', '5512345678'), l = await c.llama('clases')
@@ -209,8 +216,8 @@ describe('las clases', () => {
     m = mundo()
     const de = async (hasta: string, mas = {}) => { const s = await m.socio('Sofia', hasta); m.falso.pon(s.id, mas); return dice(s.llama('aparta', { clase: clase(await s.llama('clases'), '2027-02-10', '07:00').id })) }
     expect(await de('2027-02-03')).toBe('no falló')
-    expect(await de('2027-02-02')).toBe('Tu pago del 2 de febrero está pendiente. Ponte al corriente y aparta tu lugar.')
-    expect(await de('2026-12-01')).toContain('Elige tu plan para regresar')
+    expect(await de('2027-02-02')).toBe('Tu plan terminó el 2 de febrero. Págalo y aparta tu lugar.')
+    expect(await de('2026-12-01')).toContain('Activa tu plan para apartar')
     expect(await de('2027-03-06', { pausa: '2027-03-01' })).toContain('Tu pausa termina el 1 de marzo')
   })
   it('el día cerrado no aparece', async () => {
@@ -336,7 +343,8 @@ describe('los pagos', () => {
     m = mundo({ fecha: '2027-01-20' })
     const c = await new m.Celular('sofia@example.com').crea('Sofía', '5512345678'), id = (await c.llama('cuenta')).id
     let p = await c.llama('pagos')
-    expect(p.planes.map((x) => [x.clave, x.liga, x.quedan])).toEqual([['elite', 'https://example.com/pago/elite', null], ['fundador', 'https://example.com/pago/fundador', 50], ['2x1', 'https://example.com/pago/2x1', null]])
+    const datos = '?firstName=Sof%C3%ADa&email=sofia%40example.com&phone=%2B525512345678'
+    expect(p.planes.map((x) => [x.clave, x.liga, x.quedan])).toEqual([['elite', 'https://example.com/pago/elite' + datos, null], ['fundador', 'https://example.com/pago/fundador' + datos, 50], ['2x1', 'https://example.com/pago/2x1' + datos, null]])
     m.falso.suscripciones.push(sus(id, { createdAt: '2027-01-20T15:00:00.000Z', subscriptionSnapshot: { items: { data: [{ current_period_end: Date.parse('2027-02-20T15:00:00Z') / 1000 }] } } }))
     m.falso.transacciones.push({ _id: 't1', altId: 'L', altType: 'location', contactId: id, amount: 2498, currency: 'MXN', status: 'succeeded', entitySourceType: 'payment_link', entitySourceName: 'Fundador', paymentMethod: { card: { brand: 'visa', last4: '4242' } }, createdAt: '2027-01-20T15:00:00.000Z', updatedAt: '2027-01-20T15:00:00.000Z', fulfilledAt: '2027-01-20T15:00:00.000Z' })
     p = await c.llama('pagos', { fresco: true })
@@ -378,13 +386,126 @@ describe('los pagos', () => {
     m = mundo()
     const s = await m.socio('Sofia')
     m.falso.suscripciones.push(sus(s.id, { createdAt: '2027-01-06T15:00:00Z', subscriptionSnapshot: { current_period_end: Date.parse('2027-03-06T15:00:00Z') / 1000 } }))
-    expect(await s.llama('pide', { que: 'cancelar', detalle: 'Me mudo.' })).toEqual({ hasta: '2027-03-06' })
+    expect(await s.llama('pide', { que: 'cancelar', detalle: 'Me mudo.' })).toEqual({ hasta: '2027-03-06', activo: true })
     expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'corriente', entra: true, termina: '2027-03-06', automatico: false })
     expect(m.falso.tareas[0]).toMatchObject({ title: 'Cancelar hoy el cobro de Sofia Prueba' })
     expect(m.falso.contactos.get(s.id)!.tags).toContain('app-cancelar')
     await s.llama('pide', { que: 'sigue' })
     expect((await s.llama('panel')).estatus).toMatchObject({ termina: null, automatico: true })
     expect(await dice(s.llama('pide', { que: 'otra' }))).toBe('Eso no existe.')
+  })
+  const tx = (contactId: string, cuando: string, x = {}) => ({ _id: 't' + contactId + cuando, altId: 'L', altType: 'location', contactId, amount: 1799, currency: 'MXN', status: 'succeeded', entitySourceType: 'payment_link', entitySourceName: 'Fundador', createdAt: cuando + 'T15:00:00.000Z', updatedAt: cuando + 'T15:00:00.000Z', fulfilledAt: cuando + 'T15:00:00.000Z', ...x })
+  /** Alguien que se inscribió el 6 de enero y no tiene nada escrito a mano. */
+  const inscrito = async (nombre: string, x = {}) => { const s = await m.socio(nombre); m.falso.pon(s.id, { plan: null, pagado: null, desde: null }); m.falso.suscripciones.push(sus(s.id, { createdAt: '2027-01-06T15:00:00Z', ...x })); m.falso.transacciones.push(tx(s.id, '2027-01-06', { amount: 2498 })); return s }
+  it('si la tarjeta falla avisa desde ese día, y al pasar el cobro todo vuelve a la normalidad', async () => {
+    m = mundo({ fecha: '2027-02-06' })
+    const s = await inscrito('Sofia')
+    m.falso.transacciones.push(tx(s.id, '2027-02-06', { status: 'failed' }))
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'pendiente', entra: true, fallo: true, proximo: '2027-02-06', limite: '2027-02-11' })
+    m.es('2027-02-12', '09:00')
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'vencido', entra: false, fallo: true })
+    expect(await dice(s.llama('aparta', { clase: clase(await s.llama('clases'), '2027-02-15', '07:00').id }))).toBe('Tu pago del 6 de febrero no pasó. Arréglalo y aparta tu lugar.')
+    m.falso.transacciones.push(tx(s.id, '2027-02-12'))
+    expect((await s.llama('pagos', { fresco: true })).hechos.map((x) => x.estado)).toEqual(['pagado', 'fallido', 'pagado'])
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'corriente', fallo: false, proximo: '2027-03-06' })
+  })
+  it('un pago en efectivo que llega más lejos quita el aviso de la tarjeta', async () => {
+    m = mundo({ fecha: '2027-02-08' })
+    const s = await inscrito('Sofia', { status: 'past_due' })
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'pendiente', fallo: true })
+    m.falso.pon(s.id, { pagado: '2027-03-08' })
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'corriente', fallo: false, proximo: '2027-03-08' })
+  })
+  it('con un estado que no se conoce, cuentan los pagos que sí pasaron', async () => {
+    m = mundo({ fecha: '2027-02-05' })
+    const s = await inscrito('Sofia', { status: 'algo_nuevo' })
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'por_vencer', entra: true, termina: null, proximo: '2027-02-06' })
+    m.falso.transacciones.push(tx(s.id, '2027-02-06')); m.es('2027-02-07', '09:00')
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'corriente', fallo: false, proximo: '2027-03-06' })
+  })
+  it('un cobro que pasa días después no mueve su fecha, y quien se inscribe el 31 paga a fin de mes', async () => {
+    m = mundo({ fecha: '2027-02-10' })
+    const s = await inscrito('Sofia', { status: 'past_due' })
+    m.falso.transacciones.push(tx(s.id, '2027-02-09'))
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'corriente', proximo: '2027-03-06' })
+    const b = await m.socio('Beto')
+    m.falso.pon(b.id, { plan: null, pagado: null, desde: null }); m.falso.suscripciones.push(sus(b.id, { createdAt: '2027-01-31T15:00:00Z' })); m.falso.transacciones.push(tx(b.id, '2027-01-31'))
+    expect((await b.llama('panel')).estatus.proximo).toBe('2027-02-28')
+    m.falso.transacciones.push(tx(b.id, '2027-02-28')); m.es('2027-03-01', '09:00')
+    expect((await b.llama('panel')).estatus.proximo).toBe('2027-03-31')
+  })
+  it('si el equipo quita el cobro en Go High Level, entrena hasta lo que pagó', async () => {
+    m = mundo({ fecha: '2027-01-25' })
+    const s = await inscrito('Sofia', { status: 'canceled' })
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'corriente', entra: true, termina: '2027-02-06', automatico: false })
+    // Si se arrepiente, su cobro ya no está: el equipo le manda su liga.
+    expect(await s.llama('pide', { que: 'sigue' })).toMatchObject({ activo: false })
+    expect(m.falso.tareas.at(-1)!.body).toContain('Mándale su liga')
+    m.es('2027-02-07', '09:00')
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'baja', entra: false })
+  })
+  it('dos años de Élite pagados juntos valen por los dos', async () => {
+    m = mundo({ fecha: '2027-02-10' })
+    const s = await m.socio('Sofia'), e = { amount: 18000, entitySourceName: 'Plan Élite' }
+    m.falso.pon(s.id, { plan: null, pagado: null })
+    m.falso.transacciones.push(tx(s.id, '2027-02-01', e), tx(s.id, '2027-02-08', e))
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'corriente', proximo: '2029-02-01', automatico: false })
+  })
+  it('al cancelar se sueltan las clases que quedan después, y ya no se apartan otras', async () => {
+    m = mundo({ fecha: '2027-03-03' })
+    const s = await m.socio('Sofia'), otro = await m.socio('Beto', '2027-04-06'), l = await s.llama('clases'), antes = clase(l, '2027-03-05', '07:00'), despues = clase(l, '2027-03-09', '19:00'), otra = clase(l, '2027-03-09', '07:00')
+    await s.llama('aparta', { clase: antes.id }); await s.llama('aparta', { clase: despues.id })
+    // la otra clase está llena y las dos personas esperan lugar
+    const gente = Array.from({ length: 14 }, (_, i) => { const id = m.falso.id(); m.falso.contactos.set(id, { id, locationId: 'L', firstName: 'Socio ' + i, tags: [], customFields: [], dateAdded: '2027-01-02T10:00:00Z' }); return id })
+    for (const g of gente) { m.tomo(g, ['2027-03-09'], 'confirmed'); if (gente.indexOf(g) < 13) m.tomo(g, ['2027-03-09'], 'confirmed', '19:00', 'calTardes00001') }
+    m.pasan(1)
+    await s.llama('espera', { clase: otra.id }); await otro.llama('espera', { clase: despues.id })
+    await s.llama('pide', { que: 'cancelar' })
+    const p = await s.llama('panel')
+    expect([p.reservas.map((r) => r.fecha), p.espera]).toEqual([['2027-03-05'], []])
+    expect((await otro.llama('panel')).reservas.map((r) => r.fecha)).toEqual(['2027-03-09']) // le tocó el lugar que se soltó
+    expect((await s.llama('clases')).at(-1)!.fecha).toBe('2027-03-06')
+    expect(await dice(s.llama('aparta', { clase: otra.id }))).toBe('Tu plan termina el 6 de marzo. Esa clase es después.')
+    expect(await dice(s.llama('espera', { clase: otra.id }))).toContain('Esa clase es después')
+    expect((await s.llama('dias', { dias: [2, 5], hora: '07:00', aparta: true })).apartadas).toEqual([])
+  })
+  it('de madrugada suelta las clases de quien está en pausa o dejó de pagar, y no toca la clase de prueba', async () => {
+    m = mundo({ fecha: '2027-02-08' })
+    const [pausa, debe, bien] = [await m.socio('Ana'), await m.socio('Beto', '2027-02-03'), await m.socio('Carla')], nueva = await new m.Celular('nueva@example.com').crea('Nueva', '5599999999')
+    const id = clase(await bien.llama('clases'), '2027-02-10', '18:00').id
+    for (const x of [pausa, debe, bien, nueva]) await x.llama('aparta', { clase: id })
+    m.falso.pon(pausa.id, { pausa: '2027-03-08' })
+    m.es('2027-02-09', '04:10')
+    // una noche en que los pagos no contestan no se le quita nada a nadie
+    m.falso.falla = (_, r) => (r.startsWith('/payments/') ? 401 : null); await m.reloj(); m.falso.falla = null
+    expect([...m.falso.citas.values()].map((c) => c.appointmentStatus)).toEqual(['confirmed', 'confirmed', 'confirmed', 'confirmed'])
+    m.es('2027-02-10', '04:10'); await m.reloj()
+    expect([...m.falso.citas.values()].map((c) => c.appointmentStatus)).toEqual(['cancelled', 'cancelled', 'confirmed', 'confirmed'])
+    expect(await dice(pausa.llama('aparta', { clase: id }))).toContain('Tu pausa termina el 8 de marzo')
+  })
+  it('en pausa sin fecha dice que escriba cuando quiera regresar', async () => {
+    m = mundo({ fecha: '2027-02-10' })
+    const s = await inscrito('Sofia', { status: 'paused' })
+    expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'pausa', entra: false, pausa: null })
+    expect(await dice(s.llama('aparta', { clase: clase(await s.llama('clases'), '2027-02-11', '07:00').id }))).toBe('Tu plan está en pausa. Escríbenos cuando quieras regresar.')
+  })
+  it('si canceló y su cobro sigue activo, el equipo recibe una tarea cada día', async () => {
+    m = mundo({ fecha: '2027-01-25' })
+    const s = await inscrito('Sofia'), van = () => m.falso.tareas.filter((x) => x.title === 'Sigue activo el cobro de Sofia Prueba').length
+    await s.llama('pide', { que: 'cancelar' })
+    m.es('2027-01-25', '23:00'); await m.reloj(); expect(van()).toBe(0)
+    m.es('2027-01-26', '04:10'); await m.reloj(); m.pasan(10); await m.reloj(); expect(van()).toBe(1)
+    m.es('2027-01-27', '04:10'); await m.reloj(); expect(van()).toBe(2)
+    m.falso.suscripciones[0]!.status = 'canceled'
+    m.es('2027-01-28', '04:10'); await m.reloj(); expect(van()).toBe(2)
+  })
+  it('si alguien cambia de plan y se quedan dos cobros, avisa una sola vez', async () => {
+    m = mundo({ fecha: '2027-01-25' })
+    const s = await inscrito('Sofia'), van = () => m.falso.tareas.filter((x) => x.title === 'Sofia Prueba tiene dos cobros activos')
+    m.falso.transacciones.push(tx(s.id, '2027-01-25', { amount: 18000, entitySourceName: 'Plan Élite' }))
+    m.es('2027-01-26', '04:10'); await m.reloj(); m.es('2027-01-27', '04:10'); await m.reloj()
+    expect(van()).toHaveLength(1)
+    expect(van()[0]!.body).toContain('Fundador, $1,799\nÉlite, $18,000')
   })
   it('si los pagos no contestan, la app sigue con la última fecha guardada', async () => {
     m = mundo()
@@ -413,6 +534,24 @@ describe('la familia', () => {
     expect((await s.llama('panel')).plan!.nombre).toBe('Fundador')
     const otro = await m.socio('Beto')
     expect(await dice(otro.llama('panel', { persona: id }))).toContain('no está en tu familia')
+  })
+  it('con dos hijos, cada cobro es de quien se estaba pagando', async () => {
+    m = mundo({ fecha: '2027-02-08' })
+    const s = await m.socio('Sofia'), k = async (nombre: string) => (await s.llama('hijo', { nombre, nacimiento: '2018-05-04' })).id, leo = await k('Leo'), mia = await k('Mia'), de = async (id: string) => (await s.llama('panel', { persona: id })).estatus.clave
+    const paga = async (id: string, n: string, cuando: string) => {
+      const { planes } = await s.llama('pagos', { persona: id, abre: 'kids' })
+      expect(planes[0]!.liga).toBe(`https://example.com/pago/kids?firstName=Sofia&lastName=Prueba&email=${encodeURIComponent(s.correo)}&phone=${encodeURIComponent(m.falso.contactos.get(s.id)!.phone)}`)
+      m.falso.suscripciones.push({ _id: n, altId: 'L', altType: 'location', contactId: s.id, amount: 1300, status: 'active', entitySourceType: 'payment_link', entitySourceName: 'UBKN Kids', createdAt: cuando, updatedAt: cuando })
+      await s.llama('pagos', { persona: id, fresco: true })
+    }
+    // Primero se paga el de Mia, aunque Leo se haya inscrito antes.
+    await paga(mia, 'k1', '2027-02-08T15:00:00Z')
+    expect([await de(leo), await de(mia)]).toEqual(['prueba', 'corriente'])
+    m.pasan(10); await paga(leo, 'k2', '2027-02-08T15:10:00Z')
+    expect([await de(leo), await de(mia), m.campo(leo, 'cobro'), m.campo(mia, 'cobro')]).toEqual(['corriente', 'corriente', 'k2', 'k1'])
+    // Si se cancela el de Mia, el de Leo sigue.
+    await s.llama('pide', { persona: mia, que: 'cancelar' })
+    expect([(await s.llama('panel', { persona: mia })).estatus.termina, (await s.llama('panel', { persona: leo })).estatus.termina]).toEqual(['2027-03-08', null])
   })
 })
 

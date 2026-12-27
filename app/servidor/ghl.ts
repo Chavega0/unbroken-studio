@@ -10,7 +10,7 @@ export interface CalendarioGhl {
   id: string; name: string; description?: string | null; calendarType?: string; isActive?: boolean; teamMembers?: { userId?: string }[]
   slotDuration?: number; slotDurationUnit?: string; appointmentPerSlot?: number; appoinmentPerSlot?: number; enableClientPortalBooking?: boolean
 }
-export interface CitaGhl { id: string; calendarId: string; contactId?: string; appointmentStatus?: string; status?: string; title?: string; startTime: unknown; endTime?: unknown; deleted?: boolean }
+export interface CitaGhl { id: string; calendarId: string; contactId?: string; appointmentStatus?: string; status?: string; title?: string; notes?: string | null; startTime: unknown; endTime?: unknown; deleted?: boolean }
 export interface SuscripcionGhl { _id: string; subscriptionId?: string; status: unknown; amount?: number | string; entitySourceName?: string; subscriptionSnapshot?: Record<string, unknown> | null; createdAt: string }
 export interface TransaccionGhl {
   _id: string; status: unknown; amount?: number | string; amountRefunded?: number; entitySourceName?: string; paymentMethod?: { card?: { brand?: string; last4?: string } } | null

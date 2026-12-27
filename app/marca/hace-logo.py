@@ -51,5 +51,5 @@ def svg(caja, con_studio, fondo=''):
     s = f'<path d="{studio}" stroke-width="1"/>' if con_studio else ''
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{n(x)} {n(y)} {n(w)} {n(h)}">{fondo}<path fill="#fff" d="{grandes}"/><g fill="none" stroke="#fff" stroke-width="1.15" stroke-miterlimit="2"><path d="{chicas}"/>{s}</g></svg>\n'
 if __name__ == '__main__':
-    open('logo.svg', 'w').write(svg((44, 185, 420, 186), True))
+    open('logo.svg', 'w').write(svg((73.31, 201.48, 364.78, 139.6), True))
     open('icono.svg', 'w').write(svg((0, 0, 512, 512), False, '<rect width="512" height="512" fill="#000"/>'))

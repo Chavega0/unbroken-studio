@@ -8,7 +8,7 @@ import { Cancelar, Dias, diasDe, Recordar, useRecordar } from './clases.tsx'
 import { ESTUDIO } from './estudio.ts'
 import { Yo } from './inicio.tsx'
 import { bien, sale, whatsapp } from './nativo.ts'
-import { claseTexto, diaDe, elDia, mayus } from './textos.ts'
+import { claseTexto, diaDe, elDia, mayus, saluda } from './textos.ts'
 import { Boton, Espera, Opcion, Pantalla, SinRed, useApp, useHaz, usePide } from './ui.tsx'
 
 export function Prueba({ p, error }: { p: Panel; error: Fallo | undefined }) {
@@ -59,7 +59,7 @@ function Apartada({ p, r, error }: { p: Panel; r: Reserva; error: Fallo | undefi
 const NoLlego = ({ p, error }: { p: Panel; error: Fallo | undefined }) => (
   <Pantalla titulo="Te esperamos otro día" nota="A todos se nos cruza algo. Escríbenos y te apartamos otra clase." derecha={<Yo />}>
     <SinRed error={error} />
-    <Escribe texto={`Hola, soy ${p.persona.nombre}. No pude llegar a mi clase de prueba y quiero otro día.`} />
+    <Escribe texto={`${saluda(p)} Quiero otro día para la clase de prueba.`} />
   </Pantalla>
 )
 /** Abre WhatsApp con el mensaje escrito. Sin número todavía, se pasa a recepción. */

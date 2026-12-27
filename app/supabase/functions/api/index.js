@@ -354,15 +354,21 @@ function avance(total) {
 }
 var metasCruzadas = (antes, despues) => PREMIOS.filter((x) => antes < x.hits && despues >= x.hits);
 function estatusDe(m, hoy) {
-  if (!m.hasta) return { clave: "prueba", entra: false, proximo: null, limite: null, automatico: false, termina: null, pausa: null };
-  const base = { proximo: m.hasta, limite: masDias(m.hasta, MARGEN), automatico: m.automatico, termina: null, pausa: null };
+  if (!m.hasta) return { clave: "prueba", entra: false, proximo: null, limite: null, automatico: false, fallo: false, termina: null, pausa: null };
+  const base = { proximo: m.hasta, limite: masDias(m.hasta, MARGEN), automatico: m.automatico, fallo: false, termina: null, pausa: null }, debe = { ...base, fallo: m.fallo };
   if (m.cancelado) return { ...base, clave: hoy <= m.hasta ? "corriente" : "baja", entra: hoy <= m.hasta, termina: m.hasta, automatico: false };
   if (m.pausa && hoy < m.pausa) return { ...base, clave: "pausa", entra: false, pausa: m.pausa };
   if (m.detenido && hoy > m.hasta) return { ...base, clave: "pausa", entra: false };
   if (hoy < masDias(m.hasta, -AVISO)) return { ...base, clave: "corriente", entra: true };
-  if (hoy < m.hasta || hoy === m.hasta && !m.fallo) return { ...base, clave: "por_vencer", entra: true };
-  if (hoy <= base.limite) return { ...base, clave: "pendiente", entra: true };
-  return { ...base, clave: diasEntre(m.hasta, hoy) > 45 ? "baja" : "vencido", entra: false };
+  if (hoy < m.hasta || hoy === m.hasta && !m.fallo) return { ...debe, clave: "por_vencer", entra: true };
+  if (hoy <= base.limite) return { ...debe, clave: "pendiente", entra: true };
+  return diasEntre(m.hasta, hoy) > 45 ? { ...base, clave: "baja", entra: false } : { ...debe, clave: "vencido", entra: false };
+}
+function cubre(e, fecha) {
+  if (e.clave === "prueba") return true;
+  if (e.termina) return fecha <= e.termina;
+  if (e.clave === "pausa") return e.pausa !== null && fecha >= e.pausa;
+  return e.entra;
 }
 var lunesDe = (fecha) => masDias(fecha, 1 - diaSemana(fecha));
 function semanas(dias, hoy, cuantas, tope) {
@@ -442,7 +448,7 @@ var numero = (x) => {
 var mayor = (a, b) => a && b ? a > b ? a : b : a || b || null;
 function situacion(x) {
   const s = String(x ?? "").toLowerCase().replace(/[\s-]+/g, "_");
-  return /^(active|trial|trialing)$/.test(s) ? "activo" : /^paused?$/.test(s) ? "pausado" : /^(past_due|overdue|unpaid|incomplete|suspended)$/.test(s) ? "fallo" : /^(scheduled|pending)$/.test(s) ? null : "terminado";
+  return /^(active|trial|trialing|authorized)$/.test(s) ? "activo" : /^paused?$/.test(s) ? "pausado" : /^(scheduled|pending)$/.test(s) ? null : /^(cancel|complete|delete|end|expire|finish|inactive|incomplete_expired|terminat)/.test(s) ? "terminado" : "fallo";
 }
 function siguienteCobro(creado, meses, desde) {
   let n = meses;
@@ -511,7 +517,7 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
       for (const s of libres) de(momento(s)).abierta = true;
       for (const e of eventos) if (ocupa(e)) {
         const x = de(momento(e.startTime));
-        if (/^prueba\b/i.test(e.title ?? "")) x.pruebas++;
+        if (/^prueba\b/i.test(e.title ?? "") || /^clase de prueba\b/i.test(e.notes ?? "")) x.pruebas++;
         else x.socios++;
       }
       return [...por.values()];
@@ -536,12 +542,12 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
     if (devuelto > 0 && devuelto < monto) return "pagado";
     return devuelto > 0 || /^refund/.test(s) ? "devuelto" : /^(succe|paid|complet|partial)/.test(s) ? "pagado" : /^(fail|declin|cancel|reject|error)/.test(s) ? "fallido" : "pendiente";
   }
-  const ultimos = /* @__PURE__ */ new Map();
+  const ultimos = /* @__PURE__ */ new Map(), dudosos = /* @__PURE__ */ new Set();
   async function cobros(contacto) {
     try {
       const r = await copia("cobros:" + contacto, 300, async () => {
         const [subs, tx] = await Promise.all([ghl.suscripciones(contacto), ghl.transacciones(contacto)]), h = hoy(), ids = new Set(subs.flatMap((s) => [s._id, s.subscriptionId ?? s._id]));
-        const hechos = tx.map((t) => ({ sub: t.subscriptionId ?? null, monto: Number(t.amount ?? 0), plan: planDe(t.entitySourceName, Number(t.amount ?? 0)), estado: estadoPago(t), cuando: new Date(t.fulfilledAt ?? t.createdAt).getTime(), id: t._id })).sort((a, b) => a.cuando - b.cuando);
+        const hechos = tx.map((t) => ({ sub: t.subscriptionId ?? null, monto: Number(t.amount ?? 0), plan: planDe(t.entitySourceName, Number(t.amount ?? 0)), estado: estadoPago(t), cuando: new Date(t.fulfilledAt || t.createdAt).getTime(), id: t._id })).sort((a, b) => a.cuando - b.cuando);
         const mensuales = subs.flatMap((s) => {
           let estado = situacion(s.status);
           if (!estado) return [];
@@ -561,9 +567,11 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
         return [...mensuales, ...anuales];
       });
       ultimos.set(contacto, r);
+      dudosos.delete(contacto);
       return r;
     } catch (e) {
       anota("cobros", e);
+      dudosos.add(contacto);
       return ultimos.get(contacto) ?? [];
     }
   }
@@ -699,9 +707,12 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
       if (x === "no_llego") throw new Aviso("Tu clase de prueba ya pas\xF3. Escr\xEDbenos y te damos otro d\xEDa.");
       throw new Aviso(p.kid ? `${n} ya tom\xF3 su clase de prueba. Elige su plan para seguir.` : "Ya tomaste tu clase de prueba. Elige tu plan para seguir.", "pago");
     }
-    if (e.clave === "pausa") throw new Aviso(`Tu pausa termina el ${textoFecha(e.pausa)}. Si quieres regresar antes, escr\xEDbenos.`);
-    if (e.clave === "baja") throw new Aviso("Elige tu plan para regresar. Tus HITs te esperan.", "pago");
-    throw new Aviso(`Tu pago del ${textoFecha(e.proximo)} est\xE1 pendiente. Ponte al corriente y aparta tu lugar.`, "pago");
+    if (e.clave === "pausa") throw new Aviso(e.pausa ? `Tu pausa termina el ${textoFecha(e.pausa)}. Si quieres regresar antes, escr\xEDbenos.` : "Tu plan est\xE1 en pausa. Escr\xEDbenos cuando quieras regresar.");
+    if (e.clave === "baja") throw new Aviso(p.kid ? `Activa el plan de ${n} para apartar. Sus HITs siguen aqu\xED.` : "Activa tu plan para apartar. Tus HITs te esperan.", "pago");
+    throw new Aviso(e.fallo ? `Tu pago del ${textoFecha(e.proximo)} no pas\xF3. Arr\xE9glalo y aparta tu lugar.` : `Tu plan termin\xF3 el ${textoFecha(e.proximo)}. P\xE1galo y aparta tu lugar.`, "pago");
+  }
+  function alcanza(p, inicia) {
+    if (!cubre(p.estatus, fechaDe(inicia))) throw new Aviso(`Tu plan termina el ${textoFecha(p.estatus.termina)}. Esa clase es despu\xE9s.`, "dato");
   }
   async function busca(p, clase) {
     const y = typeof clase === "string" ? partesDe(clase) : null, c = await comun(), cal = y && c.calendarios.find((x) => x.id === y.cal && x.activo);
@@ -743,6 +754,7 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
     const tipo = revisa(p), x = await busca(p, clase);
     if (p.citas.some((c) => c.clase === x.id && c.estado === "apartada")) throw new Aviso("Ya tienes lugar en esa clase.");
     if (tipo === "prueba" && x.cal.corre) throw new Aviso("Tu clase de prueba es de UBKN 12. Elige otra.", "dato");
+    alcanza(p, x.inicia);
     const y = (await crudas()).find((c) => c.id === x.id);
     if (!y?.abierta || libresDe(y, x.cal.cupo, tipo === "prueba") < 1) throw new Aviso("Esa clase se acaba de llenar.", "llena");
     try {
@@ -766,7 +778,7 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
       for (const e of cola) {
         if (libres < 1) return;
         const f = await ficha(e.contacto), t = f?.campos.titular ? await ficha(f.campos.titular) : null, p = f && await arma(f, t, await ghl.citasDe(f.id));
-        if (!p?.estatus.entra || p.citas.some((z) => z.clase === clase)) {
+        if (!p?.estatus.entra || !cubre(p.estatus, fechaDe(y.inicia)) || p.citas.some((z) => z.clase === clase)) {
           await almacen.espera.quita(e.contacto, clase);
           continue;
         }
@@ -785,6 +797,26 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
     }
   }
   const reparteLuego = (clase) => reparte(clase).catch((e) => anota("reparte", e));
+  async function suelta(p) {
+    const fuera = p.citas.filter((m) => m.estado === "apartada" && m.inicia.getTime() > ahora().getTime() && !cubre(p.estatus, m.fecha));
+    for (const e of await almacen.espera.de(p.f.id)) {
+      const y = partesDe(e.clase);
+      if (y && !cubre(p.estatus, fechaDe(y.inicia))) await almacen.espera.quita(p.f.id, e.clase);
+    }
+    for (const m of fuera) await ghl.estadoCita(m.cita, "cancelled");
+    if (!fuera.length) return;
+    p.citas = p.citas.filter((m) => !fuera.includes(m));
+    await almacen.borra("clases");
+    for (const m of fuera) await reparteLuego(m.clase);
+  }
+  async function revisaCobros(p) {
+    const c = p.f.campos.cancelo, vivos = p.cobros.filter((x) => x.estado !== "terminado" && !x.termina), n = p.f.nombre;
+    const sigue = c && c < hoy() ? vivos.filter((x) => x.solo && x.creado <= c && (x !== p.suyo || p.pagado.cancelado)) : [];
+    if (sigue.length) {
+      if (await almacen.candado("sigue:" + p.f.id, 20 * 3600)) await tarea(p, `Sigue activo el cobro de ${n}`, `Cancel\xF3 el ${textoLargo(c)} y su cobro de ${pesos(sigue[0].monto)} sigue activo. Qu\xEDtalo hoy para que no se le vuelva a cobrar.`);
+    } else if (!p.kid && vivos.length > 1 && vivos.some((x) => x.solo) && await almacen.candado("dos:" + vivos.map((x) => x.id).sort().join(), 90 * 86400)) await tarea(p, `${n} tiene dos cobros activos`, `${vivos.map((x) => `${x.plan ?? "Plan"}, ${pesos(x.monto)}`).join("\n")}
+Preg\xFAntale si uno sobra. Si cambi\xF3 de plan, quita el anterior.`);
+  }
   const limpio = (x) => {
     const c = texto(x, 200).toLowerCase();
     if (!correoBien(c)) throw new Aviso("Revisa tu correo.", "dato");
@@ -916,6 +948,7 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
       return (await crudas()).flatMap((x) => {
         const cal = por.get(x.cal), cita = mias.get(x.id) ?? null;
         if (!cal || Date.parse(x.inicia) <= t || cal.kids !== p.kid && !cita || prueba && cal.corre && !cita) return [];
+        if (!cita && p.estatus.entra && !cubre(p.estatus, x.fecha)) return [];
         const n = libresDe(x, cal.cupo, prueba), llena = x.socios + x.pruebas >= cal.cupo;
         if (!x.abierta && !llena && !cita) return [];
         return [{ id: x.id, inicia: x.inicia, fecha: x.fecha, hora: x.hora, nombre: cal.nombre, coach: cal.coach, corre: cal.corre, libres: cal.cupo >= 100 ? null : n, estado: n > 0 && x.abierta ? "abierta" : "llena", mia: cita ? "apartada" : cola.has(x.id) ? "espera" : null, cita }];
@@ -946,6 +979,7 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
       if (revisa(p) === "prueba") throw new Aviso("Para tu clase de prueba, elige una clase con lugar.", "dato");
       const x = await busca(p, d.clase);
       if (p.citas.some((c) => c.clase === x.id && c.estado === "apartada")) throw new Aviso("Ya tienes lugar en esa clase.");
+      alcanza(p, x.inicia);
       if (x.inicia.getTime() - ahora().getTime() < ESPERA_MINIMA * MIN) throw new Aviso("Falta muy poco para esa clase. Escr\xEDbenos y vemos si hay lugar.");
       if ((await almacen.espera.de(p.f.id)).length >= 10) throw new Aviso("Ya est\xE1s en diez listas de espera.");
       await almacen.espera.pon({ contacto: p.f.id, clase: x.id, inicia: x.inicia.toISOString() });
@@ -977,7 +1011,7 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
         const c = await comun(), por = new Map(c.calendarios.map((x) => [x.id, x]));
         const suyas = (await crudas()).filter((x) => {
           const cal = por.get(x.cal);
-          return fijos.includes(diaSemana(x.fecha)) && cal.kids === p.kid && !cal.corre;
+          return fijos.includes(diaSemana(x.fecha)) && cal.kids === p.kid && !cal.corre && cubre(p.estatus, x.fecha);
         });
         for (const x of suyas) {
           const cal = por.get(x.cal), suya = x.hora === h || new Set(suyas.filter((y) => y.fecha === x.fecha).map((y) => y.hora)).size === 1 && diaSemana(x.fecha) === 6;
@@ -1066,13 +1100,14 @@ ${f.archivos.map((y) => y.url).join("\n")}`].filter(Boolean).join("\n\n"));
     async pagos(q, d) {
       if (d.fresco === true && q.contacto && await almacen.candado("fresco:" + q.contacto, 8)) await almacen.borra("cobros:" + q.contacto);
       const p = await carga(q, d), c = await comun(), v2 = c.valores, paga = p.titular ?? p.f, h = hoy();
+      if (typeof d.abre === "string") await almacen.pon("paga:" + p.f.id, true, 3 * 86400);
       const tx = await ghl.transacciones(paga.id).catch((e) => {
         anota("transacciones", e);
         return [];
       });
       const hechos = tx.map((x) => {
         const t = x.paymentMethod?.card, monto = Number(x.amount ?? 0);
-        return { fecha: fechaDe(x.fulfilledAt ?? x.createdAt), monto, concepto: x.entitySourceName ?? planDe(null, monto)?.nombre ?? "Pago", estado: estadoPago(x), forma: t?.last4 ? `${(t.brand ?? "Tarjeta").replace(/^./, (y) => y.toUpperCase())} ${t.last4}` : null };
+        return { fecha: fechaDe(x.fulfilledAt || x.createdAt), monto, concepto: x.entitySourceName ?? planDe(null, monto)?.nombre ?? "Pago", estado: estadoPago(x), forma: t?.last4 ? `${(t.brand ?? "Tarjeta").replace(/^./, (y) => y.toUpperCase())} ${t.last4}` : null };
       }).filter((x) => x.estado !== "pendiente" || x.fecha > masDias(h, -7)).sort((a, b) => b.fecha.localeCompare(a.fecha));
       const fin = (v2.fundadorHasta ?? "2027-01-31").slice(0, 10), total = numero(v2.fundadorLugares);
       const quedan = !p.kid && h <= fin && total ? Math.max(0, total - await copia("fundadores", 600, async () => (await ghl.busca([{ field: `customFields.${c.ids.plan}`, operator: "eq", value: "Fundador" }], 1)).total ?? 0).catch((e) => {
@@ -1081,38 +1116,43 @@ ${f.archivos.map((y) => y.url).join("\n")}`].filter(Boolean).join("\n\n"));
       })) : null;
       const fundador = h <= fin && quedan !== 0;
       return {
-        planes: PLANES.filter((x) => x.kids === p.kid && !(x.clave === "fundador" && !fundador) && !(x.clave === "comercial" && fundador)).map((x) => ({ ...x, precio: v2[`precio_${x.clave}`] ?? x.precio, liga: liga(v2[`liga_${x.clave}`]), quedan: x.clave === "fundador" ? quedan : null })),
+        planes: PLANES.filter((x) => x.kids === p.kid && !(x.clave === "fundador" && !fundador) && !(x.clave === "comercial" && fundador)).map((x) => ({ ...x, precio: v2[`precio_${x.clave}`] ?? x.precio, liga: conDatos(liga(v2[`liga_${x.clave}`]), paga), quedan: x.clave === "fundador" ? quedan : null })),
         hechos,
         tarjeta: hechos.find((x) => x.estado === "pagado" && x.forma)?.forma ?? null,
-        cambiar: liga(v2.tarjeta),
-        cancela: p.pagado.cancelado,
-        fallo: p.pagado.fallo
+        cambiar: liga(v2.tarjeta)
       };
     },
     /** Lo que resuelve una persona del equipo: otro horario, una pausa, platicar o cancelar. */
     async pide(q, d) {
-      const p = await carga(q, d), que = texto(d.que, 20), detalle = texto(d.detalle, 600), n = p.f.nombre, a = (p.titular ?? p.f).id;
+      const p = await carga(q, d), que = texto(d.que, 20), detalle = texto(d.detalle, 600), n = p.f.nombre, a = (p.titular ?? p.f).id, h = hoy();
+      const activo = !pagadoDe({ ...p.f, campos: { ...p.f.campos, cancelo: void 0 } }, p.cobros).pagado.cancelado;
       await tope("pide:" + p.f.id, 12, 3600);
       const pasos = {
         horario: [ETIQUETAS.horario, `${n} pide otro horario`, detalle],
         pausa: [ETIQUETAS.pausa, `${n} pide una pausa de un mes`, `${detalle}
-Para darla, pausa su cobro y pon la fecha en que regresa en \xABApp Pausa hasta\xBB.`],
+${p.pagado.automatico ? "Para darla, pausa su cobro y pon" : `Para darla, recorre un mes \xABApp Pagado hasta\xBB y pon`} la fecha en que regresa en \xABApp Pausa hasta\xBB.`],
         platicar: [ETIQUETAS.platicar, `${n} quiere platicar`, detalle],
-        sigue: [ETIQUETAS.platicar, `${n} ya no cancela`, "Revisa que su cobro siga activo."],
+        sigue: [ETIQUETAS.platicar, `${n} ya no cancela`, activo ? "Revisa que su cobro siga activo." : "Su cobro ya se hab\xEDa quitado. M\xE1ndale su liga, sin inscripci\xF3n."],
         cancelar: [ETIQUETAS.cancelar, `Cancelar hoy el cobro de ${n}`, `${detalle}
-Cancel\xF3 desde la app el ${textoLargo(hoy())}. Entrena hasta el ${p.pagado.hasta ? textoFecha(p.pagado.hasta) : "fin de lo que pag\xF3"}.`]
+Cancel\xF3 desde la app el ${textoLargo(h)}. ${p.pagado.hasta && p.pagado.hasta >= h ? `Entrena hasta el ${textoFecha(p.pagado.hasta)}.` : "Su plan termina hoy."}`]
       };
       const x = Object.hasOwn(pasos, que) ? pasos[que] : null;
       if (!x) throw new Aviso("Eso no existe.", "dato");
       if (que === "cancelar") {
         if (!p.pagado.hasta) throw new Aviso("No tienes un plan activo.");
         await anotando(p);
-        if (!p.pagado.cancelado) await guarda(p.f.id, { cancelo: hoy() });
+        if (!p.pagado.cancelado) {
+          await guarda(p.f.id, { cancelo: h });
+          p.f.campos.cancelo = h;
+          Object.assign(p, pagadoDe(p.f, p.cobros));
+          p.estatus = estatusDe(p.pagado, h);
+        }
+        await suelta(p);
       }
       if (que === "sigue") await guarda(p.f.id, { cancelo: null });
       await tarea(p, x[1], x[2].trim() || "Lo pidi\xF3 desde la app.");
       await avisa(a, x[0]);
-      return { hasta: p.pagado.hasta };
+      return { hasta: p.pagado.hasta, activo };
     },
     // ---------- La cuenta ----------
     async cambia(q, d) {
@@ -1159,7 +1199,7 @@ Cancel\xF3 desde la app el ${textoLargo(hoy())}. Entrena hasta el ${p.pagado.has
         await guarda(p.f.id, { carta: null, respuesta: null, archivo: null, frase: null, freno: null, meta: null, palabras: NO, mandar: NO, llamadas: NO, fotos: NO });
       }
       if (pendiente) {
-        await guarda(yo.f.id, { cancelo: hoy() });
+        for (const p of todos) if (p.pagado.hasta) await guarda(p.f.id, { cancelo: hoy() });
         await tarea(yo, `Borrar la cuenta de ${yo.f.nombre}`, "La persona pidi\xF3 borrar su cuenta desde la app. Cancela hoy su cobro y borra su ficha en m\xE1ximo 30 d\xEDas. Conserva solo los comprobantes de pago que pide la ley.");
         await avisa(yo.f.id, ETIQUETAS.borrar);
       } else for (const p of todos) await ghl.borraContacto(p.f.id);
@@ -1168,7 +1208,15 @@ Cancel\xF3 desde la app el ${textoLargo(hoy())}. Entrena hasta el ${p.pagado.has
       return { pendiente };
     }
   };
-  const liga = (x) => x && /^https:\/\/[^\s]+$/.test(x) ? x : null;
+  const liga = (x) => x && URL.canParse(x) && /^https:\/\/[^\s]+$/.test(x) ? x : null;
+  function conDatos(x, f) {
+    if (!x) return null;
+    const u = new URL(x), n = primerNombre(f.nombre);
+    if (!/(^|\.)(mercadopago|mpago)\./.test(u.hostname)) {
+      for (const [k, v2] of Object.entries({ firstName: n, lastName: f.nombre.trim().slice(n.length).trim(), email: f.correo, phone: f.whatsapp })) if (v2 && !u.searchParams.has(k)) u.searchParams.set(k, v2);
+    }
+    return u.href;
+  }
   return {
     acciones,
     huella,
@@ -1202,8 +1250,12 @@ Cancel\xF3 desde la app el ${textoLargo(hoy())}. Entrena hasta el ${p.pagado.has
           const t = Date.now();
           await Promise.all(contacts.slice(i, i + 4).map(async (k) => {
             try {
-              const f = fichaDe(k, ids), titular = f.campos.titular ? await ficha(f.campos.titular) : null;
-              await escribe(await arma(f, titular, await ghl.citasDe(f.id)));
+              const f = fichaDe(k, ids), titular = f.campos.titular ? await ficha(f.campos.titular) : null, p = await arma(f, titular, await ghl.citasDe(f.id));
+              if (!dudosos.has((titular ?? f).id)) {
+                await suelta(p);
+                await revisaCobros(p);
+              }
+              await escribe(p);
             } catch (e) {
               anota("revision", e);
             }

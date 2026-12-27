@@ -7,7 +7,7 @@ import { Fallo } from './cliente.ts'
 import { ESTUDIO } from './estudio.ts'
 import { abre, bien, comparte, nativo, permiteAvisos, quiereAvisos, reprograma, sale, whatsapp } from './nativo.ts'
 import { AvisoPrivacidad } from './privacidad.tsx'
-import { elDia, junta, mayus, nombreDias } from './textos.ts'
+import { elDia, junta, mayus, nombreDias, saluda } from './textos.ts'
 import { Boton, Campo, CampoLargo, Elige, Espera, Forma, Hoja, Opcion, Pantalla, Renglon, SinRed, useApp, useHaz, usePermisos, usePide } from './ui.tsx'
 
 export function Cuenta() {
@@ -37,7 +37,7 @@ function Todo({ p, error }: { p: Panel; error: Fallo | undefined }) {
       {!kid && <section className="tarjeta gris"><h2>Entrenen juntos</h2><p>Invita a alguien y paguen $1,300 al mes cada quien.</p><Boton tipo="chico" className="negro" hace={fuera(() => comparte(`Entreno en ${ESTUDIO.nombre}, en ${ESTUDIO.colonia}. Ven a tu clase de prueba, es gratis, y si nos inscribimos los dos pagamos $1,300 al mes cada quien.`, a.sitio))}>Invitar a alguien</Boton></section>}
       <div className="lista">
         {a.tienda && <Renglon titulo="Tienda" nota="Paga aquí y recógelo en recepción" hace={fuera(() => abre(a.tienda!))} />}
-        {a.whatsapp && <Renglon titulo="Escribir al estudio" nota="Por WhatsApp" hace={fuera(() => sale(whatsapp(a.whatsapp, `Hola, soy ${p.persona.nombre}.`)))} />}
+        {a.whatsapp && <Renglon titulo="Escribir al estudio" nota="Por WhatsApp" hace={fuera(() => sale(whatsapp(a.whatsapp, saluda(p))))} />}
         <Renglon titulo="Cómo llegar" nota={ESTUDIO.direccion} hace={() => sale(ESTUDIO.mapa)} />
         <Renglon titulo="Aviso de privacidad" hace={() => setLee(true)} />
       </div>
@@ -139,7 +139,7 @@ function Familia() {
 }
 
 function Borrar({ p }: { p: Panel }) {
-  const { cli, sal, avisa, atras } = useApp(), [seguro, setSeguro] = useState(false), activo = p.estatus.entra && !p.estatus.termina
+  const { cli, sal, avisa, atras } = useApp(), [seguro, setSeguro] = useState(false), activo = !p.estatus.termina && (p.estatus.entra || p.estatus.automatico)
   return (
     <Pantalla titulo="Eliminar mi cuenta" regresa>
       <p>Se borran tu nombre, tu correo, tu WhatsApp, tu carta, tus clases y tus HITs. No se puede deshacer.</p>

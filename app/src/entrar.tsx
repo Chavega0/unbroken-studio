@@ -20,7 +20,7 @@ export function Bienvenida({ empieza, ejemplo }: { empieza: (paso: 'crear' | 'en
   const [elige, setElige] = useState(false)
   return (
     <main className="bienvenida">
-      <img src={logo} alt="Unbroken Studio" width="420" height="186" />
+      <img src={logo} alt="Unbroken Studio" width="365" height="140" />
       <h1>{ESTUDIO.frase}</h1>
       <div className="pie">
         <Boton className="claro" hace={() => empieza('crear')}>Crear mi cuenta</Boton>

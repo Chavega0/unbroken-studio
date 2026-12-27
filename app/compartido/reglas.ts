@@ -38,6 +38,7 @@ export interface Estatus {
   proximo: string | null    // siguiente pago
   limite: string | null     // último día para pagar sin perder la entrada
   automatico: boolean       // la tarjeta se cobra sola
+  fallo: boolean            // el último cobro no pasó y todavía se puede arreglar
   termina: string | null    // ya canceló: hasta cuándo entrena
   pausa: string | null      // cuándo regresa, si ya se sabe
 }
@@ -46,17 +47,24 @@ export interface Pagado { plan: string | null; hasta: string | null; pausa: stri
 
 /** El estatus sale siempre de las fechas. */
 export function estatusDe(m: Pagado, hoy: string): Estatus {
-  if (!m.hasta) return { clave: 'prueba', entra: false, proximo: null, limite: null, automatico: false, termina: null, pausa: null }
-  const base = { proximo: m.hasta, limite: masDias(m.hasta, MARGEN), automatico: m.automatico, termina: null, pausa: null }
+  if (!m.hasta) return { clave: 'prueba', entra: false, proximo: null, limite: null, automatico: false, fallo: false, termina: null, pausa: null }
+  const base = { proximo: m.hasta, limite: masDias(m.hasta, MARGEN), automatico: m.automatico, fallo: false, termina: null, pausa: null }, debe = { ...base, fallo: m.fallo }
   if (m.cancelado) return { ...base, clave: hoy <= m.hasta ? 'corriente' : 'baja', entra: hoy <= m.hasta, termina: m.hasta, automatico: false }
   if (m.pausa && hoy < m.pausa) return { ...base, clave: 'pausa', entra: false, pausa: m.pausa }
   if (m.detenido && hoy > m.hasta) return { ...base, clave: 'pausa', entra: false }
   if (hoy < masDias(m.hasta, -AVISO)) return { ...base, clave: 'corriente', entra: true }
   // Si el cobro ya no pasó, el aviso sale desde ese mismo día.
-  if (hoy < m.hasta || (hoy === m.hasta && !m.fallo)) return { ...base, clave: 'por_vencer', entra: true }
-  if (hoy <= base.limite) return { ...base, clave: 'pendiente', entra: true }
+  if (hoy < m.hasta || (hoy === m.hasta && !m.fallo)) return { ...debe, clave: 'por_vencer', entra: true }
+  if (hoy <= base.limite) return { ...debe, clave: 'pendiente', entra: true }
   // Un mes sin pagar ya no es un pago atrasado: la persona se fue y puede regresar cuando quiera.
-  return { ...base, clave: diasEntre(m.hasta, hoy) > 45 ? 'baja' : 'vencido', entra: false }
+  return diasEntre(m.hasta, hoy) > 45 ? { ...base, clave: 'baja', entra: false } : { ...debe, clave: 'vencido', entra: false }
+}
+/** ¿Su plan alcanza para una clase de ese día? Sin plan todavía, lo único apartado es su clase de prueba. */
+export function cubre(e: Estatus, fecha: string): boolean {
+  if (e.clave === 'prueba') return true
+  if (e.termina) return fecha <= e.termina
+  if (e.clave === 'pausa') return e.pausa !== null && fecha >= e.pausa
+  return e.entra
 }
 
 export const lunesDe = (fecha: string) => masDias(fecha, 1 - diaSemana(fecha))
