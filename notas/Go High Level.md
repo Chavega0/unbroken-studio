@@ -34,6 +34,7 @@ Los calendarios aceptan reservas desde el lunes 28 de diciembre de 2026. Con la 
 ## Lo que hace recepción
 
 - **Registrar la asistencia.** En el calendario, abre la cita y cámbiala a «Showed». De ahí salen los HITs y los corazones. Una clase que pasó sin registrarse sale como «Por registrar» en la cuenta de la persona. Cuando la app esté publicada, se registra sola al leer el código QR de la entrada.
+- **Pegar la hoja de llegada.** Es una hoja tamaño carta con el código que se escanea con la app. El código está en Settings, Custom Values, «App Código de entrada».
 - **Copiar el WhatsApp de quien aparta su prueba.** Llega en las notas de la cita. Se copia al teléfono del contacto hasta que lo haga la automatización; sin él no le llegan mensajes.
 
 ## Lo que se hace a mano

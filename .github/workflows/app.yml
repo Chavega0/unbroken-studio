@@ -5,6 +5,7 @@ name: App para iPhone y Android
 on:
   workflow_dispatch:
     inputs:
+      cual: { description: Cuál armar, type: choice, options: [las dos, Android, iPhone], default: las dos }
       borrador: { description: Guardar las fotos en un borrador de Releases, type: boolean, default: false }
   push:
     branches: [main]
@@ -14,12 +15,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: app
+  group: app-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
   android:
     name: Android
+    if: inputs.cual != 'iPhone'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -40,6 +42,7 @@ jobs:
 
   iphone:
     name: iPhone
+    if: inputs.cual != 'Android'
     runs-on: macos-latest
     timeout-minutes: 45
     steps:

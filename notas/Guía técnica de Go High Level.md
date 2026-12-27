@@ -66,6 +66,10 @@ GHL_TOKEN=proxy-injected GHL_LOCATION_ID=<Location ID> NODE_USE_ENV_PROXY=1 node
 
 Sin opciones solo dice qué falta. Con `--crea --coach=ID` lo crea y con `--horarios` incluye los horarios. Solo agrega.
 
+## La hoja de llegada
+
+`herramientas/entrada/hoja.mjs` lee «App Código de entrada» y hace un PDF tamaño carta para pegar en recepción. Antes de darlo por bueno lo lee con el mismo lector de la app. El PDF lleva el código, así que nunca se guarda en este proyecto. Si cambia el código en Go High Level, se vuelve a sacar la hoja.
+
 ## Aprendido
 
 - `openHours`: un día por registro.

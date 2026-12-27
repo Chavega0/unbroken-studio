@@ -20,6 +20,7 @@ La página web tiene que estar publicada antes de pedir la cuenta de Apple como 
 - La app hace algo más que mostrar una página web.
 - Hace falta una cuenta de prueba para quien revisa.
 - Hoy Apple pide armarla con Xcode 26 o más nuevo.
+- En el iPhone plegable, la pantalla interior no respeta que una app sea vertical. La app se acomoda al ancho; falta verla en uno.
 - Google Play pide, desde abril de 2027, que la app llene la pantalla en plegables y tabletas; y desde agosto de 2027, Android 17. La app ya cumple las dos.
 
 ## Lo que hay que preparar
@@ -56,6 +57,7 @@ Go High Level vende una app con la marca del cliente, de unos US$49 al mes por s
 - [Pagos fuera de Google Play](https://support.google.com/googleplay/android-developer/answer/10281818?hl=en)
 - [Pantallas grandes en Google Play](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards)
 - [Lo próximo que pide Apple](https://developer.apple.com/news/upcoming-requirements/)
+- [Apps verticales en el iPhone plegable](https://developer.apple.com/forums/thread/848598)
 - [Costo de los servidores de GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
 - [App con marca de Go High Level](https://help.gohighlevel.com/support/solutions/articles/155000002617) y [su precio](https://ideas.gohighlevel.com/changelog/client-portal-branded-mobile-app-with-agency-reselling)
 - [Reforma sobre cobros recurrentes en México](https://gaceta.diputados.gob.mx/PDF/66/2025/sep/DOF12DIC2025-Art76BisLeyFedProtConsumidor.pdf)

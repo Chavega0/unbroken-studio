@@ -48,7 +48,7 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las cinco ligas de
 
 - [ ] Crear las 28 [automatizaciones](Automatizaciones.md) como borrador en cuanto se encienda el permiso.
 - [ ] Enseñar a recepción a registrar la asistencia y a copiar el WhatsApp de quien aparta su prueba: [Go High Level](Go%20High%20Level.md).
-- [ ] Hacer la hoja imprimible con el código QR de entrada.
+- [x] Hacer la hoja imprimible con el código para registrar la llegada. No se guarda aquí porque lleva el código; se vuelve a sacar con `herramientas/entrada/hoja.mjs`.
 
 ## 5. Documentos
 
