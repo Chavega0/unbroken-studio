@@ -76,6 +76,8 @@ Los proyectos están en `app/ios` y `app/android`. Los escribe Capacitor: `npm r
 - Android: desde Android 8, armada para Android 17. Permisos de cámara, micrófono y avisos. Los recordatorios no piden la hora exacta, así que pueden llegar unos minutos después.
 - La sesión no se copia a la nube ni a un celular nuevo: ahí se vuelve a entrar con el código.
 - Desde 600 puntos de ancho la app ocupa toda la pantalla; desde 840, el menú se va a la izquierda. Sirve para celulares acostados, plegables y tabletas.
+- En iPhone la app deja libre el espacio del teclado con `teclado`, en `src/nativo.ts`. El ajuste automático de Capacitor no funciona con su plantilla actual de iPhone, por eso está apagado en `capacitor.config.ts`.
+- En Android el botón de atrás cierra la hoja abierta, regresa al paso anterior o deja la app en segundo plano, en ese orden. Si el navegador interno del celular es anterior a la versión 140, queda una franja negra arriba y abajo, con la hora en blanco.
 - `marca/hace-iconos.mjs` dibuja los iconos y las pantallas de carga de los dos desde `marca/icono.svg`.
 - La llave para firmar Android nunca se guarda aquí. Se pasa con `ANDROID_LLAVE`, `ANDROID_LLAVE_CLAVE` y `ANDROID_LLAVE_ALIAS`. Sin ella se firma con una de prueba: se puede instalar, pero no subir a la tienda. `APP_NUMERO` es el número de cada versión que se sube.
 
@@ -85,7 +87,7 @@ Es la app armada sin servidor, como artefacto de Claude. No cambia sola: despué
 
 ### Se arma y se prueba en GitHub
 
-`.github/workflows/app.yml` corre cuando cambia algo de los dos proyectos y también a mano, en Actions, «App para iPhone y Android», «Run workflow». Revisa los tipos, corre las pruebas, arma las dos versiones y las abre en un Android y en un iPhone simulados con `herramientas/celular`. En cada corrida quedan las fotos y un archivo para instalar el ejemplo en un Android. A mano se puede elegir una sola versión y guardar las fotos en un borrador de Releases, que solo ve quien puede escribir en el repositorio. No sube nada a las tiendas.
+`.github/workflows/app.yml` corre cuando cambia algo de los dos proyectos y también a mano, en Actions, «App para iPhone y Android», «Run workflow». Revisa los tipos, corre las pruebas, arma las dos versiones y las abre con `herramientas/celular` en un iPhone y en dos Android simulados: uno con el navegador interno viejo y el más nuevo que haya. En cada corrida quedan las fotos y un archivo para instalar el ejemplo en un Android. A mano se puede elegir una sola versión y guardar las fotos en un borrador de Releases, que solo ve quien puede escribir en el repositorio. No sube nada a las tiendas.
 
 ## Detalles por corregir
 

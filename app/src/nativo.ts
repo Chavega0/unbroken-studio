@@ -4,6 +4,7 @@ import { App } from '@capacitor/app'
 import { Browser } from '@capacitor/browser'
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core'
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics'
+import { Keyboard } from '@capacitor/keyboard'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { Share } from '@capacitor/share'
 import { SplashScreen } from '@capacitor/splash-screen'
@@ -22,8 +23,10 @@ export const llavero = {
 }
 export const toque = () => { if (nativo) void calla(Haptics.impact({ style: ImpactStyle.Light })) }
 export const bien = () => { if (nativo) void calla(Haptics.notification({ type: NotificationType.Success })) }
+/** En un Android con el navegador interno sin actualizar queda una franja negra arriba y abajo. Ahí la hora y la batería van siempre en blanco. */
+const franja = nativo && !iphone && Number(/Chrome\/(\d+)/.exec(navigator.userAgent)?.[1] ?? 140) < 140
 /** La hora y la batería se ven en blanco sobre las pantallas negras. */
-export const barras = (oscuro: boolean) => { if (nativo) void calla(SystemBars.setStyle({ style: oscuro ? SystemBarsStyle.Dark : SystemBarsStyle.Light })) }
+export const barras = (oscuro: boolean) => { if (nativo) void calla(SystemBars.setStyle({ style: oscuro || franja ? SystemBarsStyle.Dark : SystemBarsStyle.Light })) }
 export const listo = () => { if (nativo) void calla(SplashScreen.hide({ fadeOutDuration: 200 })) }
 
 /** En iPhone la letra crece con el tamaño que la persona eligió en Ajustes. Android ya lo hace solo. */
@@ -35,6 +38,17 @@ export function tamanoDeLetra() {
   const n = parseFloat(getComputedStyle(x).fontSize) / 17
   x.remove()
   document.documentElement.style.fontSize = `${16 * Math.min(1.6, Math.max(0.9, n || 1))}px`
+}
+
+/** En iPhone el teclado tapa la pantalla. La app deja libre ese espacio, para que el campo y su botón queden a la vista. Android ya lo hace solo. */
+export function teclado() {
+  if (!iphone) return
+  const e = document.documentElement.style, deja = (alto: number) => {
+    if (alto) { e.setProperty('--teclado', `${alto}px`); e.setProperty('--abajo', '0px') } else { e.removeProperty('--teclado'); e.removeProperty('--abajo') }
+    requestAnimationFrame(() => { window.scrollTo(0, 0); if (alto) document.activeElement?.scrollIntoView({ block: 'nearest' }) })
+  }
+  void Keyboard.addListener('keyboardWillShow', (x) => deja(x.keyboardHeight))
+  void Keyboard.addListener('keyboardWillHide', () => deja(0))
 }
 
 /** Abre una página encima de la app y espera a que la cierren. */

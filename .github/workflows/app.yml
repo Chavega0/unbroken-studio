@@ -20,8 +20,10 @@ concurrency:
 
 jobs:
   android:
-    name: Android
+    name: Android ${{ matrix.celular }}
     if: inputs.cual != 'iPhone'
+    # Dos celulares: uno con el navegador interno viejo y el más nuevo que haya.
+    strategy: { fail-fast: false, matrix: { celular: ['36', nuevo] } }
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -35,10 +37,10 @@ jobs:
       - name: Armar la app
         run: herramientas/celular/corre.sh app 'npx vite build && npx cap sync android && cd android && ./gradlew --no-daemon assembleRelease bundleRelease'
       - name: Abrirla en un Android simulado
-        run: herramientas/celular/corre.sh . 'herramientas/celular/android.sh'
+        run: herramientas/celular/corre.sh . 'herramientas/celular/android.sh ${{ matrix.celular }}'
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: android, path: salida/, if-no-files-found: ignore }
+        with: { name: 'android-${{ matrix.celular }}', path: salida/, if-no-files-found: ignore }
 
   iphone:
     name: iPhone

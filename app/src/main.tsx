@@ -2,7 +2,7 @@ import { Component, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Raiz } from './app.tsx'
 import './estilos.css'
-import { listo, tamanoDeLetra } from './nativo.ts'
+import { listo, tamanoDeLetra, teclado } from './nativo.ts'
 
 /** Si una pantalla se rompe, la app lo dice y se puede volver a empezar. */
 class Red extends Component<{ children: ReactNode }, { roto: boolean }> {
@@ -15,4 +15,5 @@ class Red extends Component<{ children: ReactNode }, { roto: boolean }> {
   }
 }
 tamanoDeLetra()
+teclado()
 createRoot(document.getElementById('raiz')!).render(<StrictMode><Red><Raiz /></Red></StrictMode>)

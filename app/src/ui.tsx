@@ -138,8 +138,13 @@ export function Forma({ manda, boton, children, pie }: { manda: () => Promise<un
 }
 
 // ---------- La pantalla ----------
+const pasos: (() => void)[] = []
+/** El botón de atrás del celular hace lo mismo que «Regresar» cuando la pantalla tiene su propio paso anterior. */
+export const regresaPaso = () => { const f = pasos.at(-1); f?.(); return Boolean(f) }
 export function Pantalla({ titulo, nota, derecha, regresa, children, className = '' }: { titulo: ReactNode; nota?: ReactNode; derecha?: ReactNode; regresa?: boolean | (() => void); children: ReactNode; className?: string }) {
-  const { atras, ruta } = useApp(), h = useRef<HTMLHeadingElement>(null), primera = useRef(ruta)
+  const { atras, ruta } = useApp(), h = useRef<HTMLHeadingElement>(null), primera = useRef(ruta), paso = useRef(regresa), propio = typeof regresa === 'function'
+  paso.current = regresa
+  useEffect(() => { if (!propio) return; const f = () => { if (typeof paso.current === 'function') paso.current() }; pasos.push(f); return () => { pasos.splice(pasos.indexOf(f), 1) } }, [propio])
   // Al cambiar de pantalla, quien usa lector de pantalla escucha el título nuevo.
   useEffect(() => { if (primera.current !== 'inicio' || document.activeElement !== document.body) h.current?.focus({ preventScroll: true }) }, [])
   return (

@@ -25,16 +25,16 @@ await espera('Crear mi cuenta', 90); await duerme(1500); foto('inicio')
 await toca('Ya tengo cuenta'); await espera(/Tu correo/); foto('correo')
 const campo = mira().filter((y) => /Tu correo/.test(y.t)).at(-1).l; sh(`input tap ${(campo[0] + campo[2]) >> 1} ${campo[3] + 60}`); await duerme(2500); foto('teclado')
 const teclado = /mInputShown=true/.test(sh('dumpsys input_method'))
-// Regresa: la primera vez cierra el teclado y la segunda sale del formulario.
-for (let i = 0; i < 3 && !mira().some((y) => y.t === 'Ver un ejemplo'); i++) { sh('input keyevent 4'); await duerme(1500) }
-await toca('Ver un ejemplo'); await toca(/^Sofía, que ya entrena$/); await espera(/Hola, Sofía/); await duerme(800); foto('sofia')
+// El botón de atrás: la primera vez cierra el teclado y la segunda regresa a la bienvenida, sin salir de la app.
+sh('input keyevent 4'); await duerme(1500); await espera(/Tu correo/); sh('input keyevent 4'); await espera('Crear mi cuenta')
+await toca('Salir'); await toca('Ver un ejemplo'); await toca(/^Sofía, que ya entrena$/); await espera(/Hola, Sofía/); await duerme(800); foto('sofia')
 for (const [m, t] of [['Clases', 'Aparta tus clases'], ['HITs', 'Tus HITs'], ['Carta', 'Tu carta'], ['Pagos', 'Tu plan']]) { await toca(m); await espera(t); foto(m.toLowerCase()) }
 // Acostado y en un plegable abierto. Lo que estaba en pantalla tiene que seguir ahí.
 sh('settings put system accelerometer_rotation 0'); sh('settings put system user_rotation 1'); await duerme(3000); await espera('Tu plan'); foto('acostado')
 sh('settings put system user_rotation 0'); sh('wm size 1812x2176'); sh('wm density 420'); await duerme(4000); await espera('Tu plan'); foto('plegable'); sh('wm size reset'); sh('wm density reset'); await duerme(3000)
-await toca('Inicio'); await toca(/Registrar mi llegada/); await duerme(2500); foto('llegada')
+await toca('Inicio'); await toca(/Registrar mi llegada/); await duerme(2500); foto('llegada'); sh('input keyevent 4'); await espera(/Hola, Sofía/)
 vive()
 sh('input keyevent 3'); await duerme(1500); sh('input swipe 540 1900 540 500 300'); await duerme(2500); foto('icono')
 const fallas = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'Capacitor/Console:E').split('\n').filter((x) => / E /.test(x)).slice(0, 12)
 const v = /versionName=(\S+)/.exec(sh(`dumpsys package ${APP}`))?.[1], web = /versionName=(\S+)/.exec(sh('dumpsys package com.google.android.webview'))?.[1], permisos = [...new Set(sh(`dumpsys package ${APP}`).match(/android\.permission\.\w+/g))].map((x) => x.split('.').at(-1)).join(', ')
-console.log(`::notice title=Android::Versión ${v}, WebView ${web}. ${n} fotos. Teclado: ${teclado ? 'abre' : 'no abrió'}. Vio: ${vistos.join(' | ')}. Permisos: ${permisos}. Fallas: ${fallas.join(' / ') || 'ninguna'}`)
+console.log(`::notice title=Android::${process.env.CEL ?? ''}. Versión ${v}, WebView ${web}. ${n} fotos. Teclado: ${teclado ? 'abre' : 'no abrió'}. Vio: ${vistos.join(' | ')}. Permisos: ${permisos}. Fallas: ${fallas.join(' / ') || 'ninguna'}`)

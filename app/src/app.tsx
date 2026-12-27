@@ -16,7 +16,7 @@ import { barras, listo, oyeCelular, ponRecordatorios, quitaRecordatorios, tamano
 import { clienteNube } from './nube.ts'
 import { Pagos } from './pagos.tsx'
 import { nueva } from './textos.ts'
-import { AppCtx, cierraHoja, Espera, Pantalla, useApp, usePide, type App } from './ui.tsx'
+import { AppCtx, cierraHoja, Espera, Pantalla, useApp, usePide, type App, regresaPaso } from './ui.tsx'
 
 const MENU = [['inicio', 'Inicio'], ['clases', 'Clases'], ['hits', 'HITs'], ['carta', 'Carta'], ['pagos', 'Pagos']] as const
 const PANTALLAS: Record<string, () => ReactNode> = { inicio: Inicio, clases: Clases, hits: Hits, carta: Carta, pagos: Pagos, cuenta: Cuenta, llegar: Llegar }
@@ -37,7 +37,7 @@ export function Raiz() {
   const atras = useCallback(() => { if (pasos.current > 0) try { history.back(); return } catch { /* sigue abajo */ } setPila((p) => (p.length > 1 ? p.slice(0, -1) : p)) }, [])
   useEffect(() => { const f = (e: PopStateEvent) => { pasos.current = Math.max(0, pasos.current - 1); cierraHoja(); setPila((e.state as { pila?: string[] } | null)?.pila ?? ['inicio']) }; addEventListener('popstate', f); return () => removeEventListener('popstate', f) }, [])
   const estado = useRef({ pila, cli }); estado.current = { pila, cli }
-  useEffect(() => oyeCelular(() => { if (cierraHoja()) return true; if (estado.current.pila.length < 2) return false; atras(); return true }, () => { tamanoDeLetra(); repinta((n) => n + 1); estado.current.cli.avisa() }), [atras])
+  useEffect(() => oyeCelular(() => { if (cierraHoja() || regresaPaso()) return true; if (estado.current.pila.length < 2) return false; atras(); return true }, () => { tamanoDeLetra(); repinta((n) => n + 1); estado.current.cli.avisa() }), [atras])
 
   const avisa = useCallback((texto: string) => setAviso((v) => ({ n: (v?.n ?? 0) + 1, texto })), [])
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(null), 3500 + aviso.texto.length * 45); return () => clearTimeout(t) }, [aviso])
