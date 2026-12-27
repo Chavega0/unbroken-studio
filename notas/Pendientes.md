@@ -14,7 +14,7 @@ Está escrita y subida al borrador de Go High Level, sin publicar. Qué lleva: [
 - [ ] Poner el nombre legal y el correo de privacidad: `legal` y `correo`, en `pagina/sitio/app/assets/estudio.ts`.
 - [ ] Visto bueno del estudio para publicar la versión sin fecha. Go High Level no dice si publicar tiene costo.
 - [ ] Publicarla y conectar el dominio. Ese día se pone la fecha del aviso de privacidad: `FECHA_LEGAL`, en `pagina/sitio/app/assets/legal.ts`.
-- [ ] Con la fecha de apertura: escribirla en `PRIMER_DIA`, en el mismo archivo, y volver a subir. Ahí se abren las reservas.
+- [ ] Con la fecha de apertura: escribirla en `PRIMER_DIA`, en `pagina/sitio/app/assets/estudio.ts`, y volver a subir. Ahí se abren las reservas.
 - [ ] Con la fecha puesta: apartar y cancelar una clase de verdad. Una persona del estudio entra con su correo.
 - [ ] Ya publicada: agregar `sitemap.xml` y revisar cómo se ve el enlace en WhatsApp.
 
