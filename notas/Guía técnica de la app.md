@@ -79,9 +79,13 @@ Los proyectos están en `app/ios` y `app/android`. Los escribe Capacitor: `npm r
 - `marca/hace-iconos.mjs` dibuja los iconos y las pantallas de carga de los dos desde `marca/icono.svg`.
 - La llave para firmar Android nunca se guarda aquí. Se pasa con `ANDROID_LLAVE`, `ANDROID_LLAVE_CLAVE` y `ANDROID_LLAVE_ALIAS`. Sin ella se firma con una de prueba: se puede instalar, pero no subir a la tienda. `APP_NUMERO` es el número de cada versión que se sube.
 
+### El ejemplo en línea
+
+Es la app armada sin servidor, como artefacto de Claude. No cambia sola: después de cambiar la app se arma con `npx vite build` y se vuelve a subir `dist`, sin `manifest.webmanifest` y sin los atributos `crossorigin` de `index.html`.
+
 ### Se arma y se prueba en GitHub
 
-`.github/workflows/app.yml` corre cuando cambia algo de los dos proyectos y también a mano, en Actions, «App para iPhone y Android», «Run workflow». Revisa los tipos, corre las pruebas, arma las dos versiones y las abre en un Android y en un iPhone simulados con `herramientas/celular`. En cada corrida quedan las fotos y un archivo para instalar el ejemplo en un Android. No sube nada a las tiendas.
+`.github/workflows/app.yml` corre cuando cambia algo de los dos proyectos y también a mano, en Actions, «App para iPhone y Android», «Run workflow». Revisa los tipos, corre las pruebas, arma las dos versiones y las abre en un Android y en un iPhone simulados con `herramientas/celular`. En cada corrida quedan las fotos y un archivo para instalar el ejemplo en un Android. A mano se puede elegir una sola versión y guardar las fotos en un borrador de Releases, que solo ve quien puede escribir en el repositorio. No sube nada a las tiendas.
 
 ## Detalles por corregir
 
