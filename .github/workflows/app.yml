@@ -6,7 +6,6 @@ on:
   workflow_dispatch:
     inputs:
       cual: { description: Cuál armar, type: choice, options: [las dos, Android, iPhone], default: las dos }
-      borrador: { description: Guardar las fotos en un borrador de Releases, type: boolean, default: false }
   push:
     branches: [main]
     paths: ['app/android/**', 'app/ios/**', 'app/capacitor.config.ts', 'app/package-lock.json', 'herramientas/celular/**', '.github/workflows/app.yml']
@@ -60,18 +59,3 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: iphone, path: salida/, if-no-files-found: ignore }
-
-  # Solo cuando se pide: un borrador que nada más ve el equipo del repositorio.
-  fotos:
-    name: Fotos
-    if: always() && inputs.borrador
-    needs: [android, iphone]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with: { path: fotos }
-      - run: cd fotos && zip -qr ../fotos.zip . && cd .. && gh release create "fotos-$GITHUB_RUN_NUMBER" fotos.zip --draft --repo "$GITHUB_REPOSITORY" --title 'Fotos de la app' --notes 'Borrador para revisar la app. Se puede borrar.'
-        env:
-          GH_TOKEN: ${{ github.token }}

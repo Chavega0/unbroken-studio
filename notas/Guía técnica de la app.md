@@ -87,7 +87,7 @@ Es la app armada sin servidor, como artefacto de Claude. No cambia sola: despué
 
 ### Se arma y se prueba en GitHub
 
-`.github/workflows/app.yml` corre cuando cambia algo de los dos proyectos y también a mano, en Actions, «App para iPhone y Android», «Run workflow». Revisa los tipos, corre las pruebas, arma las dos versiones y las abre con `herramientas/celular` en un iPhone y en dos Android simulados: uno con el navegador interno viejo y el más nuevo que haya. En cada corrida quedan las fotos y un archivo para instalar el ejemplo en un Android. A mano se puede elegir una sola versión y guardar las fotos en un borrador de Releases, que solo ve quien puede escribir en el repositorio. No sube nada a las tiendas.
+`.github/workflows/app.yml` corre cuando cambia algo de los dos proyectos y también a mano, en Actions, «App para iPhone y Android», «Run workflow». Revisa los tipos, corre las pruebas, arma las dos versiones y las abre con `herramientas/celular` en un iPhone y en dos Android simulados: uno con el navegador interno viejo y el más nuevo que haya. En cada corrida quedan las fotos y un archivo para instalar el ejemplo en un Android. Se bajan al final de la página de cada corrida. A mano se puede elegir una sola versión. No sube nada a las tiendas.
 
 ## Detalles por corregir
 
