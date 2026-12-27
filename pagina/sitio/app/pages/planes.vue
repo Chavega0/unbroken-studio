@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { BOTON } from '@/assets/estudio'
+  import { APERTURA, BOTON, HAY_FECHA } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Section from '@/design-system/atoms/Section.vue'
   import { Button } from '@/design-system/primitives/button'
@@ -17,7 +17,7 @@
 </script>
 
 <template>
-  <Encabezado titulo="Planes" texto="Tu primera clase es gratis. Ahí platicas tu meta y te inscribes. Precios en pesos mexicanos.">
+  <Encabezado titulo="Planes" :texto="`${HAY_FECHA ? '' : `${APERTURA}. `}Tu primera clase es gratis. Ahí platicas tu meta y te inscribes. Precios en pesos mexicanos.`">
     <Button variant="band" size="lg" as-child><NuxtLink to="/clase-de-prueba">{{ BOTON.prueba }}</NuxtLink></Button>
   </Encabezado>
   <Section class="pt-8 sm:pt-12"><Container><ListaPlanes /></Container></Section>

@@ -25,4 +25,5 @@ pagina/proyecto.local
 pagina/vista/armado/
 pagina/subido.local.json
 pagina/revision.local.json
+pagina/publicado.local.json
 pagina/*.png

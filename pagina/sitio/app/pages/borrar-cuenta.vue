@@ -1,9 +1,12 @@
 <script setup lang="ts">
+  import { definePageMeta } from '#imports'
+
   import Documento from '@/features/estudio/Documento.vue'
   import Encabezado from '@/features/estudio/Encabezado.vue'
-  import { pagina } from '@/features/estudio/pagina'
+  import { conCuentas, pagina } from '@/features/estudio/pagina'
   import Recepcion from '@/features/cuenta/Recepcion.vue'
 
+  definePageMeta({ middleware: conCuentas() })
   pagina({ titulo: 'Borrar mi cuenta | Unbroken Studio', descripcion: 'Cómo pedir que se borre tu cuenta de Unbroken Studio y qué pasa con tus datos.' })
   const PASOS = [
     { titulo: 'Desde la app', parrafos: ['Entra a tu cuenta y elige «Eliminar mi cuenta».'] },

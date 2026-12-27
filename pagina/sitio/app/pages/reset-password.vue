@@ -2,9 +2,9 @@
   import { definePageMeta } from '#imports'
 
   import ResetPasswordForm from '@/features/auth/ResetPasswordForm.vue'
-  import { pagina } from '@/features/estudio/pagina'
+  import { conCuentas, pagina } from '@/features/estudio/pagina'
 
-  definePageMeta({ layout: 'auth' })
+  definePageMeta({ layout: 'auth', middleware: conCuentas() })
   pagina({ titulo: 'Elige una contraseña nueva | Unbroken Studio', descripcion: 'Elige una contraseña nueva para tu cuenta.', oculta: true })
 </script>
 

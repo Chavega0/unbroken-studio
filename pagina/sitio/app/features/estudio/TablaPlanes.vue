@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { PLANES, type ClavePlan } from '@/assets/estudio'
+  import { HAY_CUENTAS, PLANES, type ClavePlan } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Section from '@/design-system/atoms/Section.vue'
   import { Button } from '@/design-system/primitives/button'
@@ -13,7 +13,7 @@
   <Section space="lg">
     <Container>
       <Titulo titulo="Planes">
-        <Button as-child><NuxtLink to="/planes">Inscríbete</NuxtLink></Button>
+        <Button as-child><NuxtLink to="/planes">{{ HAY_CUENTAS ? 'Inscríbete' : 'Ver planes' }}</NuxtLink></Button>
       </Titulo>
       <ul class="border-foreground mt-8 border-t-2 sm:mt-10">
         <li v-for="p in ORDEN.map(c => PLANES[c])" :key="p.clave">

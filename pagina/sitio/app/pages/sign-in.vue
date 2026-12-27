@@ -2,9 +2,9 @@
   import { definePageMeta } from '#imports'
 
   import SignInFlow from '@/features/auth/SignInFlow.vue'
-  import { pagina } from '@/features/estudio/pagina'
+  import { conCuentas, pagina } from '@/features/estudio/pagina'
 
-  definePageMeta({ layout: 'auth' })
+  definePageMeta({ layout: 'auth', middleware: conCuentas() })
   pagina({ titulo: 'Entrar | Unbroken Studio', descripcion: 'Entra a tu cuenta de Unbroken Studio.', oculta: true })
 </script>
 

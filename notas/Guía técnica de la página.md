@@ -27,18 +27,20 @@ En `pagina`:
 - `sube.mjs`: sube lo que cambió en `sitio`, lo guarda y espera la revisión de Go High Level. No publica. Con `--lista` solo dice qué cambió.
 - `vista`: arma una copia local, la fotografía y recorre cada paso. Cómo se usa: `pagina/vista/LEEME.md`.
 - `baja-armada.mjs`: baja a `pagina/armada` la página ya armada por Go High Level. Git no la guarda. `vista/real.cjs` la prueba.
+- `publica.mjs`: dice qué versión se publicaría. Con `--ya` la publica. Se detiene si hay cambios sin subir o si la última revisión no terminó bien.
 
 Precios, horarios, fechas y ligas están en un solo archivo: `sitio/app/assets/estudio.ts`.
 
 | Dato | Qué hace |
 | --- | --- |
+| `ESTUDIO.legal` y `ESTUDIO.correo` | El nombre legal y el correo de contacto. Salen en el aviso de privacidad. **Mientras falta uno, `HAY_CUENTAS` es falso:** la página no pide datos y las páginas de cuenta llevan a otra |
 | `PRIMER_DIA` | La fecha de apertura, como `'2027-01-18'`. En `null`, la página no ofrece horas |
 | `APERTURA` | Lo que dice mientras no hay fecha: «Abrimos en enero de 2027» |
-| `BOTON` | El texto de los dos botones que más se repiten, con fecha y sin ella |
-| `ESTUDIO.legal` | El nombre legal. Sale en el aviso de privacidad |
-| `ESTUDIO.correo` | El correo de contacto. Sale en el aviso de privacidad y en soporte |
+| `BOTON` | El texto de los dos botones que más se repiten, en cada caso |
 
-Para probar las reservas sin cambiar ese archivo: `PRIMER_DIA=2027-01-04 node vista/arma.mjs carpeta`.
+Para probar los otros casos sin cambiar ese archivo: `CUENTAS=1 node vista/arma.mjs carpeta` y `PRIMER_DIA=2027-01-04 node vista/arma.mjs carpeta`.
+
+Una página que necesita cuenta lleva `definePageMeta({ middleware: conCuentas() })`, de `features/estudio/pagina.ts`.
 
 Se corren desde `pagina` con `NODE_USE_ENV_PROXY=1`.
 
@@ -58,8 +60,8 @@ Además hacen falta `.ai-builder/elements` (`INDEX.md`, `skills/*.md`, `types`),
 2. Guardar: `POST /cli/projects/{P}/sandbox/checkpoint` con `{reason: 'turn_complete'}`.
 3. Correr la revisión: `POST /projects/{P}/runs` con `{prompt, externalAgent: true, productTarget: 'landing_page', summary: {title, outcomes}}` y encabezado `Idempotency-Key`. `outcomes` admite seis.
 4. Leer `GET /projects/{P}/runs/{id}` hasta `ready` o `failed`, y corregir `checkProblems`.
-5. Ver si se puede publicar: `GET /projects/{P}/publishability`.
-6. **Solo con el visto bueno del estudio:** `POST /projects/{P}/infra/promote-to-production` con `{sourceRunId, idempotencyKey}`, y leer `/infra/publish-jobs/{id}`. La API no tiene cómo retirarla: eso se hace en el constructor.
+5. Bajarla con `baja-armada.mjs` y recorrerla con `vista/real.cjs`.
+6. **Solo con el visto bueno del estudio:** `publica.mjs --ya`. Pregunta a `GET /projects/{P}/publishability`, manda `POST /projects/{P}/infra/promote-to-production` con `{sourceRunId, idempotencyKey}` y lee `/infra/publish-jobs/{id}`. La API no tiene cómo retirarla: eso se hace en el constructor.
 7. Dominio: `POST /projects/{P}/changes/plan` con `{kind: 'domain', change: {host, trafficType}}` y después `/changes/apply` con `{planId}`. Devuelve los registros DNS.
 
 Otros tipos de cambio: `records`, `modules`, `appearance`, `mobile` y `assets`. `modules` cambia el portal de toda la cuenta: no se usa sin permiso.

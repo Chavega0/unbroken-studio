@@ -18,18 +18,25 @@ export const ESTUDIO = {
   instagram: null as string | null,
 } as const
 
+/**
+ * Si ya se puede crear cuenta. Hace falta lo que el aviso de privacidad tiene que decir: quién responde y a qué correo escribirle.
+ * Mientras falta uno de los dos, la página no pide ningún dato: enseña precios, horario y cómo llegar.
+ */
+export const HAY_CUENTAS = Boolean(ESTUDIO.legal && ESTUDIO.correo)
+
 /** Cuándo abre, como se dice mientras no hay una fecha exacta. */
 export const APERTURA = 'Abrimos en enero de 2027'
 /**
  * Desde qué día se puede apartar, como 'AAAA-MM-DD'. Mientras es `null`, la página dice cuándo abre,
- * enseña el horario de la semana, deja crear la cuenta y no ofrece horas.
+ * enseña el horario de la semana y no ofrece horas.
  */
 export const PRIMER_DIA = null as string | null
-export const HAY_FECHA = PRIMER_DIA !== null
+/** Si ya se puede apartar: hace falta la fecha y que haya cuentas. */
+export const HAY_FECHA = HAY_CUENTAS && PRIMER_DIA !== null
 /** Los dos botones que más se repiten: el de la clase de prueba y el de la agenda. */
 export const BOTON = HAY_FECHA
   ? { prueba: 'Agenda tu primera clase', agenda: 'Aparta tu lugar' }
-  : { prueba: 'Quiero mi primera clase', agenda: 'Ver las clases' }
+  : { prueba: HAY_CUENTAS ? 'Quiero mi primera clase' : 'Conoce tu primera clase', agenda: 'Ver las clases' }
 /** Días en que no hay clase, como 'AAAA-MM-DD'. */
 export const CERRADO: readonly string[] = []
 /** Con cuántos días de anticipación se aparta. */

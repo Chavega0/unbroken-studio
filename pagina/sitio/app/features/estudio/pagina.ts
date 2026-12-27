@@ -1,4 +1,9 @@
-import { useHead, useRoute } from '#imports'
+import { navigateTo, useHead, useRoute } from '#imports'
+
+import { HAY_CUENTAS } from '@/assets/estudio'
+
+/** Para las páginas que solo sirven con cuenta: mientras no se pueden crear, llevan a otra. */
+export const conCuentas = (otra = '/clase-de-prueba') => () => (HAY_CUENTAS ? undefined : navigateTo(otra, { replace: true }))
 
 /** El título, la descripción y la imagen con que se comparte cada página. */
 export function pagina({ titulo, descripcion, oculta = false }: { titulo: string; descripcion: string; oculta?: boolean }) {

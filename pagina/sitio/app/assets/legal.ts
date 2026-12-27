@@ -1,10 +1,18 @@
 /** El aviso de privacidad y los términos. El aviso dice lo mismo que el de la app. */
-import { ESTUDIO } from './estudio'
+import { ESTUDIO, HAY_CUENTAS } from './estudio'
 
 const quien = ESTUDIO.legal ? `${ESTUDIO.legal} (${ESTUDIO.nombre})` : ESTUDIO.nombre
 const donde = ESTUDIO.correo ? `por correo a ${ESTUDIO.correo}` : 'por escrito en la recepción del estudio'
 
-export const PRIVACIDAD = [
+/** Lo que dice el aviso mientras la página no pide ningún dato. */
+const SIN_DATOS = [
+  { titulo: 'Esta página no te pide datos personales', parrafos: [
+    `Aquí ves los planes, el horario y cómo llegar a ${ESTUDIO.nombre}.`,
+    'Si eso cambia, antes vas a leer aquí qué guardamos, para qué lo usamos y cómo pedir que se borre.',
+  ] },
+] as const
+
+const COMPLETO = [
   { titulo: 'Quién cuida tus datos', parrafos: [`${quien}, con domicilio en Av. División del Norte 3396, Xotepingo, Coyoacán, Ciudad de México, es responsable de tus datos personales.`] },
   { titulo: 'Qué guardamos', parrafos: [
     'Tu nombre, correo, WhatsApp, meta, talla, clases y pagos, y lo que escribas, fotografíes o grabes en tu carta. Si inscribes a un menor, también su nombre y su fecha de nacimiento.',
@@ -27,6 +35,7 @@ export const PRIVACIDAD = [
   { titulo: 'Menores de edad', parrafos: ['La cuenta de Kids la crea y la maneja su mamá, su papá o quien lo tenga a su cargo, y esa persona da los permisos.'] },
   { titulo: 'Cambios', parrafos: ['Si este aviso cambia, te lo decimos en la página y en la app antes de usar tus datos de otra forma.'] },
 ] as const
+export const PRIVACIDAD = HAY_CUENTAS ? COMPLETO : SIN_DATOS
 
 export const TERMINOS = [
   { titulo: 'Tu cuenta', parrafos: ['Cada persona tiene su propia cuenta. La de un menor la crea y la maneja su mamá, su papá o quien lo tenga a su cargo.'] },

@@ -3,12 +3,13 @@
  *   node baja-armada.mjs                       baja la última versión armada a pagina/armada
  *   node vista/real.cjs [carpeta] [filtro]     recorre las páginas y las reservas
  * Nada sale de esta computadora: ninguna llamada llega a la cuenta real.
- * Ve sola si la página armada tiene fecha de apertura y corre los recorridos que le tocan.
+ * Ve sola si la página armada tiene cuentas y fecha de apertura, y corre los recorridos que le tocan.
  */
 const http = require('http')
 const fs = require('fs')
 const path = require('path')
 const { chromium } = require('playwright')
+const cerrada = require('./cerrada.cjs')
 
 const RAIZ = path.resolve(process.argv[2] || path.join(__dirname, '../armada'))
 const FILTRO = process.argv[3] ?? ''
@@ -46,13 +47,15 @@ const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url')
 const llave = `${b64({ alg: 'none' })}.${b64({ exp: Math.floor(Date.UTC(2028, 0, 1) / 1000) })}.x`
 
 const pasos = []
-/** `con` dice cuándo le toca: con la fecha de apertura puesta, sin ella, o siempre. */
+/** `con` dice cuándo le toca: con la fecha de apertura puesta, sin ella, con cuentas, sin cuentas o siempre. */
+let con = 'fecha'
 const prueba = (nombre, opciones, f) => pasos.push({ nombre, f, con: 'fecha', cuando: ANTES, entro: true, citas: [], nativa: true, falla: 0, ancho: 390, marca: {}, ...opciones })
 const ve = (cond, que) => { if (!cond) throw new Error(que) }
 
 prueba('Todas las páginas abren con su título y sin errores', { con: 'siempre', entro: false }, async x => {
   const titulos = new Map()
-  for (const r of ['/', '/quienes-somos', '/agenda', '/clase-de-prueba', '/kids', '/planes', '/2x1', '/socio-fundador', '/promociones', '/tienda', '/contacto', '/cuenta', '/soporte', '/borrar-cuenta', '/sign-in', '/sign-up', '/forgot-password', '/legal/privacy-policy', '/legal/terms-of-service', '/no-existe']) {
+  const TODAS = ['/', '/quienes-somos', '/agenda', '/clase-de-prueba', '/kids', '/planes', '/2x1', '/socio-fundador', '/promociones', '/tienda', '/contacto', '/cuenta', '/soporte', '/borrar-cuenta', '/sign-in', '/sign-up', '/forgot-password', '/legal/privacy-policy', '/legal/terms-of-service']
+  for (const r of [...(con === 'cerrada' ? cerrada.ABIERTAS : TODAS), '/no-existe']) {
     await x.abre(r)
     await x.p.locator('h1').first().waitFor()
     const titulo = await x.p.title()
@@ -101,7 +104,7 @@ prueba('De visita a clase apartada, creando su cuenta', { entro: false }, async 
   await x.t('Tu lugar está apartado')
   ve(x.pidio.find(q => q.ruta.endsWith('/bookings'))?.cuerpo.startTime === local(5, 18), 'apartó otra hora')
 })
-prueba('Entra con contraseña mala y luego bien', { con: 'siempre', entro: false }, async x => {
+prueba('Entra con contraseña mala y luego bien', { con: 'cuentas', entro: false }, async x => {
   await x.abre('/sign-in')
   await x.p.getByLabel('Correo').fill('sofia@example.com')
   await x.p.getByLabel('Contraseña').fill('mal')
@@ -149,7 +152,7 @@ prueba('Libera su lugar', { citas: [cita(6, 19)] }, async x => {
   await x.t('Elige tu día y tu hora')
   ve(x.pidio.some(q => q.ruta.endsWith('/ev-6-19/cancel')), 'no canceló la cita correcta')
 })
-prueba('Solo cuenta la asistencia que se registró', { con: 'siempre', cuando: ENERO, citas: [cita(18, 19, 'showed'), cita(19, 19, 'confirmed'), cita(13, 19, 'noshow'), cita(21, 19)] }, async x => {
+prueba('Solo cuenta la asistencia que se registró', { con: 'cuentas', cuando: ENERO, citas: [cita(18, 19, 'showed'), cita(19, 19, 'confirmed'), cita(13, 19, 'noshow'), cita(21, 19)] }, async x => {
   await x.abre('/cuenta')
   await x.t('1 de 5 corazones esta semana')
   await x.t('Por registrar')
@@ -203,6 +206,18 @@ prueba('Sin fecha: quien ya tiene su lugar lo ve', { con: 'sin', citas: [cita(6,
   await x.t('Tu lugar está apartado')
   await x.t('Miércoles 6 de enero, 7:00 pm')
 })
+
+/** Mientras no hay cuentas, la página solo lee: no manda nada de quien la visita. */
+const sinCuentas = (nombre, f, opciones = {}) => prueba(`Sin cuentas: ${nombre}`, { con: 'cerrada', entro: false, ...opciones }, async x => {
+  await f(x.p, x.abre, x.t)
+  const mando = x.pidio.find(q => q.metodo !== 'GET')
+  ve(!mando, `mandó ${mando?.metodo} ${mando?.ruta}`)
+})
+for (const entro of [false, true]) for (const ancho of [390, 1440]) sinCuentas(`ninguna página pide datos (${entro ? 'con sesión' : 'visita'}, ${ancho})`, cerrada.noPide, { entro, ancho })
+sinCuentas('las páginas de cuenta llevan a otra', cerrada.llevan)
+sinCuentas('toda liga abre una página que existe', cerrada.ligas, { ancho: 1440 })
+sinCuentas('de la portada a cómo llegar', cerrada.camino)
+sinCuentas('el menú del celular no lleva a cuentas', cerrada.menu)
 
 async function corre(b, puerto, { nombre, f, cuando, entro, citas, nativa, falla, ancho, marca, callado }) {
   const base = `http://127.0.0.1:${puerto}`
@@ -283,15 +298,14 @@ async function corre(b, puerto, { nombre, f, cuando, entro, citas, nativa, falla
 ;(async () => {
   await new Promise(listo => servidor.listen(0, '127.0.0.1', listo))
   const b = await chromium.launch()
-  let con = 'fecha'
-  prueba('Ver si tiene fecha de apertura', { con: 'nunca', entro: false, callado: true }, async x => {
+  prueba('Ver si tiene cuentas y fecha de apertura', { con: 'nunca', entro: false, callado: true }, async x => {
     await x.abre('/agenda')
     await x.p.locator('main h1').first().waitFor()
-    if (/Clases de la semana/.test(await x.p.locator('main h1').first().innerText())) con = 'sin'
+    if (/Clases de la semana/.test(await x.p.locator('main h1').first().innerText())) con = (await x.p.getByRole('link', { name: 'Entrar' }).count()) ? 'sin' : 'cerrada'
   })
   if (await corre(b, servidor.address().port, pasos.at(-1))) process.exit(1)
-  console.log(con === 'sin' ? 'La página armada no tiene fecha de apertura.' : 'La página armada tiene fecha de apertura.')
-  const fila = pasos.filter(x => ['siempre', con].includes(x.con) && (!FILTRO || new RegExp(FILTRO, 'i').test(x.nombre))), total = fila.length
+  console.log({ fecha: 'La página armada tiene fecha de apertura.', sin: 'La página armada no tiene fecha de apertura.', cerrada: 'La página armada no tiene cuentas.' }[con])
+  const fila = pasos.filter(x => ['siempre', con, con === 'cerrada' ? '' : 'cuentas'].includes(x.con) && (!FILTRO || new RegExp(FILTRO, 'i').test(x.nombre))), total = fila.length
   let mal = 0
   await Promise.all(Array.from({ length: 4 }, async () => {
     for (let x; (x = fila.shift());) {

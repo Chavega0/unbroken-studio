@@ -4,7 +4,7 @@
 
   import { useRoute } from '#imports'
 
-  import { PLANES, type ClavePlan } from '@/assets/estudio'
+  import { HAY_CUENTAS, PLANES, type ClavePlan } from '@/assets/estudio'
   import { Button } from '@/design-system/primitives/button'
   import { signUpPath } from '@/lib/clientportal'
 
@@ -17,7 +17,7 @@
   const route = useRoute()
   const plan = computed(() => PLANES[props.plan])
   const liga = computed(() => {
-    if (!plan.value.liga) return null
+    if (!HAY_CUENTAS || !plan.value.liga) return null
     const u = new URL(plan.value.liga)
     const [nombre = '', ...apellidos] = (member.value?.name ?? '').trim().split(/\s+/)
     if (nombre) u.searchParams.set('firstName', nombre)

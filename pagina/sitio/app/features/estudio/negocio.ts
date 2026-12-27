@@ -1,4 +1,4 @@
-import { ESTUDIO, SEMANA } from '@/assets/estudio'
+import { ESTUDIO, HAY_FECHA, PRIMER_DIA, SEMANA } from '@/assets/estudio'
 
 const DIA = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const
 
@@ -17,10 +17,15 @@ export function datosDelEstudio() {
     description: 'Clases de una hora de box, muay thai, kickboxing y acondicionamiento en Coyoacán.',
     address: { '@type': 'PostalAddress', streetAddress: 'Av. División del Norte 3396, Xotepingo', addressLocality: 'Coyoacán', addressRegion: 'Ciudad de México', addressCountry: 'MX' },
     hasMap: ESTUDIO.mapa,
-    openingHoursSpecification: [
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: DIA.slice(0, 5), opens: abre(1), closes: '21:00' },
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: abre(6), closes: '11:00' },
-    ],
+    // Sin fecha de apertura no se dice un horario: Google lo mostraría como abierto.
+    ...(HAY_FECHA
+      ? {
+          openingHoursSpecification: [
+            { '@type': 'OpeningHoursSpecification', dayOfWeek: DIA.slice(0, 5), opens: abre(1), closes: '21:00', validFrom: PRIMER_DIA },
+            { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: abre(6), closes: '11:00', validFrom: PRIMER_DIA },
+          ],
+        }
+      : {}),
     priceRange: '$1,300 a $1,800 al mes',
     ...(ESTUDIO.whatsapp ? { telephone: `+52${ESTUDIO.whatsapp}` } : {}),
   }

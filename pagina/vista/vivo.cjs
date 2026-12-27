@@ -1,0 +1,138 @@
+/**
+ * Abre la página publicada en su dirección verdadera, como cualquier visita. Aquí nada es de ejemplo y nada se llena ni se manda.
+ *   node vista/vivo.cjs                      recorre la página y dice qué encontró
+ *   node vista/vivo.cjs foto /planes 390     toma una foto
+ * Usa la dirección de pagina/direccion.txt, o la que se ponga en DIRECCION.
+ * Corre en GitHub: Actions > Página publicada > Run workflow.
+ */
+const fs = require('fs')
+const path = require('path')
+const { NAVEGADOR = 'chromium', CANAL, GITHUB_ACTIONS, FOTOS_EN_AVISOS } = process.env
+const pw = require(GITHUB_ACTIONS ? 'playwright-core' : 'playwright')
+const cerrada = require('./cerrada.cjs')
+
+const BASE = (process.env.DIRECCION || fs.readFileSync(path.join(__dirname, '../direccion.txt'), 'utf8')).trim().replace(/\/$/, '')
+const SALIDA = path.join(process.cwd(), 'salida')
+const CON_CUENTAS = ['/', '/quienes-somos', '/agenda', '/clase-de-prueba', '/kids', '/planes', '/2x1', '/socio-fundador', '/promociones', '/tienda', '/contacto', '/soporte', '/borrar-cuenta', '/sign-in', '/sign-up', '/legal/privacy-policy', '/legal/terms-of-service']
+const ve = (cond, que) => { if (!cond) throw new Error(que) }
+const aviso = (tipo, titulo, texto) => GITHUB_ACTIONS && console.log(`::${tipo} title=${titulo}::${texto.replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A')}`)
+const una = (b, ancho, escala = 1) => b.newContext({ viewport: { width: ancho, height: ancho < 700 ? 844 : 900 }, deviceScaleFactor: escala, locale: 'es-MX', timezoneId: 'America/Mexico_City', hasTouch: ancho < 700, isMobile: ancho < 700 })
+
+async function lista(p) {
+  await p.locator('main h1').first().waitFor()
+  await p.waitForLoadState('networkidle').catch(() => {})
+  await p.evaluate(() => document.fonts.ready.then(() => {}))
+}
+
+/** Toma la foto. Si se pide en GitHub, la manda también como texto en los avisos. */
+async function foto(b, ruta, ancho) {
+  const c = await una(b, ancho, 2), p = await c.newPage(), nombre = `${ruta.replace(/\W+/g, '-').replace(/^-|-$/g, '') || 'inicio'}-${ancho}-${NAVEGADOR}`
+  await p.goto(BASE + ruta)
+  await lista(p)
+  fs.mkdirSync(SALIDA, { recursive: true })
+  await p.screenshot({ path: path.join(SALIDA, `${nombre}.png`) })
+  console.log(`foto en salida/${nombre}.png`)
+  if (FOTOS_EN_AVISOS !== 'true') return
+  const png = (await p.screenshot({ scale: 'css' })).toString('base64')
+  const hoja = await (await b.newContext()).newPage()
+  const chica = await hoja.evaluate(async d => {
+    const i = new Image()
+    i.src = `data:image/png;base64,${d}`
+    await i.decode()
+    const m = document.createElement('canvas'), k = Math.min(1, 720 / i.width)
+    m.width = i.width * k
+    m.height = i.height * k
+    m.getContext('2d').drawImage(i, 0, 0, m.width, m.height)
+    let u = ''
+    for (let q = 0.6; q > 0.05; q -= 0.1) { u = m.toDataURL('image/webp', q); if (!u.startsWith('data:image/webp')) u = m.toDataURL('image/jpeg', q); if (u.length < 35000) break }
+    return u
+  }, png)
+  const partes = chica.match(/[^]{1,3800}/g)
+  partes.slice(0, 10).forEach((x, i) => aviso('notice', `foto ${nombre} ${i + 1}/${partes.length}`, x))
+}
+
+;(async () => {
+  const b = await pw[NAVEGADOR].launch({ channel: CANAL || undefined })
+  if (process.argv[2] === 'foto') { await foto(b, process.argv[3] ?? '/', Number(process.argv[4] ?? 390)); return b.close() }
+
+  const lugares = new Map(), malas = new Map(), errores = new Map(), mando = new Map(), dicho = []
+  const suma = (m, k) => m.set(k, (m.get(k) ?? 0) + 1)
+  const corto = u => { const d = new URL(u); return `${d.host}${d.pathname}`.replace(/[0-9a-f]{8}-[0-9a-f-]{20,}|[A-Za-z0-9]{18,}/g, '…').slice(0, 160) }
+
+  async function corre(nombre, ancho, f) {
+    const c = await una(b, ancho), p = await c.newPage(), antes = Date.now()
+    p.setDefaultTimeout(20000)
+    p.on('request', q => { if (!/^https?:/.test(q.url())) return; suma(lugares, new URL(q.url()).host.replace(/^[0-9a-f-]{36}/, '…')); if (!['GET', 'OPTIONS', 'HEAD'].includes(q.method())) suma(mando, `${q.method()} ${corto(q.url())} ${(q.postData() ?? '').slice(0, 200)}`) })
+    p.on('response', r => { if (r.status() >= 400) suma(malas, `${r.status()} ${corto(r.url())}`) })
+    p.on('requestfailed', q => { if (!/ERR_ABORTED|cancelled|NS_BINDING_ABORTED/i.test(q.failure()?.errorText ?? '')) suma(malas, `${q.failure()?.errorText} ${corto(q.url())}`) })
+    p.on('pageerror', e => suma(errores, e.message.slice(0, 200)))
+    const t = que => p.waitForFunction(q => document.body.innerText.replace(/\u00a0/g, ' ').includes(q), que).catch(() => { throw new Error(`no aparece «${que}»`) })
+    try {
+      const mas = await f({ p, t, abre: ruta => p.goto(BASE + ruta) })
+      dicho.push(`bien  ${nombre} (${((Date.now() - antes) / 1000).toFixed(0)} s)${mas ? `\n      ${mas}` : ''}`)
+    } catch (e) {
+      dicho.push(`MAL   ${nombre}\n      ${String(e.message).slice(0, 500)}`)
+      aviso('error', nombre, String(e.message).slice(0, 1500))
+      process.exitCode = 1
+      fs.mkdirSync(SALIDA, { recursive: true })
+      await p.screenshot({ path: path.join(SALIDA, `mal-${NAVEGADOR}-${dicho.length}.png`) }).catch(() => {})
+    }
+    console.log(dicho.at(-1))
+    await c.close()
+  }
+
+  let con = ''
+  await corre('La página abre', 390, async ({ p, abre }) => {
+    const r = await abre('/'), inicio = Date.now()
+    await p.locator('main h1').first().waitFor()
+    const tardo = await p.evaluate(() => Math.round(performance.now()))
+    await abre('/agenda')
+    await p.locator('main h1').first().waitFor()
+    con = !/Clases de la semana/.test(await p.locator('main h1').first().innerText()) ? 'fecha' : (await p.getByRole('link', { name: 'Entrar' }).count()) ? 'sin' : 'cerrada'
+    return `contesta ${r.status()}, se ve en ${(tardo / 1000).toFixed(1)} s · ${{ fecha: 'con fecha de apertura', sin: 'con cuentas y sin fecha', cerrada: 'sin cuentas' }[con]} · espera ${Date.now() - inicio} ms`
+  })
+
+  const generales = ancho => async ({ p, abre }) => {
+    const titulos = new Map(), estados = []
+    for (const ruta of [...(con === 'cerrada' ? cerrada.ABIERTAS : CON_CUENTAS), '/no-existe']) {
+      const r = await abre(ruta)
+      estados.push(`${ruta} ${r.status()}`)
+      await p.locator('h1').first().waitFor()
+      if (ruta === '/no-existe') continue
+      await lista(p)
+      const titulo = await p.title()
+      ve(/Unbroken Studio|UBKN/.test(titulo), `${ruta} no tiene título: «${titulo}»`)
+      ve(!titulos.has(titulo), `${ruta} y ${titulos.get(titulo)} tienen el mismo título`)
+      titulos.set(titulo, ruta)
+      const x = await p.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise(s => setTimeout(s, 60)) }
+        await new Promise(s => setTimeout(s, 300))
+        return {
+          rotas: [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')),
+          letra: [['Montserrat', '800 32px Montserrat'], ['Inter', '400 16px Inter']].filter(([n, f]) => ![...document.fonts].some(k => k.family.replace(/["']/g, '') === n && k.status === 'loaded') || !document.fonts.check(f)).map(([n]) => n),
+          seSale: document.documentElement.scrollWidth - innerWidth,
+        }
+      })
+      ve(!x.rotas.length, `${ruta}: no cargan ${x.rotas.slice(0, 3).join(', ')}`)
+      ve(!x.letra.length, `${ruta}: no cargó la letra ${x.letra.join(' ni ')}`)
+      ve(x.seSale <= 1, `${ruta}: se sale ${x.seSale} px a los lados`)
+    }
+    return ancho === 390 ? estados.join(', ') : ''
+  }
+  const fila = [390, 1440].map(a => [`Cada página abre con su título, sus letras y sus imágenes (${a})`, a, generales(a)])
+  if (con === 'cerrada') fila.push(
+    ['Ninguna página pide datos (celular)', 390, x => cerrada.noPide(x.p, x.abre)],
+    ['Ninguna página pide datos (computadora)', 1440, x => cerrada.noPide(x.p, x.abre)],
+    ['Las páginas de cuenta llevan a otra', 390, x => cerrada.llevan(x.p, x.abre)],
+    ['Toda liga abre una página que existe', 1440, x => cerrada.ligas(x.p, x.abre)],
+    ['De la portada a cómo llegar', 390, x => cerrada.camino(x.p, x.abre, x.t)],
+    ['El menú del celular no lleva a cuentas', 390, x => cerrada.menu(x.p, x.abre)],
+  )
+  if (con) await Promise.all(Array.from({ length: 3 }, async () => { for (let x; (x = fila.shift());) await corre(...x) }))
+  await b.close()
+
+  const di = (titulo, m) => `${titulo}: ${m.size ? [...m].map(([k, n]) => `${k} (${n})`).join(' · ') : 'nada'}`
+  const informe = [`${dicho.filter(x => x.startsWith('bien')).length} de ${dicho.length} bien en ${NAVEGADOR}`, ...dicho, di('Errores de la página', errores), di('Respuestas malas', malas), di('Lo que mandó', mando), di('Con quién habla', lugares)].join('\n')
+  console.log(`\n${informe}`)
+  aviso('notice', `Página publicada en ${NAVEGADOR}`, informe.slice(0, 4000))
+})().catch(e => { console.log(e); aviso('error', 'Se atoró', String(e.stack ?? e).slice(0, 2000)); process.exit(1) })

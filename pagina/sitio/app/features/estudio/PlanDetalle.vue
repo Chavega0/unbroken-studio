@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { CheckIcon } from '@lucide/vue'
 
-  import type { Plan } from '@/assets/estudio'
+  import { HAY_CUENTAS, type Plan } from '@/assets/estudio'
   import Heading from '@/design-system/atoms/Heading.vue'
   import Icon from '@/design-system/atoms/Icon.vue'
 
@@ -23,7 +23,7 @@
     <div class="lg:order-last">
       <p><span class="font-heading text-4xl leading-none font-extrabold tracking-tight tabular-nums">{{ plan.precio }}</span> <span class="ml-1">{{ plan.cada }}</span></p>
       <p class="mt-3 text-[0.9375rem] leading-normal" :class="negro ? 'text-band-foreground/75' : 'text-muted-foreground'">{{ plan.alEntrar }}</p>
-      <div v-if="plan.liga" class="mt-6"><BotonPlan :plan="plan.clave" :negro="negro" /></div>
+      <div v-if="HAY_CUENTAS && plan.liga" class="mt-6"><BotonPlan :plan="plan.clave" :negro="negro" /></div>
     </div>
     <ul class="grid content-start gap-2.5 sm:col-span-2 sm:grid-cols-2 sm:gap-x-12 lg:col-span-1 lg:grid-cols-1">
       <li v-for="x in plan.incluye" :key="x" class="flex gap-3"><Icon :icon="CheckIcon" class="mt-0.5" />{{ x }}</li>

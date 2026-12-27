@@ -5,7 +5,7 @@
 
   import { useRoute } from '#imports'
 
-  import { BOTON, MENU } from '@/assets/estudio'
+  import { BOTON, HAY_CUENTAS, MENU } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Icon from '@/design-system/atoms/Icon.vue'
   import Marca from '@/design-system/molecules/Marca.vue'
@@ -14,8 +14,9 @@
   import { signInPath } from '@/lib/clientportal'
 
   const { signedIn } = useMember()
+  const adentro = computed(() => HAY_CUENTAS && signedIn.value)
   const route = useRoute()
-  const cuenta = computed(() => (signedIn.value ? { texto: 'Mi cuenta', ruta: '/cuenta' } : { texto: 'Entrar', ruta: signInPath('/cuenta') }))
+  const cuenta = computed(() => (adentro.value ? { texto: 'Mi cuenta', ruta: '/cuenta' } : { texto: 'Entrar', ruta: signInPath('/cuenta') }))
   const abierto = ref(false)
   watch(() => route.fullPath, () => { abierto.value = false })
 </script>
@@ -37,10 +38,10 @@
         </NuxtLink>
       </nav>
       <div class="ml-auto flex items-center gap-2">
-        <Button :variant="signedIn ? 'band' : 'band-outline'" size="sm" as-child>
+        <Button v-if="HAY_CUENTAS" :variant="adentro ? 'band' : 'band-outline'" size="sm" as-child>
           <NuxtLink :to="cuenta.ruta">{{ cuenta.texto }}</NuxtLink>
         </Button>
-        <Button v-if="!signedIn" variant="band" size="sm" class="hidden lg:inline-flex" as-child>
+        <Button v-if="!adentro" variant="band" size="sm" class="hidden lg:inline-flex" as-child>
           <NuxtLink to="/clase-de-prueba">{{ BOTON.prueba }}</NuxtLink>
         </Button>
         <Sheet v-model:open="abierto">
@@ -67,9 +68,9 @@
               </NuxtLink>
             </nav>
             <div class="grid gap-3 p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6">
-              <Button variant="band-outline" as-child @click="abierto = false"><NuxtLink :to="cuenta.ruta">{{ cuenta.texto }}</NuxtLink></Button>
+              <Button v-if="HAY_CUENTAS" variant="band-outline" as-child @click="abierto = false"><NuxtLink :to="cuenta.ruta">{{ cuenta.texto }}</NuxtLink></Button>
               <Button variant="band" as-child @click="abierto = false">
-                <NuxtLink :to="signedIn ? '/agenda' : '/clase-de-prueba'">{{ signedIn ? BOTON.agenda : BOTON.prueba }}</NuxtLink>
+                <NuxtLink :to="adentro ? '/agenda' : '/clase-de-prueba'">{{ adentro ? BOTON.agenda : BOTON.prueba }}</NuxtLink>
               </Button>
             </div>
           </SheetContent>

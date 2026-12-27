@@ -2,7 +2,7 @@
   import { CheckIcon } from '@lucide/vue'
   import { computed } from 'vue'
 
-  import { PLANES, type ClavePlan } from '@/assets/estudio'
+  import { APERTURA, HAY_FECHA, PLANES, type ClavePlan } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Heading from '@/design-system/atoms/Heading.vue'
   import Icon from '@/design-system/atoms/Icon.vue'
@@ -20,6 +20,7 @@
       <div>
         <Heading :level="1">{{ titulo }}</Heading>
         <Text size="xl" class="text-band-foreground/80 mt-5 max-w-[38ch]">{{ texto }}</Text>
+        <Text v-if="!HAY_FECHA" size="xl" class="mt-5 font-semibold">{{ APERTURA }}.</Text>
         <div class="mt-9"><slot /></div>
         <Text v-if="nota" class="text-band-foreground/75 mt-6 max-w-[46ch]">{{ nota }}</Text>
       </div>

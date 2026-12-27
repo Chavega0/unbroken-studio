@@ -2,9 +2,10 @@
  * Recorre la página como lo haría una persona: aparta su clase de prueba, crea su cuenta, ve su plan, cancela y usa el menú.
  *   node vista/recorre.cjs
  * Necesita la copia encendida (ver LEEME.md). Nadie real recibe nada: todo pasa con personas de ejemplo.
- * Ve sola si la copia tiene fecha de apertura y corre los recorridos que le tocan.
+ * Ve sola si la copia tiene cuentas y fecha de apertura, y corre los recorridos que le tocan.
  */
 const { chromium } = require('playwright')
+const cerrada = require('./cerrada.cjs')
 const BASE = process.env.VISTA_URL ?? 'http://127.0.0.1:4123'
 const ANTES = '2026-12-30T17:00:00Z'
 const ENERO = '2027-01-20T16:00:00Z'
@@ -12,8 +13,11 @@ const pasos = []
 const prueba = (nombre, quien, cuando, f, modo = '', ancho = 390) => pasos.push({ nombre, quien, cuando, f, modo, ancho, con: 'fecha' })
 /** Recorridos de la página cuando todavía no hay fecha de apertura. */
 const sinFecha = (nombre, quien, f, ancho = 390) => pasos.push({ nombre: `Sin fecha: ${nombre}`, quien, cuando: ANTES, f, modo: '', ancho, con: 'sin' })
+/** Recorridos de la página mientras no se pueden crear cuentas. */
+const sinCuentas = (nombre, quien, f, ancho = 390) => pasos.push({ nombre: `Sin cuentas: ${nombre}`, quien, cuando: ANTES, f: (p, t) => f(p, ruta => p.goto(BASE + ruta), t), modo: '', ancho, con: 'cerrada' })
 /** Los que se prueban igual con fecha o sin ella. */
 const SIEMPRE = /calendario a la hora|contraseña mala|Ve su plan|Guarda su nombre|Cierra sesión|El menú del celular|Las preguntas|Una liga a la misma/
+const SIEMPRE_SIN_CUENTAS = /El menú del celular|Las preguntas|Una liga a la misma/
 const ve = (cond, que) => { if (!cond) throw new Error(que) }
 
 prueba('De visita a clase apartada, con cuenta nueva', 'visita', ANTES, async (p, t) => {
@@ -213,16 +217,24 @@ for (const quien of ['visita', 'nueva', 'socio']) for (const ancho of [390, 1440
   }
 }, ancho)
 
+for (const quien of ['visita', 'socio']) for (const ancho of [390, 1440]) sinCuentas(`ninguna página pide datos (${quien}, ${ancho})`, quien, cerrada.noPide, ancho)
+sinCuentas('las páginas de cuenta llevan a otra', 'visita', cerrada.llevan)
+sinCuentas('las páginas de cuenta llevan a otra, aunque ya haya entrado', 'socio', cerrada.llevan)
+sinCuentas('toda liga abre una página que existe', 'visita', cerrada.ligas, 1440)
+sinCuentas('de la portada a cómo llegar', 'visita', cerrada.camino)
+sinCuentas('el menú del celular no lleva a cuentas', 'visita', cerrada.menu)
+
 ;(async () => {
   const b = await chromium.launch()
   const filtro = process.argv[2]
   const q = await b.newPage()
   await q.goto(`${BASE}/agenda`)
   await q.locator('main h1').first().waitFor({ timeout: 60000 })
-  const con = /Clases de la semana/.test(await q.locator('main h1').first().innerText()) ? 'sin' : 'fecha'
+  const con = !/Clases de la semana/.test(await q.locator('main h1').first().innerText()) ? 'fecha' : (await q.getByRole('link', { name: 'Entrar' }).count()) ? 'sin' : 'cerrada'
   await q.close()
-  console.log(con === 'sin' ? 'La copia no tiene fecha de apertura.' : 'La copia tiene fecha de apertura.')
-  const fila = pasos.filter(x => (x.con === con || SIEMPRE.test(x.nombre)) && (!filtro || new RegExp(filtro, 'i').test(x.nombre)))
+  console.log({ fecha: 'La copia tiene fecha de apertura.', sin: 'La copia no tiene fecha de apertura.', cerrada: 'La copia no tiene cuentas.' }[con])
+  const iguales = con === 'cerrada' ? SIEMPRE_SIN_CUENTAS : SIEMPRE
+  const fila = pasos.filter(x => (x.con === con || iguales.test(x.nombre)) && (!filtro || new RegExp(filtro, 'i').test(x.nombre)))
   const total = fila.length
   let mal = 0
   async function uno({ nombre, quien, cuando, f, modo, ancho }) {

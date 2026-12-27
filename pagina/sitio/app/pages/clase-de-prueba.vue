@@ -1,6 +1,7 @@
 <script setup lang="ts">
-  import { APERTURA, HAY_FECHA } from '@/assets/estudio'
+  import { APERTURA, HAY_CUENTAS, HAY_FECHA } from '@/assets/estudio'
   import Prueba from '@/features/cuenta/Prueba.vue'
+  import Apertura from '@/features/estudio/Apertura.vue'
   import Llegada from '@/features/estudio/Llegada.vue'
   import { pagina } from '@/features/estudio/pagina'
 
@@ -16,5 +17,5 @@
 </script>
 
 <template>
-  <Llegada titulo="Tu primera clase es gratis." texto="Es una hora, a tu nivel y con un coach que no te suelta." :datos="DATOS"><Prueba /></Llegada>
+  <Llegada titulo="Tu primera clase es gratis." texto="Es una hora, a tu nivel y con un coach que no te suelta." :datos="DATOS"><Prueba v-if="HAY_CUENTAS" /><Apertura v-else /></Llegada>
 </template>

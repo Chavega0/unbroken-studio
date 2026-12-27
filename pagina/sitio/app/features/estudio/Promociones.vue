@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { FUNDADOR, PLANES } from '@/assets/estudio'
+  import { FUNDADOR, HAY_CUENTAS, PLANES } from '@/assets/estudio'
   import { hayFundador, textoFecha } from '@/assets/fechas'
   import Container from '@/design-system/atoms/Container.vue'
   import Heading from '@/design-system/atoms/Heading.vue'
@@ -8,9 +8,9 @@
 
   const LISTA = [
     ...(hayFundador()
-      ? [{ plan: PLANES.fundador, titulo: 'Socio fundador', texto: `El mismo precio por doce meses, guantes incluidos y garantía. ${FUNDADOR.lugares} lugares, hasta el ${textoFecha(FUNDADOR.hasta)}.`, boton: 'Ser socio fundador', ruta: '/socio-fundador' }]
+      ? [{ plan: PLANES.fundador, titulo: 'Socio fundador', texto: `El mismo precio por doce meses, guantes incluidos y garantía. ${FUNDADOR.lugares} lugares, hasta el ${textoFecha(FUNDADOR.hasta)}.`, boton: HAY_CUENTAS ? 'Ser socio fundador' : 'Ver socio fundador', ruta: '/socio-fundador' }]
       : []),
-    { plan: PLANES['2x1'], titulo: '2x1', texto: 'Dos personas que se inscriben juntas. Cada quien con su cuenta y clases ilimitadas.', boton: 'Inscríbanse juntos', ruta: '/2x1' },
+    { plan: PLANES['2x1'], titulo: '2x1', texto: 'Dos personas que se inscriben juntas. Cada quien con su cuenta y clases ilimitadas.', boton: HAY_CUENTAS ? 'Inscríbanse juntos' : 'Ver 2x1', ruta: '/2x1' },
     { plan: PLANES.elite, titulo: 'Élite', texto: 'Pagas diez meses y entrenas doce. Inscripción, guantes y playera incluidos.', boton: 'Ver Élite', ruta: '/planes#elite' },
   ]
 </script>

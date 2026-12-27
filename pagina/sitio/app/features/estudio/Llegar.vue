@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { ESTUDIO, whatsapp } from '@/assets/estudio'
+  import { APERTURA, ESTUDIO, HAY_FECHA, whatsapp } from '@/assets/estudio'
   import Container from '@/design-system/atoms/Container.vue'
   import Heading from '@/design-system/atoms/Heading.vue'
   import Section from '@/design-system/atoms/Section.vue'
@@ -16,6 +16,7 @@
         <div>
           <Heading :level="2">{{ ESTUDIO.calle }}</Heading>
           <Text size="lg" class="mt-3">{{ ESTUDIO.colonia }}, {{ ESTUDIO.ciudad }}</Text>
+          <Text v-if="!HAY_FECHA" size="lg" class="mt-6 font-semibold">{{ APERTURA }}.</Text>
           <dl class="border-border mt-8 border-t">
             <div class="border-border flex justify-between gap-6 border-b py-4"><dt>Lunes a viernes</dt><dd class="font-semibold tabular-nums">7:00 am a 9:00 pm</dd></div>
             <div class="border-border flex justify-between gap-6 border-b py-4"><dt>Sábado</dt><dd class="font-semibold tabular-nums">Desde las 8:00 am</dd></div>

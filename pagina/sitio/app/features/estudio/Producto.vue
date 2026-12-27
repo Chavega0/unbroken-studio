@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { Producto } from '@/assets/estudio'
+  import { HAY_CUENTAS, type Producto } from '@/assets/estudio'
   import { Button } from '@/design-system/primitives/button'
 
   /** Un producto: su foto, o su nombre en grande mientras no haya foto real. */
@@ -24,7 +24,7 @@
         <h3 :class="producto.foto ? 'font-semibold' : 'sr-only'">{{ producto.nombre }}</h3>
         <p v-if="producto.precio || !sinNota" class="text-muted-foreground text-[0.9375rem]">{{ producto.precio ?? producto.como }}</p>
       </div>
-      <Button v-if="producto.liga" size="sm" as-child><a :href="producto.liga">Comprar</a></Button>
+      <Button v-if="HAY_CUENTAS && producto.liga" size="sm" as-child><a :href="producto.liga">Comprar</a></Button>
     </div>
   </article>
 </template>

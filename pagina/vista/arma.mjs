@@ -1,7 +1,8 @@
 /**
  * Arma una copia de la página para verla aquí, con personas de ejemplo en lugar de la cuenta real.
  *   node vista/arma.mjs [carpeta]
- *   PRIMER_DIA=2027-01-04 node vista/arma.mjs [carpeta]   con una fecha de apertura de mentira, para probar las reservas
+ *   CUENTAS=1 node vista/arma.mjs [carpeta]               con un nombre legal y un correo de mentira, para probar las cuentas
+ *   PRIMER_DIA=2027-01-04 node vista/arma.mjs [carpeta]   además, con una fecha de apertura de mentira, para probar las reservas
  * La primera vez, dentro de la carpeta: npm install. Después: npx nuxt dev
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -17,12 +18,18 @@ for (const x of ['app', 'public', 'scripts']) rmSync(join(destino, x), { recursi
 const pasa = (de, a = '') => cpSync(join(pagina, de), join(destino, a), { recursive: true, force: true })
 for (const x of ['app', 'scripts', 'nuxt.config.ts', 'tsconfig.json', 'components.json']) pasa(`kernel/${x}`, x)
 for (const x of ['app', 'public']) if (existsSync(join(pagina, 'sitio', x))) pasa(`sitio/${x}`, x)
-if (process.env.PRIMER_DIA) {
+/** Datos de mentira, solo en la copia. */
+function pon(forma, linea) {
   const datos = join(destino, 'app/assets/estudio.ts'), antes = readFileSync(datos, 'utf8')
-  const con = antes.replace(/^export const PRIMER_DIA = .*$/m, `export const PRIMER_DIA = '${process.env.PRIMER_DIA}' as string | null`)
-  if (con === antes) throw new Error('No encontré PRIMER_DIA en estudio.ts')
-  writeFileSync(datos, con)
+  if (!forma.test(antes)) throw new Error(`No encontré ${forma} en estudio.ts`)
+  writeFileSync(datos, antes.replace(forma, linea))
 }
+const { CUENTAS, PRIMER_DIA } = process.env
+if (CUENTAS || PRIMER_DIA) {
+  pon(/^  legal: .*$/m, "  legal: 'Persona de Ejemplo' as string | null,")
+  pon(/^  correo: .*$/m, "  correo: 'hola@ejemplo.mx' as string | null,")
+}
+if (PRIMER_DIA) pon(/^export const PRIMER_DIA = .*$/m, `export const PRIMER_DIA = '${PRIMER_DIA}' as string | null`)
 if (!existsSync(join(destino, 'package.json'))) cpSync(join(vista, 'package.json'), join(destino, 'package.json'))
 // Las piezas de ejemplo ocupan el lugar de las de Go High Level y usan sus mismos tipos.
 const ghl = join(destino, 'node_modules/@ghl')

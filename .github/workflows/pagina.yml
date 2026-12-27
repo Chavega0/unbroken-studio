@@ -1,0 +1,54 @@
+name: Página publicada
+
+# Abre la página publicada con un navegador normal, en su dirección verdadera, y revisa que todo cargue. No llena ni manda nada.
+# Se enciende a mano: Actions > Página publicada > Run workflow. Las fotos quedan abajo, en Artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      fotos: { description: Mandar las fotos también como texto en los avisos, type: boolean, default: false }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pagina
+  cancel-in-progress: true
+
+jobs:
+  revisa:
+    name: ${{ matrix.nombre }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: Chrome, navegador: chromium, canal: chrome }
+          - { nombre: Safari, navegador: webkit, canal: '' }
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NAVEGADOR: ${{ matrix.navegador }}
+      CANAL: ${{ matrix.canal }}
+      NODE_PATH: /tmp/pw/node_modules
+      FOTOS_EN_AVISOS: ${{ inputs.fotos }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Preparar el navegador
+        run: |
+          npm install --no-audit --no-fund --prefix /tmp/pw playwright-core@1.63.0
+          [ -n "$CANAL" ] || /tmp/pw/node_modules/.bin/playwright-core install --with-deps "$NAVEGADOR"
+      - name: Recorrer la página
+        run: node pagina/vista/vivo.cjs
+      - name: Foto de la portada en celular
+        if: always()
+        run: node pagina/vista/vivo.cjs foto / 390
+      - name: Foto de la portada en computadora
+        if: always()
+        run: node pagina/vista/vivo.cjs foto / 1440
+      - name: Foto de la agenda en celular
+        if: always()
+        run: node pagina/vista/vivo.cjs foto /agenda 390
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'fotos-${{ matrix.navegador }}', path: salida/, if-no-files-found: ignore }
