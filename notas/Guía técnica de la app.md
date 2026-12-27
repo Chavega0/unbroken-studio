@@ -45,6 +45,28 @@ La app no cobra: abre la liga de pago de Go High Level y lee ahí mismo quién p
 - La revisión nocturna empieza a las 4:00 am, 40 contactos por vuelta.
 - Para quien revisa la app en las tiendas: `REVISION_CORREO` y `REVISION_CODIGO`.
 
+## Subir el servidor a Supabase
+
+Falta hacerlo. Se necesita el visto bueno del estudio para crear el proyecto.
+
+1. Crear un proyecto solo para la app, en una región de Estados Unidos, que son las más cercanas a México.
+2. Correr `supabase/migrations/20261227000000_app.sql`. Crea tres tablas cerradas a cualquiera de afuera. No guardan nombres, correos ni teléfonos.
+3. En Edge Functions, Secrets, llenar los secretos de la tabla. La llave de Go High Level la escribe ahí una persona del estudio; nunca pasa por el chat ni por este proyecto.
+4. Subir `supabase/functions/api/index.js` como la función `api`, con `verify_jwt` apagado: el servidor revisa su propia sesión en cada llamada.
+5. Abrir `https://<proyecto>.supabase.co/functions/v1/api/salud`: dice si llega a Go High Level y si falta algún campo.
+6. Correr `supabase/reloj.sql` con esa dirección y con la misma llave de `RELOJ_SECRETO`. Diez minutos después, `select * from net._http_response order by created desc limit 5` debe mostrar un 200.
+7. Armar la app con `VITE_SERVIDOR=https://<proyecto>.supabase.co/functions/v1/api`.
+
+| Secreto | Qué lleva |
+| --- | --- |
+| `GHL_TOKEN` | La llave de Go High Level |
+| `GHL_LOCATION_ID` | El Location ID de la subcuenta |
+| `SECRETO` | Un texto al azar de 32 caracteres o más. Si cambia, todos vuelven a entrar con su código |
+| `RELOJ_SECRETO` | Otro texto al azar, para la tarea de cada diez minutos |
+| `CORREO_REMITENTE` | El correo que manda los códigos |
+| `ORIGENES` | Opcional. Direcciones de la versión en navegador, separadas por comas |
+| `REVISION_CORREO` y `REVISION_CODIGO` | La cuenta de prueba para las tiendas. El código son seis números |
+
 ## iPhone y Android
 
 Los proyectos están en `app/ios` y `app/android`. Los escribe Capacitor: `npm run app` arma las pantallas y las pasa a los dos. La dirección del servidor se pone al armarla, con `VITE_SERVIDOR=https://… npm run app`; sin ella solo funciona el ejemplo.
