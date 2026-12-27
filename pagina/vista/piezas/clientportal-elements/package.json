@@ -1,0 +1,10 @@
+{
+  "name": "@ghl/clientportal-elements", "version": "0.3.0", "type": "module",
+  "exports": {
+    "./clientportal": { "types": "./types/clientportal/index.d.ts", "default": "./clientportal.js" },
+    "./appointments": { "types": "./types/appointments/index.d.ts", "default": "./appointments.js" },
+    "./billing": { "types": "./types/billing/index.d.ts", "default": "./billing.js" },
+    "./account": { "types": "./types/account/index.d.ts", "default": "./account.js" },
+    "./install": { "types": "./install.d.ts", "default": "./install.js" }
+  }
+}

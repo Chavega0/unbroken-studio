@@ -1,0 +1,55 @@
+<script setup lang="ts">
+  import { useMember } from '@ghl/clientportal-elements/clientportal'
+
+  import { ESTUDIO, whatsapp } from '@/assets/estudio'
+  import Container from '@/design-system/atoms/Container.vue'
+  import Heading from '@/design-system/atoms/Heading.vue'
+  import Marca from '@/design-system/molecules/Marca.vue'
+  import { Button } from '@/design-system/primitives/button'
+
+  const COLUMNAS = [
+    { titulo: 'El estudio', ligas: [['Quiénes somos', '/quienes-somos'], ['Agenda', '/agenda'], ['Kids', '/kids'], ['Contacto', '/contacto']] },
+    { titulo: 'Inscríbete', ligas: [['Planes', '/planes'], ['Promociones', '/promociones'], ['Tienda', '/tienda'], ['Mi cuenta', '/cuenta']] },
+    { titulo: 'Ayuda', ligas: [['Soporte', '/soporte'], ['Aviso de privacidad', '/legal/privacy-policy'], ['Términos', '/legal/terms-of-service'], ['Borrar mi cuenta', '/borrar-cuenta']] },
+  ] as const
+  const { signedIn } = useMember()
+  const platica = whatsapp('Hola, llegué por la página de Unbroken Studio.')
+</script>
+
+<template>
+  <footer class="bg-band text-band-foreground">
+    <Container class="pt-16 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pt-24">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <Heading :level="2" as="p" class="max-w-[14ch] text-4xl sm:text-6xl lg:text-7xl">{{ ESTUDIO.eslogan }}</Heading>
+        <div class="flex flex-wrap gap-3">
+          <Button variant="band" size="lg" as-child><NuxtLink :to="signedIn ? '/agenda' : '/clase-de-prueba'">{{ signedIn ? 'Aparta tu lugar' : 'Agenda tu primera clase' }}</NuxtLink></Button>
+          <Button v-if="platica" variant="band-outline" size="lg" as-child><a :href="platica" target="_blank" rel="noopener">WhatsApp</a></Button>
+        </div>
+      </div>
+
+      <div class="border-band-foreground/25 mt-14 grid gap-10 border-t pt-10 sm:mt-20 lg:grid-cols-[1.4fr_2fr] lg:gap-16">
+        <address class="leading-relaxed not-italic">
+          <span class="font-semibold">{{ ESTUDIO.calle }}</span><br >
+          {{ ESTUDIO.colonia }}, {{ ESTUDIO.ciudad }}<br >
+          <span class="text-band-foreground/70">Lunes a viernes, 7:00&nbsp;am a 9:00&nbsp;pm.<br class="hidden sm:inline" > Sábado, desde las 8:00&nbsp;am.</span><br >
+          <a :href="ESTUDIO.mapa" target="_blank" rel="noopener" class="focus-visible:outline-band-foreground mt-2 inline-block py-2 font-semibold underline underline-offset-4">Cómo llegar</a>
+        </address>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+          <nav v-for="c in COLUMNAS" :key="c.titulo" :aria-label="c.titulo">
+            <p class="font-semibold">{{ c.titulo }}</p>
+            <ul class="mt-2">
+              <li v-for="[texto, ruta] in c.ligas" :key="ruta">
+                <NuxtLink :to="ruta" class="text-band-foreground/70 hover:text-band-foreground focus-visible:outline-band-foreground inline-block py-1.5">{{ texto }}</NuxtLink>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="mt-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <Marca forma="completa" class="w-52" />
+        <p class="text-band-foreground/70 text-[0.9375rem]">Avalado por peleadores profesionales.</p>
+      </div>
+    </Container>
+  </footer>
+</template>

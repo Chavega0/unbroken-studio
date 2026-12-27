@@ -1,0 +1,33 @@
+<script setup lang="ts">
+  import { computed } from 'vue'
+
+  import { CLASES } from '@/assets/estudio'
+  import { mayus, textoDia, textoHora } from '@/assets/fechas'
+  import { Button } from '@/design-system/primitives/button'
+
+  import type { MiClase } from './citas'
+  import Liberar from './Liberar.vue'
+
+  const props = defineProps<{ proximas: readonly MiClase[]; clases: readonly MiClase[]; nueva: boolean; abre: (cita: MiClase['cita']) => void }>()
+  const emit = defineEmits<{ cambio: [] }>()
+  const tomadas = computed(() => props.clases.filter(c => c.estado === 'vino').slice(-5).reverse())
+</script>
+
+<template>
+  <div>
+    <ul v-if="proximas.length" class="border-border border-t">
+      <li v-for="c in proximas" :key="c.id" class="border-border grid grid-cols-[1fr_auto] items-center gap-4 border-b py-4">
+        <span><span class="font-heading block text-lg font-extrabold">{{ mayus(textoDia(c.fecha)) }}, {{ textoHora(c.hora) }}</span><span class="text-muted-foreground">{{ CLASES[c.tipo].nombre }}</span></span>
+        <Liberar :clase="c" :abre="abre" @listo="emit('cambio')" />
+      </li>
+    </ul>
+    <p v-else>{{ nueva ? 'Tu primera clase es gratis. Elige tu día y tu hora.' : 'Todavía no apartas tu siguiente clase.' }}</p>
+    <Button class="mt-6" as-child><NuxtLink :to="nueva ? '/clase-de-prueba' : '/agenda'">{{ nueva ? 'Agenda tu primera clase' : 'Aparta tu lugar' }}</NuxtLink></Button>
+    <template v-if="tomadas.length">
+      <h3 class="mt-10 font-semibold">Tus últimas clases</h3>
+      <ul class="mt-2">
+        <li v-for="c in tomadas" :key="c.id" class="flex justify-between gap-4 py-1.5"><span>{{ mayus(textoDia(c.fecha)) }}, {{ textoHora(c.hora) }}</span><span class="text-muted-foreground tabular-nums">12 HITs</span></li>
+      </ul>
+    </template>
+  </div>
+</template>

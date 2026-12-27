@@ -1,0 +1,19 @@
+<script setup lang="ts">
+  import Prueba from '@/features/cuenta/Prueba.vue'
+  import Llegada from '@/features/estudio/Llegada.vue'
+  import { pagina } from '@/features/estudio/pagina'
+
+  pagina({
+    titulo: 'Tu primera clase es gratis | Unbroken Studio',
+    descripcion: 'Una hora de box, muay thai y kickboxing a tu nivel, en Coyoacán. Te prestamos guantes. Elige tu día y tu hora.',
+  })
+  const DATOS = [
+    { dato: '12 HITs en 60 minutos', nota: 'Puños, patadas, rodillazos y acondicionamiento.' },
+    { dato: 'Te prestamos guantes', nota: 'Trae ropa cómoda y agua.' },
+    { dato: 'El sparring es opcional', nota: 'Las ganas, no.' },
+  ] as const
+</script>
+
+<template>
+  <Llegada titulo="Tu primera clase es gratis." texto="Es una hora, a tu nivel y con un coach que no te suelta." :datos="DATOS"><Prueba /></Llegada>
+</template>
