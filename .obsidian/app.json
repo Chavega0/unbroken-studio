@@ -1,0 +1,13 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "attachmentFolderPath": "notas/adjuntos",
+  "userIgnoreFilters": [
+    "app/",
+    "socios/",
+    "pagina/",
+    "herramientas/",
+    "documentos/plan/fuente/",
+    "documentos/sistema/fuente/"
+  ]
+}

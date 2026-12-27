@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Unbroken Studio</title>
+<meta name="claude:search" content="Diseño del sistema digital de Unbroken Studio: mapa que conecta anuncios, redes, página web, CRM en Go High Level, tienda, cobros con Stripe y un área de socios con login para cada persona, una clase de prueba, estatus de pago, pase con QR y puntos por asistencia. Incluye pantallas de ejemplo que cambian según el estatus del socio, automatizaciones, costos, etapas de construcción y decisiones. Página larga en blanco y negro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--pan:#111;--pan2:#1b1b1b;--line:#333;--ink:#fff;--txt:#e4e4e4;--mut:#a6a6a6;
+  /* El único color de la página: el estatus del socio */
+  --pru:#fff;--ok:#43d17a;--avi:#f6bb35;--mal:#ff6b60;--pau:#b5b5b5;
+  color-scheme:dark
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 'Montserrat','Avenir Next','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+svg{display:block}
+a{color:#fff;text-underline-offset:3px;text-decoration-color:#8a8a8a}
+a:hover{text-decoration-color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+p{margin:0 0 14px;max-width:68ch}
+b,strong{color:var(--ink);font-weight:700}
+.wrap{max-width:1192px;margin:0 auto;padding:0 max(16px,2.4vw)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Barra */
+.bar{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.lg{position:relative;overflow:hidden;width:96px;aspect-ratio:700/310;flex:none;display:block}
+.lg img{position:absolute;width:147.86%;left:-23.86%;top:-208%;max-width:none}
+.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{flex:none;text-decoration:none;color:var(--txt);font-size:14px;font-weight:500;padding:12px 9px}
+.bar nav a:hover{color:#fff;text-decoration:underline}
+
+/* Portada */
+.hero{padding:34px 0 8px}
+h1{font-weight:800;font-size:clamp(34px,5.6vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 16px;color:var(--ink);text-wrap:balance;max-width:15ch}
+.lead{font-size:clamp(17px,1.7vw,20px);line-height:1.5;color:var(--txt);max-width:62ch;margin:0}
+.top2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.ans{display:grid;gap:0;margin:0}
+.ans>div{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding:13px 0;border-top:1px solid var(--line)}
+.ans>div:last-child{border-bottom:1px solid var(--line)}
+.ans dt{font-size:14px;color:var(--mut);line-height:1.4;padding-top:2px}
+.ans dd{margin:0;font-size:14px;line-height:1.45}
+.ans dd b{display:block;font-size:17px;line-height:1.3;margin-bottom:2px}
+
+/* Secciones */
+section{padding:clamp(44px,6vw,76px) 0 0}
+h2{font-weight:800;font-size:clamp(26px,3.7vw,40px);line-height:1.1;letter-spacing:-.018em;color:var(--ink);margin:0 0 12px;text-wrap:balance;max-width:27ch}
+.in{font-size:17px;max-width:66ch;margin:0 0 26px}
+figure{margin:0 0 30px;border-top:1px solid #fff;padding-top:16px}
+figcaption{margin:0 0 18px}
+figcaption b{display:block;font-size:19px;line-height:1.25;text-wrap:balance}
+figcaption span{display:block;font-size:14px;line-height:1.5;color:var(--mut);margin-top:4px;max-width:74ch}
+.nt{font-size:14px;line-height:1.5;color:var(--mut);margin:16px 0 0;max-width:86ch}
+.nt b{color:var(--txt)}
+
+/* Mapa */
+.map{margin:34px 0 0;border-top:0;padding-top:0}
+.mg{display:grid;grid-template-columns:minmax(0,1.72fr) 148px minmax(0,1fr);grid-template-areas:"chan . gente" "c1 . c2" "ghl c3 soc" "c4 . c5" "str str str"}
+.n{padding:16px 18px 18px;border:1px solid #4a4a4a;background:var(--pan)}
+.n h3{margin:0;font-weight:800;font-size:17px;line-height:1.2;color:inherit}
+.n .q{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-top:2px}
+.n ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px 14px}
+.n li{display:flex;gap:10px;font-size:13px;line-height:1.35;color:var(--mut);align-items:flex-start}
+.n li b{display:block;font-size:14px;line-height:1.3;font-weight:700}
+.chan{grid-area:chan}.chan ul{grid-template-columns:repeat(4,1fr)}
+.chan li,.gente li{align-items:center;color:#fff;font-weight:600;font-size:14px}
+.gente{grid-area:gente}
+.ghl{grid-area:ghl;background:#fff;border-color:#fff;color:#000;padding:22px 24px 24px}
+.ghl h3{font-size:26px;letter-spacing:-.015em}
+.ghl .q,.ghl li{color:#4b4b4b}
+.ghl li b{color:#000;font-size:15px}
+.ghl ul{grid-template-columns:repeat(2,1fr);gap:0 24px;margin-top:16px}
+.ghl li{border-top:1px solid #d4d4d4;padding:12px 0}
+.ghl .ic{color:#000}
+.soc{grid-area:soc;border:3px solid #fff;background:#000;color:#fff;padding:20px 20px 22px}
+.soc h3{font-size:22px;letter-spacing:-.01em}
+.soc ul{gap:0 14px;margin-top:16px;grid-template-columns:repeat(2,1fr)}
+.soc li{border-top:1px solid var(--line);padding:9px 0}
+.soc .ic{color:#fff}
+.str{grid-area:str;background:#2a2a2a;border-color:#6d6d6d;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.4fr);gap:10px 28px;align-items:center}
+.str h3{font-size:22px}
+.str ul{margin:0;grid-template-columns:repeat(4,1fr)}
+.str li{color:#d0d0d0}
+.str .ic{color:#fff}
+.mo{display:none}
+.con{display:flex;gap:12px 28px;justify-content:space-evenly;padding:7px 6px}
+.con p{position:relative;margin:0;padding:10px 0 10px 20px;font-size:13px;line-height:1.35;color:#fff;font-weight:500;max-width:228px;min-height:66px;display:flex;align-items:center}
+.con p::before{content:"";position:absolute;left:4px;top:3px;bottom:3px;width:2px;background:#fff}
+.con p::after{content:"";position:absolute;left:0;border:5px solid transparent}
+.con .a::after{bottom:0;border-top:9px solid #fff;border-bottom:0}
+.con .b::after{top:0;border-bottom:9px solid #fff;border-top:0}
+@media (min-width:641px){
+  .ghl,.soc{display:flex;flex-direction:column}
+  .ghl ul,.soc ul{flex:1;grid-auto-rows:1fr}
+  .ghl li,.soc li{align-items:center}
+  .con.h{flex-direction:column;justify-content:center;gap:44px;padding:0 10px}
+  .con.h p{display:block;max-width:none;min-height:0;text-align:center;padding:0 2px 15px}
+  .con.h p::before{left:0;right:0;top:auto;bottom:4px;width:auto;height:2px}
+  .con.h p::after{top:auto;bottom:0;left:auto;border:5px solid transparent}
+  .con.h .a::before{right:8px}.con.h .b::before{left:8px}
+  .con.h .a::after{right:0;border-left:9px solid #fff;border-right:0}
+  .con.h .b::after{left:0;border-right:9px solid #fff;border-left:0}
+}
+.c1{grid-area:c1}.c2{grid-area:c2}.c3{grid-area:c3}.c4{grid-area:c4}.c5{grid-area:c5}
+
+/* Recorrido */
+.rec{list-style:none;margin:0;padding:0}
+.rec p{margin:0;max-width:none;font-size:13px;line-height:1.38;padding:11px 11px 12px}
+.rec .g{background:#fff;color:#111}
+.rec .t{background:#2a2a2a;border:1px solid #6d6d6d;color:#fff}
+.rec .o{background:#000;border:3px solid #fff;color:#fff;padding:8px 8px 9px}
+.rec b{display:block;font-size:15px;line-height:1.25}
+@media (min-width:961px){
+  .rec{display:grid;grid-auto-flow:column;grid-template-rows:auto repeat(3,auto);grid-template-columns:92px;grid-auto-columns:minmax(0,1fr);gap:6px}
+  .rec li{display:contents}
+  .rec b{align-self:end;position:relative;padding:0 6px 13px 0;margin-bottom:8px}
+  .rec li+li b::after{content:"";position:absolute;left:0;right:-6px;bottom:0;height:2px;background:#fff}
+  .rec li:last-child b::after{right:8px}
+  .rec li:last-child b::before{content:"";position:absolute;right:0;bottom:-5px;border:6px solid transparent;border-left:10px solid #fff;border-right:0}
+  .rec .lb p{padding:0 6px 0 0;font-weight:700;font-size:14px;color:#fff;align-self:center}
+  .rec .e{background:linear-gradient(#3a3a3a,#3a3a3a) center/100% 1px no-repeat}
+}
+@media (min-width:601px) and (max-width:960px){
+  .rec li{display:grid;grid-template-columns:138px repeat(3,minmax(0,1fr));gap:6px;position:relative;padding:0 0 6px 18px}
+  .rec li+li::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:#fff}
+  .rec li:last-child{padding-bottom:0}
+  .rec li:last-child::before{bottom:8px}
+  .rec li:last-child::after{content:"";position:absolute;left:-1px;bottom:0;border:6px solid transparent;border-top:10px solid #fff;border-bottom:0}
+  .rec b{align-self:center;padding-right:8px}
+  .rec .lb p{padding:0 0 6px;font-weight:700;font-size:14px;color:#fff;align-self:end}
+  .rec .g,.rec .t,.rec .o{display:flex;align-items:center}
+}
+@media (max-width:600px){
+  .rec .lb,.rec .e{display:none}
+  .rec li{position:relative;border-left:2px solid #fff;padding:0 0 24px 20px}
+  .rec li::after{content:"";position:absolute;left:-7px;bottom:0;border:6px solid transparent;border-top:10px solid #fff;border-bottom:0}
+  .rec li:last-child{padding-bottom:0}
+  .rec li:last-child::after{display:none}
+  .rec b{font-size:18px;margin-bottom:9px}
+  .rec p{margin-top:6px;font-size:14px}
+  .rec p::before{content:attr(data-l);display:block;font-weight:700}
+}
+
+/* Balance de opciones */
+.opt{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr))}
+.opt>*{padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.opt .h{border-bottom:1px solid #fff;padding-block:14px;color:#fff;font-weight:700;font-size:16px;line-height:1.25}
+.opt .h small{display:block;font-weight:500;font-size:13px;color:var(--mut);margin-bottom:4px}
+.opt .r{padding-left:0;color:#fff;font-weight:600;align-self:stretch;display:flex;align-items:center}
+.opt .c{display:flex;gap:10px;align-items:center}
+.opt .s{background:#fff;color:#000}
+.opt .s.h{color:#000}.opt .s small{color:#555}
+.opt .s:not(.h){border-bottom-color:#d9d9d9}
+.opt .p{font-weight:800;font-size:22px;letter-spacing:-.01em;color:#fff}
+.opt .s.p{color:#000}
+.pt{width:15px;height:15px;border-radius:50%;border:2px solid currentColor;flex:none;color:#fff}
+.pt.f{background:currentColor}.pt.m{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.s .pt{color:#000}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--txt);margin:0 0 14px}
+.leg span{display:flex;align-items:center;gap:8px;margin:0}
+
+/* Tablero */
+.brd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.brd h4{grid-column:1/-1;margin:0;font-size:14px;font-weight:600;color:var(--mut);padding-top:2px}
+.brd h4:not(:first-child){margin-top:12px}
+.cl{background:var(--pan);padding:12px;border-top:3px solid #fff}
+.cl.k{border-top-color:#7a7a7a}
+.cl>b{display:block;font-size:14px;line-height:1.3;min-height:2.6em}
+.tj{background:var(--pan2);border:1px solid #3a3a3a;padding:10px 11px;margin-top:8px;font-size:13px;line-height:1.4;color:var(--mut)}
+.tj b{display:block;font-size:14px;color:#fff}
+.tj i{display:block;font-style:normal;color:#fff;font-weight:500;margin-top:6px;padding-top:6px;border-top:1px solid #3a3a3a}
+
+/* Ficha */
+.fic{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fic>div{background:var(--pan);padding:16px 18px}
+.fic h4,.rol h4{margin:0 0 8px;font-size:16px;font-weight:700;color:#fff;display:flex;gap:10px;align-items:center}
+.fic dl{margin:0;display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);font-size:14px;line-height:1.4}
+.fic dt,.fic dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.fic dt{color:var(--mut);padding-right:10px}.fic dd{color:#fff;font-weight:500}
+.rol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rol>div{background:var(--pan);padding:14px}
+.rol h4{display:block;font-size:15px;margin-bottom:10px}
+.rol h4 small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.rol ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.4}
+.rol li{padding:8px 0;border-top:1px solid var(--line)}
+
+/* Página web */
+.pw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.br{border:1px solid #6a6a6a;border-radius:10px;overflow:hidden;background:#000;font-size:13px;line-height:1.4}
+.br .dt{height:24px;background:#222;display:flex;gap:6px;align-items:center;padding:0 10px}
+.br .dt i{width:8px;height:8px;border-radius:50%;background:#666}
+.br .nv{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid #2b2b2b;font-size:13px;color:#ddd;white-space:nowrap}
+.br .nv .lg{width:74px}
+.br .nv .en{margin-left:auto}
+.bt{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;font-weight:700;font-size:13px;padding:8px 14px;border-radius:3px;white-space:nowrap}
+.bt.o{background:none;color:#fff;border:1.5px solid #fff;padding:6.5px 13px}
+.no{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;font-size:13px;font-weight:800;line-height:1;flex:none;background:#fff;color:#000;border:2px solid #000;box-shadow:0 0 0 1.5px #fff}
+.br .he{padding:36px 18px 32px;background:radial-gradient(120% 120% at 82% 0,#3a3a3a,#0b0b0b 60%)}
+.br .he b{display:block;font-weight:800;font-size:clamp(22px,3vw,32px);line-height:1.08;letter-spacing:-.015em;max-width:14ch;margin-bottom:8px}
+.br .he p{margin:0 0 16px;font-size:14px;color:#ddd}
+.br .bk{padding:14px 16px 16px;border-top:1px solid #2b2b2b}
+.br .bk>span{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:#fff;font-size:14px;margin-bottom:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.g4>div{background:#191919;border:1px solid #333;padding:9px 10px;font-size:13px;color:#cfcfcf}
+.g4>div b{display:block;font-size:16px}
+.g4 .el{background:#fff;color:#222}.g4 .el b{color:#000}
+.g4 .im{padding:0;aspect-ratio:4/5;background:#f3f3f3;display:grid;place-items:center;overflow:hidden}
+.g4 .im.d,.shp .pi.d{background:#3a3a3a}
+.g4 .im svg{width:76%}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font-size:13px;color:#cfcfcf}
+.g6 i{display:block;height:14px;background:#2c2c2c;margin-top:5px}
+.g6 i.l{background:#8a8a8a}
+.br{position:relative}
+.wa{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:#fff;color:#000;border-radius:99px;padding:8px 13px;font-weight:700;font-size:13px;box-shadow:0 4px 18px #000}
+.wa .ic{width:18px;height:18px}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.lst li:first-child{border-top:0;padding-top:0}
+.lst b{display:block;font-size:15px}
+
+/* Tablas */
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th{font-weight:600;font-size:13px;text-align:left;color:var(--mut);padding:0 14px 10px 0;border-bottom:1px solid #6a6a6a;vertical-align:bottom}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:#fff;font-weight:600}
+td:last-child,th:last-child{padding-right:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.gr td{color:#fff;font-weight:700;font-size:16px;padding-top:22px;border-bottom-color:#6a6a6a}
+.pr{color:#fff;font-weight:500}
+
+/* Pasos */
+.flw{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0 26px;list-style:none;margin:0;padding:0}
+.flw li{position:relative;border-top:2px solid #fff;padding:14px 0 0;font-size:14px;line-height:1.45}
+.flw li::after{content:"";position:absolute;right:-9px;top:-7px;border:6px solid transparent;border-left:10px solid #fff;border-right:0}
+.flw li:last-child::after{display:none}
+.flw b{display:block;font-size:16px;line-height:1.25;margin-bottom:4px}
+.flw .ic{margin-bottom:10px;width:26px;height:26px}
+.flw .d{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.flw .x{border-top-color:var(--k)}
+.flw .x::after{border-left-color:var(--k)}
+.flw .x .d{color:var(--k)}
+
+/* Estatus en tres pantallas */
+.chp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chp button{font:600 14px/1.2 inherit;font-family:inherit;color:#fff;background:#000;border:1px solid #6a6a6a;border-radius:99px;min-height:44px;padding:8px 16px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.chp button:hover{border-color:#fff}
+.chp button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+#b0[aria-pressed=true] .est{color:#000}
+.est{--k:var(--ok);width:20px;height:20px;flex:none;color:var(--k)}
+.scr{display:grid;grid-template-columns:286px minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start}
+.scr h4{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mut)}
+.phn{border:1px solid #6a6a6a;border-radius:28px;background:#000;padding:16px 14px 0;font-size:13px;line-height:1.4;overflow:hidden}
+.phn .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#fff;font-weight:600;font-size:14px}
+.phn .lg{width:66px;margin-left:-3px}
+.sta{background:var(--k);color:#000;padding:13px 14px;border-radius:8px}
+.sta b{display:flex;gap:8px;align-items:center;color:#000;font-size:19px;font-weight:800;line-height:1.15}
+.sta b svg{color:#000;width:21px;height:21px}
+.sta span{display:block;margin-top:4px;font-weight:500;color:#111}
+.sta .pay{display:block;background:#000;color:#fff;text-align:center;font-weight:700;border-radius:4px;padding:9px;margin-top:10px}
+.qr{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;background:#fff;color:#000;border-radius:8px;padding:10px;margin-top:10px}
+.qr svg{width:92px;height:92px;fill:#000}
+.qr b{color:#000;display:block;font-size:15px}
+.qr span{font-size:13px;color:#444;line-height:1.35;display:block}
+.qr.no-p svg{opacity:.14}
+.hh{background:#191919;border-radius:8px;padding:12px 14px;margin-top:10px}
+.hh b{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.hh i{display:block;height:8px;background:#3d3d3d;margin:8px 0 7px;border-radius:0 4px 4px 0}
+.hh i::before{content:"";display:block;height:100%;width:var(--w);background:#fff;border-radius:0 4px 4px 0}
+.px{display:flex;justify-content:space-between;gap:10px;padding:12px 2px;font-size:13px}
+.px b{font-size:13px;text-align:right}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #333;margin:0 -14px;font-size:13px;text-align:center}
+.tb span{padding:11px 0 13px;color:#a6a6a6}.tb span.on{color:#fff;font-weight:700;box-shadow:inset 0 2px #fff}
+.tbl{border:10px solid #232323;border-radius:16px;background:#000;overflow:hidden;font-size:14px}
+.tbl .t{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;font-size:13px;color:#cfcfcf;border-bottom:1px solid #2b2b2b}
+.tbl .rs{background:var(--k);color:#000;padding:26px 20px}
+.tbl .rs b{color:#000;display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em}
+.tbl .rs b svg{width:38px;height:38px;color:#000;flex:none}
+.tbl .rs span{display:block;font-weight:500;margin-top:8px;font-size:15px;color:#111}
+.tbl .pe{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid #2b2b2b}
+.tbl .fo{width:62px;height:62px;border-radius:50%;background:#2c2c2c;display:grid;place-items:end center;overflow:hidden}
+.tbl .fo svg{width:50px;height:50px;fill:#8d8d8d}
+.tbl .pe b{font-size:20px;display:block;line-height:1.2}
+.tbl .ex{margin:0;padding:15px 20px 18px;color:#fff;font-weight:500;max-width:none;min-height:74px}
+.cr{background:#fff;color:#111;padding:18px}
+.cr b{color:#000;display:block;font-size:16px;line-height:1.3}
+.cr p{margin:0;font-size:14px;line-height:1.5}
+.cr .ms{background:#ececec;border-radius:3px 12px 12px 12px;padding:10px 12px;margin-top:12px;font-size:14px}
+.cr dl{margin:14px 0 0;font-size:13px;display:grid;grid-template-columns:auto 1fr}
+.cr dt,.cr dd{margin:0;padding:7px 0;border-top:1px solid #d4d4d4}
+.cr dt{color:#555;padding-right:14px}.cr dd{font-weight:600;text-align:right;color:#000}
+td .e{display:flex;gap:9px;align-items:center}
+
+/* Rejilla de acciones */
+.acc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);list-style:none;margin:0;padding:0}
+.acc li{background:#000;padding:16px;display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35;color:#fff;font-weight:500}
+
+/* HITs */
+.hr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hr3>div{background:var(--pan);display:grid;grid-template-rows:auto 1fr}
+.hr3 .pi{aspect-ratio:16/10;overflow:hidden;background:#f2f2f0}
+.hr3 picture{display:block;height:100%}
+.hr3 .pi img{width:100%;height:100%;object-fit:cover}
+.hr3 .pi.tx{background:#262626;display:grid;place-items:center;color:#fff}
+.hr3 .pi.tx .ic{width:84px;height:84px;stroke-width:1.1}
+.hr3 .bd{padding:14px 16px 18px}
+.hr3 .bd b{display:block;font-weight:800;font-size:30px;line-height:1.05;letter-spacing:-.02em}
+.hr3 .bd span{display:block;font-size:14px;margin-top:6px}
+.hr3 .bd .g{color:#fff;font-weight:600}
+
+/* Pared */
+.wal{border:10px solid #232323;border-radius:12px;background:#000;padding:20px 30px 24px}
+.wal .t{display:flex;justify-content:space-between;align-items:center}
+.wal .t b{font-size:clamp(20px,2.6vw,30px);font-weight:800;letter-spacing:-.015em}
+.cam{position:relative;height:160px;margin:4px 6px 0;color:#fff;line-height:1.3}
+.cam::before{content:"";position:absolute;left:0;right:0;top:86px;height:4px;background:#5a5a5a}
+.cam p{position:absolute;margin:0;left:var(--x);transform:translateX(var(--m,-50%));text-align:var(--a,center);white-space:nowrap;font-size:14px}
+.cam .q{top:18px;font-size:14px}
+.cam .q b{display:block;font-size:18px;font-weight:800}
+.cam .k{top:112px;color:var(--txt)}
+.cam .k b{display:block;font-size:16px}
+.cam i{position:absolute;left:var(--x)}
+.cam i.d{top:78px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#fff;border:3px solid #000;box-shadow:0 0 0 2px #fff}
+.cam i.m{top:72px;width:3px;height:32px;margin-left:-1.5px;background:#fff}
+
+/* Tienda */
+.shp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 14px}
+.shp h4{margin:0;font-size:16px;font-weight:700;color:#fff}
+.shp h4:first-child{grid-column:span 3}.shp h4+h4{grid-column:span 2}
+.shp>div{background:var(--pan);display:flex;flex-direction:column}
+.shp .pi{aspect-ratio:4/5;overflow:hidden;background:#f3f3f3;display:grid;place-items:center}
+.shp .pi img{width:100%;height:100%;object-fit:cover}
+.shp .pi svg{width:78%}
+.shp .bd{padding:13px 14px 16px;display:flex;flex-direction:column;flex:1;font-size:14px;line-height:1.4}
+.shp .bd b{font-size:16px;line-height:1.25}
+.shp .bd span{margin:3px 0 14px}
+.shp .bd .bt{margin-top:auto;justify-content:center;align-self:stretch}
+.bt.off{background:#2b2b2b;color:#fff}
+
+/* Costos */
+.cst{display:grid;gap:18px}
+.cst>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 20px;align-items:center}
+.cst .l b{display:block;font-size:16px}.cst .l{font-size:13px;color:var(--mut)}
+.cst .b{display:flex;gap:2px;height:54px;flex:0 0 calc((100% - 112px)*var(--w))}
+.cst .b i{font-style:normal;flex:var(--f) 1 0;background:var(--c);color:var(--t);display:grid;align-content:center;font-size:13px;line-height:1.3;overflow:hidden;white-space:nowrap}
+.cst .b i>*{padding-left:12px}
+.cst .b i b{color:inherit;font-size:15px}
+.cst+.leg,.leg.cl3{display:none}
+.sw{width:14px;height:14px;flex:none;background:var(--c)}
+.cst .w{display:flex;align-items:center;gap:14px}
+.cst .w>b{font-weight:800;font-size:26px;letter-spacing:-.015em;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Etapas */
+.eta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.eta>div{background:var(--pan);padding:20px;display:flex;flex-direction:column;border-top:4px solid #6a6a6a}
+.eta>div:first-child{background:#fff;color:#1a1a1a;border-top-color:#fff}
+.eta>div:first-child :is(h4,b){color:#000}
+.eta h4{margin:0;font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.015em;color:#fff}
+.eta .w{font-size:14px;color:var(--mut);margin:4px 0 12px}
+.eta>div:first-child .w{color:#555}
+.eta ul{margin:0 0 18px;padding-left:18px;font-size:14px;line-height:1.45}
+.eta li{margin-bottom:7px}
+.eta .ok{margin-top:auto;border-top:1px solid currentColor;padding-top:12px;font-size:14px;line-height:1.45}
+.eta .ok b{display:block}
+.chk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.chk li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.chk li::before{content:"";width:18px;height:18px;border:2px solid #fff;margin-top:1px}
+.chk b{display:block;font-size:15px}
+.src{columns:2;column-gap:40px;list-style:none;margin:0;padding:0;font-size:14px;line-height:1.45}
+.src li{break-inside:avoid;padding:6px 0}
+.src span{color:var(--mut)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:1160px){
+  .leg.cl3{display:flex}
+  .cst .b i>span{display:none}
+  .cst .b i>b{padding:0;text-align:center;font-size:14px}
+}
+@media (max-width:1040px){
+  .mg{grid-template-columns:minmax(0,1.25fr) 116px minmax(0,1fr)}
+  .chan ul{grid-template-columns:repeat(2,1fr)}
+  .ghl ul,.soc ul{grid-template-columns:1fr}
+  .str{grid-template-columns:1fr}
+  .rol{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scr{grid-template-columns:286px minmax(0,1fr)}
+  .scr>.crm{grid-column:1/-1}
+  .top2{grid-template-columns:1fr;align-items:start}
+  h1{max-width:18ch}
+}
+@media (max-width:860px){
+  .pw{grid-template-columns:1fr}
+  .br .nv>span:not(.en,.lg){display:none}
+  .eta{grid-template-columns:1fr}
+  .acc{grid-template-columns:1fr 1fr}
+  .shp{grid-template-columns:minmax(0,1fr)}
+  .shp h4:first-child,.shp h4+h4{grid-column:auto}
+  .shp h4+h4{order:1;margin-top:14px}
+  .shp>.ga{order:2}
+  .shp>div{display:grid;grid-template-columns:132px minmax(0,1fr)}
+  .shp .bd .bt{align-self:flex-start;min-width:132px}
+}
+@media (max-width:760px){
+  .mg{grid-template-columns:minmax(0,1.2fr) 104px minmax(0,1fr)}
+  .con{gap:8px 12px;padding:7px 2px}
+  .con.h{padding:0 7px}
+  .n{padding-inline:16px}
+  .brd{grid-template-columns:1fr 1fr}
+  .cl>b{min-height:0}
+  .rol,.fic{grid-template-columns:1fr 1fr}
+  .flw{column-gap:18px}
+  .hr3{grid-template-columns:1fr}
+  .hr3>div{grid-template-columns:42% 1fr;grid-template-rows:auto}
+  .hr3 .pi{aspect-ratio:auto;min-height:128px;position:relative}
+  .hr3 .pi:not(.tx){background:#f3f3f3}
+  .hr3 .pi img{position:absolute;inset:0;object-fit:contain}
+  .cst>div{grid-template-columns:1fr}
+  .cst .w{gap:10px}.cst .w>b{font-size:22px}
+  .cst .b{flex-basis:calc((100% - 92px)*var(--w));height:46px}
+  .chk{grid-template-columns:1fr}
+  .src{columns:1}
+  .opt{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opt>*{padding:9px 7px}
+  .opt .h{font-size:13px}
+  .opt .h0{display:none}
+  .opt .r{grid-column:1/-1;padding:14px 0 6px;border-bottom:0;font-size:15px}
+  .opt .c{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;line-height:1.35}
+  .opt .p{font-size:18px}
+}
+@media (max-width:640px){
+  .mg{grid-template-columns:minmax(0,1fr);grid-template-areas:"chan" "c1" "ghl" "c3" "soc" "c5" "str"}
+  .gente,.c2,.c4{display:none}
+  .mo{display:block}
+  .soc ul{grid-template-columns:1fr 1fr;column-gap:16px}
+  .str ul{grid-template-columns:1fr 1fr}
+  .con{justify-content:space-between;gap:14px;padding:6px 4px}
+  .con p{flex:1;max-width:none}
+  .flw{grid-template-columns:1fr;gap:0;padding-left:6px}
+  .flw li{border-top:0;border-left:2px solid #fff;padding:0 0 22px 20px}
+  .flw li::after{right:auto;left:-7px;top:auto;bottom:0;border:6px solid transparent;border-top:10px solid #fff;border-bottom:0}
+  .flw li:last-child{padding-bottom:4px}
+  .flw .x{border-left-color:var(--k);border-top:0}
+  .flw .x::after{border-left-color:transparent;border-top-color:var(--k)}
+  .stk thead{display:none}
+  .stk tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .stk td{display:block;border:0;padding:0 0 4px}
+  .stk td:first-child{font-size:16px;padding-bottom:6px}
+  .stk td[data-l]{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 12px;padding:3px 0}
+  .stk td[data-l]::before{content:attr(data-l);font-size:13px;color:var(--mut)}
+  .stk td:empty{display:none}
+  .stk tr.gr{border-bottom:1px solid #6a6a6a;padding:20px 0 8px}
+  .stk tr.gr td{font-size:18px;padding:0}
+  .wal{padding:14px 14px 12px;border-width:7px}
+  .cam p{font-size:13px}.cam .q b{font-size:16px}.cam .k b{font-size:14px}
+  .cam .k{white-space:normal;width:min-content}
+  .wal .lg{width:74px}
+  .hero{padding-top:28px}
+  .bar .wrap{gap:12px}
+  .ans>div{grid-template-columns:1fr;gap:2px}
+  .fic{grid-template-columns:1fr}
+  .rol>div{padding:12px}
+  .scr{grid-template-columns:minmax(0,1fr)}
+  .phn{width:286px;margin:0 auto}
+  .g4{grid-template-columns:1fr 1fr}
+  .g4.t3{grid-template-columns:repeat(3,1fr)}
+  .wa{position:static;margin:0 14px 14px;justify-content:center}
+  .ghl{padding:18px 18px 16px}
+}
+@media (max-width:340px){.cst .b i>b{font-size:13px;letter-spacing:-.045em}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.sta,.tbl .rs{transition:background-color .2s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4h3l9 4.5v-13L7 10H4ZM18.6 9a4 4 0 0 1 0 6M8.2 14.4 9.5 20h2.8l-1.5-4.4"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.8"/><path d="M16.6 7.4h.01"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 10h.01M15.5 10h.01M8.2 14c1 1.5 2.3 2.2 3.8 2.2s2.8-.7 3.8-2.2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><rect x="5.5" y="3" width="13" height="18" rx="2.6"/><path d="M10.3 9v6l4.8-3-4.8-3Z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.6-6-6.6-11a6.6 6.6 0 0 1 13.2 0c0 5-6.6 11-6.6 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20.2 5.3 16A8.2 8.2 0 1 1 8.4 19L4 20.2ZM9 10.5h6M9 13.5h4"/></symbol><symbol id="i-loc" viewBox="0 0 24 24"><path d="M4.5 11v9.5h15V11M3 10.5 5 4h14l2 6.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM10 20.5V15h4v5.5"/></symbol><symbol id="i-gen" viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="3.2"/><path d="M3 19.5c0-3.4 2.7-5.8 6-5.8s6 2.4 6 5.8M15.6 5.6a2.8 2.8 0 0 1 0 5.3M17.4 14.2c2.2.6 3.6 2.6 3.6 5.3"/></symbol><symbol id="i-cel" viewBox="0 0 24 24"><rect x="7" y="2.6" width="10" height="18.8" rx="2.4"/><path d="M10.6 18.4h2.8"/></symbol><symbol id="i-tab" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M17.8 12h.01"/></symbol><symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 9h18M6.2 6.8h.01M8.8 6.8h.01"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8.2h12l1.2 12.3H4.8L6 8.2ZM9 10.8V7a3 3 0 0 1 6 0v3.8"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 4.8h12.4v8.4H9.2L6 16.2v-3H4V4.8ZM11.4 16.2h4.2l3.2 3v-3H20V8.8"/></symbol><symbol id="i-col" viewBox="0 0 24 24"><rect x="3.5" y="4" width="4.6" height="16"/><rect x="9.7" y="4" width="4.6" height="11"/><rect x="15.9" y="4" width="4.6" height="7"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10.2h16M8.2 3.4v4M15.8 3.4v4M8 14h3.4v3.2H8z"/></symbol><symbol id="i-ray" viewBox="0 0 24 24"><path d="M13.2 3 5.4 13.6h5.4L9.8 21l8.8-11.4h-5.8L13.2 3Z"/></symbol><symbol id="i-env" viewBox="0 0 24 24"><path d="M21 4 3 11l6.6 2.6L12.4 20 21 4ZM9.6 13.6 21 4"/></symbol><symbol id="i-est" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.400 9.900l6-.8L12 3.600Z"/></symbol><symbol id="i-llave" viewBox="0 0 24 24"><rect x="5" y="10.8" width="14" height="9.6" rx="2"/><path d="M8.2 10.800V7.600a3.800 3.800 0 0 1 7.600 0v3.200M12 14.500v2.200"/></symbol><symbol id="i-tar" viewBox="0 0 24 24"><rect x="3" y="5.800" width="18" height="12.600" rx="2.200"/><path d="M3 10h18M6.500 14.600h4"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM17.500 17.500H20V20h-2.500zM19.900 14h.01M14 20h.01M7 7h.01M17 7h.01M7 17h.01"/></symbol><symbol id="i-hit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.600"/><circle cx="12" cy="12" r="4.400"/><path d="M12 12h.01"/></symbol><symbol id="i-tro" viewBox="0 0 24 24"><path d="M8 4h8v6.200a4 4 0 0 1-8 0V4ZM8 6H4.500c0 3 1.400 4.600 3.800 5M16 6h3.500c0 3-1.400 4.600-3.800 5M12 14.200v3.600M8.500 20.200h7M10 17.800h4"/></symbol><symbol id="i-pau" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.600"/><path d="M10 9v6M14 9v6"/></symbol><symbol id="i-rec" viewBox="0 0 24 24"><path d="M6 3.500h12v17l-2.400-1.600-2.400 1.600-2.400-1.600-2.400 1.600L6 20.500v-17ZM9 8h6M9 12h6"/></symbol><symbol id="i-sal" viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h11M17.500 8.200 21.200 12l-3.700 3.800"/></symbol><symbol id="i-fil" viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h6M17 11v8M14 16l3 3 3-3"/></symbol><symbol id="i-cor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.600"/><path d="m8.200 12.300 2.600 2.700 5-5.600"/></symbol><symbol id="i-gua" viewBox="0 0 24 24"><path d="M8 16.500C6.300 14.600 5 12.600 5 9.800 5 6 7.700 3.500 11.700 3.500S19 6.200 19 10c0 2.600-1 4.300-2 6.500H8ZM8 16.500V20h9v-3.500M5.600 8.200c2.600-.9 5.400.7 5.800 3.400"/></symbol><symbol id="s-pr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 8 12.500 5v14M8.500 19h8"/></symbol><symbol id="s-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.600 4.700L19 7.400"/></symbol><symbol id="s-re" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.400"/><path d="M12 7.400V12l3.200 2"/></symbol><symbol id="s-al" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.500v9.200M12 18.800h.01"/></symbol><symbol id="s-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="s-pa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 5.500v13M15.500 5.500v13"/></symbol><symbol id="s-ba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 12h13"/></symbol></svg>
+<div class="bar"><div class="wrap"><a class="lg" href="#inicio" aria-label="Inicio"><img src="logo.jpg" alt="UBKN Unbroken Studio"></a><nav aria-label="Partes del sistema"><a href="#mapa">Mapa</a><a href="#opciones">Opciones</a><a href="#crm">CRM</a><a href="#pagina">Página</a><a href="#socios">Socios</a><a href="#asistencias">Asistencias</a><a href="#cobros">Cobros</a><a href="#tienda">Tienda</a><a href="#redes">Redes</a><a href="#avisos">Avisos</a><a href="#costos">Costos</a><a href="#arranque">Arranque</a></nav></div></div>
+<main class="wrap" id="inicio">
+<div class="hero">
+<div class="top2">
+<div>
+<h1>Un solo sistema, del anuncio al socio</h1>
+<p class="lead">Go High Level atrae, vende y da seguimiento. Stripe cobra. El área de socios lleva el login, las asistencias y los HITs.</p>
+</div>
+<dl class="ans">
+<div><dt>¿Se puede?</dt><dd><b>Sí, todo</b>CRM, anuncios, redes, página, tienda, cobros, login y asistencias quedan conectados.</dd></div>
+<div><dt>¿Es ideal para un gimnasio?</dt><dd><b>Para vender, sí. Para operar clases, a medias</b>No trae pase con QR para clases, lista de espera ni puntos por asistencia. Eso lo pone el área de socios.</dd></div>
+<div><dt>¿Hace falta Supabase?</dt><dd><b>Sí, desde la apertura</b>Ahí viven el login de cada persona, su estatus de pago, sus asistencias y sus HITs.</dd></div>
+</dl>
+</div>
+<figure class="map" id="mapa">
+<figcaption><b>El mapa completo</b><span>De un lado llega gente nueva y del otro entra quien ya tiene su cuenta. Cada flecha dice qué dato pasa.</span></figcaption>
+<div class="mg">
+<div class="n chan"><h3>Gente nueva</h3><ul>
+<li><svg class="ic" aria-hidden="true"><use href="#i-mega"/></svg><span>Anuncios</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg><span>Instagram</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><span>Facebook</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>TikTok</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Google</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg><span>Fachada con QR</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-gen"/></svg><span>Un socio la invita</span></li>
+</ul></div>
+<div class="n gente"><h3>Con su login</h3><ul>
+<li><svg class="ic" aria-hidden="true"><use href="#i-gen"/></svg><span>Quien viene a probar</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cel"/></svg><span>Cada socio, en su celular</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-tab"/></svg><span>Recepción, en la tableta</span></li>
+</ul></div>
+<div class="con c1"><p class="a">mensajes, formularios y visitas</p><p class="b">publicaciones, catálogo y quién se inscribió</p></div>
+<div class="con c2"><p class="a">código y pase con QR</p><p class="b">estatus, HITs y reservas</p></div>
+<div class="n ghl"><h3>Go High Level</h3><span class="q">Aquí trabaja el equipo todos los días</span><ul>
+<li><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg><span><b>Página y landings</b>con Entrar e Inscríbete</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span><b>Tienda</b>guantes y playeras</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg><span><b>Mensajes</b>WhatsApp, redes y correo juntos</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-col"/></svg><span><b>CRM</b>ocho etapas y una ficha por persona</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Agenda</b>evento, pláticas y recordatorios</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-ray"/></svg><span><b>Automatizaciones</b>avisos y tareas</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-env"/></svg><span><b>Publicaciones</b>redes y Google</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-est"/></svg><span><b>Reseñas</b>se piden el día 30</span></li>
+</ul></div>
+<div class="con h c3"><p class="a">botones Entrar e Inscríbete</p><p class="b">altas, visitas, HITs y estatus</p></div>
+<div class="n soc"><h3>Área de socios</h3><span class="q">Base de datos propia, en Supabase<span class="mo">La usan quien viene a probar, cada socio y recepción</span></span><ul>
+<li><svg class="ic" aria-hidden="true"><use href="#i-llave"/></svg><span><b>Login</b>uno por persona</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-gua"/></svg><span><b>Clase de prueba</b>una sola</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cor"/></svg><span><b>Estatus</b>al corriente o no</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-tar"/></svg><span><b>Pagos</b>tarjeta u OXXO</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><span><b>Pase</b>con QR</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Reservas</b>y lista de espera</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-hit"/></svg><span><b>Visitas y HITs</b>12 por clase</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-tro"/></svg><span><b>Premios</b>100, 500 y 1,000</span></li>
+</ul></div>
+<div class="con c4"><p class="a">compras de la tienda</p><p class="b">pedido pagado</p></div>
+<div class="con c5"><p class="a">inscripción y mensualidad</p><p class="b">al corriente o vencido</p></div>
+<div class="n str"><div><h3>Stripe</h3><span class="q">Aquí pasa el dinero y llega al banco del estudio</span></div><ul>
+<li><svg class="ic" aria-hidden="true"><use href="#i-tar"/></svg><span><b>Mensualidad</b>se cobra sola</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Élite</b>un pago o hasta 6 meses</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg><span><b>OXXO</b>para quien no usa tarjeta</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span><b>Tienda</b>guantes y playeras</span></li>
+</ul></div>
+</div>
+<p class="nt">Cada dato tiene un solo dueño. Go High Level lleva la relación: quién es, de dónde llegó y qué se ha platicado. Stripe lleva el dinero. El área de socios lleva el entrenamiento. Lo que importa se copia solo a la ficha del CRM, para que el equipo trabaje en un solo lugar.</p>
+</figure>
+</div>
+<section id="recorrido">
+<h2>Así pasa una persona por el sistema</h2>
+<p class="in">La persona tiene su cuenta desde antes de su primera clase. Cuando se inscribe sigue con el mismo login, el mismo pase y los HITs que ya ganó.</p>
+<figure>
+<figcaption><b>Qué hace cada parte en cada momento</b><span>Desde el primer mensaje hasta la renovación</span></figcaption>
+<ol class="rec"><li class="lb" aria-hidden="true"><b></b><p>Go High Level</p><p>Stripe</p><p>Área de socios</p></li><li><b>Escribe por un anuncio</b><p class="g" data-l="Go High Level">Abre su ficha y anota qué anuncio la trajo</p><p class="e"></p><p class="e"></p></li><li><b>Crea su cuenta</b><p class="g" data-l="Go High Level">Le manda el link y guarda su meta</p><p class="e"></p><p class="o" data-l="Área de socios">Le da su login y su pase</p></li><li><b>Aparta su prueba</b><p class="g" data-l="Go High Level">Se la recuerda dos veces</p><p class="e"></p><p class="o" data-l="Área de socios">Le deja elegir una sola clase</p></li><li><b>Toma su clase</b><p class="g" data-l="Go High Level">Avisa a Charly para la plática</p><p class="e"></p><p class="o" data-l="Área de socios">Lee su pase y suma 12 HITs</p></li><li><b>Se inscribe</b><p class="g" data-l="Go High Level">Confirma su plan y avisa a Meta</p><p class="t" data-l="Stripe">Cobra y guarda su tarjeta</p><p class="o" data-l="Área de socios">Abre sus reservas</p></li><li><b>Entrena</b><p class="g" data-l="Go High Level">Avisa a su coach si falta</p><p class="e"></p><p class="o" data-l="Área de socios">Cuenta sus HITs y sus premios</p></li><li><b>Paga cada mes</b><p class="g" data-l="Go High Level">Le avisa cinco días antes</p><p class="t" data-l="Stripe">Cobra solo</p><p class="o" data-l="Área de socios">Mantiene su estatus al día</p></li><li><b>Renueva e invita</b><p class="g" data-l="Go High Level">Agenda la plática y anota a quién trajo</p><p class="t" data-l="Stripe">Cobra la renovación</p><p class="o" data-l="Área de socios">Conserva sus HITs</p></li></ol>
+</figure>
+</section>
+<section id="opciones">
+<h2>El área de socios abre junto con el estudio</h2>
+<p class="in">Hay tres maneras de armarlo y la propuesta es la segunda: Go High Level atrae y vende, y un área propia le da a cada persona su cuenta, su pase y sus HITs desde su clase de prueba.</p>
+<figure>
+<figcaption><b>Qué resuelve cada manera de armarlo</b><span>La segunda es la única que lleva el programa de HITs completo</span></figcaption>
+<div class="leg"><span><i class="pt f"></i>Sí</span><span><i class="pt m"></i>A medias</span><span><i class="pt"></i>No</span></div><div class="opt"><div class="h h0"></div><div class="h"><small>Lo mínimo</small>Solo Go High Level</div><div class="h s"><small>La propuesta</small>Go High Level y área de socios</div><div class="h"><small>El respaldo</small>Go High Level y software de gimnasio</div><div class="r">CRM, mensajes, página, tienda y anuncios</div><div class="c"><span class="pt f"></span><span>Sí</span></div><div class="c s"><span class="pt f"></span><span>Sí</span></div><div class="c"><span class="pt f"></span><span>Sí</span></div><div class="r">Login con estatus, pagos y recibos</div><div class="c"><span class="pt f"></span><span>Sí</span></div><div class="c s"><span class="pt f"></span><span>Sí</span></div><div class="c"><span class="pt f"></span><span>Sí</span></div><div class="r">Cambiar la tarjeta</div><div class="c"><span class="pt m"></span><span><span class="vh">A medias. </span>El estudio le manda un link</span></div><div class="c s"><span class="pt f"></span><span><span class="vh">Sí. </span>Desde su cuenta</span></div><div class="c"><span class="pt m"></span><span><span class="vh">A medias. </span>Según el software</span></div><div class="r">Pagar en OXXO</div><div class="c"><span class="pt "></span><span>No</span></div><div class="c s"><span class="pt f"></span><span>Sí</span></div><div class="c"><span class="pt m"></span><span><span class="vh">A medias. </span>Según el software</span></div><div class="r">Reservar clase</div><div class="c"><span class="pt m"></span><span><span class="vh">A medias. </span>Sin lista de espera</span></div><div class="c s"><span class="pt f"></span><span><span class="vh">Sí. </span>Con lista de espera</span></div><div class="c"><span class="pt m"></span><span><span class="vh">A medias. </span>Según el software</span></div><div class="r">Asistencias</div><div class="c"><span class="pt m"></span><span><span class="vh">A medias. </span>Las marca el coach</span></div><div class="c s"><span class="pt f"></span><span><span class="vh">Sí. </span>Pase con QR</span></div><div class="c"><span class="pt f"></span><span><span class="vh">Sí. </span>Pase con QR</span></div><div class="r">HITs y premios</div><div class="c"><span class="pt m"></span><span><span class="vh">A medias. </span>Solo un contador</span></div><div class="c s"><span class="pt f"></span><span><span class="vh">Sí. </span>Historial y premios</span></div><div class="c"><span class="pt "></span><span>No</span></div><div class="r">Un solo registro por persona</div><div class="c"><span class="pt f"></span><span>Sí</span></div><div class="c s"><span class="pt f"></span><span><span class="vh">Sí. </span>Se copia solo</span></div><div class="c"><span class="pt "></span><span><span class="vh">No. </span>Doble captura</span></div><div class="r">Quién lo cuida</div><div class="c">Momentu</div><div class="c s">Momentu, con soporte técnico</div><div class="c">Momentu y el proveedor</div><div class="r">Costo fijo al mes</div><div class="p">$2,140</div><div class="p s">$3,040</div><div class="p">$3,650</div></div>
+<p class="nt">La tercera conviene si nadie del equipo puede cuidar un sistema propio: llega hecha, pero sin HITs y con los mismos socios en dos lugares. Go High Level también tiene una base de datos propia, AI Studio Cloud; es reciente, por eso la propuesta usa Supabase. El tercer costo usa como ejemplo el plan Pro de Gym&i, $1,299 más IVA.</p>
+</figure>
+</section>
+<section id="crm">
+<h2>El CRM lleva a cada persona por ocho etapas</h2>
+<p class="in">Son las ocho del ciclo de vida del cliente: cuatro para vender y cuatro para cuidar. Cada tarjeta dice qué sigue y a quién le toca.</p>
+<figure>
+<figcaption><b>Así se ve el tablero</b><span>Personas de ejemplo</span></figcaption>
+<div class="brd"><h4>Para vender</h4><div class="cl"><b>Descubre</b><div class="tj"><b>Marina</b>Comentó un Reel<i>Mandarle mensaje</i></div></div><div class="cl"><b>Escribe</b><div class="tj"><b>Diego</b>Llegó por un anuncio<i>Contestar: quedan 2 minutos</i></div></div><div class="cl"><b>Conoce el sistema</b><div class="tj"><b>Paola</b>Quiere soltar el estrés<i>Primera clase hoy, 7:00 pm</i></div></div><div class="cl"><b>Se inscribe</b><div class="tj"><b>Luis</b>Tomó su clase ayer<i>Link de Élite enviado</i></div></div><h4>Para cuidar</h4><div class="cl k"><b>Arranca</b><div class="tj"><b>Ana</b>8 clases en 3 semanas<i>A una clase de su playera</i></div></div><div class="cl k"><b>Hace hábito</b><div class="tj"><b>Iván</b>No vino lunes ni martes<i>Su coach le escribe hoy</i></div></div><div class="cl k"><b>Pertenece</b><div class="tj"><b>Renata</b>Lleva 480 HITs<i>A dos clases de los 500</i></div></div><div class="cl k"><b>Renueva y recomienda</b><div class="tj"><b>Tomás</b>Su Élite vence en 28 días<i>Abrir su carta y renovar</i></div></div></div>
+</figure>
+<figure>
+<figcaption><b>La mitad de la ficha se llena sola</b><span>La ficha de Ana, un ejemplo</span></figcaption>
+<div class="fic"><div><h4><svg class="ic" aria-hidden="true"><use href="#i-ray"/></svg>Se llena solo</h4><dl><dt>Origen</dt><dd>Anuncio «Mi primera clase»</dd><dt>Etapa</dt><dd>Arranca</dd><dt>Estatus</dt><dd>Al corriente</dd><dt>Próximo cobro</dt><dd>16 de febrero, $1,799</dd><dt>Última visita</dt><dd>Jueves 4 de febrero</dd><dt>HITs</dt><dd>96</dd><dt>Tienda</dt><dd>Una playera Unbroken</dd></dl></div><div><h4><svg class="ic" aria-hidden="true"><use href="#i-gen"/></svg>Lo anota el equipo</h4><dl><dt>Meta</dt><dd>Aguantar la hora completa</dd><dt>Qué la frenaba</dt><dd>Nunca había entrenado</dd><dt>Días fijos</dt><dd>Martes y jueves, 7:00 pm</dd><dt>Coach</dt><dd>Quien la recibió en su primera clase</dd><dt>Talla</dt><dd>M</dd><dt>Permisos</dt><dd>Fotos y llamadas, sí. Analizar su carta, no</dd><dt>Último logro</dt><dd>Terminó los 12 HITs sin parar</dd></dl></div></div>
+<p class="nt">Los mensajes de WhatsApp, Instagram, Facebook, TikTok y correo quedan en la misma ficha, en orden de fecha.</p>
+</figure>
+<figure>
+<figcaption><b>Cada quien abre una sola lista</b><span>Lo primero que se revisa cada día</span></figcaption>
+<div class="rol"><div><h4>Ventas<small>Charly</small></h4><ul><li>Mensajes por contestar</li><li>Primeras clases de hoy</li><li>Seguimientos de ayer</li></ul></div><div><h4>Recepción<small>La tableta</small></h4><ul><li>Clase en curso y pases</li><li>Premios por entregar</li><li>Pedidos de la tienda</li></ul></div><div><h4>Coaches<small>Su grupo</small></h4><ul><li>Quién no ha venido</li><li>A quién le toca mensaje</li><li>Tarjetas por escribir</li></ul></div><div><h4>Cobros<small>Raúl</small></h4><ul><li>Tarjetas que no pasaron</li><li>Pausas y bajas del mes</li><li>Ingreso por plan</li></ul></div><div><h4>Sistema<small>Momentu</small></h4><ul><li>Avisos con error</li><li>De dónde llega la gente</li><li>Tiempo de respuesta</li></ul></div></div>
+</figure>
+</section>
+<section id="pagina">
+<h2>Cada botón de la página hace algo en el sistema</h2>
+<p class="in">La página, las landings y la tienda se construyen dentro de Go High Level, así que cada visita que deja sus datos ya queda en el CRM.</p>
+<figure>
+<figcaption><b>La página principal, botón por botón</b><span>Bosquejo; el texto final sale del plan de marca</span></figcaption>
+<div class="pw"><div class="br" role="img" aria-label="Bosquejo de la página principal con seis botones numerados">
+<div class="dt"><i></i><i></i><i></i></div>
+<div class="nv"><span class="lg"><img src="logo.jpg" alt=""></span><span>Quiénes somos</span><span>Agenda</span><span>Tienda</span><span>Promociones</span><span>Blog</span><span class="en bt o">Entrar <span class="no">1</span></span></div>
+<div class="he"><b>Ven y conoce el sistema inquebrantable.</b><p>60 minutos. Tú decides hasta dónde llegas.</p><span class="bt">Agenda tu primera clase <span class="no">2</span></span></div>
+<div class="bk"><span>Planes <span class="bt o">Inscríbete <span class="no">3</span></span></span><div class="g4"><div>Comercial<b>$1,800</b>al mes</div><div>2x1<b>$1,300</b>por persona</div><div>Kids<b>$1,300</b>al mes</div><div class="el">Élite, anual<b>$1,500</b>al mes</div></div></div>
+<div class="bk"><span>Clases de la semana <span class="bt o">Aparta tu lugar <span class="no">4</span></span></span><div class="g6"><div>lun<i></i><i></i><i class="l"></i></div><div>mar<i></i><i class="l"></i></div><div>mié<i></i><i></i><i class="l"></i></div><div>jue<i></i><i class="l"></i></div><div>vie<i></i><i></i><i class="l"></i></div><div>sáb<i class="l"></i></div></div></div>
+<div class="bk"><span>Tienda <span class="bt o">Comprar <span class="no">5</span></span></span><div class="g4 t3"><div class="im"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#151515" d="M39 80c-3-8-6-14-6-24 0-24 13-41 37-41 23 0 37 16 37 37 0 13-6 20-9 28z"/><path fill="#151515" stroke="#f3f3f3" stroke-width="2.6" stroke-linejoin="round" d="M58 43c-8-6-20-8-29-3-10 5-14 16-9 26 5 9 15 14 26 13 10-1 17-8 18-17"/><path fill="none" stroke="#575757" stroke-width="2" stroke-linecap="round" d="M80 26c8 3 14 10 15 20"/><path fill="#151515" d="M41 85h57v20a4 4 0 0 1-4 4H45a4 4 0 0 1-4-4z"/><path stroke="#575757" stroke-width="1.5" d="M41 90.5h57"/><text x="69.5" y="103" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.5" fill="#fff">UBKN</text></svg></div><div class="im"><img src="tienda-unbroken.jpg" alt=""></div><div class="im d"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#f7f7f7" d="M27 36h66l13 58-39 5-7-30-7 30-39-5z"/><path fill="none" stroke="#c4c4c4" stroke-width="1.3" stroke-linecap="round" d="M60 40v29M34 40 23 90M86 40l11 50M45 40l-4 14M75 40l4 14"/><path fill="#fff" stroke="#c4c4c4" d="M26 23h68v14H26z"/><text x="60" y="33.4" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="9" font-weight="800" letter-spacing="1.6" fill="#111">UBKN</text></svg></div></div></div>
+<div class="wa"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp <span class="no">6</span></div>
+</div>
+<ol class="lst">
+<li><span class="no">1</span><div><b>Entrar</b>Abre su cuenta: estatus, pagos, pase y HITs.</div></li>
+<li><span class="no">2</span><div><b>Agenda tu primera clase</b>Crea su login, aparta su única clase de prueba y programa los recordatorios.</div></li>
+<li><span class="no">3</span><div><b>Inscríbete</b>Cobra en su cuenta y le abre todas las reservas.</div></li>
+<li><span class="no">4</span><div><b>Aparta tu lugar</b>El socio reserva desde su cuenta. Cada clase guarda dos lugares para clases de prueba.</div></li>
+<li><span class="no">5</span><div><b>Comprar</b>Cobra, descuenta el inventario y avisa a recepción.</div></li>
+<li><span class="no">6</span><div><b>WhatsApp</b>Abre la plática en el CRM y anota que llegó por la página.</div></li>
+</ol></div>
+</figure>
+<figure>
+<figcaption><b>Una campaña, una landing, un botón</b><span>Las landings sí hacen falta: cinco para el primer trimestre</span></figcaption>
+<table class="stk"><thead><tr><th>Landing</th><th>Quién llega</th><th>Su único botón</th><th>Cuándo se usa</th></tr></thead><tbody><tr><td>Primera clase</td><td data-l="Quién llega"><span>Google, perfil de Instagram y QR de la fachada</span></td><td data-l="Su único botón"><span>Agenda tu primera clase</span></td><td data-l="Cuándo se usa"><span>Siempre</span></td></tr><tr><td>Socio fundador</td><td data-l="Quién llega"><span>Contactos directos e invitados al evento</span></td><td data-l="Su único botón"><span>Paga $2,498</span></td><td data-l="Cuándo se usa"><span>Hasta llenar 50 lugares o el 31 de enero</span></td></tr><tr><td>Evento de apertura</td><td data-l="Quién llega"><span>Invitados, en grupos de diez</span></td><td data-l="Su único botón"><span>Aparta tu hora</span></td><td data-l="Cuándo se usa"><span>Antes del evento</span></td></tr><tr><td>2x1</td><td data-l="Quién llega"><span>Parejas, amistades y compañeros de trabajo</span></td><td data-l="Su único botón"><span>Inscríbanse juntos</span></td><td data-l="Cuándo se usa"><span>Febrero y cada vez que un socio invite</span></td></tr><tr><td>Kids</td><td data-l="Quién llega"><span>Mamás y papás de la zona</span></td><td data-l="Su único botón"><span>Agenda su primera clase</span></td><td data-l="Cuándo se usa"><span>Cuando haya horario y coach</span></td></tr></tbody></table>
+<p class="nt">Los anuncios de Meta abren WhatsApp. Google, el perfil de Instagram y la fachada mandan a una landing.</p>
+</figure>
+</section>
+<section id="socios">
+<h2>Cada persona entra con su login y ve su estatus</h2>
+<p class="in">El botón «Entrar» está en la página principal. Quien viene a probar aparta ahí su clase. Quien ya es socio paga, reserva y ve cuánto le falta para su siguiente premio.</p>
+<figure>
+<figcaption><b>De la clase de prueba a socio</b></figcaption>
+<ol class="flw" style="--n:4"><li><svg class="ic" aria-hidden="true"><use href="#i-llave"/></svg><b>Crea su login</b>Con su correo y un código, sin contraseña. Da su nombre, su WhatsApp y su meta.</li><li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><b>Aparta su clase de prueba</b>Es gratis y hay una sola por persona.</li><li><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg><b>Llega con su pase</b>Recepción lo lee y suma sus primeros 12 HITs.</li><li><svg class="ic" aria-hidden="true"><use href="#i-tar"/></svg><b>Se inscribe</b>Paga en su cuenta. Sigue con el mismo login y conserva sus HITs.</li></ol>
+<p class="nt">Para reservar otra clase hay que inscribirse. Un correo y un WhatsApp solo pueden tener una cuenta. El código llega por correo desde el primer día, y por WhatsApp en cuanto Meta aprueba el mensaje.</p>
+</figure>
+<figure>
+<figcaption><b>Un estatus, tres pantallas</b><span>Elige un estatus para ver qué cambia en cada una. Paola y Ana son ejemplos</span></figcaption>
+<div class="chp" role="group" aria-label="Elegir estatus"><button type="button" id="b0" aria-pressed="true"><svg class="est" style="--k:var(--pru)" aria-hidden="true"><use href="#s-pr"/></svg>De prueba</button><button type="button" id="b1" aria-pressed="false"><svg class="est" style="--k:var(--ok)" aria-hidden="true"><use href="#s-ok"/></svg>Al corriente</button><button type="button" id="b2" aria-pressed="false"><svg class="est" style="--k:var(--ok)" aria-hidden="true"><use href="#s-re"/></svg>Por vencer</button><button type="button" id="b3" aria-pressed="false"><svg class="est" style="--k:var(--avi)" aria-hidden="true"><use href="#s-al"/></svg>Cobro pendiente</button><button type="button" id="b4" aria-pressed="false"><svg class="est" style="--k:var(--mal)" aria-hidden="true"><use href="#s-no"/></svg>Vencido</button><button type="button" id="b5" aria-pressed="false"><svg class="est" style="--k:var(--pau)" aria-hidden="true"><use href="#s-pa"/></svg>En pausa</button></div><div class="scr">
+<div><h4>Lo que ve <span id="n-1">Paola</span></h4><div class="phn">
+<div class="t"><span class="lg"><img src="logo.jpg" alt=""></span><span id="n-2">Paola</span></div>
+<div class="sta" id="sta" style="--k:var(--pru)"><b><svg aria-hidden="true"><use id="sta-i" href="#s-pr"/></svg><em id="sta-t" style="font-style:normal">Tu clase de prueba</em></b><span id="sta-d">Hoy, martes 9 de febrero, 7:00 pm</span><span class="pay" id="sta-p" hidden></span></div>
+<div class="qr" id="qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1z"/></svg><div><b>Mi pase</b><span id="qr-t">Muéstralo en recepción. Cambia cada 30 segundos.</span></div></div>
+<div class="hh"><b id="hh-n">0</b> de <span id="hh-g">100</span> HITs<i id="hh-w" style="--w:0%"></i><span id="hh-t">Hoy sumas tus primeros 12</span></div>
+<div class="px"><span>Próxima clase</span><b id="px">mar 9 feb, 7:00 pm</b></div>
+<div class="tb"><span class="on">Inicio</span><span>Clases</span><span>Pagos</span><span>Tienda</span></div>
+</div></div>
+<div><h4>Lo que ve recepción</h4><div class="tbl">
+<div class="t"><span>Recepción</span><span id="r-f">martes 9 de febrero, 7:00 pm</span></div>
+<div class="rs" id="rs" role="status" style="--k:var(--pru)"><b><svg aria-hidden="true"><use id="rs-i" href="#s-pr"/></svg><em id="r-t" style="font-style:normal">Pasa</em></b><span id="r-d">Es su clase de prueba</span></div>
+<div class="pe"><div class="fo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.600"/><path d="M2.500 24c0-6 4.200-9.500 9.500-9.500s9.500 3.500 9.500 9.500z"/></svg></div><div><b id="n-3">Paola</b><span id="r-p">Clase de prueba</span></div></div>
+<p class="ex" id="r-x">Suma sus primeros 12 HITs. Quiere soltar el estrés. Préstale guantes.</p>
+</div></div>
+<div class="crm"><h4>Lo que hace el CRM</h4><div class="cr"><b id="c-t">Preparó la plática</b><p class="ms" id="c-m">Charly: al terminar la clase, invita a Paola a inscribirse. Ya usó su prueba.</p>
+<dl><dt>Etapa</dt><dd id="c-1">Conoce el sistema</dd><dt>Tarea</dt><dd id="c-2">Plática de inscripción, hoy</dd></dl></div></div>
+</div>
+</figure>
+<figure>
+<figcaption><b>Las reglas de cada estatus</b><span>Verde pasa, ámbar pasa y paga, rojo paga antes de entrar</span></figcaption>
+<table class="stk"><thead><tr><th>Estatus</th><th>Cuándo</th><th>¿Entra a clase?</th><th>El sistema</th></tr></thead><tbody><tr><td><span class="e"><svg class="est" style="--k:var(--pru)" aria-hidden="true"><use href="#s-pr"/></svg>De prueba</span></td><td data-l="Cuándo"><span>Tiene cuenta y no se ha inscrito</span></td><td data-l="¿Entra a clase?"><span>Una sola vez</span></td><td data-l="El sistema"><span>Después de esa clase le pide inscribirse para reservar otra</span></td></tr><tr><td><span class="e"><svg class="est" style="--k:var(--ok)" aria-hidden="true"><use href="#s-ok"/></svg>Al corriente</span></td><td data-l="Cuándo"><span>Su pago está al día</span></td><td data-l="¿Entra a clase?"><span>Sí</span></td><td data-l="El sistema"><span>Suma sus HITs</span></td></tr><tr><td><span class="e"><svg class="est" style="--k:var(--ok)" aria-hidden="true"><use href="#s-re"/></svg>Por vencer</span></td><td data-l="Cuándo"><span>Faltan cinco días o menos para el cobro</span></td><td data-l="¿Entra a clase?"><span>Sí</span></td><td data-l="El sistema"><span>Avisa monto y fecha por WhatsApp</span></td></tr><tr><td><span class="e"><svg class="est" style="--k:var(--avi)" aria-hidden="true"><use href="#s-al"/></svg>Cobro pendiente</span></td><td data-l="Cuándo"><span>La tarjeta no pasó</span></td><td data-l="¿Entra a clase?"><span>Sí, durante cinco días</span></td><td data-l="El sistema"><span>Manda un link para pagar y lo vuelve a intentar</span></td></tr><tr><td><span class="e"><svg class="est" style="--k:var(--mal)" aria-hidden="true"><use href="#s-no"/></svg>Vencido</span></td><td data-l="Cuándo"><span>Pasaron los cinco días</span></td><td data-l="¿Entra a clase?"><span>Al pagar, en ese momento</span></td><td data-l="El sistema"><span>Detiene sus reservas hasta que pague</span></td></tr><tr><td><span class="e"><svg class="est" style="--k:var(--pau)" aria-hidden="true"><use href="#s-pa"/></svg>En pausa</span></td><td data-l="Cuándo"><span>Viaje o lesión, un mes</span></td><td data-l="¿Entra a clase?"><span>Al quitar la pausa</span></td><td data-l="El sistema"><span>No cobra y guarda sus HITs</span></td></tr><tr><td><span class="e"><svg class="est" style="--k:var(--pau)" aria-hidden="true"><use href="#s-ba"/></svg>Baja</span></td><td data-l="Cuándo"><span>Pidió cancelar</span></td><td data-l="¿Entra a clase?"><span>Hasta terminar lo que ya pagó</span></td><td data-l="El sistema"><span>Cancela ese mismo día y guarda su historial por si regresa</span></td></tr></tbody></table>
+</figure>
+<figure>
+<figcaption><b>Lo que puede hacer sin pedirle nada a nadie</b></figcaption>
+<ul class="acc"><li><svg class="ic" aria-hidden="true"><use href="#i-tar"/></svg>Pagar o cambiar su tarjeta</li><li><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>Mostrar su pase</li><li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Reservar sus clases</li><li><svg class="ic" aria-hidden="true"><use href="#i-fil"/></svg>Entrar a la lista de espera</li><li><svg class="ic" aria-hidden="true"><use href="#i-hit"/></svg>Ver sus HITs y premios</li><li><svg class="ic" aria-hidden="true"><use href="#i-rec"/></svg>Descargar sus recibos</li><li><svg class="ic" aria-hidden="true"><use href="#i-pau"/></svg>Pedir una pausa</li><li><svg class="ic" aria-hidden="true"><use href="#i-sal"/></svg>Cancelar el mismo día</li></ul>
+<p class="nt">Cada quien ve solo lo suyo. Recepción ve nombre, foto y estatus. El número de tarjeta lo guarda Stripe y nunca pasa por el estudio. En el 2x1 cada quien tiene su login y su pago. En Kids entra la mamá o el papá, y cada niño tiene su propia clase de prueba.</p>
+</figure>
+</section>
+<section id="asistencias">
+<h2>Una visita suma 12 HITs y avisa al CRM</h2>
+<p class="in">La asistencia es el dato que más ayuda a cuidar a un socio. Se registra en la puerta y de ahí salen los premios y los avisos al coach.</p>
+<figure>
+<figcaption><b>Lo que pasa en la puerta</b></figcaption>
+<ol class="flw" style="--n:4"><li><svg class="ic" aria-hidden="true"><use href="#i-cel"/></svg><b>Muestra su pase</b>Un QR en su celular que cambia cada 30 segundos, para que una captura no sirva.</li><li><svg class="ic" aria-hidden="true"><use href="#i-tab"/></svg><b>La tableta lo lee</b>Aparecen su nombre, su foto y su estatus en grande.</li><li><svg class="ic" aria-hidden="true"><use href="#i-hit"/></svg><b>Suma 12 HITs</b>Queda la visita con fecha y hora, y sube su avance.</li><li><svg class="ic" aria-hidden="true"><use href="#i-col"/></svg><b>El CRM se entera</b>Se actualizan su última visita y sus HITs, y se reinicia la cuenta de faltas.</li></ol>
+<p class="nt">Sin celular, recepción lo busca por nombre. Sin internet, hay lista en papel y se captura después. El running club de los sábados también cuenta como visita.</p>
+</figure>
+<figure>
+<figcaption><b>El sistema avisa cuando alguien llega a su meta</b><span>Recepción recibe el aviso para tener el premio listo ese día</span></figcaption>
+<div class="hr3">
+<div><div class="pi"><picture><source media="(max-width:760px)" srcset="tienda-ubkn.jpg"><img src="playera-ubkn.jpg" alt="Playera UBKN"></picture></div><div class="bd"><b>100 HITs</b><span class="g">Playera UBKN</span><span>9 clases. Con dos por semana, en la semana 5.</span></div></div>
+<div><div class="pi tx"><svg class="ic" aria-hidden="true"><use href="#i-tro"/></svg></div><div class="bd"><b>500 HITs</b><span class="g">Reconocimiento con el grupo</span><span>42 clases. Con dos por semana, en la semana 21.</span></div></div>
+<div><div class="pi"><picture><source media="(max-width:760px)" srcset="tienda-negra.jpg"><img src="playera-negra.jpg" alt="Playera negra sobre negro"></picture></div><div class="bd"><b>1,000 HITs</b><span class="g">Playera negra sobre negro</span><span>84 clases. Con dos por semana, en la semana 42.</span></div></div>
+</div>
+<p class="nt">La misma cuenta revisa la garantía de 8 clases en 4 semanas y, en la octava clase, libera la segunda mitad de la comisión de venta.</p>
+</figure>
+<figure>
+<figcaption><b>La pared del estudio enseña quién está por llegar</b><span>El camino de 0 a 1,000 HITs, con personas de ejemplo</span></figcaption>
+<div class="wal"><div class="t"><b>Quién está por llegar</b><span class="lg"><img src="logo.jpg" alt=""></span></div><div class="cam"><i class="m" style="--x:10.0%"></i><p class="k" style="--x:8.6%;--m:0;--a:left"><b>100</b>Playera UBKN</p><i class="m" style="--x:50.0%"></i><p class="k" style="--x:50.0%"><b>500</b>Reconocimiento</p><i class="m" style="--x:100.0%"></i><p class="k" style="--x:100.0%;--m:-100%;--a:right"><b>1,000</b>Playera negra</p><i class="d" style="--x:9.6%"></i><p class="q" style="--x:7.8%;--m:0;--a:left"><b>Ana</b>96 HITs</p><i class="d" style="--x:48.0%"></i><p class="q" style="--x:48.0%"><b>Renata</b>480 HITs</p><i class="d" style="--x:97.2%"></i><p class="q" style="--x:97.2%;--m:-100%;--a:right"><b>Bruno</b>972 HITs</p></div></div>
+<p class="nt">Es una pantalla que se actualiza sola con cada visita. Solo aparece quien dio permiso.</p>
+</figure>
+</section>
+<section id="cobros">
+<h2>La mensualidad se cobra sola, y si una tarjeta falla hay un plan</h2>
+<p class="in">Stripe cobra y deposita en la cuenta del estudio. Cada pago cambia el estatus del socio sin que nadie lo capture.</p>
+<figure>
+<figcaption><b>Cómo se cobra cada plan</b></figcaption>
+<table class="stk"><thead><tr><th>Plan</th><th>Cómo se cobra</th><th>Con qué</th><th>Al terminar</th></tr></thead><tbody><tr><td>Fundador</td><td data-l="Cómo se cobra"><span>$2,498 al entrar y $1,799 cada mes</span></td><td data-l="Con qué"><span>Tarjeta automática</span></td><td data-l="Al terminar"><span>Precio fijo por 12 meses</span></td></tr><tr><td>Comercial</td><td data-l="Cómo se cobra"><span>$1,800 cada mes, más inscripción</span></td><td data-l="Con qué"><span>Tarjeta automática</span></td><td data-l="Al terminar"><span>Sigue hasta que cancele</span></td></tr><tr><td>2x1</td><td data-l="Cómo se cobra"><span>$1,300 cada mes por persona</span></td><td data-l="Con qué"><span>Dos tarjetas, dos cuentas unidas</span></td><td data-l="Al terminar"><span>Sigue hasta que cancelen</span></td></tr><tr><td>Kids</td><td data-l="Cómo se cobra"><span>$1,300 cada mes</span></td><td data-l="Con qué"><span>Tarjeta de la mamá o el papá</span></td><td data-l="Al terminar"><span>Sigue hasta que cancelen</span></td></tr><tr><td>Élite</td><td data-l="Cómo se cobra"><span>$18,000 al año</span></td><td data-l="Con qué"><span>Un pago o hasta 6 meses sin intereses, con link de Stripe</span></td><td data-l="Al terminar"><span>Avisa 30 y 5 días antes de vencer</span></td></tr><tr><td>Integral</td><td data-l="Cómo se cobra"><span>$4,500 a $5,500 cada mes</span></td><td data-l="Con qué"><span>Tarjeta automática</span></td><td data-l="Al terminar"><span>Sigue hasta que cancele</span></td></tr><tr><td>Sin tarjeta</td><td data-l="Cómo se cobra"><span>El mes completo, por adelantado</span></td><td data-l="Con qué"><span>OXXO, transferencia o efectivo</span></td><td data-l="Al terminar"><span>Aviso cinco días antes, con la referencia</span></td></tr></tbody></table>
+<p class="nt">En el mostrador se cobra con un QR que abre el pago en el celular del socio. El efectivo y la transferencia sí los anota recepción, y el estatus cambia igual.</p>
+</figure>
+<figure>
+<figcaption><b>Una tarjeta que no pasa tiene cinco días de margen</b><span>Tiempos propuestos</span></figcaption>
+<ol class="flw" style="--n:5"><li class="x" style="--k:var(--ok)"><span class="d">5 días antes</span><b>Aviso</b>WhatsApp con el monto y la fecha del cobro.</li><li class="x" style="--k:var(--avi)"><span class="d">Día del cobro</span><b>No pasa</b>Llega un link para pagar con otra tarjeta o en OXXO.</li><li class="x" style="--k:var(--avi)"><span class="d">Día 3</span><b>Segundo intento</b>Si no pasa, otro mensaje.</li><li class="x" style="--k:var(--avi)"><span class="d">Día 5</span><b>Último intento</b>Charly le llama.</li><li class="x" style="--k:var(--mal)"><span class="d">Día 6</span><b>Vencido</b>No reserva hasta pagar. Al pagar vuelve a verde.</li></ol>
+</figure>
+<figure>
+<figcaption><b>Stripe y Mercado Pago cuestan lo mismo; Stripe funciona en más partes</b><span>Comisiones publicadas, con IVA</span></figcaption>
+<table class="stk"><thead><tr><th></th><th>Stripe</th><th>Mercado Pago</th></tr></thead><tbody><tr><td>Comisión de una mensualidad de $1,800</td><td data-l="Stripe"><span>$79</span></td><td data-l="Mercado Pago"><span>$78</span></td></tr><tr><td>Comisión de Élite a 6 meses sin intereses</td><td data-l="Stripe"><span>$2,321</span></td><td data-l="Mercado Pago"><span>$2,339</span></td></tr><tr><td>Mensualidad automática en Go High Level</td><td data-l="Stripe"><span>Sí</span></td><td data-l="Mercado Pago"><span>Solo si Mercado Pago activa el cobro sin código de seguridad</span></td></tr><tr><td>Tienda en línea de Go High Level</td><td data-l="Stripe"><span>Sí</span></td><td data-l="Mercado Pago"><span>No aparece en su lista</span></td></tr><tr><td>Link para cambiar la tarjeta</td><td data-l="Stripe"><span>Sí</span></td><td data-l="Mercado Pago"><span>No aparece en su lista</span></td></tr></tbody></table>
+<p class="nt">La comisión de Stripe es de 3.6% más $3, y a 6 meses sin intereses suma 7.5%. En OXXO son $87 por mensualidad. Los recibos no son factura: quien la pida la recibe del sistema del contador, y en la tercera etapa se puede conectar un facturador.</p>
+</figure>
+</section>
+<section id="tienda">
+<h2>La tienda vende el equipo y enseña lo que se gana</h2>
+<p class="in">Es la tienda de Go High Level, con inventario y pago en línea. Las playeras que se ganan también salen, para que se antojen.</p>
+<figure>
+<figcaption><b>Así se ve la tienda</b><span>Los precios se cargan cuando estén los costos de cada pieza</span></figcaption>
+<div class="shp"><h4>Se compra</h4><h4>Se gana</h4>
+<div><div class="pi"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#151515" d="M39 80c-3-8-6-14-6-24 0-24 13-41 37-41 23 0 37 16 37 37 0 13-6 20-9 28z"/><path fill="#151515" stroke="#f3f3f3" stroke-width="2.6" stroke-linejoin="round" d="M58 43c-8-6-20-8-29-3-10 5-14 16-9 26 5 9 15 14 26 13 10-1 17-8 18-17"/><path fill="none" stroke="#575757" stroke-width="2" stroke-linecap="round" d="M80 26c8 3 14 10 15 20"/><path fill="#151515" d="M41 85h57v20a4 4 0 0 1-4 4H45a4 4 0 0 1-4-4z"/><path stroke="#575757" stroke-width="1.5" d="M41 90.5h57"/><text x="69.5" y="103" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.5" fill="#fff">UBKN</text></svg></div><div class="bd"><b>Guantes</b><span>El primer par va incluido en la inscripción.</span><span class="bt">Comprar</span></div></div>
+<div><div class="pi"><img src="tienda-unbroken.jpg" alt="Playera Unbroken"></div><div class="bd"><b>Playera Unbroken</b><span>Para quien quiera, sea socio o no.</span><span class="bt">Comprar</span></div></div>
+<div><div class="pi d"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#f7f7f7" d="M27 36h66l13 58-39 5-7-30-7 30-39-5z"/><path fill="none" stroke="#c4c4c4" stroke-width="1.3" stroke-linecap="round" d="M60 40v29M34 40 23 90M86 40l11 50M45 40l-4 14M75 40l4 14"/><path fill="#fff" stroke="#c4c4c4" d="M26 23h68v14H26z"/><text x="60" y="33.4" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="9" font-weight="800" letter-spacing="1.6" fill="#111">UBKN</text></svg></div><div class="bd"><b>Shorts blancos</b><span>Los del primer día. Diseño por definir.</span><span class="bt">Comprar</span></div></div>
+<div class="ga"><div class="pi"><img src="tienda-ubkn.jpg" alt="Playera UBKN"></div><div class="bd"><b>Playera UBKN</b><span>Con el plan Élite o al llegar a 100 HITs.</span><span class="bt off">100 HITs</span></div></div>
+<div class="ga"><div class="pi"><img src="tienda-negra.jpg" alt="Playera negra sobre negro"></div><div class="bd"><b>Playera negra</b><span>No está a la venta para nadie.</span><span class="bt off">1,000 HITs</span></div></div>
+</div>
+</figure>
+<figure>
+<figcaption><b>Del pedido a la entrega</b></figcaption>
+<ol class="flw" style="--n:4"><li><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><b>Compra</b>Desde la página, su cuenta o una publicación.</li><li><svg class="ic" aria-hidden="true"><use href="#i-tar"/></svg><b>Paga</b>Con la misma cuenta de Stripe que las mensualidades.</li><li><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg><b>Recepción recibe el pedido</b>Con nombre, talla y modelo.</li><li><svg class="ic" aria-hidden="true"><use href="#i-gen"/></svg><b>Se entrega en el estudio</b>Queda en su ficha y baja el inventario.</li></ol>
+<p class="nt">Se empieza con entrega en el estudio y después se suman envíos. El mismo catálogo se publica en Instagram, Facebook y Google; el pago se termina en la página.</p>
+</figure>
+</section>
+<section id="redes">
+<h2>Las redes traen gente y el CRM les regresa resultados</h2>
+<p class="in">Todos los canales caen en una sola bandeja. La ventaja aparece de regreso: cada anuncio se mide por socios inscritos, no por mensajes.</p>
+<figure>
+<figcaption><b>Qué entra y qué sale de cada canal</b><span>Todo entra y sale por Go High Level</span></figcaption>
+<table class="stk"><thead><tr><th>Canal</th><th>Qué entra</th><th>Qué sale</th></tr></thead><tbody><tr><td>Anuncios de Meta</td><td data-l="Qué entra"><span>Mensajes de WhatsApp y formularios, con el anuncio que los trajo</span></td><td data-l="Qué sale"><span>Quién se inscribió, para que Meta busque gente parecida</span></td></tr><tr><td>Instagram y Facebook</td><td data-l="Qué entra"><span>Mensajes y comentarios</span></td><td data-l="Qué sale"><span>Publicaciones programadas y catálogo de la tienda</span></td></tr><tr><td>WhatsApp</td><td data-l="Qué entra"><span>Toda la plática, desde el teléfono o el CRM</span></td><td data-l="Qué sale"><span>Recordatorios, avisos de cobro y links de pago</span></td></tr><tr><td>TikTok</td><td data-l="Qué entra"><span>Mensajes, comentarios y formularios de anuncios</span></td><td data-l="Qué sale"><span>Publicaciones programadas</span></td></tr><tr><td>Google</td><td data-l="Qué entra"><span>Visitas, formularios de anuncios y reseñas</span></td><td data-l="Qué sale"><span>Catálogo, respuestas a reseñas y quién se inscribió</span></td></tr><tr><td>Fachada, eventos y referidos</td><td data-l="Qué entra"><span>Un QR distinto para cada uno, y quién invitó a quién</span></td><td data-l="Qué sale"><span>Aviso al socio cuando su invitado se inscribe</span></td></tr></tbody></table>
+</figure>
+<figure>
+<figcaption><b>Lo que aprende el CRM mejora el siguiente anuncio</b></figcaption>
+<ol class="flw" style="--n:4"><li><svg class="ic" aria-hidden="true"><use href="#i-mega"/></svg><b>Un anuncio trae a Diego</b>Escribe por WhatsApp.</li><li><svg class="ic" aria-hidden="true"><use href="#i-col"/></svg><b>El CRM guarda cuál fue</b>El origen no se borra aunque pasen semanas.</li><li><svg class="ic" aria-hidden="true"><use href="#i-tar"/></svg><b>Diego se inscribe</b>El pago queda ligado a ese anuncio.</li><li><svg class="ic" aria-hidden="true"><use href="#i-env"/></svg><b>Meta recibe el dato</b>Enseña el anuncio a gente parecida, y se sabe cuánto costó ese socio.</li></ol>
+<p class="nt">Hay usuarios de Go High Level que reportan fallas al regresar a Meta las inscripciones que empezaron en un anuncio de WhatsApp. Se prueba con el primer anuncio; si falla, una parte del presupuesto va a la landing de primera clase.</p>
+</figure>
+</section>
+<section id="avisos">
+<h2>Dieciséis avisos trabajan solos y las personas ponen la voz</h2>
+<p class="in">Los recordatorios de citas y cobros salen solos. Las pláticas y los seguimientos los lleva siempre una persona.</p>
+<figure>
+<figcaption><b>Qué dispara cada aviso y quién sigue</b></figcaption>
+<table class="stk"><thead><tr><th>Cuando pasa esto</th><th>El sistema</th><th>Una persona</th></tr></thead><tbody><tr class="gr"><td colspan="3">Vender</td></tr><tr><td>Alguien escribe o deja sus datos</td><td data-l="El sistema"><span>Saluda por su nombre, pregunta su meta y avisa a ventas</span></td><td data-l="Una persona"><span>Charly contesta en cinco minutos y le manda el link de su cuenta</span></td></tr><tr><td>Aparta su clase de prueba</td><td data-l="El sistema"><span>Recuerda un día y dos horas antes, con dirección y qué llevar</span></td><td data-l="Una persona"><span>El coach lee su meta antes de recibirlo</span></td></tr><tr><td>No llegó</td><td data-l="El sistema"><span>Crea la tarea de reagendar</span></td><td data-l="Una persona"><span>Charly le llama y reactiva su clase</span></td></tr><tr><td>Tomó la clase y no se inscribió</td><td data-l="El sistema"><span>Crea la tarea del día siguiente y pone fecha de seguimiento</span></td><td data-l="Una persona"><span>Charly le escribe y retoma la plática</span></td></tr><tr><td>Se inscribe</td><td data-l="El sistema"><span>Confirma su plan y avisa a Meta y Google</span></td><td data-l="Una persona"><span>Recepción le da sus guantes</span></td></tr><tr class="gr"><td colspan="3">Cuidar</td></tr><tr><td>Primera semana</td><td data-l="El sistema"><span>Recuerda la cita para escribir su carta</span></td><td data-l="Una persona"><span>Su coach lo acompaña</span></td></tr><tr><td>No vino lunes ni martes</td><td data-l="El sistema"><span>El martes en la noche crea la tarea</span></td><td data-l="Una persona"><span>Su coach le escribe el miércoles con lugar apartado</span></td></tr><tr><td>Pasaron 14 días sin mensaje</td><td data-l="El sistema"><span>Crea la tarea con su meta y su última clase</span></td><td data-l="Una persona"><span>Su coach escribe dos líneas</span></td></tr><tr><td>Día 30 y día 90</td><td data-l="El sistema"><span>Agenda la plática y, el día 30, pide la reseña</span></td><td data-l="Una persona"><span>Su coach platica diez minutos</span></td></tr><tr><td>Llega a 100, 500 o 1,000 HITs</td><td data-l="El sistema"><span>Avisa al socio y a recepción</span></td><td data-l="Una persona"><span>Se le entrega con foto, frente al grupo</span></td></tr><tr class="gr"><td colspan="3">Cobrar</td></tr><tr><td>Faltan cinco días para el cobro</td><td data-l="El sistema"><span>Avisa monto y fecha por WhatsApp</span></td><td></td></tr><tr><td>La tarjeta no pasa</td><td data-l="El sistema"><span>Manda el link, reintenta y cambia el estatus</span></td><td data-l="Una persona"><span>Charly llama el quinto día</span></td></tr><tr><td>Pide una pausa</td><td data-l="El sistema"><span>Detiene el cobro y programa el regreso</span></td><td data-l="Una persona"><span>Su coach le escribe antes de volver</span></td></tr><tr><td>Pide cancelar</td><td data-l="El sistema"><span>Cancela ese mismo día y pregunta el motivo</span></td><td data-l="Una persona"><span>Charly o dirección le ofrecen una plática</span></td></tr><tr><td>Canceló hace 30 o 90 días</td><td data-l="El sistema"><span>Crea la tarea de buscarlo</span></td><td data-l="Una persona"><span>Charly le escribe. Vuelve sin pagar inscripción</span></td></tr><tr><td>Compra en la tienda</td><td data-l="El sistema"><span>Confirma el pedido y baja el inventario</span></td><td data-l="Una persona"><span>Recepción lo aparta</span></td></tr></tbody></table>
+<p class="nt">Los avisos automáticos usan textos que WhatsApp aprueba antes. Los mensajes del coach salen del teléfono del estudio y también quedan en la ficha.</p>
+</figure>
+</section>
+<section id="costos">
+<h2>Cuesta $3,040 al mes, con todo desde la apertura</h2>
+<p class="in">Es el costo fijo de las herramientas, en pesos y antes de impuestos. Con 50 socios equivale a menos de 4% del ingreso.</p>
+<figure>
+<figcaption><b>El costo sube solo cuando se suma algo</b><span>Costo fijo al mes, con el dólar a $20</span></figcaption>
+<div class="leg cl3"><span><i class="sw" style="--c:#fff"></i>Go High Level con WhatsApp</span><span><i class="sw" style="--c:#9c9c9c"></i>Supabase y Vercel</span><span><i class="sw" style="--c:#454545"></i>IA que contesta</span></div><div class="cst"><div><div class="l"><b>Abrir</b>Etapas 1 y 2</div><div class="w"><div class="b" style="--w:0.6104"><i style="--f:2140;--c:#fff;--t:#000"><b>$2,140</b><span>Go High Level con WhatsApp</span></i><i style="--f:900;--c:#9c9c9c;--t:#000"><b>$900</b><span>Supabase y Vercel</span></i></div><b>$3,040</b></div></div><div><div class="l"><b>Crecer</b>Etapa 3, si hace falta IA</div><div class="w"><div class="b" style="--w:1.0000"><i style="--f:2140;--c:#fff;--t:#000"><b>$2,140</b><span>Go High Level con WhatsApp</span></i><i style="--f:900;--c:#9c9c9c;--t:#000"><b>$900</b><span>Supabase y Vercel</span></i><i style="--f:1940;--c:#454545;--t:#fff"><b>$1,940</b><span>IA que contesta</span></i></div><b>$4,980</b></div></div></div>
+<p class="nt">En dólares: Go High Level 97, WhatsApp dentro de Go High Level 10, Supabase 25, Vercel 20 e inteligencia artificial 97. Supabase guarda los datos de los socios y Vercel aloja su área. No incluye anuncios ni el dominio.</p>
+</figure>
+<figure>
+<figcaption><b>Lo que se paga por uso</b></figcaption>
+<table class="stk"><thead><tr><th>Qué</th><th>Cuánto</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Cobro con tarjeta</td><td data-l="Cuánto"><span>3.6% más $3, más IVA</span></td><td data-l="Ejemplo"><span>$79 de una mensualidad de $1,800</span></td></tr><tr><td>Aviso por WhatsApp</td><td data-l="Cuánto"><span>Cerca de 18 centavos</span></td><td data-l="Ejemplo"><span>Cuatro avisos al mes a 100 socios son unos $70</span></td></tr><tr><td>Promoción por WhatsApp</td><td data-l="Cuánto"><span>Cerca de 64 centavos</span></td><td data-l="Ejemplo"><span>500 mensajes son $320</span></td></tr><tr><td>Respuestas por WhatsApp</td><td data-l="Cuánto"><span>Las primeras 1,000 del mes, sin costo</span></td><td data-l="Ejemplo"><span>Con quien llega por un anuncio, escribir no cuesta durante 72 horas</span></td></tr></tbody></table>
+</figure>
+</section>
+<section id="arranque">
+<h2>Se construye en tres etapas</h2>
+<p class="in">La primera deja listo todo lo que un socio toca: su cuenta, su pase y sus pagos. Las otras dos suman sin detener lo que ya funciona.</p>
+<figure>
+<figcaption><b>Qué se construye y cuándo está listo</b></figcaption>
+<div class="eta">
+<div><h4>Etapa 1. Abrir</h4><p class="w">Antes de la primera clase</p><ul>
+<li>WhatsApp, Instagram y Facebook en una bandeja</li><li>Las ocho etapas y los avisos para vender y cobrar</li><li>Página de inicio y landings de primera clase y fundador</li><li>Inscripción y cobros con Stripe</li><li>Login para cada persona, con una sola clase de prueba</li><li>Estatus, pagos, reservas y lista de espera</li><li>Pase con QR, visitas, HITs y premios en la tableta de recepción</li></ul>
+<p class="ok"><b>Listo cuando</b>una persona crea su login, toma su clase de prueba, se inscribe y reserva la siguiente sin ayuda.</p></div>
+<div><h4>Etapa 2. Completar</h4><p class="w">Con los fundadores ya entrenando</p><ul>
+<li>Tienda con entrega en el estudio</li><li>Los avisos para cuidar</li><li>Código de acceso por WhatsApp</li><li>Landings de 2x1 y Kids</li><li>Inscripciones de regreso a Meta</li><li>Pantalla de HITs en la pared</li></ul>
+<p class="ok"><b>Listo cuando</b>cada coach recibe su lista de faltas y la tienda entrega su primer pedido.</p></div>
+<div><h4>Etapa 3. Crecer</h4><p class="w">Al pasar de 50 socios</p><ul>
+<li>Catálogo en Instagram, Facebook y Google</li><li>Envíos de la tienda</li><li>IA que contesta y agenda fuera de horario</li><li>Factura automática</li><li>Tablero de permanencia por coach</li></ul>
+<p class="ok"><b>Listo cuando</b>el equipo abre el tablero los lunes y no pide números a nadie.</p></div>
+</div>
+<p class="nt">Si el día de la apertura falta algo, recepción anota las visitas en papel y cobra en efectivo, por transferencia o con un link de Stripe. Se captura después y nadie pierde sus HITs.</p>
+</figure>
+<figure>
+<figcaption><b>Lo que hace falta para empezar</b><span>Responsables propuestos. Las cuentas se abren a nombre del estudio, no de una persona</span></figcaption>
+<table class="stk"><thead><tr><th>Cuenta o dato</th><th>Para qué</th><th>Responsable</th></tr></thead><tbody><tr><td>Dominio</td><td data-l="Para qué"><span>Página, correo y área de socios</span></td><td data-l="Responsable"><span>Momentu</span></td></tr><tr><td>Go High Level</td><td data-l="Para qué"><span>CRM, página, tienda y avisos</span></td><td data-l="Responsable"><span>Momentu</span></td></tr><tr><td>Número de WhatsApp Business</td><td data-l="Para qué"><span>El mismo en el teléfono y en el CRM</span></td><td data-l="Responsable"><span>Momentu</span></td></tr><tr><td>Supabase y Vercel</td><td data-l="Para qué"><span>Área de socios: los datos y la página</span></td><td data-l="Responsable"><span>Momentu</span></td></tr><tr><td>Servicio de correo</td><td data-l="Para qué"><span>Mandar el código de acceso a cada socio</span></td><td data-l="Responsable"><span>Momentu</span></td></tr><tr><td>Stripe</td><td data-l="Para qué"><span>Pide RFC, cuenta de banco e identificación del representante</span></td><td data-l="Responsable"><span>Raúl</span></td></tr><tr><td>Precios y reglas de cada plan</td><td data-l="Para qué"><span>Para cargarlos una sola vez</span></td><td data-l="Responsable"><span>Raúl</span></td></tr><tr><td>Meta: página, Instagram y cuenta de anuncios</td><td data-l="Para qué"><span>Mensajes, anuncios y catálogo</span></td><td data-l="Responsable"><span>Ads y SEO</span></td></tr><tr><td>Google y TikTok de empresa</td><td data-l="Para qué"><span>Mapa, reseñas, anuncios y mensajes</span></td><td data-l="Responsable"><span>Ads y SEO</span></td></tr><tr><td>Horarios, coaches y cupo por clase</td><td data-l="Para qué"><span>Agenda y reservas</span></td><td data-l="Responsable"><span>Arturo</span></td></tr><tr><td>Aviso de privacidad y contrato</td><td data-l="Para qué"><span>Permisos de fotos, llamadas y carta, y cobro automático</span></td><td data-l="Responsable"><span>Un abogado</span></td></tr></tbody></table>
+<p class="nt">Stripe, Meta y WhatsApp revisan cada cuenta antes de activarla. Conviene abrir esas primero.</p>
+</figure>
+<figure>
+<figcaption><b>Ocho pruebas antes de confiarle el negocio</b></figcaption>
+<ul class="chk"><li><div><b>Un cobro real de principio a fin</b>Alta, segundo cobro, tarjeta que falla, pausa y cancelación, con una tarjeta mexicana.</div></li><li><div><b>El código llega a tiempo</b>Por correo, en menos de un minuto, a Gmail, Outlook e iCloud.</div></li><li><div><b>Una sola clase de prueba</b>La misma persona no puede apartar otra, tampoco con otro correo y el mismo WhatsApp.</div></li><li><div><b>El mismo WhatsApp en dos lugares</b>Lo que se contesta en el teléfono aparece en el CRM.</div></li><li><div><b>El origen de cada persona</b>Un mensaje desde cada red llega con su canal y su anuncio.</div></li><li><div><b>La asistencia suma</b>Leer el mismo pase dos veces suma 12 HITs una sola vez.</div></li><li><div><b>Los tres sistemas dicen lo mismo</b>Un cambio en Stripe se ve en el CRM y en el área de socios.</div></li><li><div><b>Un día sin internet</b>Recepción opera con la lista en papel y la captura después.</div></li></ul>
+</figure>
+<figure>
+<figcaption><b>Siete decisiones que definen cómo se configura</b></figcaption>
+<table class="stk"><thead><tr><th>Decisión</th><th>Propuesta</th><th>Quién</th></tr></thead><tbody><tr><td>Con quién se cobra</td><td data-l="Propuesta"><span>Stripe. Cuesta lo mismo que Mercado Pago y funciona en todas las partes del sistema</span></td><td data-l="Quién"><span>Raúl</span></td></tr><tr><td>Días de margen si falla una tarjeta</td><td data-l="Propuesta"><span>Cinco, entrando a clase</span></td><td data-l="Quién"><span>Raúl</span></td></tr><tr><td>Pausas</td><td data-l="Propuesta"><span>Un mes, hasta dos veces al año</span></td><td data-l="Quién"><span>Raúl y Arturo</span></td></tr><tr><td>2x1 cuando una persona cancela</td><td data-l="Propuesta"><span>La otra tiene un mes para invitar a alguien; después pasa a $1,800</span></td><td data-l="Quién"><span>Raúl</span></td></tr><tr><td>Clase de prueba</td><td data-l="Propuesta"><span>Una por persona. Si no llegó, Charly puede reactivarla</span></td><td data-l="Quién"><span>Arturo y Charly</span></td></tr><tr><td>Lugares para gente nueva</td><td data-l="Propuesta"><span>Dos por clase, siempre apartados</span></td><td data-l="Quién"><span>Arturo y Charly</span></td></tr><tr><td>Quién cuida el sistema</td><td data-l="Propuesta"><span>Momentu, con una segunda persona que sepa entrar</span></td><td data-l="Quién"><span>Todos</span></td></tr></tbody></table>
+</figure>
+</section>
+<section id="fuentes">
+<h2>Fuentes</h2>
+<p class="in">Consultadas en diciembre de 2026 a través de un buscador. Las funciones y los precios se confirman dentro de cada cuenta antes de contratar.</p>
+<ul class="src"><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000003204-subscription-management-in-client-portal">Portal de clientes: suscripciones</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000000193-how-to-set-up-the-client-portal-">Portal de clientes: acceso y dominio</a> <span>Go High Level</span></li><li><a href="https://ideas.gohighlevel.com/changelog/update-payment-method-for-ongoing-subscriptions">Link para cambiar la tarjeta</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000006075">Qué procesador funciona en cada parte</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000007562-how-to-integrate-with-mercado-pago-for-accepting-payments-">Mercado Pago en Go High Level</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000003554-how-to-create-a-class-booking-calendar-seats-capacity-availability-explained-">Calendario de clases con cupo</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000007952-unified-appointment-screen-in-the-highlevel-mobile-app">Marcar asistencia desde la app</a> <span>Go High Level</span></li><li><a href="https://ideas.gohighlevel.com/scheduling-calendar/p/waitlist-for-all-calendars">Lista de espera, petición de usuarios</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000001157-how-to-set-up-an-e-commerce-online-store-websites-">Tienda en línea</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000004055-how-to-sell-products-on-facebook-and-instagram-shops-">Catálogo en Facebook e Instagram</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000008531-how-to-connect-google-merchant-center-to-your-e-commerce-store">Catálogo en Google</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000006703-tiktok-dms-comment-automations">Mensajes y comentarios de TikTok</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000003691-how-to-send-a-meta-conversion-api-action-for-ad-manager-">Regresar inscripciones a Meta</a> <span>Go High Level</span></li><li><a href="https://ideas.gohighlevel.com/ad-reporting-and-attribution/p/capturing-ctwa-clid-for-click-to-whatsapp-campaign-attribution">Falla con anuncios de WhatsApp</a> <span>usuarios de Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000001428-whatsapp-pricing-billing-and-rebilling-guide">Precios de WhatsApp</a> <span>Go High Level</span></li><li><a href="https://www.gohighlevel.com/pricing">Precios de los planes</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000009207-ai-studio-cloud-pricing">AI Studio Cloud</a> <span>Go High Level</span></li><li><a href="https://stripe.com/en-mx/pricing">Comisiones en México</a> <span>Stripe</span></li><li><a href="https://docs.stripe.com/payments/mx-installments">Meses sin intereses</a> <span>Stripe</span></li><li><a href="https://docs.stripe.com/customer-management">Portal para cambiar tarjeta y cancelar</a> <span>Stripe</span></li><li><a href="https://supabase.com/docs/guides/auth/auth-email-passwordless">Entrada con código por correo</a> <span>Supabase</span></li><li><a href="https://supabase.com/docs/guides/auth/auth-smtp">Correo propio para los códigos</a> <span>Supabase</span></li><li><a href="https://supabase.com/docs/guides/platform/backups">Respaldos diarios</a> <span>Supabase</span></li><li><a href="https://vercel.com/pricing">Precio del plan Pro</a> <span>Vercel</span></li><li><a href="https://gymni.mx">Software de gimnasio, plan Pro</a> <span>Gym&amp;i</span></li></ul></section>
+</main>
+<footer><div class="wrap"><span>Unbroken Studio</span><span>Sistema de clientes y socios, diciembre de 2026</span></div></footer>
+<script>
+{
+const E = [
+ {
+  "n": "De prueba",
+  "i": "pr",
+  "k": "pru",
+  "p": "Paola",
+  "pl": "Clase de prueba",
+  "t": "Tu clase de prueba",
+  "d": "Hoy, martes 9 de febrero, 7:00 pm",
+  "h": 0,
+  "g": 100,
+  "ht": "Hoy sumas tus primeros 12",
+  "px": "mar 9 feb, 7:00 pm",
+  "f": "martes 9 de febrero, 7:00 pm",
+  "rt": "Pasa",
+  "rd": "Es su clase de prueba",
+  "rx": "Suma sus primeros 12 HITs. Quiere soltar el estrés. Préstale guantes.",
+  "c": "Preparó la plática",
+  "cm": "Charly: al terminar la clase, invita a Paola a inscribirse. Ya usó su prueba.",
+  "c1": "Conoce el sistema",
+  "c2": "Plática de inscripción, hoy"
+ },
+ {
+  "n": "Al corriente",
+  "i": "ok",
+  "k": "ok",
+  "t": "Al corriente",
+  "d": "Próximo cobro: 16 de febrero, $1,799",
+  "h": 96,
+  "g": 100,
+  "ht": "Te falta una clase para tu playera UBKN",
+  "px": "mar 9 feb, 7:00 pm",
+  "f": "martes 9 de febrero, 7:00 pm",
+  "rt": "Pasa",
+  "rd": "Está al corriente",
+  "rx": "Suma 12 HITs y llega a 108. Ganó su playera UBKN: entrégasela hoy.",
+  "c": "Avisó a recepción",
+  "cm": "Ana llega hoy a 100 HITs. Tener lista una playera UBKN talla M.",
+  "c1": "Arranca",
+  "c2": "Entregar la playera, hoy"
+ },
+ {
+  "n": "Por vencer",
+  "i": "re",
+  "k": "ok",
+  "t": "Al corriente",
+  "d": "El martes 16 se cobran $1,799",
+  "h": 108,
+  "g": 500,
+  "ht": "Siguiente meta: 500 HITs",
+  "px": "jue 11 feb, 7:00 pm",
+  "f": "jueves 11 de febrero, 7:00 pm",
+  "rt": "Pasa",
+  "rd": "Está al corriente",
+  "rx": "Suma 12 HITs y llega a 120. Su cobro es el martes 16.",
+  "c": "Le avisó cinco días antes",
+  "cm": "Ana, el 16 de febrero se cobran $1,799 de tu mensualidad, a la tarjeta que termina en 4242.",
+  "c1": "Arranca",
+  "c2": "Ninguna"
+ },
+ {
+  "n": "Cobro pendiente",
+  "i": "al",
+  "k": "avi",
+  "t": "Cobro pendiente",
+  "d": "Tu tarjeta no pasó. Tienes hasta el 21 de febrero",
+  "pay": "Pagar $1,799",
+  "h": 120,
+  "g": 500,
+  "ht": "Siguiente meta: 500 HITs",
+  "px": "mar 16 feb, 7:00 pm",
+  "f": "martes 16 de febrero, 7:00 pm",
+  "rt": "Pasa y cobra",
+  "rd": "Su tarjeta no pasó hoy",
+  "rx": "Suma 12 HITs y llega a 132. Ofrécele pagar aquí con otra tarjeta.",
+  "c": "Le mandó un link para pagar",
+  "cm": "Ana, tu tarjeta no pasó. Aquí puedes pagar con otra o en OXXO.",
+  "c1": "Hace hábito",
+  "c2": "Segundo intento, 19 feb"
+ },
+ {
+  "n": "Vencido",
+  "i": "no",
+  "k": "mal",
+  "t": "Vencido",
+  "d": "Paga y vuelves a entrar en ese momento",
+  "pay": "Pagar $1,799",
+  "h": 144,
+  "g": 500,
+  "ht": "Tus HITs siguen aquí",
+  "px": "Sin reserva",
+  "np": 1,
+  "f": "martes 23 de febrero, 7:00 pm",
+  "rt": "Cobra antes de entrar",
+  "rd": "Venció el 22 de febrero",
+  "rx": "Al pagar con tarjeta, su pase se activa y suma sus 12 HITs.",
+  "c": "Charly ya le llamó",
+  "cm": "Nota de la llamada: paga el martes en recepción.",
+  "c1": "Hace hábito",
+  "c2": "Cobrar en recepción, hoy"
+ },
+ {
+  "n": "En pausa",
+  "i": "pa",
+  "k": "pau",
+  "t": "En pausa",
+  "d": "Del 1 al 31 de marzo. No se te cobra",
+  "pay": "Regresar antes",
+  "h": 168,
+  "g": 500,
+  "ht": "Tus HITs siguen aquí",
+  "px": "Regresa el 1 abr",
+  "np": 1,
+  "f": "jueves 4 de marzo, 7:00 pm",
+  "rt": "En pausa",
+  "rd": "Regresa el 1 de abril",
+  "rx": "Si quiere entrar hoy, se quita la pausa y se cobra su mensualidad.",
+  "c": "Programó su regreso",
+  "cm": "Su coach le escribe el 30 de marzo para apartarle lugar en abril.",
+  "c1": "Hace hábito",
+  "c2": "Mensaje de su coach, 30 mar"
+ }
+];
+const $ = i => document.getElementById(i);
+const pon = n => {
+  const e = E[n], v = 'var(--' + e.k + ')';
+  E.forEach((_, i) => $('b' + i).setAttribute('aria-pressed', i === n));
+  for (const i of ['sta', 'rs']) { $(i).style.setProperty('--k', v); $(i + '-i').setAttribute('href', '#s-' + e.i); }
+  const q = e.p || 'Ana', t = { 'n-1': q, 'n-2': q, 'n-3': q, 'r-p': e.pl || 'Comercial, socia fundadora', 'sta-t': e.t, 'sta-d': e.d, 'hh-n': e.h, 'hh-g': e.g, 'hh-t': e.ht, px: e.px, 'r-f': e.f, 'r-t': e.rt, 'r-d': e.rd, 'r-x': e.rx, 'c-t': e.c, 'c-m': e.cm, 'c-1': e.c1, 'c-2': e.c2, 'sta-p': e.pay || '' };
+  for (const i in t) $(i).textContent = t[i];
+  $('sta-p').hidden = !e.pay;
+  $('c-m').hidden = !e.cm;
+  $('hh-w').style.setProperty('--w', e.h / e.g * 100 + '%');
+  $('qr').classList.toggle('no-p', !!e.np);
+  $('qr-t').textContent = e.np ? (e.n === 'Vencido' ? 'Se activa al pagar.' : 'Se activa al regresar.') : 'Muéstralo en recepción. Cambia cada 30 segundos.';
+};
+E.forEach((_, i) => $('b' + i).addEventListener('click', () => pon(i)));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Documentos
+
+| Documento | Para leer | En línea | Para editar |
+| --- | --- | --- | --- |
+| Plan de marketing 2027 | [PDF](../documentos/plan/Unbroken-Studio-plan-de-marketing-2027.pdf) · [texto](../documentos/plan/Plan%20de%20marketing.md) | [Abrir](https://claude.ai/artifact/1uf3fmkEJZZEsuitmqXfLy) | `documentos/plan/index.html` y `documentos/plan/fuente` |
+| Sistema | [texto](../documentos/sistema/Sistema.md) | [Abrir](https://claude.ai/artifact/V6gA9cXWoqbcJ6boxJBw2N) | `documentos/sistema/index.html` y `documentos/sistema/fuente` |
+| Wireframe | [PDF](../documentos/wireframe/Wireframe-Unbroken-Studio.pdf) | [Abrir](https://claude.ai/artifact/GCgfq51rRruArBijdULvgV) | `documentos/wireframe` |
+| Área de socios, demostración | | [Abrir](https://claude.ai/artifact/6e6RmUAtWg6uisALzyFW22) | `socios/demo` |
+| Presentación | | [Abrir](https://claude.ai/artifact/RmAr5XtodtqCzzL2wVH4rv) | No está al día con el plan |
+
+El wireframe también está en Vercel: [abrir](https://claude-design-7de4a2ace07c6783665b592ca419bce2-re2frop8h.vercel.app). Solo entra quien tiene acceso a esa cuenta de Vercel.
+
+## Qué revisar
+
+- El sistema y el wireframe todavía dicen Stripe. Los pagos van con [Mercado Pago](Mercado%20Pago.md).
+- El sistema describe el área de socios sobre Supabase. Hoy la información de cada persona vive en [Go High Level](Go%20High%20Level.md).
+
+Dónde dice Stripe:
+
+| Archivo | Veces |
+| --- | --- |
+| `documentos/sistema/index.html` | 30 |
+| `documentos/wireframe/orden.py` | 10 |
+| `documentos/wireframe/tableros.py` | 2 |
+| `documentos/wireframe/etapas.py` | 1 |

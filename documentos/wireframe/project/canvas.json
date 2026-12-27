@@ -1,0 +1,462 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T22:20:02Z"
+ },
+ "title": "Wireframe Unbroken Studio",
+ "launch": {
+  "view": "focused",
+  "file": "Main.dc.html"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "El recorrido completo",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Etapa1.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1135,
+   "title": "1. Descubre",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Etapa2.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1170,
+   "title": "2. Escribe",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Etapa3.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1160,
+   "title": "3. Conoce el sistema",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Etapa4.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1085,
+   "title": "4. Se inscribe",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Etapa5.dc.html": {
+   "x": 0,
+   "y": 1540,
+   "w": 1440,
+   "h": 1120,
+   "title": "5. Arranca",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Etapa6.dc.html": {
+   "x": 1520,
+   "y": 1540,
+   "w": 1440,
+   "h": 1210,
+   "title": "6. Hace hábito",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Etapa7.dc.html": {
+   "x": 3040,
+   "y": 1540,
+   "w": 1440,
+   "h": 1080,
+   "title": "7. Pertenece",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Etapa8.dc.html": {
+   "x": 4560,
+   "y": 1540,
+   "w": 1440,
+   "h": 1150,
+   "title": "8. Renueva y recomienda",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Pagina.dc.html": {
+   "x": 6080,
+   "y": 1540,
+   "w": 1440,
+   "h": 1240,
+   "title": "La página web",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Tableros.dc.html": {
+   "x": 0,
+   "y": 3080,
+   "w": 1440,
+   "h": 1240,
+   "title": "Qué tableros hay",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Hoy.dc.html": {
+   "x": 1520,
+   "y": 3080,
+   "w": 1440,
+   "h": 1000,
+   "title": "Tablero 1. Hoy en el estudio",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Leads.dc.html": {
+   "x": 3040,
+   "y": 3080,
+   "w": 1440,
+   "h": 1035,
+   "title": "Tablero 2. Leads",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Marcar.dc.html": {
+   "x": 4560,
+   "y": 3080,
+   "w": 1440,
+   "h": 1085,
+   "title": "Tablero 3. A quién marcar",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Clientes.dc.html": {
+   "x": 6080,
+   "y": 3080,
+   "w": 1440,
+   "h": 1045,
+   "title": "Tablero 4. Clientes",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Ficha.dc.html": {
+   "x": 0,
+   "y": 4620,
+   "w": 1440,
+   "h": 1075,
+   "title": "Tablero 4. La ficha de cada cliente",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Pagos.dc.html": {
+   "x": 1520,
+   "y": 4620,
+   "w": 1440,
+   "h": 1120,
+   "title": "Tablero 5. Pagos",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Numeros.dc.html": {
+   "x": 3040,
+   "y": 4620,
+   "w": 1440,
+   "h": 1105,
+   "title": "Tablero 6. Números",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Ajustes.dc.html": {
+   "x": 4560,
+   "y": 4620,
+   "w": 1440,
+   "h": 1290,
+   "title": "Ajustes",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Despues.dc.html": {
+   "x": 6080,
+   "y": 4620,
+   "w": 1440,
+   "h": 1125,
+   "title": "Tableros para después",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Vidas.dc.html": {
+   "x": 0,
+   "y": 6210,
+   "w": 1440,
+   "h": 1275,
+   "title": "Corazones: reglas y faltas",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "VidasInicio.dc.html": {
+   "x": 1520,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "Cliente: llena un corazón",
+   "is_interactive": true
+  },
+  "VidasFalta.dc.html": {
+   "x": 1990,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "Cliente: falta un día",
+   "is_interactive": true
+  },
+  "AvisoCoach.dc.html": {
+   "x": 2460,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "Coach: a quién marcar",
+   "is_interactive": true
+  },
+  "VidasRegresa.dc.html": {
+   "x": 2930,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "Cliente: regresa",
+   "is_interactive": true
+  },
+  "Carta.dc.html": {
+   "x": 3560,
+   "y": 6210,
+   "w": 1440,
+   "h": 1145,
+   "title": "La carta: cómo funciona",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CartaElige.dc.html": {
+   "x": 5080,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "Elige cómo hacerla",
+   "is_interactive": true
+  },
+  "CartaEscribe.dc.html": {
+   "x": 5550,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "La escribe",
+   "is_interactive": true
+  },
+  "CartaSube.dc.html": {
+   "x": 6020,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "O sube una foto",
+   "is_interactive": true
+  },
+  "CartaSella.dc.html": {
+   "x": 6490,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "Da sus permisos",
+   "is_interactive": true
+  },
+  "CartaCoach.dc.html": {
+   "x": 6960,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "La lee su coach",
+   "is_interactive": true
+  },
+  "CartaAbre.dc.html": {
+   "x": 7430,
+   "y": 6210,
+   "w": 390,
+   "h": 844,
+   "title": "Se abre en noviembre",
+   "is_interactive": true
+  },
+  "Automatizaciones.dc.html": {
+   "x": 0,
+   "y": 7785,
+   "w": 1440,
+   "h": 1250,
+   "title": "Todas las automatizaciones",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AutoVender.dc.html": {
+   "x": 1520,
+   "y": 7785,
+   "w": 1440,
+   "h": 910,
+   "title": "Mensajes para vender",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AutoCuidar.dc.html": {
+   "x": 3040,
+   "y": 7785,
+   "w": 1440,
+   "h": 1180,
+   "title": "Mensajes para cuidar",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AutoCobrar.dc.html": {
+   "x": 4560,
+   "y": 7785,
+   "w": 1440,
+   "h": 1040,
+   "title": "Mensajes para cobrar y volver",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PasoIA.dc.html": {
+   "x": 6080,
+   "y": 7785,
+   "w": 1440,
+   "h": 1085,
+   "title": "El paso con IA",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Accesos.dc.html": {
+   "x": 0,
+   "y": 9335,
+   "w": 1440,
+   "h": 1295,
+   "title": "Quién ve qué",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Plan.dc.html": {
+   "x": 1520,
+   "y": 9335,
+   "w": 1440,
+   "h": 1200,
+   "title": "El plan",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PlanLista.dc.html": {
+   "x": 3040,
+   "y": 9335,
+   "w": 1440,
+   "h": 890,
+   "title": "Cuentas y decisiones",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PlanPruebas.dc.html": {
+   "x": 4560,
+   "y": 9335,
+   "w": 1440,
+   "h": 1120,
+   "title": "Pruebas y respaldo",
+   "is_interactive": true,
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Etapa1.dc.html",
+  "Etapa2.dc.html",
+  "Etapa3.dc.html",
+  "Etapa4.dc.html",
+  "Etapa5.dc.html",
+  "Etapa6.dc.html",
+  "Etapa7.dc.html",
+  "Etapa8.dc.html",
+  "Pagina.dc.html",
+  "Tableros.dc.html",
+  "Hoy.dc.html",
+  "Leads.dc.html",
+  "Marcar.dc.html",
+  "Clientes.dc.html",
+  "Ficha.dc.html",
+  "Pagos.dc.html",
+  "Numeros.dc.html",
+  "Ajustes.dc.html",
+  "Despues.dc.html",
+  "Vidas.dc.html",
+  "VidasInicio.dc.html",
+  "VidasFalta.dc.html",
+  "AvisoCoach.dc.html",
+  "VidasRegresa.dc.html",
+  "Carta.dc.html",
+  "CartaElige.dc.html",
+  "CartaEscribe.dc.html",
+  "CartaSube.dc.html",
+  "CartaSella.dc.html",
+  "CartaCoach.dc.html",
+  "CartaAbre.dc.html",
+  "Automatizaciones.dc.html",
+  "AutoVender.dc.html",
+  "AutoCuidar.dc.html",
+  "AutoCobrar.dc.html",
+  "PasoIA.dc.html",
+  "Accesos.dc.html",
+  "Plan.dc.html",
+  "PlanLista.dc.html",
+  "PlanPruebas.dc.html"
+ ],
+ "notes": {
+  "fila0": {
+   "x": 0,
+   "y": -240,
+   "text": "El recorrido completo",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "fila1": {
+   "x": 0,
+   "y": 2840,
+   "text": "Los tableros del equipo",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "fila2": {
+   "x": 0,
+   "y": 5970,
+   "text": "Corazones de la semana",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "fila3": {
+   "x": 3560,
+   "y": 5970,
+   "text": "La carta a ti mismo",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "fila4": {
+   "x": 0,
+   "y": 7545,
+   "text": "Automatizaciones",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "fila5": {
+   "x": 0,
+   "y": 9095,
+   "text": "Permisos y plan",
+   "kind": "title1",
+   "maxW": 1440
+  }
+ },
+ "designSystems": []
+}

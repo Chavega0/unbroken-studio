@@ -1,0 +1,62 @@
+# Planes y horarios
+
+## Planes
+
+| Plan | Precio | Inscripción | Lo que lo distingue |
+| --- | --- | --- | --- |
+| Socio fundador | $1,799 al mes | $699 | Mismo precio por 12 meses, guantes incluidos y garantía. 50 lugares o hasta el 31 de enero de 2027 |
+| Comercial | $1,800 al mes | $1,000 | Clases ilimitadas de UBKN 12, guantes, carta, coach, running club y eventos |
+| 2x1 | $1,300 al mes por persona | $1,000 | Dos personas que se inscriben juntas |
+| Kids | $1,300 al mes | $1,000 | Clase en la tarde con su propio grupo |
+| Élite, anual | $18,000 al año, equivale a $1,500 al mes | Incluida | Un solo pago. Guantes y playera incluidos |
+| Primera clase | Gratis | | Una hora de UBKN 12 con guantes prestados y diez minutos de plática sobre la meta |
+
+- **Garantía del fundador:** «Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos la inscripción.»
+- El fundador paga $2,498 al entrar: $699 de inscripción y $1,799 del primer mes.
+- El plan de marketing propone además Integral, desde $4,500 al mes, con nutrición y apoyo psicológico. Depende de los aliados y no está en la página ni en la app.
+- Cada plan mensual se cobra solo hasta que la persona cancela. Élite no se renueva solo.
+- Hay dos pausas al año.
+- Quien regresa no vuelve a pagar inscripción.
+
+## Clases
+
+| Día | Hora | Clase |
+| --- | --- | --- |
+| Lunes a viernes | 7:00 am, 8:00 am, 6:00 pm, 7:00 pm y 8:00 pm | UBKN 12 |
+| Lunes a jueves | 5:00 pm | Kids |
+| Sábado | 8:00 am | Running club |
+| Sábado | 10:00 am | UBKN 12 |
+
+- Cada clase dura una hora y tiene 16 lugares; Kids, 12. Dos lugares de cada clase se guardan para quien viene a probar.
+- En la app se aparta hasta con siete días de anticipación.
+- El estudio atiende de lunes a viernes de 7:00 am a 9:00 pm y el sábado desde las 8:00 am.
+
+## HITs y premios
+
+UBKN 12 son doce HITs en 60 minutos. Cada clase suma 12.
+
+| HITs | Premio |
+| --- | --- |
+| 100 | Playera UBKN, se entrega en recepción |
+| 500 | Reconocimiento frente al grupo |
+| 1,000 | Playera negra, que no se vende |
+
+## Corazones
+
+Cinco por semana, de lunes a domingo. Cada día con clase llena uno. En Kids son cuatro.
+
+## La carta
+
+Cada socio le escribe a la persona que va a ser en un año. Puede escribirla, grabarla o subirla. La lee su coach. Con permiso, sus palabras aparecen en los mensajes que recibe.
+
+## Tienda
+
+| Producto | Cómo se consigue |
+| --- | --- |
+| Guantes | Se compran |
+| Playera Unbroken | Se compra |
+| Shorts blancos | Se compran |
+| Playera UBKN | Se gana con 100 HITs |
+| Playera negra | Se gana con 1,000 HITs |
+
+Faltan los precios y las ligas de compra.

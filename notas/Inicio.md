@@ -1,0 +1,32 @@
+# Unbroken Studio
+
+Estudio de muay thai, box y acondicionamiento en Av. División del Norte 3396, Xotepingo, Coyoacán, Ciudad de México. Abre en los primeros días de enero de 2027.
+
+> Hoy le ganas al de ayer.
+
+## Cómo va
+
+Al 27 de diciembre de 2026.
+
+| Parte | Cómo está | Qué sigue |
+| --- | --- | --- |
+| [Página web](Página%20web.md) | La base está creada en Go High Level, sin publicar. Todavía no hay páginas escritas | Escribirlas y enseñarlas antes de publicar |
+| [App de clientes](App%20de%20clientes.md) | Pantallas y servidor hechos. Del ajuste de pagos falta lo que ve la persona | Terminar el ajuste y volver a revisar las pantallas |
+| [Go High Level](Go%20High%20Level.md) | Campos, etiquetas, calendarios y productos creados y revisados | Encender el permiso para crear automatizaciones |
+| [Automatizaciones](Automatizaciones.md) | Las 28 están escritas | Crearlas como borrador |
+| [Mercado Pago](Mercado%20Pago.md) | Se conecta dentro de Go High Level | Conectarlo y crear las cinco ligas de pago |
+| [App Store y Google Play](App%20Store%20y%20Google%20Play.md) | Investigado, sin preparar | Cuentas, versiones de iPhone y Android, textos e imágenes |
+| [Documentos](Documentos.md) | Plan, sistema y wireframe entregados | Cambiar Stripe por Mercado Pago, si el estudio lo pide |
+
+## Para continuar
+
+- [Pendientes](Pendientes.md): qué sigue y qué hace falta del estudio.
+- [Decisiones](Decisiones.md): lo que ya está decidido y por qué.
+- [Reglas de marca y textos](Reglas%20de%20marca%20y%20textos.md): cómo habla Unbroken.
+- [Planes y horarios](Planes%20y%20horarios.md): precios, clases, HITs y corazones.
+
+## Guías técnicas
+
+- [Guía técnica de la página](Guía%20técnica%20de%20la%20página.md)
+- [Guía técnica de la app](Guía%20técnica%20de%20la%20app.md)
+- [Guía técnica de Go High Level](Guía%20técnica%20de%20Go%20High%20Level.md)

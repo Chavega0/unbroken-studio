@@ -1,0 +1,41 @@
+# Decisiones
+
+## Página y app
+
+| Decisión | Por qué |
+| --- | --- |
+| La página web es lo principal y vive en Go High Level | Cada visita que deja sus datos queda en el CRM, con el mismo calendario y la misma cuenta |
+| La app es el apoyo y es solo para clientes | El equipo trabaja en Go High Level |
+| La página se construye con el constructor de apps para clientes de Go High Level | Las páginas y embudos clásicos no se pueden crear desde fuera de su editor |
+| La página se enseña al estudio antes de publicarse | Es la cara del estudio |
+| La app sale para iPhone y Android | La misma app también abre como página en el navegador |
+| Página y app comparten calendarios y contacto | Las dos reconocen a la persona por su correo |
+
+## Datos y pagos
+
+| Decisión | Por qué |
+| --- | --- |
+| Go High Level guarda los datos de cada cliente | Un solo registro por persona |
+| La app tiene un servidor pequeño | La clave de Go High Level no puede ir dentro de un celular. Guarda códigos de acceso, sesiones, lista de espera y copias cortas |
+| Los pagos van con Mercado Pago, conectado dentro de Go High Level | La app y la página abren ligas de pago y leen ahí quién pagó |
+| Una cuenta por persona y una sola clase de prueba | Se revisa contra las clases que ya tiene en Go High Level |
+| Una persona cancela los cobros el mismo día | Go High Level no permite cancelar suscripciones desde otro sistema |
+
+## Experiencia
+
+| Decisión | Detalle |
+| --- | --- |
+| Área de socios desde la apertura | Cada persona tiene cuenta antes de su primera clase |
+| Cinco corazones por semana | Uno por cada día con clase |
+| El coach lee la carta | También puede leerla cualquier usuario de Go High Level con acceso al contacto |
+| Las automatizaciones usan palabras de la carta | Con permiso de la persona y la frase aprobada por su coach |
+| El equipo recibe a quién marcarle | Dos faltas: su coach. Tres: ventas. Cuatro: dirección |
+| Kids sin correo ni teléfono propios | La mamá, el papá o quien es su tutor maneja la cuenta y paga |
+
+## Mercadotecnia
+
+| Decisión | Detalle |
+| --- | --- |
+| Tope de anuncios al inicio: $10,000 al mes | Sube conforme llega más gente. Al abrir todavía no hay presupuesto de anuncios |
+| Élite se ofrece primero | Deja más en el primer pago |
+| Eslogan: «Hoy le ganas al de ayer» | Ver [Reglas de marca y textos](Reglas%20de%20marca%20y%20textos.md) |

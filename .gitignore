@@ -15,6 +15,7 @@ __pycache__/
 
 # La base de la página se baja de Go High Level con pagina/bajatodo.mjs
 pagina/kernel/
+pagina/proyecto.local
 
 # Obsidian: cómo quedaron las ventanas en cada computadora
 .obsidian/workspace*.json
