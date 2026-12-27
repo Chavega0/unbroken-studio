@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/
+supabase/.branches/
+supabase/.temp/
+socios/demo/salida/
+__pycache__/
+*.pyc
+*.zip
+*.log
+.DS_Store
+
+# La base de la página se baja de Go High Level con pagina/bajatodo.mjs
+pagina/kernel/
+
+# Obsidian: cómo quedaron las ventanas en cada computadora
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/

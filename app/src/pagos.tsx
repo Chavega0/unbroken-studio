@@ -1,0 +1,126 @@
+// El plan, los pagos y lo que se puede pedir. El cobro lo hace Go High Level en su propia página.
+import { useState } from 'react'
+import { pesos } from '../compartido/fechas.ts'
+import { primerNombre } from '../compartido/reglas.ts'
+import type { Pago, Pagos as TipoPagos, Panel } from '../compartido/tipos.ts'
+import { Fallo } from './cliente.ts'
+import { Yo } from './inicio.tsx'
+import { bien } from './nativo.ts'
+import { Escribe } from './prueba.tsx'
+import { fecha, nueva, plural, textoPago } from './textos.ts'
+import { Boton, CampoLargo, Espera, Hoja, Opcion, Pantalla, Renglon, SinRed, useApp, useHaz, usePide } from './ui.tsx'
+
+export function Pagos() {
+  const { hoy } = useApp(), { dato: p, error: e1, recarga: r1 } = usePide('panel'), { dato: d, error: e2, recarga: r2 } = usePide('pagos'), [hecho, setHecho] = useState<'pago' | 'espera' | null>(null)
+  if (!p || !d) return <Pantalla titulo="Tu plan" derecha={<Yo />}><Espera error={e1 ?? e2} recarga={() => Promise.all([r1(), r2()])} /></Pantalla>
+  const e = p.estatus, sinPlan = e.clave === 'prueba', aviso = sinPlan ? null : textoPago(p, hoy)
+  // Se renueva a mano: pagó fuera de la app o su plan ya terminó.
+  const renueva = !sinPlan && !e.automatico && !d.fallo && ['baja', 'vencido', 'pendiente', 'por_vencer'].includes(e.clave)
+  const nota = e.termina && e.entra ? 'Ya no se vuelve a cobrar' : e.clave === 'pausa' ? 'En pausa, sin cobros' : e.automatico && e.proximo ? `Se cobra solo el ${fecha(e.proximo, hoy)}` : e.proximo ? `${e.entra ? 'Vence' : 'Venció'} el ${fecha(e.proximo, hoy)}` : null
+  return (
+    <Pantalla titulo={sinPlan ? 'Elige tu plan' : 'Tu plan'} derecha={nueva(p) ? undefined : <Yo />} regresa={nueva(p)}>
+      <SinRed error={e1 ?? e2} />
+      {hecho && <Regreso listo={e.entra} pagado={hecho === 'pago'} cierra={() => setHecho(null)} />}
+      {aviso && <section className="tarjeta gris"><h2>{aviso.titulo}</h2><p>{aviso.nota}</p></section>}
+      {!sinPlan && p.plan && <section className="tarjeta fuerte"><p className="entre"><b className="grande">{p.plan.nombre}</b><b>{p.plan.precio}</b></p>{nota && <p>{nota}</p>}{d.tarjeta && !d.fallo && e.automatico && <p className="suave">{d.tarjeta}</p>}</section>}
+      {d.fallo && <Tarjeta p={p} d={d} />}
+      {renueva && <Renovar p={p} d={d} hecho={setHecho} />}
+      {sinPlan && <Planes p={p} d={d} hecho={setHecho} />}
+      {!sinPlan && e.clave !== 'baja' && <Necesitas p={p} />}
+      {d.hechos.length > 0 && <Historia l={d.hechos} hoy={hoy} />}
+    </Pantalla>
+  )
+}
+
+/** Abre la página de pago y, al regresar, revisa si ya se ve el cobro. */
+function usePaga(hecho: (x: 'pago' | 'espera') => void) {
+  const { cli } = useApp(), haz = useHaz()
+  return async (liga: string, clave: string) => {
+    const antes = (await haz('pagos')).hechos.length
+    await cli.paga(liga, clave)
+    const d = await haz('pagos', { fresco: true })
+    cli.avisa()
+    if (d.hechos.length > antes) bien()
+    hecho(d.hechos.length > antes ? 'pago' : 'espera')
+  }
+}
+function Regreso({ listo, pagado, cierra }: { listo: boolean; pagado: boolean; cierra: () => void }) {
+  const { cli, ir } = useApp(), haz = useHaz()
+  if (listo && pagado) return <section className="tarjeta fuerte"><h2>Listo. Ya puedes apartar tus clases</h2><p>Tu recibo te llega por correo.</p><div className="juntos"><Boton tipo="chico" className="negro" hace={() => { cierra(); ir('clases') }}>Apartar mis clases</Boton><Boton tipo="chico" hace={() => { cierra(); ir('cuenta/dias') }}>Elegir mis dos días</Boton></div></section>
+  if (listo) return null
+  return <section className="tarjeta fuerte"><h2>Si ya pagaste, en unos minutos se ve aquí</h2><p>No pagues dos veces. Si tarda más, escríbenos.</p><Boton tipo="chico" className="negro" hace={async () => { await haz('pagos', { fresco: true }); cli.avisa() }}>Revisar otra vez</Boton></section>
+}
+
+function Planes({ p, d, hecho }: { p: Panel; d: TipoPagos; hecho: (x: 'pago' | 'espera') => void }) {
+  const paga = usePaga(hecho), [clave, setClave] = useState(['fundador', 'comercial', 'kids'].find((k) => d.planes.some((x) => x.clave === k)) ?? ''), x = d.planes.find((y) => y.clave === clave) ?? d.planes[0]
+  if (!x) return <p>Escríbenos y te ayudamos a elegir tu plan.</p>
+  return <>
+    <div className="opciones" role="radiogroup" aria-label="Planes">
+      {d.planes.map((y) => <Opcion key={y.clave} tipo="una" nombre="plan" marcada={y.clave === x.clave} cambia={() => setClave(y.clave)} titulo={y.nombre} extra={y.precio}>{y.detalle}{y.quedan !== null && ` ${y.quedan === 1 ? 'Queda' : 'Quedan'} ${plural(y.quedan, 'lugar', 'lugares')}.`}</Opcion>)}
+    </div>
+    {x.clave === 'fundador' && <p className="nota"><b>Garantía:</b> ven ocho veces en tus primeras cuatro semanas. Si no es para ti, te devolvemos la inscripción.</p>}
+    <div className="acciones">
+      <p>{x.meses === 1 ? <><b>Se cobra solo cada mes hasta que canceles:</b> {pesos(x.monto + x.inscripcion)} hoy y después {pesos(x.monto)} al mes. Cancelas aquí mismo, cuando quieras.</> : <><b>Es un solo pago de {pesos(x.monto + x.inscripcion)}.</b> No se renueva solo.</>}</p>
+      {p.persona.correo && <p>Paga con este correo: <b className="corta">{p.persona.correo}</b></p>}
+      {x.liga ? <Boton hace={() => paga(x.liga!, x.clave)}>Ir a pagar</Boton> : <Escribe texto={`Hola, soy ${p.persona.nombre}. Quiero el plan ${x.nombre}.`}>Pedir mi liga de pago</Escribe>}
+    </div>
+  </>
+}
+function Renovar({ p, d, hecho }: { p: Panel; d: TipoPagos; hecho: (x: 'pago' | 'espera') => void }) {
+  const paga = usePaga(hecho), anual = p.plan?.nombre === 'Élite' ? d.planes.find((x) => x.clave === 'elite') : undefined
+  if (anual?.liga) return <div className="acciones"><p><b>Es un solo pago de {pesos(anual.monto + anual.inscripcion)}.</b> No se renueva solo.</p><Boton hace={() => paga(anual.liga!, anual.clave)}>Pagar otro año</Boton></div>
+  return <div className="acciones"><p>Escríbenos y te mandamos tu liga, sin inscripción. También puedes pagar en recepción.</p><Escribe texto={`Hola, soy ${p.persona.nombre}. Quiero ${p.estatus.clave === 'baja' ? 'regresar y elegir mi plan' : 'pagar mi plan'}.`}>Pedir mi liga de pago</Escribe></div>
+}
+function Tarjeta({ p, d }: { p: Panel; d: TipoPagos }) {
+  const { cli } = useApp()
+  return <div className="acciones"><p>El cobro no pasó{d.tarjeta && ` con ${d.tarjeta}`}. Suele ser por saldo, límite o una tarjeta vencida.</p>{d.cambiar ? <Boton hace={() => cli.paga(d.cambiar!, '')}>Cambiar mi tarjeta</Boton> : <Escribe texto={`Hola, soy ${p.persona.nombre}. Mi tarjeta no pasó y quiero cambiarla.`}>Cambiar mi tarjeta</Escribe>}</div>
+}
+
+const ESTADOS: Record<Pago['estado'], string> = { pagado: '', pendiente: 'En proceso', fallido: 'No pasó', devuelto: 'Devuelto' }
+function Historia({ l, hoy }: { l: Pago[]; hoy: string }) {
+  const [todos, setTodos] = useState(false), corta = todos ? l : l.slice(0, 4)
+  return (
+    <section>
+      <h2>Tus pagos</h2>
+      <ul className="filas">{corta.map((x, i) => <li key={i}><span><b>{fecha(x.fecha, hoy)}</b><small>{[x.concepto, x.forma, ESTADOS[x.estado]].filter(Boolean).join(' · ')}</small></span><b>{pesos(x.monto)}</b></li>)}</ul>
+      {l.length > 4 && !todos && <Boton tipo="liga" hace={() => setTodos(true)}>Ver todos</Boton>}
+    </section>
+  )
+}
+
+// ---------- ¿Qué necesitas? ----------
+const MOTIVOS = ['No me da tiempo', 'El dinero', 'Una lesión', 'Me cambio de casa', 'Esto no es para mí']
+function Necesitas({ p }: { p: Panel }) {
+  const { ir, avisa } = useApp(), haz = useHaz(), [que, setQue] = useState<'pausa' | 'platicar' | 'cancelar' | null>(null), e = p.estatus, cierra = () => setQue(null)
+  return (
+    <section>
+      <h2>¿Qué necesitas?</h2>
+      <div className="lista">
+        {e.entra && <Renglon titulo="Otro horario" nota="Cambia tus dos días" hace={() => ir('cuenta/dias')} />}
+        {e.entra && !e.termina && <Renglon titulo="Una pausa de un mes" nota="No se cobra y tus HITs se conservan" hace={() => setQue('pausa')} />}
+        <Renglon titulo="Platicar con alguien" nota="Diez minutos con tu coach o con Charly" hace={() => setQue('platicar')} />
+        {e.termina ? <Renglon titulo="Ya no quiero cancelar" nota="Tu plan sigue como estaba" hace={async () => { try { await haz('pide', { que: 'sigue' }); avisa('Listo. Tu plan sigue.') } catch (x) { avisa(x instanceof Fallo ? x.message : 'Algo falló. Intenta otra vez.') } }} />
+          : (e.clave !== 'vencido' || e.automatico) && <Renglon titulo="Cancelar" nota="Queda listo hoy mismo" hace={() => setQue('cancelar')} />}
+      </div>
+      {que === 'pausa' && <Pide titulo="Una pausa de un mes" que="pausa" etiqueta="¿Desde cuándo?" ejemplo="Desde el lunes, regreso en marzo" boton="Pedir mi pausa" listo="Listo. Hoy te confirmamos tu pausa por WhatsApp." cierra={cierra}>Un mes sin cobros. Tus HITs se conservan y tu precio también. Puedes pedir dos al año.</Pide>}
+      {que === 'platicar' && <Pide titulo="Platicar con alguien" que="platicar" etiqueta="¿De qué quieres platicar?" ejemplo="Opcional" boton="Pedir que me escriban" listo="Listo. Te escribimos hoy para ponernos de acuerdo." cierra={cierra}>Diez minutos con tu coach o con Charly, en el estudio o por teléfono.</Pide>}
+      {que === 'cancelar' && <Cancela p={p} cierra={cierra} platica={() => setQue('platicar')} />}
+    </section>
+  )
+}
+function Pide({ titulo, que, etiqueta, ejemplo, boton, listo, cierra, children }: { titulo: string; que: string; etiqueta: string; ejemplo: string; boton: string; listo: string; cierra: () => void; children: string }) {
+  const { avisa } = useApp(), haz = useHaz(), [t, setT] = useState('')
+  return <Hoja titulo={titulo} cierra={cierra}><p>{children}</p><CampoLargo etiqueta={etiqueta} placeholder={ejemplo} rows={2} maxLength={600} value={t} onChange={(e) => setT(e.target.value)} /><Boton hace={async () => { await haz('pide', { que, detalle: t }); avisa(listo); cierra() }}>{boton}</Boton></Hoja>
+}
+function Cancela({ p, cierra, platica }: { p: Panel; cierra: () => void; platica: () => void }) {
+  const { avisa, hoy } = useApp(), haz = useHaz(), [m, setM] = useState(''), hasta = p.estatus.proximo ? fecha(p.estatus.proximo, hoy) : null, nombre = p.persona.kid ? primerNombre(p.persona.nombre) : null
+  return (
+    <Hoja titulo={nombre ? `Cancelar el plan de ${nombre}` : 'Cancelar tu plan'} cierra={cierra}>
+      <p>{hasta ? <>{nombre ? 'Entrena' : 'Entrenas'} hasta el <b>{hasta}</b> y ya no se vuelve a cobrar.</> : 'Ya no se vuelve a cobrar.'} Si un día {nombre ? 'regresa, sus' : 'regresas, tus'} HITs {nombre ? 'le' : 'te'} esperan y no {nombre ? 'paga' : 'pagas'} inscripción.</p>
+      <fieldset className="opciones"><legend>¿Por qué? Es opcional</legend><div className="fichas">{MOTIVOS.map((x) => <button key={x} type="button" aria-pressed={m === x} onClick={() => setM(m === x ? '' : x)}>{x}</button>)}</div></fieldset>
+      <Boton hace={async () => { const { hasta: h } = await haz('pide', { que: 'cancelar', detalle: m && `Motivo: ${m}` }); avisa(h ? `Listo. Puedes entrenar hasta el ${fecha(h, hoy)}.` : 'Listo. Tu plan quedó cancelado.'); cierra() }}>Cancelar mi plan</Boton>
+      <Boton tipo="linea" hace={cierra}>Conservar mi plan</Boton>
+      <Boton tipo="liga" hace={platica}>Mejor quiero platicar</Boton>
+    </Hoja>
+  )
+}

@@ -1,0 +1,118 @@
+// Las reglas del estudio. No dependen de dónde se guardan los datos.
+import { diasEntre, diaSemana, masDias } from './fechas.ts'
+
+export const HITS_POR_CLASE = 12
+export const CORAZONES = 5
+/** Kids tiene clase de lunes a jueves: su semana completa son cuatro. */
+export const CORAZONES_KIDS = 4
+/** Días que hay para pagar sin perder la entrada, y días antes en que se avisa. */
+export const MARGEN = 5
+export const AVISO = 5
+/** Con cuántos días de anticipación se aparta y cuántos lugares guarda cada clase para quien viene a probar. */
+export const ANTICIPACION = 7
+export const LUGARES_PRUEBA = 2
+/** Desde cuántos minutos antes de la clase, y hasta cuántos después de que empezó, se registra la llegada. */
+export const LLEGADA = { antes: 40, despues: 75 }
+/** Un lugar que se libera se asigna solo si faltan más de estos minutos. */
+export const ESPERA_MINIMA = 120
+
+export type Cosa = 'playera_ubkn' | 'reconocimiento' | 'playera_negra'
+export const PREMIOS: readonly { hits: number; cosa: Cosa; nombre: string; nota: string }[] = [
+  { hits: 100, cosa: 'playera_ubkn', nombre: 'Playera UBKN', nota: 'Se entrega en recepción' },
+  { hits: 500, cosa: 'reconocimiento', nombre: 'Reconocimiento', nota: 'Frente al grupo' },
+  { hits: 1000, cosa: 'playera_negra', nombre: 'Playera negra', nota: 'No está a la venta' },
+]
+/** La siguiente meta. */
+export function avance(total: number) {
+  const s = PREMIOS.find((x) => total < x.hits)
+  return { total, siguiente: s ? { hits: s.hits, nombre: s.nombre, faltan: s.hits - total } : null }
+}
+export const metasCruzadas = (antes: number, despues: number) => PREMIOS.filter((x) => antes < x.hits && despues >= x.hits)
+export const clasesPara = (hits: number) => Math.ceil(hits / HITS_POR_CLASE)
+
+export type Clave = 'prueba' | 'corriente' | 'por_vencer' | 'pendiente' | 'vencido' | 'pausa' | 'baja'
+export interface Estatus {
+  clave: Clave
+  entra: boolean            // ¿puede apartar y entrar hoy?
+  proximo: string | null    // siguiente pago
+  limite: string | null     // último día para pagar sin perder la entrada
+  automatico: boolean       // la tarjeta se cobra sola
+  termina: string | null    // ya canceló: hasta cuándo entrena
+  pausa: string | null      // cuándo regresa, si ya se sabe
+}
+/** «detenido»: el cobro está en pausa. «fallo»: el último cobro no pasó. */
+export interface Pagado { plan: string | null; hasta: string | null; pausa: string | null; detenido: boolean; cancelado: boolean; fallo: boolean; automatico: boolean }
+
+/** El estatus sale siempre de las fechas. */
+export function estatusDe(m: Pagado, hoy: string): Estatus {
+  if (!m.hasta) return { clave: 'prueba', entra: false, proximo: null, limite: null, automatico: false, termina: null, pausa: null }
+  const base = { proximo: m.hasta, limite: masDias(m.hasta, MARGEN), automatico: m.automatico, termina: null, pausa: null }
+  if (m.cancelado) return { ...base, clave: hoy <= m.hasta ? 'corriente' : 'baja', entra: hoy <= m.hasta, termina: m.hasta, automatico: false }
+  if (m.pausa && hoy < m.pausa) return { ...base, clave: 'pausa', entra: false, pausa: m.pausa }
+  if (m.detenido && hoy > m.hasta) return { ...base, clave: 'pausa', entra: false }
+  if (hoy < masDias(m.hasta, -AVISO)) return { ...base, clave: 'corriente', entra: true }
+  // Si el cobro ya no pasó, el aviso sale desde ese mismo día.
+  if (hoy < m.hasta || (hoy === m.hasta && !m.fallo)) return { ...base, clave: 'por_vencer', entra: true }
+  if (hoy <= base.limite) return { ...base, clave: 'pendiente', entra: true }
+  // Un mes sin pagar ya no es un pago atrasado: la persona se fue y puede regresar cuando quiera.
+  return { ...base, clave: diasEntre(m.hasta, hoy) > 45 ? 'baja' : 'vencido', entra: false }
+}
+
+export const lunesDe = (fecha: string) => masDias(fecha, 1 - diaSemana(fecha))
+/** Corazones por semana, de lunes a domingo. Uno por día con clase. La primera es la de hoy. */
+export function semanas(dias: readonly string[], hoy: string, cuantas: number, tope: number) {
+  const unicos = [...new Set(dias)], lunes = lunesDe(hoy)
+  return Array.from({ length: cuantas }, (_, i) => {
+    const a = masDias(lunes, -7 * i), b = masDias(a, 6)
+    return { lunes: a, corazones: Math.min(tope, unicos.filter((d) => d >= a && d <= b).length) }
+  })
+}
+/** Faltas seguidas: días fijos que ya pasaron desde la última vez que vino. Venir a cualquier clase la regresa a cero. */
+export function faltas(x: { fijos: readonly number[]; desde: string; ultima: string | null; ayer: string; cerrados: readonly string[] }) {
+  let n = 0
+  for (let d = x.ultima && x.ultima >= x.desde ? masDias(x.ultima, 1) : x.desde; d <= x.ayer && n < 99; d = masDias(d, 1)) if (x.fijos.includes(diaSemana(d)) && !x.cerrados.includes(d)) n++
+  return n
+}
+/** Lugares libres: cada clase guarda algunos para quien viene a probar. */
+export function lugares(cupo: number, socios: number, pruebas: number, guardados = LUGARES_PRUEBA) {
+  const libres = Math.max(0, cupo - socios - pruebas)
+  return { prueba: Math.min(libres, Math.max(0, guardados - pruebas)), socio: Math.max(0, Math.min(libres, cupo - socios - Math.max(pruebas, guardados))) }
+}
+
+/** Diez dígitos son de México. Con otro país hay que escribir el signo + y la lada. */
+export function telefono(x: string): string | null {
+  const mas = x.trim().startsWith('+'), d = x.replace(/\D/g, '')
+  if (d.length === 10 && !mas) return '+52' + d
+  if (d.startsWith('521') && d.length === 13) return '+52' + d.slice(3)
+  if (d.startsWith('52') && d.length === 12) return '+' + d
+  return mas && !d.startsWith('52') && d.length >= 8 && d.length <= 15 ? '+' + d : null
+}
+export const sinAcentos = (x: string) => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+export const primerNombre = (x: string) => x.trim().split(/\s+/)[0] ?? ''
+export const correoBien = (x: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x) && x.length <= 120
+export const METAS = ['Aprender la técnica', 'Mejorar mi condición', 'Soltar el estrés', 'Ponerme fuerte', 'Conocer gente']
+export const FRENOS = ['El tiempo', 'La pena', 'Esto no es para mí', 'El dinero', 'Nada']
+export const TALLAS = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
+export const TALLAS_KIDS = ['4', '6', '8', '10', '12', '14']
+
+/** Los planes. El precio y la liga de pago se pueden cambiar en Go High Level sin tocar la app. */
+export interface Plan {
+  clave: string; nombre: string; precio: string; detalle: string; kids: boolean
+  /** Lo que se cobra cada vez y la inscripción, que va en el primer cobro. */
+  monto: number; inscripcion: number
+  /** Cuántos meses cubre cada cobro. */
+  meses: number
+}
+export const PLANES: readonly Plan[] = [
+  { clave: 'elite', nombre: 'Élite', precio: '$18,000 al año', detalle: 'Pagas diez meses y entrenas doce. Incluye inscripción, guantes y playera.', kids: false, monto: 18000, inscripcion: 0, meses: 12 },
+  { clave: 'fundador', nombre: 'Fundador', precio: '$2,498 hoy', detalle: 'Inscripción de $699 y tu primer mes. Después, $1,799 al mes, fijo por doce meses. Se cobra solo. Incluye guantes.', kids: false, monto: 1799, inscripcion: 699, meses: 1 },
+  { clave: 'comercial', nombre: 'Comercial', precio: '$2,800 hoy', detalle: 'Inscripción de $1,000 y tu primer mes. Después, $1,800 al mes. Se cobra solo. Incluye guantes.', kids: false, monto: 1800, inscripcion: 1000, meses: 1 },
+  { clave: '2x1', nombre: '2x1', precio: '$2,300 hoy', detalle: 'Por persona, si vienen dos. Inscripción de $1,000 y tu primer mes. Después, $1,300 al mes. Se cobra solo.', kids: false, monto: 1300, inscripcion: 1000, meses: 1 },
+  { clave: 'kids', nombre: 'Kids', precio: '$2,300 hoy', detalle: 'De lunes a jueves, 5:00 pm. Inscripción de $1,000 y su primer mes. Después, $1,300 al mes. Se cobra solo.', kids: true, monto: 1300, inscripcion: 1000, meses: 1 },
+]
+/** Reconoce el plan por el nombre que tenga en Go High Level y, si no dice, por lo que se cobró. */
+export function planDe(nombre: string | null | undefined, monto?: number): Plan | null {
+  const n = sinAcentos(nombre ?? '')
+  const clave = !n ? null : /\bkids?\b/.test(n) ? 'kids' : /\b2 ?x ?1\b/.test(n) ? '2x1' : /\bfundador/.test(n) ? 'fundador' : /\b(elite|anual|ano)\b/.test(n) ? 'elite' : /\b(comercial|mensual|mensualidad|mes)\b/.test(n) ? 'comercial' : null
+  return PLANES.find((p) => p.clave === clave) ?? (monto ? PLANES.find((p) => p.monto === monto || p.monto + p.inscripcion === monto) : undefined) ?? null
+}

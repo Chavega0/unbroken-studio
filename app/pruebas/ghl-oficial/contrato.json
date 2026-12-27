@@ -1,0 +1,8932 @@
+{
+"rutas": {
+"POST /contacts/": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+}
+],
+"cuerpo": {
+"$ref": "contacts.CreateContactDto"
+},
+"respuestas": {
+"201": {
+"$ref": "contacts.CreateContactsSuccessfulResponseDto"
+}
+},
+"permisos": [
+"contacts.write"
+]
+},
+"GET /contacts/{contactId}": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "contactId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "contacts.ContactsByIdSuccessfulResponseDto"
+}
+},
+"permisos": [
+"contacts.readonly"
+]
+},
+"PUT /contacts/{contactId}": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "contactId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "contacts.UpdateContactDto"
+},
+"respuestas": {
+"200": {
+"$ref": "contacts.UpdateContactsSuccessfulResponseDto"
+}
+},
+"permisos": [
+"contacts.write"
+]
+},
+"DELETE /contacts/{contactId}": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "contactId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "contacts.DeleteContactsSuccessfulResponseDto"
+}
+},
+"permisos": [
+"contacts.write"
+]
+},
+"GET /contacts/search/duplicate": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "number",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "email",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "contacts.DuplicateContactResponseDto"
+}
+},
+"permisos": [
+"contacts.readonly"
+]
+},
+"POST /contacts/search": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+}
+],
+"cuerpo": {
+"$ref": "contacts.SearchBodyV2DTO"
+},
+"respuestas": {
+"200": {
+"$ref": "contacts.SearchContactSuccessResponseDto"
+}
+},
+"permisos": [
+"contacts.readonly"
+]
+},
+"POST /contacts/{contactId}/tags": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "contactId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "contacts.TagsDTO"
+},
+"respuestas": {
+"201": {
+"$ref": "contacts.CreateAddTagSuccessfulResponseDto"
+}
+},
+"permisos": [
+"contacts.write"
+]
+},
+"DELETE /contacts/{contactId}/tags": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "contactId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "contacts.TagsDTO"
+},
+"respuestas": {
+"200": {
+"$ref": "contacts.CreateDeleteTagSuccessfulResponseDto"
+}
+},
+"permisos": [
+"contacts.write"
+]
+},
+"POST /contacts/{contactId}/tasks": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "contactId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "contacts.CreateTaskParams"
+},
+"respuestas": {
+"201": {
+"$ref": "contacts.TaskByIsSuccessfulResponseDto"
+}
+},
+"permisos": [
+"contacts.write"
+]
+},
+"POST /contacts/{contactId}/notes": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "contactId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "contacts.NotesDTO"
+},
+"respuestas": {
+"201": {
+"$ref": "contacts.GetCreateUpdateNoteSuccessfulResponseDto"
+}
+},
+"permisos": [
+"contacts.write"
+]
+},
+"GET /contacts/{contactId}/appointments": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "contactId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "contacts.GetEventsSuccessfulResponseDto"
+}
+},
+"permisos": [
+"contacts.readonly"
+]
+},
+"GET /calendars/": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "groupId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "showDrafted",
+"in": "query",
+"required": false,
+"schema": {
+"default": true,
+"type": "boolean"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "calendars.CalendarsGetSuccessfulResponseDTO"
+}
+},
+"permisos": [
+"calendars.readonly"
+]
+},
+"POST /calendars/": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+}
+],
+"cuerpo": {
+"$ref": "calendars.CalendarCreateDTO"
+},
+"respuestas": {
+"200": {
+"$ref": "calendars.CalendarByIdSuccessfulResponseDTO"
+}
+},
+"permisos": [
+"calendars.write"
+]
+},
+"GET /calendars/{calendarId}/free-slots": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "calendarId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "startDate",
+"in": "query",
+"required": true,
+"schema": {
+"type": "number"
+}
+},
+{
+"name": "endDate",
+"in": "query",
+"required": true,
+"schema": {
+"type": "number"
+}
+},
+{
+"name": "timezone",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "userId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "userIds",
+"in": "query",
+"required": false,
+"schema": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"type": "object",
+"additionalProperties": {
+"$ref": "calendars.SlotsSchema"
+}
+}
+},
+"permisos": [
+"calendars.readonly"
+]
+},
+"GET /calendars/schedules/search": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "userId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "calendarId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "skip",
+"in": "query",
+"required": false,
+"schema": {
+"minimum": 0,
+"default": 0,
+"type": "number"
+}
+},
+{
+"name": "limit",
+"in": "query",
+"required": false,
+"schema": {
+"minimum": 1,
+"maximum": 500,
+"default": 50,
+"type": "number"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "calendars.GetAllSchedulesResponseDTO"
+}
+},
+"permisos": [
+"calendars.readonly"
+]
+},
+"POST /calendars/schedules": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+}
+],
+"cuerpo": {
+"$ref": "calendars.CreateScheduleDTO"
+},
+"respuestas": {
+"201": {
+"$ref": "calendars.ScheduleResponseDTO"
+}
+},
+"permisos": [
+"calendars.write"
+]
+},
+"GET /calendars/events": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "userId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "calendarId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "groupId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "startTime",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "endTime",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "calendars.GetCalendarEventsSuccessfulResponseDTO"
+}
+},
+"permisos": [
+"calendars/events.readonly"
+]
+},
+"POST /calendars/events/appointments": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+}
+],
+"cuerpo": {
+"$ref": "calendars.AppointmentCreateSchema"
+},
+"respuestas": {
+"200": {
+"$ref": "calendars.AppointmentSchemaResponse"
+}
+},
+"permisos": [
+"calendars/events.write"
+]
+},
+"PUT /calendars/events/appointments/{eventId}": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "eventId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "calendars.AppointmentEditSchema"
+},
+"respuestas": {
+"200": {
+"$ref": "calendars.AppointmentSchemaResponse"
+}
+},
+"permisos": [
+"calendars/events.write"
+]
+},
+"GET /users/{userId}": {
+"parametros": [
+{
+"name": "userId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "users.UserSuccessfulResponseDto"
+}
+},
+"permisos": [
+"users.readonly",
+"users.readonly"
+]
+},
+"GET /users/": {
+"parametros": [
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "users.LocationSuccessfulResponseDto"
+}
+},
+"permisos": [
+"users.readonly"
+]
+},
+"GET /products/": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "limit",
+"in": "query",
+"required": false,
+"schema": {
+"default": 0,
+"type": "number"
+}
+},
+{
+"name": "offset",
+"in": "query",
+"required": false,
+"schema": {
+"default": 0,
+"type": "number"
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "search",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "collectionIds",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "collectionSlug",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "expand",
+"in": "query",
+"required": false,
+"schema": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+{
+"name": "productIds",
+"in": "query",
+"required": false,
+"schema": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+{
+"name": "storeId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "includedInStore",
+"in": "query",
+"required": false,
+"schema": {
+"type": "boolean"
+}
+},
+{
+"name": "availableInStore",
+"in": "query",
+"required": false,
+"schema": {
+"type": "boolean"
+}
+},
+{
+"name": "sortOrder",
+"in": "query",
+"required": false,
+"schema": {
+"enum": [
+"asc",
+"desc"
+],
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "products.ListProductsResponseDto"
+}
+},
+"permisos": [
+"products.readonly",
+"products.readonly"
+]
+},
+"POST /products/": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+}
+],
+"cuerpo": {
+"$ref": "products.CreateProductDto"
+},
+"respuestas": {
+"201": {
+"$ref": "products.CreateProductResponseDto"
+}
+},
+"permisos": [
+"products.write",
+"products.write"
+]
+},
+"GET /products/{productId}/price": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "productId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "limit",
+"in": "query",
+"required": false,
+"schema": {
+"default": 0,
+"type": "number"
+}
+},
+{
+"name": "offset",
+"in": "query",
+"required": false,
+"schema": {
+"default": 0,
+"type": "number"
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "ids",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "products.ListPricesResponseDto"
+}
+},
+"permisos": [
+"products/prices.readonly",
+"products/prices.readonly"
+]
+},
+"POST /products/{productId}/price": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "productId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "products.CreatePriceDto"
+},
+"respuestas": {
+"201": {
+"$ref": "products.CreatePriceResponseDto"
+}
+},
+"permisos": [
+"products/prices.write",
+"products/prices.write"
+]
+},
+"GET /workflows/step-types": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"v3"
+]
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "types",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "kind",
+"in": "query",
+"required": false,
+"schema": {
+"enum": [
+"action",
+"trigger"
+],
+"type": "string"
+}
+},
+{
+"name": "query",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "limit",
+"in": "query",
+"required": false,
+"schema": {
+"default": 20,
+"type": "number"
+}
+},
+{
+"name": "skip",
+"in": "query",
+"required": false,
+"schema": {
+"default": 0,
+"type": "number"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "v3/workflows-v3.StepTypesResponseDto"
+}
+},
+"permisos": [
+"workflows.readonly"
+]
+},
+"POST /workflows/definition/validate": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"v3"
+]
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "v3/workflows-v3.ValidateWorkflowDefinitionDto"
+},
+"respuestas": {
+"200": {
+"$ref": "v3/workflows-v3.ValidateWorkflowDefinitionResponseDto"
+}
+},
+"permisos": [
+"workflows.readonly"
+]
+},
+"POST /workflows/search": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"v3"
+]
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "v3/workflows-v3.WorkflowSearchDto"
+},
+"respuestas": {
+"200": {
+"$ref": "v3/workflows-v3.WorkflowSearchResponseDto"
+}
+},
+"permisos": [
+"workflows.readonly"
+]
+},
+"POST /workflows/": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"v3"
+]
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "v3/workflows-v3.CreateWorkflowDefinitionDto"
+},
+"respuestas": {
+"201": {
+"$ref": "v3/workflows-v3.CreateWorkflowDefinitionResponseDto"
+}
+},
+"permisos": [
+"workflows.write"
+]
+},
+"GET /locations/{locationId}/customFields": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "model",
+"in": "query",
+"required": false,
+"schema": {
+"enum": [
+"contact",
+"opportunity",
+"all"
+],
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "locations.CustomFieldsListSuccessfulResponseDto"
+}
+},
+"permisos": [
+"locations/customFields.readonly"
+]
+},
+"POST /locations/{locationId}/customFields": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "locations.CreateCustomFieldsDTO"
+},
+"respuestas": {
+"201": {
+"$ref": "locations.CustomFieldSuccessfulResponseDto"
+}
+},
+"permisos": [
+"locations/customFields.write"
+]
+},
+"GET /locations/{locationId}/customValues": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "path",
+"required": true,
+"schema": {}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "locations.CustomValuesListSuccessfulResponseDto"
+}
+},
+"permisos": [
+"locations/customValues.readonly"
+]
+},
+"POST /locations/{locationId}/customValues": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "locations.customValuesDTO"
+},
+"respuestas": {
+"201": {
+"$ref": "locations.CustomValueIdSuccessfulResponseDto"
+}
+},
+"permisos": [
+"locations/customValues.write"
+]
+},
+"GET /locations/{locationId}/tags": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "locations.LocationTagsSuccessfulResponseDto"
+}
+},
+"permisos": [
+"locations/tags.readonly"
+]
+},
+"POST /locations/{locationId}/tags": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "locations.tagBody"
+},
+"respuestas": {
+"201": {
+"$ref": "locations.LocationTagSuccessfulResponseDto"
+}
+},
+"permisos": [
+"locations/tags.write"
+]
+},
+"GET /payments/subscriptions": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "altId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "altType",
+"in": "query",
+"required": true,
+"schema": {
+"enum": [
+"location"
+],
+"type": "string"
+}
+},
+{
+"name": "entityId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "paymentMode",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "startAt",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "endAt",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "entitySourceType",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "search",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "contactId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "id",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "limit",
+"in": "query",
+"required": false,
+"schema": {
+"default": 10,
+"type": "number"
+}
+},
+{
+"name": "offset",
+"in": "query",
+"required": false,
+"schema": {
+"default": 0,
+"type": "number"
+}
+},
+{
+"name": "getPaymentsCollectedCount",
+"in": "query",
+"required": false,
+"schema": {
+"type": "boolean"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "payments.ListSubscriptionResponseDto"
+}
+},
+"permisos": [
+"payments/subscriptions.readonly"
+]
+},
+"GET /payments/transactions": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "altId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "altType",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "paymentMode",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "startAt",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "endAt",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "entitySourceType",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "entitySourceSubType",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "search",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "subscriptionId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "entityId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "contactId",
+"in": "query",
+"required": false,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "limit",
+"in": "query",
+"required": false,
+"schema": {
+"default": 10,
+"type": "number"
+}
+},
+{
+"name": "offset",
+"in": "query",
+"required": false,
+"schema": {
+"default": 0,
+"type": "number"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": {
+"$ref": "payments.ListTxnsResponseDto"
+}
+},
+"permisos": [
+"payments/transactions.readonly"
+]
+},
+"POST /conversations/messages": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+}
+],
+"cuerpo": {
+"$ref": "conversations.SendMessageBodyDto"
+},
+"respuestas": {
+"201": {
+"$ref": "conversations.SendMessageResponseDto"
+}
+},
+"permisos": [
+"conversations/message.write"
+]
+},
+"POST /forms/upload-custom-files": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "contactId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "locationId",
+"in": "query",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": null,
+"respuestas": {
+"200": null
+},
+"permisos": [
+"forms.write",
+"forms.write"
+]
+}
+},
+"esquemas": {
+"contacts.CreateContactDto": {
+"type": "object",
+"properties": {
+"firstName": {
+"type": "string",
+"nullable": true
+},
+"lastName": {
+"type": "string",
+"nullable": true
+},
+"name": {
+"type": "string",
+"nullable": true
+},
+"email": {
+"type": "string",
+"nullable": true
+},
+"locationId": {
+"type": "string"
+},
+"gender": {
+"type": "string",
+"deprecated": true,
+"x-version-removed": "v4"
+},
+"phone": {
+"type": "string",
+"nullable": true
+},
+"address1": {
+"type": "string",
+"nullable": true
+},
+"city": {
+"type": "string",
+"nullable": true
+},
+"state": {
+"type": "string",
+"nullable": true
+},
+"postalCode": {
+"type": "string",
+"nullable": true
+},
+"website": {
+"type": "string",
+"nullable": true
+},
+"timezone": {
+"type": "string",
+"nullable": true
+},
+"dnd": {
+"type": "boolean"
+},
+"dndSettings": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingsSchema"
+}
+]
+},
+"inboundDndSettings": {
+"allOf": [
+{
+"$ref": "contacts.InboundDndSettingsSchema"
+}
+]
+},
+"tags": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"customFields": {
+"type": "array",
+"items": {
+"anyOf": [
+{
+"$ref": "contacts.TextField"
+},
+{
+"$ref": "contacts.LargeTextField"
+},
+{
+"$ref": "contacts.SingleSelectField"
+},
+{
+"$ref": "contacts.RadioField"
+},
+{
+"$ref": "contacts.NumericField"
+},
+{
+"$ref": "contacts.MonetoryField"
+},
+{
+"$ref": "contacts.CheckboxField"
+},
+{
+"$ref": "contacts.MultiSelectField"
+},
+{
+"$ref": "contacts.FileField"
+}
+]
+}
+},
+"source": {
+"type": "string"
+},
+"dateOfBirth": {
+"type": "string",
+"nullable": true
+},
+"country": {
+"type": "string",
+"nullable": true
+},
+"companyName": {
+"type": "string",
+"nullable": true
+},
+"assignedTo": {
+"type": "string"
+},
+"additionalEmails": {
+"maxItems": 10,
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAdditionalEmailsPayloadDto"
+}
+},
+"additionalPhones": {
+"maxItems": 10,
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAdditionalPhonesPayloadDto"
+}
+},
+"type": {
+"type": "string"
+}
+},
+"required": [
+"locationId"
+]
+},
+"contacts.DndSettingsSchema": {
+"type": "object",
+"properties": {
+"Call": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingSchema"
+}
+]
+},
+"Email": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingSchema"
+}
+]
+},
+"SMS": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingSchema"
+}
+]
+},
+"WhatsApp": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingSchema"
+}
+]
+},
+"GMB": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingSchema"
+}
+]
+},
+"FB": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingSchema"
+}
+]
+}
+}
+},
+"contacts.DndSettingSchema": {
+"type": "object",
+"properties": {
+"status": {
+"type": "string",
+"enum": [
+"active",
+"inactive",
+"permanent"
+]
+},
+"message": {
+"type": "string"
+},
+"code": {
+"type": "string"
+}
+},
+"required": [
+"status"
+]
+},
+"contacts.InboundDndSettingsSchema": {
+"type": "object",
+"properties": {
+"all": {
+"allOf": [
+{
+"$ref": "contacts.InboundDndSettingSchema"
+}
+]
+}
+}
+},
+"contacts.InboundDndSettingSchema": {
+"type": "object",
+"properties": {
+"status": {
+"type": "string",
+"enum": [
+"active",
+"inactive"
+]
+},
+"message": {
+"type": "string"
+}
+},
+"required": [
+"status"
+]
+},
+"contacts.TextField": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"key": {
+"type": "string"
+},
+"fieldValue": {
+"type": "string"
+},
+"field_value": {
+"type": "string",
+"deprecated": true,
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.LargeTextField": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"key": {
+"type": "string"
+},
+"fieldValue": {
+"type": "string"
+},
+"field_value": {
+"type": "string",
+"deprecated": true,
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.SingleSelectField": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"key": {
+"type": "string"
+},
+"fieldValue": {
+"type": "string"
+},
+"field_value": {
+"type": "string",
+"deprecated": true,
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.RadioField": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"key": {
+"type": "string"
+},
+"fieldValue": {
+"type": "string"
+},
+"field_value": {
+"type": "string",
+"deprecated": true,
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.NumericField": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"key": {
+"type": "string"
+},
+"fieldValue": {
+"oneOf": [
+{
+"type": "number"
+},
+{
+"type": "string"
+}
+]
+},
+"field_value": {
+"oneOf": [
+{
+"type": "number"
+},
+{
+"type": "string"
+}
+],
+"deprecated": true,
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.MonetoryField": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"key": {
+"type": "string"
+},
+"fieldValue": {
+"oneOf": [
+{
+"type": "number"
+},
+{
+"type": "string"
+}
+]
+},
+"field_value": {
+"oneOf": [
+{
+"type": "number"
+},
+{
+"type": "string"
+}
+],
+"deprecated": true,
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.CheckboxField": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"key": {
+"type": "string"
+},
+"fieldValue": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"field_value": {
+"deprecated": true,
+"type": "array",
+"items": {
+"type": "string"
+},
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.MultiSelectField": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"key": {
+"type": "string"
+},
+"fieldValue": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"field_value": {
+"deprecated": true,
+"type": "array",
+"items": {
+"type": "string"
+},
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.FileField": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"key": {
+"type": "string"
+},
+"fieldValue": {
+"type": "object"
+},
+"field_value": {
+"type": "object",
+"deprecated": true,
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.ContactsAdditionalEmailsPayloadDto": {
+"type": "object",
+"properties": {
+"email": {
+"type": "string"
+}
+},
+"required": [
+"email"
+]
+},
+"contacts.ContactsAdditionalPhonesPayloadDto": {
+"type": "object",
+"properties": {
+"phone": {
+"type": "string"
+},
+"phoneLabel": {
+"type": "string",
+"enum": [
+"Home",
+"Work",
+"Mobile",
+"Landline"
+]
+}
+},
+"required": [
+"phone"
+]
+},
+"contacts.CreateContactsSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"contact": {
+"allOf": [
+{
+"$ref": "contacts.CreateContactSchema"
+}
+]
+}
+},
+"required": [
+"contact"
+]
+},
+"contacts.CreateContactSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"gender": {
+"type": "string",
+"deprecated": true,
+"x-version-removed": "v4"
+},
+"dateAdded": {
+"type": "string"
+},
+"dateUpdated": {
+"type": "string"
+},
+"deleted": {
+"type": "boolean"
+},
+"tags": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"type": {
+"type": "string"
+},
+"customFields": {
+"type": "array",
+"items": {
+"$ref": "contacts.CustomFieldSchema"
+}
+},
+"locationId": {
+"type": "string"
+},
+"firstName": {
+"type": "string"
+},
+"firstNameLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"fullNameLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"lastName": {
+"type": "string"
+},
+"lastNameLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"email": {
+"type": "string"
+},
+"emailLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"bounceEmail": {
+"type": "boolean"
+},
+"unsubscribeEmail": {
+"type": "boolean"
+},
+"additionalEmails": {
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAddtionalEmailsResponseDto"
+}
+},
+"dnd": {
+"type": "boolean"
+},
+"dndSettings": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingsSchema"
+}
+]
+},
+"phone": {
+"type": "string"
+},
+"additionalPhones": {
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAdditionalPhonesPayloadDto"
+}
+},
+"address1": {
+"type": "string"
+},
+"city": {
+"type": "string"
+},
+"state": {
+"type": "string"
+},
+"country": {
+"type": "string"
+},
+"postalCode": {
+"type": "string"
+},
+"website": {
+"type": "string"
+},
+"source": {
+"type": "string"
+},
+"companyName": {
+"type": "string"
+},
+"dateOfBirth": {
+"type": "string"
+},
+"birthMonth": {
+"type": "number"
+},
+"birthDay": {
+"type": "number"
+},
+"lastSessionActivityAt": {
+"type": "string"
+},
+"offers": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"products": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"businessId": {
+"type": "string"
+},
+"assignedTo": {
+"type": "string"
+}
+},
+"required": [
+"id",
+"dateAdded",
+"dateUpdated",
+"deleted",
+"customFields",
+"locationId"
+]
+},
+"contacts.CustomFieldSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"value": {
+"oneOf": [
+{
+"type": "string"
+},
+{
+"type": "number"
+},
+{
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+{
+"type": "object"
+}
+],
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.ContactsAddtionalEmailsResponseDto": {
+"type": "object",
+"properties": {
+"email": {
+"type": "string"
+}
+},
+"required": [
+"email"
+]
+},
+"contacts.TooManyRequestsDTO": {
+"type": "object",
+"properties": {
+"statusCode": {
+"type": "number"
+},
+"message": {
+"type": "string"
+},
+"error": {
+"type": "string"
+}
+}
+},
+"contacts.ContactsByIdSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"contact": {
+"allOf": [
+{
+"$ref": "contacts.GetContectByIdSchema"
+}
+]
+}
+},
+"required": [
+"contact"
+]
+},
+"contacts.GetContectByIdSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"firstName": {
+"type": "string"
+},
+"lastName": {
+"type": "string"
+},
+"email": {
+"type": "string"
+},
+"emailLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"timezone": {
+"type": "string"
+},
+"companyName": {
+"type": "string"
+},
+"phone": {
+"type": "string"
+},
+"dnd": {
+"type": "boolean"
+},
+"dndSettings": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingsSchema"
+}
+]
+},
+"type": {
+"type": "string"
+},
+"source": {
+"type": "string"
+},
+"assignedTo": {
+"type": "string"
+},
+"address1": {
+"type": "string"
+},
+"city": {
+"type": "string"
+},
+"state": {
+"type": "string"
+},
+"country": {
+"type": "string"
+},
+"postalCode": {
+"type": "string"
+},
+"website": {
+"type": "string"
+},
+"tags": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"dateOfBirth": {
+"type": "string"
+},
+"dateAdded": {
+"type": "string"
+},
+"dateUpdated": {
+"type": "string"
+},
+"attachments": {
+"deprecated": true,
+"type": "array",
+"items": {
+"type": "string"
+},
+"x-version-removed": "v4"
+},
+"ssn": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"gender": {
+"type": "string",
+"deprecated": true,
+"x-version-removed": "v4"
+},
+"keyword": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"firstNameLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"fullNameLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"lastNameLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"lastActivity": {
+"type": "string"
+},
+"customFields": {
+"type": "array",
+"items": {
+"$ref": "contacts.CustomFieldSchema"
+}
+},
+"businessId": {
+"type": "string"
+},
+"attributionSource": {
+"allOf": [
+{
+"$ref": "contacts.AttributionSource"
+}
+]
+},
+"lastAttributionSource": {
+"allOf": [
+{
+"$ref": "contacts.AttributionSource"
+}
+]
+},
+"additionalEmails": {
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAddtionalEmailsResponseDto"
+}
+},
+"additionalPhones": {
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAdditionalPhonesPayloadDto"
+}
+},
+"visitorId": {
+"type": "string"
+},
+"phoneLabel": {
+"type": "string",
+"enum": [
+"Home",
+"Work",
+"Mobile",
+"Landline"
+]
+},
+"inboundDndSettings": {
+"allOf": [
+{
+"$ref": "contacts.InboundDndSettingsSchema"
+}
+]
+},
+"review": {
+"allOf": [
+{
+"$ref": "contacts.ReviewObjectDto"
+}
+]
+},
+"scoring": {
+"type": "object",
+"additionalProperties": {
+"type": "number"
+}
+},
+"profilePhoto": {
+"type": "string"
+},
+"externalImportMetaData": {
+"allOf": [
+{
+"$ref": "contacts.ExternalImportMetaDataSchema"
+}
+]
+},
+"skipEmailVerification": {
+"type": "boolean"
+}
+},
+"required": [
+"id",
+"locationId",
+"dateAdded",
+"customFields"
+]
+},
+"contacts.AttributionSource": {
+"type": "object",
+"properties": {
+"url": {
+"type": "string"
+},
+"campaign": {
+"type": "string",
+"nullable": true
+},
+"utmSource": {
+"type": "string",
+"nullable": true
+},
+"utmMedium": {
+"type": "string",
+"nullable": true
+},
+"utmContent": {
+"type": "string",
+"nullable": true
+},
+"referrer": {
+"type": "string",
+"nullable": true
+},
+"campaignId": {
+"type": "string",
+"nullable": true
+},
+"fbclid": {
+"type": "string",
+"nullable": true
+},
+"gclid": {
+"type": "string",
+"nullable": true
+},
+"msclikid": {
+"type": "string",
+"nullable": true,
+"x-version-removed": "v4"
+},
+"dclid": {
+"type": "string",
+"nullable": true
+},
+"fbc": {
+"type": "string",
+"nullable": true
+},
+"fbp": {
+"type": "string",
+"nullable": true
+},
+"fbEventId": {
+"type": "string",
+"nullable": true
+},
+"userAgent": {
+"type": "string",
+"nullable": true
+},
+"ip": {
+"type": "string",
+"nullable": true
+},
+"medium": {
+"type": "string",
+"nullable": true
+},
+"mediumId": {
+"type": "string",
+"nullable": true
+}
+},
+"required": [
+"url"
+]
+},
+"contacts.ReviewObjectDto": {
+"type": "object",
+"properties": {
+"reviewEmailSent": {
+"type": "number"
+},
+"reviewSmsSent": {
+"type": "number"
+}
+}
+},
+"contacts.ExternalImportMetaDataSchema": {
+"type": "object",
+"properties": {
+"importRequestId": {
+"type": "string"
+},
+"appId": {
+"type": "string"
+},
+"appName": {
+"type": "string"
+},
+"userId": {
+"type": "string"
+}
+}
+},
+"contacts.UpdateContactDto": {
+"type": "object",
+"properties": {
+"firstName": {
+"type": "string",
+"nullable": true
+},
+"lastName": {
+"type": "string",
+"nullable": true
+},
+"name": {
+"type": "string",
+"nullable": true
+},
+"email": {
+"type": "string",
+"nullable": true
+},
+"phone": {
+"type": "string",
+"nullable": true
+},
+"address1": {
+"type": "string",
+"nullable": true
+},
+"city": {
+"type": "string",
+"nullable": true
+},
+"state": {
+"type": "string",
+"nullable": true
+},
+"postalCode": {
+"type": "string",
+"nullable": true
+},
+"website": {
+"type": "string",
+"nullable": true
+},
+"timezone": {
+"type": "string",
+"nullable": true
+},
+"dnd": {
+"type": "boolean"
+},
+"dndSettings": {
+"allOf": [
+{
+"$ref": "contacts.DndSettingsSchema"
+}
+]
+},
+"inboundDndSettings": {
+"allOf": [
+{
+"$ref": "contacts.InboundDndSettingsSchema"
+}
+]
+},
+"tags": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"customFields": {
+"type": "array",
+"items": {
+"anyOf": [
+{
+"$ref": "contacts.TextField"
+},
+{
+"$ref": "contacts.LargeTextField"
+},
+{
+"$ref": "contacts.SingleSelectField"
+},
+{
+"$ref": "contacts.RadioField"
+},
+{
+"$ref": "contacts.NumericField"
+},
+{
+"$ref": "contacts.MonetoryField"
+},
+{
+"$ref": "contacts.CheckboxField"
+},
+{
+"$ref": "contacts.MultiSelectField"
+},
+{
+"$ref": "contacts.FileField"
+}
+]
+}
+},
+"source": {
+"type": "string",
+"nullable": true
+},
+"dateOfBirth": {
+"type": "string",
+"nullable": true
+},
+"gender": {
+"type": "string",
+"deprecated": true,
+"x-version-removed": "v4"
+},
+"type": {
+"type": "string"
+},
+"country": {
+"type": "string",
+"nullable": true
+},
+"assignedTo": {
+"type": "string",
+"nullable": true
+},
+"additionalEmails": {
+"maxItems": 10,
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAdditionalEmailsPayloadDto"
+}
+},
+"additionalPhones": {
+"maxItems": 10,
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAdditionalPhonesPayloadDto"
+}
+}
+}
+},
+"contacts.UpdateContactsSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"succeeded": {
+"type": "boolean",
+"x-version-removed": "v4"
+},
+"succeded": {
+"type": "boolean",
+"deprecated": true,
+"x-version-removed": "v4"
+},
+"contact": {
+"allOf": [
+{
+"$ref": "contacts.GetContectByIdSchema"
+}
+]
+}
+},
+"required": [
+"succeeded",
+"succeded",
+"contact"
+]
+},
+"contacts.DeleteContactsSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"succeeded": {
+"type": "boolean",
+"x-version-removed": "v4"
+},
+"succeded": {
+"type": "boolean",
+"deprecated": true,
+"x-version-removed": "v4"
+}
+}
+},
+"contacts.DuplicateContactResponseDto": {
+"type": "object",
+"properties": {
+"contact": {
+"nullable": true,
+"allOf": [
+{
+"$ref": "contacts.DuplicateContactSchema"
+}
+]
+},
+"matchingField": {
+"type": "string",
+"enum": [
+"contactId",
+"fingerprint",
+"whatsappBsuid",
+"number",
+"facebookId",
+"instagramId",
+"qboId",
+"shopifyId",
+"tikTokLeadId",
+"facebook_lead_id",
+"gmbId",
+"linkedInLeadId",
+"clientPortalId"
+]
+}
+},
+"required": [
+"contact"
+]
+},
+"contacts.DuplicateContactSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"firstName": {
+"type": "string"
+},
+"lastName": {
+"type": "string"
+},
+"email": {
+"type": "string"
+},
+"emailLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"timezone": {
+"type": "string"
+},
+"companyName": {
+"type": "string"
+},
+"phone": {
+"type": "string"
+},
+"dnd": {
+"type": "boolean"
+},
+"type": {
+"type": "string"
+},
+"source": {
+"type": "string"
+},
+"assignedTo": {
+"type": "string"
+},
+"address1": {
+"type": "string"
+},
+"city": {
+"type": "string"
+},
+"state": {
+"type": "string"
+},
+"country": {
+"type": "string"
+},
+"postalCode": {
+"type": "string"
+},
+"website": {
+"type": "string"
+},
+"tags": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"dateOfBirth": {
+"type": "string"
+},
+"dateAdded": {
+"type": "string"
+},
+"dateUpdated": {
+"type": "string"
+},
+"attachments": {
+"deprecated": true,
+"type": "array",
+"items": {
+"type": "string"
+},
+"x-version-removed": "v4"
+},
+"ssn": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"gender": {
+"type": "string",
+"deprecated": true,
+"x-version-removed": "v4"
+},
+"keyword": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"firstNameLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"fullNameLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"lastNameLowerCase": {
+"type": "string",
+"x-version-removed": "v4"
+},
+"lastActivity": {
+"type": "string"
+},
+"customFields": {
+"type": "array",
+"items": {
+"$ref": "contacts.CustomFieldSchema"
+}
+},
+"businessId": {
+"type": "string"
+},
+"attributionSource": {
+"allOf": [
+{
+"$ref": "contacts.AttributionSource"
+}
+]
+},
+"lastAttributionSource": {
+"allOf": [
+{
+"$ref": "contacts.AttributionSource"
+}
+]
+},
+"additionalEmails": {
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAddtionalEmailsResponseDto"
+}
+},
+"additionalPhones": {
+"type": "array",
+"items": {
+"$ref": "contacts.ContactsAdditionalPhonesPayloadDto"
+}
+},
+"visitorId": {
+"type": "string"
+},
+"phoneLabel": {
+"type": "string",
+"enum": [
+"Home",
+"Work",
+"Mobile",
+"Landline"
+]
+},
+"inboundDndSettings": {
+"allOf": [
+{
+"$ref": "contacts.InboundDndSettingsSchema"
+}
+]
+},
+"review": {
+"allOf": [
+{
+"$ref": "contacts.ReviewObjectDto"
+}
+]
+},
+"scoring": {
+"type": "object",
+"additionalProperties": {
+"type": "number"
+}
+},
+"profilePhoto": {
+"type": "string"
+},
+"externalImportMetaData": {
+"allOf": [
+{
+"$ref": "contacts.ExternalImportMetaDataSchema"
+}
+]
+},
+"skipEmailVerification": {
+"type": "boolean"
+},
+"dndSettings": {
+"type": "object"
+}
+},
+"required": [
+"id",
+"locationId",
+"dateAdded",
+"customFields"
+]
+},
+"contacts.SearchBodyV2DTO": {
+"type": "object",
+"properties": {
+"locationId": {
+"type": "string"
+},
+"pageLimit": {
+"type": "number",
+"maximum": 500
+},
+"page": {
+"type": "number",
+"default": 1
+},
+"searchAfter": {
+"type": "array",
+"items": {
+"oneOf": [
+{
+"type": "string"
+},
+{
+"type": "number"
+}
+]
+}
+},
+"query": {
+"type": "string",
+"maxLength": 75
+},
+"filters": {
+"type": "array",
+"items": {
+"type": "object",
+"properties": {
+"field": {
+"type": "string"
+},
+"operator": {
+"type": "string"
+},
+"value": {
+"oneOf": [
+{
+"type": "string"
+},
+{
+"type": "number"
+},
+{
+"type": "boolean"
+},
+{
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+{
+"type": "object"
+}
+]
+},
+"group": {
+"type": "string",
+"enum": [
+"AND",
+"OR"
+]
+},
+"filters": {
+"type": "array",
+"items": {
+"type": "object"
+}
+}
+}
+}
+},
+"sort": {
+"type": "array",
+"items": {
+"type": "object",
+"properties": {
+"field": {
+"type": "string"
+},
+"direction": {
+"type": "string",
+"enum": [
+"asc",
+"desc"
+]
+}
+}
+}
+},
+"assignedTo": {
+"type": "string"
+},
+"fastPagination": {
+"type": "boolean",
+"default": false
+}
+}
+},
+"contacts.SearchContactSuccessResponseDto": {
+"type": "object",
+"properties": {
+"contacts": {
+"type": "array",
+"items": {
+"$ref": "contacts.Contact"
+}
+},
+"total": {
+"type": "number"
+},
+"hasMore": {
+"type": "boolean"
+}
+}
+},
+"contacts.Contact": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"phoneLabel": {
+"type": "string"
+},
+"country": {
+"type": "string"
+},
+"address": {
+"type": "string"
+},
+"source": {
+"type": "string"
+},
+"type": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"dnd": {
+"type": "boolean"
+},
+"state": {
+"type": "string"
+},
+"businessName": {
+"type": "string"
+},
+"customFields": {
+"type": "array",
+"items": {
+"$ref": "contacts.CustomFieldSchema"
+}
+},
+"tags": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"dateAdded": {
+"type": "string"
+},
+"additionalEmails": {
+"type": "array",
+"items": {
+"$ref": "contacts.ContactAdditionalEmail"
+}
+},
+"phone": {
+"type": "string"
+},
+"companyName": {
+"type": "string"
+},
+"additionalPhones": {
+"type": "array",
+"items": {
+"$ref": "contacts.ContactAdditionalPhone"
+}
+},
+"dateUpdated": {
+"type": "string"
+},
+"lastActivity": {
+"type": "string"
+},
+"city": {
+"type": "string"
+},
+"dateOfBirth": {
+"type": "string"
+},
+"firstName": {
+"type": "string"
+},
+"lastName": {
+"type": "string"
+},
+"firstNameLowerCase": {
+"type": "string"
+},
+"lastNameLowerCase": {
+"type": "string"
+},
+"email": {
+"type": "string"
+},
+"assignedTo": {
+"type": "string"
+},
+"followers": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"validEmail": {
+"type": "boolean"
+},
+"dndSettings": {
+"type": "object"
+},
+"inboundDndSettings": {
+"type": "object"
+},
+"website": {
+"type": "string"
+},
+"contactName": {
+"type": "string"
+},
+"timezone": {
+"type": "string"
+},
+"attributionSource": {
+"type": "object",
+"properties": {
+"utmSource": {
+"type": "string"
+},
+"utmKeyword": {
+"type": "string"
+},
+"utmTerm": {
+"type": "string"
+},
+"utmMatchtype": {
+"type": "string"
+},
+"sessionSource": {
+"type": "string"
+},
+"medium": {
+"type": "string"
+},
+"mediumId": {
+"type": "string"
+},
+"campaign": {
+"type": "string"
+},
+"utmMedium": {
+"type": "string"
+},
+"utmContent": {
+"type": "string"
+},
+"gclid": {
+"type": "string"
+},
+"fbclid": {
+"type": "string"
+},
+"campaignId": {
+"type": "string"
+},
+"adId": {
+"type": "string"
+},
+"adGroupId": {
+"type": "string"
+},
+"referrer": {
+"type": "string"
+},
+"fbc": {
+"type": "string"
+},
+"fbp": {
+"type": "string"
+},
+"userAgent": {
+"type": "string"
+},
+"ip": {
+"type": "string"
+},
+"gaClientId": {
+"type": "string"
+},
+"adName": {
+"type": "string"
+},
+"gbraid": {
+"type": "string"
+},
+"wbraid": {
+"type": "string"
+},
+"url": {
+"type": "string"
+},
+"adSource": {
+"type": "string"
+}
+}
+},
+"lastAttributionSource": {
+"type": "object",
+"properties": {
+"utmSource": {
+"type": "string"
+},
+"utmKeyword": {
+"type": "string"
+},
+"utmTerm": {
+"type": "string"
+},
+"utmMatchtype": {
+"type": "string"
+},
+"sessionSource": {
+"type": "string"
+},
+"medium": {
+"type": "string"
+},
+"mediumId": {
+"type": "string"
+},
+"campaign": {
+"type": "string"
+},
+"utmMedium": {
+"type": "string"
+},
+"utmContent": {
+"type": "string"
+},
+"gclid": {
+"type": "string"
+},
+"fbclid": {
+"type": "string"
+},
+"campaignId": {
+"type": "string"
+},
+"adId": {
+"type": "string"
+},
+"adGroupId": {
+"type": "string"
+},
+"referrer": {
+"type": "string"
+},
+"fbc": {
+"type": "string"
+},
+"fbp": {
+"type": "string"
+},
+"userAgent": {
+"type": "string"
+},
+"ip": {
+"type": "string"
+},
+"gaClientId": {
+"type": "string"
+},
+"adName": {
+"type": "string"
+},
+"gbraid": {
+"type": "string"
+},
+"wbraid": {
+"type": "string"
+},
+"url": {
+"type": "string"
+},
+"adSource": {
+"type": "string"
+}
+}
+},
+"opportunities": {
+"type": "array",
+"items": {
+"type": "object"
+}
+},
+"postalCode": {
+"type": "string"
+},
+"businessId": {
+"type": "string"
+},
+"searchAfter": {
+"type": "array",
+"items": {
+"oneOf": [
+{
+"type": "string"
+},
+{
+"type": "number"
+}
+]
+}
+}
+}
+},
+"contacts.ContactAdditionalEmail": {
+"type": "object",
+"properties": {
+"email": {
+"type": "string"
+}
+}
+},
+"contacts.ContactAdditionalPhone": {
+"type": "object",
+"properties": {
+"phone": {
+"type": "string"
+},
+"phoneLabel": {
+"type": "string"
+}
+}
+},
+"contacts.TagsDTO": {
+"type": "object",
+"properties": {
+"tags": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"tags"
+]
+},
+"contacts.CreateAddTagSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"tags": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"tagsAdded": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"tags",
+"tagsAdded"
+]
+},
+"contacts.CreateDeleteTagSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"tags": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"tagsRemoved": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"tags",
+"tagsRemoved"
+]
+},
+"contacts.CreateTaskParams": {
+"type": "object",
+"properties": {
+"title": {
+"type": "string"
+},
+"body": {
+"type": "string"
+},
+"dueDate": {
+"type": "string"
+},
+"completed": {
+"type": "boolean"
+},
+"assignedTo": {
+"type": "string"
+}
+},
+"required": [
+"title",
+"dueDate",
+"completed"
+]
+},
+"contacts.TaskByIsSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"task": {
+"allOf": [
+{
+"$ref": "contacts.TaskSchema"
+}
+]
+}
+}
+},
+"contacts.TaskSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"title": {
+"type": "string"
+},
+"body": {
+"type": "string"
+},
+"assignedTo": {
+"type": "string"
+},
+"dueDate": {
+"type": "string"
+},
+"completed": {
+"type": "boolean"
+},
+"contactId": {
+"type": "string"
+}
+}
+},
+"contacts.NotesDTO": {
+"type": "object",
+"properties": {
+"userId": {
+"type": "string"
+},
+"body": {
+"type": "string"
+},
+"title": {
+"type": "string"
+},
+"color": {
+"type": "string"
+},
+"pinned": {
+"type": "boolean"
+}
+},
+"required": [
+"body"
+]
+},
+"contacts.GetCreateUpdateNoteSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"note": {
+"allOf": [
+{
+"$ref": "contacts.GetNoteSchema"
+}
+]
+}
+}
+},
+"contacts.GetNoteSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"body": {
+"type": "string"
+},
+"bodyText": {
+"type": "string"
+},
+"userId": {
+"type": "string"
+},
+"dateAdded": {
+"type": "string"
+},
+"contactId": {
+"type": "string"
+},
+"title": {
+"type": "string"
+},
+"color": {
+"type": "string"
+},
+"pinned": {
+"type": "boolean"
+},
+"businessId": {
+"type": "string"
+},
+"relations": {
+"type": "array",
+"items": {
+"$ref": "contacts.NoteRelationResponseSchema"
+}
+}
+}
+},
+"contacts.NoteRelationResponseSchema": {
+"type": "object",
+"properties": {
+"objectKey": {
+"type": "string"
+},
+"recordId": {
+"type": "string"
+}
+}
+},
+"contacts.GetEventsSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"events": {
+"type": "array",
+"items": {
+"$ref": "contacts.GetEventSchema"
+}
+}
+}
+},
+"contacts.GetEventSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"calendarId": {
+"type": "string"
+},
+"status": {
+"type": "string"
+},
+"title": {
+"type": "string"
+},
+"assignedUserId": {
+"type": "string"
+},
+"notes": {
+"type": "string"
+},
+"startTime": {
+"type": "string"
+},
+"endTime": {
+"type": "string"
+},
+"address": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"contactId": {
+"type": "string"
+},
+"groupId": {
+"type": "string"
+},
+"appointmentStatus": {
+"type": "string"
+},
+"users": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"dateAdded": {
+"type": "string"
+},
+"dateUpdated": {
+"type": "string"
+},
+"assignedResources": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+}
+},
+"calendars.CalendarsGetSuccessfulResponseDTO": {
+"type": "object",
+"properties": {
+"calendars": {
+"type": "array",
+"items": {
+"$ref": "calendars.CalendarDTO"
+}
+}
+}
+},
+"calendars.CalendarDTO": {
+"type": "object",
+"properties": {
+"isActive": {
+"type": "boolean",
+"default": true
+},
+"notifications": {
+"deprecated": true,
+"type": "array",
+"items": {
+"$ref": "calendars.CalendarNotification"
+}
+},
+"locationId": {
+"type": "string"
+},
+"groupId": {
+"type": "string"
+},
+"teamMembers": {
+"type": "array",
+"items": {
+"$ref": "calendars.TeamMemberResponse"
+}
+},
+"eventType": {
+"type": "string",
+"enum": [
+"RoundRobin_OptimizeForAvailability",
+"RoundRobin_OptimizeForEqualDistribution"
+],
+"default": "RoundRobin_OptimizeForAvailability"
+},
+"name": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"slug": {
+"type": "string"
+},
+"widgetSlug": {
+"type": "string"
+},
+"calendarType": {
+"type": "string",
+"enum": [
+"round_robin",
+"event",
+"class_booking",
+"collective",
+"service_booking",
+"personal"
+]
+},
+"widgetType": {
+"type": "string",
+"enum": [
+"default",
+"classic"
+],
+"default": "classic"
+},
+"eventTitle": {
+"type": "string",
+"default": "{{contact.name}}"
+},
+"eventColor": {
+"type": "string",
+"default": "#039be5"
+},
+"meetingLocation": {
+"type": "string",
+"deprecated": true,
+"readOnly": true
+},
+"locationConfigurations": {
+"type": "array",
+"items": {
+"$ref": "calendars.LocationConfigurationResponse"
+}
+},
+"slotDuration": {
+"type": "number",
+"default": 30,
+"minimum": 1
+},
+"slotDurationUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"slotInterval": {
+"type": "number",
+"default": 30,
+"minimum": 1
+},
+"slotIntervalUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"slotBuffer": {
+"type": "number"
+},
+"slotBufferUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"preBuffer": {
+"type": "number"
+},
+"preBufferUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"appoinmentPerSlot": {
+"type": "number",
+"default": 1,
+"deprecated": true
+},
+"appoinmentPerDay": {
+"type": "number",
+"deprecated": true
+},
+"allowBookingAfter": {
+"type": "number"
+},
+"allowBookingAfterUnit": {
+"type": "string",
+"enum": [
+"hours",
+"days",
+"weeks",
+"months",
+"mins"
+]
+},
+"allowBookingFor": {
+"type": "number"
+},
+"allowBookingForUnit": {
+"type": "string",
+"enum": [
+"days",
+"weeks",
+"months"
+]
+},
+"openHours": {
+"deprecated": true,
+"type": "array",
+"items": {
+"$ref": "calendars.OpenHour"
+}
+},
+"enableRecurring": {
+"type": "boolean",
+"default": false
+},
+"recurring": {
+"allOf": [
+{
+"$ref": "calendars.Recurring"
+}
+]
+},
+"formId": {
+"type": "string"
+},
+"stickyContact": {
+"type": "boolean"
+},
+"isLivePaymentMode": {
+"type": "boolean"
+},
+"autoConfirm": {
+"type": "boolean",
+"default": true
+},
+"shouldSendAlertEmailsToAssignedMember": {
+"type": "boolean"
+},
+"alertEmail": {
+"type": "string"
+},
+"googleInvitationEmails": {
+"type": "boolean",
+"default": false
+},
+"allowReschedule": {
+"type": "boolean",
+"default": true
+},
+"allowCancellation": {
+"type": "boolean",
+"default": true
+},
+"shouldAssignContactToTeamMember": {
+"type": "boolean"
+},
+"shouldSkipAssigningContactForExisting": {
+"type": "boolean"
+},
+"notes": {
+"type": "string"
+},
+"pixelId": {
+"type": "string"
+},
+"formSubmitType": {
+"type": "string",
+"default": "ThankYouMessage",
+"enum": [
+"RedirectURL",
+"ThankYouMessage"
+]
+},
+"formSubmitRedirectURL": {
+"type": "string"
+},
+"formSubmitThanksMessage": {
+"type": "string"
+},
+"availabilityType": {
+"type": "number",
+"enum": [
+0,
+1
+],
+"deprecated": true
+},
+"availabilities": {
+"deprecated": true,
+"type": "array",
+"items": {
+"$ref": "calendars.Availability"
+}
+},
+"guestType": {
+"type": "string",
+"enum": [
+"count_only",
+"collect_detail"
+]
+},
+"consentLabel": {
+"type": "string"
+},
+"calendarCoverImage": {
+"type": "string"
+},
+"lookBusyConfig": {
+"allOf": [
+{
+"$ref": "calendars.LookBusyConfiguration"
+}
+]
+},
+"id": {
+"type": "string"
+},
+"appointmentPerSlot": {
+"type": "number",
+"default": 1
+},
+"appointmentPerDay": {
+"type": "number"
+}
+},
+"required": [
+"locationId",
+"name",
+"id"
+]
+},
+"calendars.CalendarNotification": {
+"type": "object",
+"properties": {
+"type": {
+"type": "string",
+"enum": [
+"email"
+],
+"default": "email"
+},
+"shouldSendToContact": {
+"type": "boolean"
+},
+"shouldSendToGuest": {
+"type": "boolean"
+},
+"shouldSendToUser": {
+"type": "boolean"
+},
+"shouldSendToSelectedUsers": {
+"type": "boolean"
+},
+"selectedUsers": {
+"type": "string"
+}
+},
+"required": [
+"shouldSendToContact",
+"shouldSendToGuest",
+"shouldSendToUser",
+"shouldSendToSelectedUsers",
+"selectedUsers"
+]
+},
+"calendars.TeamMemberResponse": {
+"type": "object",
+"properties": {
+"userId": {
+"type": "string"
+},
+"priority": {
+"type": "number",
+"default": 0.5,
+"enum": [
+0,
+0.5,
+1
+]
+},
+"meetingLocationType": {
+"type": "string",
+"deprecated": true,
+"default": "custom",
+"readOnly": true,
+"enum": [
+"custom",
+"zoom",
+"gmeet",
+"phone",
+"address",
+"teams",
+"booker"
+]
+},
+"meetingLocation": {
+"type": "string",
+"deprecated": true,
+"readOnly": true
+},
+"isPrimary": {
+"type": "boolean"
+},
+"locationConfigurations": {
+"type": "array",
+"items": {
+"$ref": "calendars.LocationConfigurationResponse"
+}
+}
+},
+"required": [
+"userId"
+]
+},
+"calendars.LocationConfigurationResponse": {
+"type": "object",
+"properties": {
+"kind": {
+"type": "string",
+"enum": [
+"custom",
+"zoom_conference",
+"google_conference",
+"inbound_call",
+"outbound_call",
+"physical",
+"booker",
+"ms_teams_conference"
+]
+},
+"location": {
+"type": "string"
+},
+"meetingId": {
+"type": "string"
+}
+},
+"required": [
+"kind"
+]
+},
+"calendars.OpenHour": {
+"type": "object",
+"properties": {
+"daysOfTheWeek": {
+"type": "array",
+"items": {
+"type": "number",
+"maximum": 6,
+"minimum": 0
+}
+},
+"hours": {
+"type": "array",
+"items": {
+"$ref": "calendars.Hour"
+}
+}
+},
+"required": [
+"daysOfTheWeek",
+"hours"
+]
+},
+"calendars.Hour": {
+"type": "object",
+"properties": {
+"openHour": {
+"type": "number",
+"minimum": 0,
+"maximum": 23
+},
+"openMinute": {
+"type": "number",
+"minimum": 0,
+"maximum": 60
+},
+"closeHour": {
+"type": "number",
+"minimum": 0,
+"maximum": 23
+},
+"closeMinute": {
+"type": "number",
+"minimum": 0,
+"maximum": 60
+}
+},
+"required": [
+"openHour",
+"openMinute",
+"closeHour",
+"closeMinute"
+]
+},
+"calendars.Recurring": {
+"type": "object",
+"properties": {
+"freq": {
+"type": "string",
+"enum": [
+"DAILY",
+"WEEKLY",
+"MONTHLY"
+]
+},
+"count": {
+"type": "number",
+"maximum": 24
+},
+"bookingOption": {
+"type": "string",
+"enum": [
+"skip",
+"continue",
+"book_next"
+]
+},
+"bookingOverlapDefaultStatus": {
+"type": "string",
+"enum": [
+"confirmed",
+"new"
+]
+}
+}
+},
+"calendars.Availability": {
+"type": "object",
+"properties": {
+"date": {
+"type": "string"
+},
+"hours": {
+"type": "array",
+"items": {
+"$ref": "calendars.Hour"
+}
+},
+"deleted": {
+"type": "boolean",
+"default": false
+}
+},
+"required": [
+"date",
+"hours"
+]
+},
+"calendars.LookBusyConfiguration": {
+"type": "object",
+"properties": {
+"enabled": {
+"type": "boolean",
+"default": false
+},
+"lookBusyPercentage": {
+"type": "number"
+},
+"LookBusyPercentage": {
+"type": "number",
+"deprecated": true
+}
+},
+"required": [
+"enabled",
+"lookBusyPercentage"
+]
+},
+"calendars.CalendarCreateDTO": {
+"type": "object",
+"properties": {
+"isActive": {
+"type": "boolean",
+"default": true
+},
+"notifications": {
+"deprecated": true,
+"type": "array",
+"items": {
+"$ref": "calendars.CalendarNotification"
+}
+},
+"locationId": {
+"type": "string"
+},
+"groupId": {
+"type": "string"
+},
+"teamMembers": {
+"type": "array",
+"items": {
+"$ref": "calendars.TeamMember"
+}
+},
+"eventType": {
+"type": "string",
+"enum": [
+"RoundRobin_OptimizeForAvailability",
+"RoundRobin_OptimizeForEqualDistribution"
+],
+"default": "RoundRobin_OptimizeForAvailability"
+},
+"name": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"slug": {
+"type": "string"
+},
+"widgetSlug": {
+"type": "string"
+},
+"calendarType": {
+"type": "string",
+"enum": [
+"round_robin",
+"event",
+"class_booking",
+"collective",
+"service_booking",
+"personal"
+]
+},
+"widgetType": {
+"type": "string",
+"enum": [
+"default",
+"classic"
+],
+"default": "classic"
+},
+"eventTitle": {
+"type": "string",
+"default": "{{contact.name}}"
+},
+"eventColor": {
+"type": "string",
+"default": "#039be5"
+},
+"meetingLocation": {
+"type": "string",
+"deprecated": true,
+"readOnly": true
+},
+"locationConfigurations": {
+"type": "array",
+"items": {
+"$ref": "calendars.LocationConfiguration"
+}
+},
+"slotDuration": {
+"type": "number",
+"default": 30,
+"minimum": 1
+},
+"slotDurationUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"slotInterval": {
+"type": "number",
+"default": 30,
+"minimum": 1
+},
+"slotIntervalUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"slotBuffer": {
+"type": "number"
+},
+"slotBufferUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"preBuffer": {
+"type": "number"
+},
+"preBufferUnit": {
+"type": "string",
+"enum": [
+"mins",
+"hours"
+]
+},
+"appoinmentPerSlot": {
+"type": "number",
+"default": 1,
+"deprecated": true
+},
+"appoinmentPerDay": {
+"type": "number",
+"deprecated": true
+},
+"allowBookingAfter": {
+"type": "number"
+},
+"allowBookingAfterUnit": {
+"type": "string",
+"enum": [
+"hours",
+"days",
+"weeks",
+"months",
+"mins"
+]
+},
+"allowBookingFor": {
+"type": "number"
+},
+"allowBookingForUnit": {
+"type": "string",
+"enum": [
+"days",
+"weeks",
+"months"
+]
+},
+"openHours": {
+"deprecated": true,
+"type": "array",
+"items": {
+"$ref": "calendars.OpenHour"
+}
+},
+"enableRecurring": {
+"type": "boolean",
+"default": false
+},
+"recurring": {
+"allOf": [
+{
+"$ref": "calendars.Recurring"
+}
+]
+},
+"formId": {
+"type": "string"
+},
+"stickyContact": {
+"type": "boolean"
+},
+"isLivePaymentMode": {
+"type": "boolean"
+},
+"autoConfirm": {
+"type": "boolean",
+"default": true
+},
+"shouldSendAlertEmailsToAssignedMember": {
+"type": "boolean"
+},
+"alertEmail": {
+"type": "string"
+},
+"googleInvitationEmails": {
+"type": "boolean",
+"default": false
+},
+"allowReschedule": {
+"type": "boolean",
+"default": true
+},
+"allowCancellation": {
+"type": "boolean",
+"default": true
+},
+"shouldAssignContactToTeamMember": {
+"type": "boolean"
+},
+"shouldSkipAssigningContactForExisting": {
+"type": "boolean"
+},
+"notes": {
+"type": "string"
+},
+"pixelId": {
+"type": "string"
+},
+"formSubmitType": {
+"type": "string",
+"default": "ThankYouMessage",
+"enum": [
+"RedirectURL",
+"ThankYouMessage"
+]
+},
+"formSubmitRedirectURL": {
+"type": "string"
+},
+"formSubmitThanksMessage": {
+"type": "string"
+},
+"availabilityType": {
+"type": "number",
+"enum": [
+0,
+1
+],
+"deprecated": true
+},
+"availabilities": {
+"deprecated": true,
+"type": "array",
+"items": {
+"$ref": "calendars.Availability"
+}
+},
+"guestType": {
+"type": "string",
+"enum": [
+"count_only",
+"collect_detail"
+]
+},
+"consentLabel": {
+"type": "string"
+},
+"calendarCoverImage": {
+"type": "string"
+},
+"lookBusyConfig": {
+"allOf": [
+{
+"$ref": "calendars.LookBusyConfiguration"
+}
+]
+},
+"appointmentPerSlot": {
+"type": "number",
+"default": 1
+},
+"appointmentPerDay": {
+"type": "number"
+}
+},
+"required": [
+"locationId",
+"name"
+]
+},
+"calendars.TeamMember": {
+"type": "object",
+"properties": {
+"userId": {
+"type": "string"
+},
+"priority": {
+"type": "number",
+"default": 0.5,
+"enum": [
+0,
+0.5,
+1
+]
+},
+"meetingLocationType": {
+"type": "string",
+"deprecated": true,
+"default": "custom",
+"readOnly": true,
+"enum": [
+"custom",
+"zoom",
+"gmeet",
+"phone",
+"address",
+"teams",
+"booker"
+]
+},
+"meetingLocation": {
+"type": "string",
+"deprecated": true,
+"readOnly": true
+},
+"isPrimary": {
+"type": "boolean"
+},
+"locationConfigurations": {
+"type": "array",
+"items": {
+"$ref": "calendars.LocationConfiguration"
+}
+}
+},
+"required": [
+"userId"
+]
+},
+"calendars.LocationConfiguration": {
+"type": "object",
+"properties": {
+"kind": {
+"type": "string",
+"enum": [
+"custom",
+"zoom_conference",
+"google_conference",
+"inbound_call",
+"outbound_call",
+"physical",
+"booker",
+"ms_teams_conference"
+]
+},
+"location": {
+"type": "string"
+}
+},
+"required": [
+"kind"
+]
+},
+"calendars.CalendarByIdSuccessfulResponseDTO": {
+"type": "object",
+"properties": {
+"calendar": {
+"allOf": [
+{
+"$ref": "calendars.CalendarDTO"
+}
+]
+}
+},
+"required": [
+"calendar"
+]
+},
+"calendars.SlotsSchema": {
+"type": "object",
+"properties": {
+"slots": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"slots"
+]
+},
+"calendars.GetAllSchedulesResponseDTO": {
+"type": "object",
+"properties": {
+"schedules": {
+"type": "array",
+"items": {
+"$ref": "calendars.ScheduleObjectResponseDTO"
+}
+}
+},
+"required": [
+"schedules"
+]
+},
+"calendars.ScheduleObjectResponseDTO": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"rules": {
+"type": "array",
+"items": {
+"$ref": "calendars.ScheduleRuleDTO"
+}
+},
+"timezone": {
+"type": "string"
+},
+"dateAdded": {
+"type": "string"
+},
+"dateUpdated": {
+"type": "string"
+},
+"userId": {
+"type": "string"
+},
+"calendarIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"deleted": {
+"type": "boolean"
+}
+},
+"required": [
+"id",
+"name",
+"locationId",
+"rules",
+"timezone",
+"dateAdded",
+"dateUpdated",
+"userId",
+"deleted"
+]
+},
+"calendars.ScheduleRuleDTO": {
+"type": "object",
+"properties": {
+"type": {
+"type": "string",
+"enum": [
+"wday",
+"date"
+]
+},
+"intervals": {
+"type": "array",
+"items": {
+"$ref": "calendars.ScheduleIntervalDTO"
+}
+},
+"date": {
+"type": "string",
+"pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+},
+"day": {
+"type": "string",
+"enum": [
+"sunday",
+"monday",
+"tuesday",
+"wednesday",
+"thursday",
+"friday",
+"saturday"
+]
+}
+},
+"required": [
+"type"
+]
+},
+"calendars.ScheduleIntervalDTO": {
+"type": "object",
+"properties": {
+"from": {
+"type": "string",
+"pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$"
+},
+"to": {
+"type": "string",
+"pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$"
+}
+},
+"required": [
+"from",
+"to"
+]
+},
+"calendars.CreateScheduleDTO": {
+"type": "object",
+"properties": {
+"rules": {
+"type": "array",
+"items": {
+"$ref": "calendars.ScheduleRuleDTO"
+}
+},
+"timezone": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"userId": {
+"type": "string"
+},
+"calendarIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"timezone",
+"locationId",
+"name",
+"userId"
+]
+},
+"calendars.ScheduleResponseDTO": {
+"type": "object",
+"properties": {
+"schedule": {
+"allOf": [
+{
+"$ref": "calendars.ScheduleObjectResponseDTO"
+}
+]
+}
+},
+"required": [
+"schedule"
+]
+},
+"calendars.GetCalendarEventsSuccessfulResponseDTO": {
+"type": "object",
+"properties": {
+"events": {
+"type": "array",
+"items": {
+"$ref": "calendars.CalendarEventDTO"
+}
+}
+}
+},
+"calendars.CalendarEventDTO": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"address": {
+"type": "string"
+},
+"title": {
+"type": "string"
+},
+"calendarId": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"contactId": {
+"type": "string"
+},
+"groupId": {
+"type": "string"
+},
+"appointmentStatus": {
+"type": "string"
+},
+"assignedUserId": {
+"type": "string"
+},
+"users": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"notes": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"isRecurring": {
+"type": "boolean"
+},
+"rrule": {
+"type": "string"
+},
+"deleted": {
+"type": "boolean"
+},
+"startTime": {
+"type": "object"
+},
+"endTime": {
+"type": "object"
+},
+"dateAdded": {
+"type": "object"
+},
+"dateUpdated": {
+"type": "object"
+},
+"assignedResources": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"createdBy": {
+"allOf": [
+{
+"$ref": "calendars.CreatedOrUpdatedBy"
+}
+]
+},
+"masterEventId": {
+"type": "string"
+},
+"rescheduledAt": {
+"type": "string",
+"format": "date-time"
+}
+},
+"required": [
+"id",
+"title",
+"calendarId",
+"locationId",
+"contactId",
+"groupId",
+"appointmentStatus",
+"assignedUserId",
+"users",
+"startTime",
+"endTime",
+"dateAdded",
+"dateUpdated"
+]
+},
+"calendars.CreatedOrUpdatedBy": {
+"type": "object",
+"properties": {
+"userId": {
+"type": "string"
+},
+"source": {
+"type": "string"
+}
+},
+"required": [
+"source"
+]
+},
+"calendars.AppointmentCreateSchema": {
+"type": "object",
+"properties": {
+"title": {
+"type": "string"
+},
+"meetingLocationType": {
+"type": "string",
+"enum": [
+"custom",
+"zoom",
+"gmeet",
+"phone",
+"address",
+"ms_teams",
+"google"
+]
+},
+"meetingLocationId": {
+"type": "string",
+"default": "default"
+},
+"overrideLocationConfig": {
+"type": "boolean"
+},
+"appointmentStatus": {
+"type": "string",
+"enum": [
+"new",
+"confirmed",
+"cancelled",
+"showed",
+"noshow",
+"invalid",
+"completed",
+"active"
+]
+},
+"assignedUserId": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"address": {
+"type": "string"
+},
+"ignoreDateRange": {
+"type": "boolean"
+},
+"toNotify": {
+"type": "boolean",
+"default": true
+},
+"ignoreFreeSlotValidation": {
+"type": "boolean"
+},
+"rrule": {
+"type": "string"
+},
+"calendarId": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"contactId": {
+"type": "string"
+},
+"startTime": {
+"type": "string"
+},
+"endTime": {
+"type": "string"
+}
+},
+"required": [
+"calendarId",
+"locationId",
+"contactId",
+"startTime"
+]
+},
+"calendars.AppointmentSchemaResponse": {
+"type": "object",
+"properties": {
+"calendarId": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"contactId": {
+"type": "string"
+},
+"startTime": {
+"type": "string"
+},
+"endTime": {
+"type": "string"
+},
+"title": {
+"type": "string"
+},
+"meetingLocationType": {
+"type": "string",
+"default": "default"
+},
+"appointmentStatus": {
+"type": "string",
+"enum": [
+"new",
+"confirmed",
+"cancelled",
+"showed",
+"noshow",
+"invalid",
+"active",
+"completed"
+]
+},
+"assignedUserId": {
+"type": "string"
+},
+"address": {
+"type": "string"
+},
+"isRecurring": {
+"type": "boolean"
+},
+"rrule": {
+"type": "string"
+},
+"dateAdded": {
+"type": "string"
+},
+"dateUpdated": {
+"type": "string"
+},
+"id": {
+"type": "string"
+},
+"createdBy": {
+"allOf": [
+{
+"$ref": "calendars.CreatedOrUpdatedBy"
+}
+]
+}
+},
+"required": [
+"calendarId",
+"locationId",
+"contactId",
+"id",
+"dateAdded",
+"dateUpdated"
+]
+},
+"calendars.AppointmentEditSchema": {
+"type": "object",
+"properties": {
+"title": {
+"type": "string"
+},
+"meetingLocationType": {
+"type": "string",
+"enum": [
+"custom",
+"zoom",
+"gmeet",
+"phone",
+"address",
+"ms_teams",
+"google"
+]
+},
+"meetingLocationId": {
+"type": "string",
+"default": "default"
+},
+"overrideLocationConfig": {
+"type": "boolean"
+},
+"appointmentStatus": {
+"type": "string",
+"enum": [
+"new",
+"confirmed",
+"cancelled",
+"showed",
+"noshow",
+"invalid",
+"completed",
+"active"
+]
+},
+"assignedUserId": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"address": {
+"type": "string"
+},
+"ignoreDateRange": {
+"type": "boolean"
+},
+"toNotify": {
+"type": "boolean",
+"default": true
+},
+"ignoreFreeSlotValidation": {
+"type": "boolean"
+},
+"rrule": {
+"type": "string"
+},
+"calendarId": {
+"type": "string"
+},
+"startTime": {
+"type": "string"
+},
+"endTime": {
+"type": "string"
+}
+}
+},
+"users.UserSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"firstName": {
+"type": "string"
+},
+"lastName": {
+"type": "string"
+},
+"email": {
+"type": "string"
+},
+"phone": {
+"type": "string"
+},
+"extension": {
+"type": "string"
+},
+"permissions": {
+"allOf": [
+{
+"$ref": "users.PermissionsDto"
+}
+]
+},
+"scopes": {
+"type": "string",
+"enum": [
+"campaigns.readonly",
+"campaigns.write",
+"calendars.readonly",
+"calendars/events.write",
+"calendars/groups.write",
+"calendars.write",
+"contacts.write",
+"contacts/bulkActions.write",
+"workflows.readonly",
+"workflows.write",
+"triggers.write",
+"funnels.write",
+"forms.write",
+"surveys.write",
+"quizzes.write",
+"websites.write",
+"medias.write",
+"medias.readonly",
+"opportunities.write",
+"opportunities/leadValue.readonly",
+"opportunities/bulkActions.write",
+"pipelines.create",
+"reporting/phone.readonly",
+"reporting/adwords.readonly",
+"reporting/facebookAds.readonly",
+"reporting/attributions.readonly",
+"prospecting/auditReport.write",
+"reporting/reports.readonly",
+"reporting/agent.readonly",
+"reporting/reports.write",
+"reporting/stats.export",
+"payments.write",
+"payments/records.write",
+"payments/orders.readonly",
+"payments/orders.export",
+"payments/orders.import",
+"payments/orders.collectPayment",
+"payments/subscriptions.readonly",
+"payments/subscriptions.write",
+"payments/subscriptions.update",
+"payments/subscriptions.export",
+"payments/subscriptions.pauseResumeCancel",
+"payments/subscriptions.sharePaymentMethod",
+"payments/transactions.readonly",
+"payments/transactions.export",
+"payments/transactions.import",
+"payments/transactions.refund",
+"payments/transactions.viewReceipts",
+"payments/taxesSettings.readonly",
+"payments/settings.readonly",
+"payments/taxesSettings.updateInclusiveExclusive",
+"payments/taxesSettings.manageRates",
+"payments/taxesSettings.configureAutomatic",
+"products.readonly",
+"products.write",
+"products.delete",
+"products.duplicate",
+"products.bulkActions",
+"payments/settings.write",
+"payments/settings.configureReceipt",
+"payments/settings.configureSubscription",
+"invoices.write",
+"invoices.readonly",
+"invoices/schedule.readonly",
+"invoices/schedule.write",
+"invoices/template.readonly",
+"invoices/template.write",
+"reputation/review.write",
+"reputation/listing.write",
+"reputation/reviewsAIAgents.write",
+"reputation/gbp.write",
+"conversations.write",
+"conversations.readonly",
+"conversations/message.readonly",
+"conversations/message.write",
+"contentAI.write",
+"ai-studio.readonly",
+"ai-studio.write",
+"dashboard/stats.readonly",
+"locations/tags.write",
+"locations/tags.readonly",
+"marketing.write",
+"eliza.write",
+"settings.write",
+"socialplanner/post.write",
+"socialplanner/account.readonly",
+"socialplanner/account.write",
+"socialplanner/category.readonly",
+"socialplanner/category.write",
+"socialplanner/csv.readonly",
+"socialplanner/csv.write",
+"socialplanner/group.write",
+"socialplanner/hashtag.readonly",
+"socialplanner/hashtag.write",
+"socialplanner/oauth.readonly",
+"socialplanner/oauth.write",
+"socialplanner/post.readonly",
+"socialplanner/recurring.readonly",
+"socialplanner/recurring.write",
+"socialplanner/review.readonly",
+"socialplanner/review.write",
+"socialplanner/rss.readonly",
+"socialplanner/rss.write",
+"socialplanner/search.readonly",
+"socialplanner/setting.readonly",
+"socialplanner/setting.write",
+"socialplanner/stat.readonly",
+"socialplanner/tag.readonly",
+"socialplanner/tag.write",
+"socialplanner/filters.readonly",
+"socialplanner/medias.readonly",
+"socialplanner/medias.write",
+"socialplanner/watermarks.readonly",
+"socialplanner/watermarks.write",
+"socialplanner/metatag.readonly",
+"socialplanner/facebook.readonly",
+"socialplanner/linkedin.readonly",
+"socialplanner/twitter.readonly",
+"socialplanner/notification.readonly",
+"socialplanner/notification.write",
+"socialplanner/snapshot.readonly",
+"socialplanner/snapshot.write",
+"marketing/affiliate.write",
+"blogs.write",
+"membership.write",
+"communities.write",
+"gokollab.write",
+"certificates.write",
+"certificates.readonly",
+"adPublishing.write",
+"adPublishing.readonly",
+"prospecting.write",
+"prospecting.readonly",
+"prospecting/reports.readonly",
+"private-integration-location.readonly",
+"private-integration-location.write",
+"private-integration-company.readonly",
+"private-integration-company.write",
+"native-integrations.readonly",
+"native-integrations.write",
+"wordpress.write",
+"wordpress.read",
+"custom-menu-link.write",
+"qrcodes.write",
+"users/team-management.write",
+"users/team-management.readonly",
+"loginas.write",
+"users-sso-login-management.write",
+"users-sso-login-management.readonly",
+"sso-config.write",
+"snapshots/api.readonly",
+"snapshots/api.create",
+"snapshots/api.edit",
+"snapshots/api.push",
+"snapshots/api.refresh",
+"snapshots/api.share",
+"snapshots/api.delete",
+"internaltools.location-transfer.write",
+"internaltools.location-transfer.readonly",
+"affiliateportal.write",
+"affiliateportal.readonly",
+"companies.write",
+"internaltools.billing.write",
+"internaltools.billing.readonly",
+"internaltools.billing-common.readonly",
+"internaltools.billing-common.write",
+"voice-ai-agents.write",
+"voice-ai-agents.readonly",
+"voice-ai-common.readonly",
+"voice-ai-common.write",
+"voice-ai-agent-goals.readonly",
+"voice-ai-agent-goals.write",
+"voice-ai-dashboard.readonly",
+"agency/launchpad.write",
+"agency/launchpad.readonly",
+"launchpad/location.write",
+"launchpad/location.readonly",
+"text-ai-agents.write",
+"text-ai-agent-goals.readonly",
+"text-ai-agent-goals.write",
+"text-ai-agent-training.write",
+"text-ai-agents-dashboard.readonly",
+"locations.create",
+"locations.delete",
+"askai.write",
+"copilot.readonly",
+"locations.export.list",
+"locations.features-limits.manage",
+"locations.pause-resume",
+"locations.agency-subaccounts.manage",
+"locations.billing.manage",
+"locations.details.manage",
+"audit-logs.readonly",
+"audit-logs.export"
+]
+},
+"roles": {
+"allOf": [
+{
+"$ref": "users.RoleSchema"
+}
+]
+},
+"lcPhone": {
+"type": "object"
+},
+"platformLanguage": {
+"type": "string",
+"enum": [
+"en_US",
+"es",
+"fr_CA",
+"fr_FR",
+"nl",
+"de",
+"pt_PT",
+"pt_BR",
+"it",
+"sv",
+"da",
+"fi",
+"no"
+]
+}
+}
+},
+"users.PermissionsDto": {
+"type": "object",
+"properties": {
+"campaignsEnabled": {
+"type": "boolean",
+"default": true
+},
+"campaignsReadOnly": {
+"type": "boolean",
+"default": false
+},
+"contactsEnabled": {
+"type": "boolean",
+"default": true
+},
+"workflowsEnabled": {
+"type": "boolean",
+"default": true
+},
+"workflowsReadOnly": {
+"type": "boolean",
+"default": false
+},
+"triggersEnabled": {
+"type": "boolean",
+"default": true
+},
+"funnelsEnabled": {
+"type": "boolean",
+"default": true
+},
+"websitesEnabled": {
+"type": "boolean",
+"default": false
+},
+"opportunitiesEnabled": {
+"type": "boolean",
+"default": true
+},
+"dashboardStatsEnabled": {
+"type": "boolean",
+"default": true
+},
+"bulkRequestsEnabled": {
+"type": "boolean",
+"default": true
+},
+"appointmentsEnabled": {
+"type": "boolean",
+"default": true
+},
+"reviewsEnabled": {
+"type": "boolean",
+"default": true
+},
+"onlineListingsEnabled": {
+"type": "boolean",
+"default": true
+},
+"phoneCallEnabled": {
+"type": "boolean",
+"default": true
+},
+"conversationsEnabled": {
+"type": "boolean",
+"default": true
+},
+"assignedDataOnly": {
+"type": "boolean",
+"default": false
+},
+"adwordsReportingEnabled": {
+"type": "boolean",
+"default": false
+},
+"membershipEnabled": {
+"type": "boolean",
+"default": false
+},
+"facebookAdsReportingEnabled": {
+"type": "boolean",
+"default": false
+},
+"attributionsReportingEnabled": {
+"type": "boolean",
+"default": false
+},
+"settingsEnabled": {
+"type": "boolean",
+"default": true
+},
+"tagsEnabled": {
+"type": "boolean",
+"default": true
+},
+"leadValueEnabled": {
+"type": "boolean",
+"default": true
+},
+"marketingEnabled": {
+"type": "boolean",
+"default": true
+},
+"agentReportingEnabled": {
+"type": "boolean",
+"default": true
+},
+"botService": {
+"type": "boolean",
+"default": false
+},
+"socialPlanner": {
+"type": "boolean",
+"default": true
+},
+"bloggingEnabled": {
+"type": "boolean",
+"default": true
+},
+"invoiceEnabled": {
+"type": "boolean",
+"default": true
+},
+"affiliateManagerEnabled": {
+"type": "boolean",
+"default": true
+},
+"contentAiEnabled": {
+"type": "boolean",
+"default": true
+},
+"refundsEnabled": {
+"type": "boolean",
+"default": true
+},
+"recordPaymentEnabled": {
+"type": "boolean",
+"default": true
+},
+"cancelSubscriptionEnabled": {
+"type": "boolean",
+"default": true
+},
+"paymentsEnabled": {
+"type": "boolean",
+"default": true
+},
+"communitiesEnabled": {
+"type": "boolean",
+"default": true
+},
+"exportPaymentsEnabled": {
+"type": "boolean",
+"default": true
+}
+}
+},
+"users.RoleSchema": {
+"type": "object",
+"properties": {
+"type": {
+"type": "string"
+},
+"role": {
+"type": "string"
+},
+"locationIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"restrictSubAccount": {
+"type": "boolean"
+}
+}
+},
+"users.LocationSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"users": {
+"type": "array",
+"items": {
+"$ref": "users.UserSchema"
+}
+}
+}
+},
+"users.UserSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"firstName": {
+"type": "string"
+},
+"lastName": {
+"type": "string"
+},
+"email": {
+"type": "string"
+},
+"phone": {
+"type": "string"
+},
+"extension": {
+"type": "string"
+},
+"permissions": {
+"allOf": [
+{
+"$ref": "users.PermissionsDto"
+}
+]
+},
+"scopes": {
+"type": "string",
+"enum": [
+"campaigns.readonly",
+"campaigns.write",
+"calendars.readonly",
+"calendars/events.write",
+"calendars/groups.write",
+"calendars.write",
+"contacts.write",
+"contacts/bulkActions.write",
+"workflows.readonly",
+"workflows.write",
+"triggers.write",
+"funnels.write",
+"forms.write",
+"surveys.write",
+"quizzes.write",
+"websites.write",
+"medias.write",
+"medias.readonly",
+"opportunities.write",
+"opportunities/leadValue.readonly",
+"opportunities/bulkActions.write",
+"pipelines.create",
+"reporting/phone.readonly",
+"reporting/adwords.readonly",
+"reporting/facebookAds.readonly",
+"reporting/attributions.readonly",
+"prospecting/auditReport.write",
+"reporting/reports.readonly",
+"reporting/agent.readonly",
+"reporting/reports.write",
+"reporting/stats.export",
+"payments.write",
+"payments/records.write",
+"payments/orders.readonly",
+"payments/orders.export",
+"payments/orders.import",
+"payments/orders.collectPayment",
+"payments/subscriptions.readonly",
+"payments/subscriptions.write",
+"payments/subscriptions.update",
+"payments/subscriptions.export",
+"payments/subscriptions.pauseResumeCancel",
+"payments/subscriptions.sharePaymentMethod",
+"payments/transactions.readonly",
+"payments/transactions.export",
+"payments/transactions.import",
+"payments/transactions.refund",
+"payments/transactions.viewReceipts",
+"payments/taxesSettings.readonly",
+"payments/settings.readonly",
+"payments/taxesSettings.updateInclusiveExclusive",
+"payments/taxesSettings.manageRates",
+"payments/taxesSettings.configureAutomatic",
+"products.readonly",
+"products.write",
+"products.delete",
+"products.duplicate",
+"products.bulkActions",
+"payments/settings.write",
+"payments/settings.configureReceipt",
+"payments/settings.configureSubscription",
+"invoices.write",
+"invoices.readonly",
+"invoices/schedule.readonly",
+"invoices/schedule.write",
+"invoices/template.readonly",
+"invoices/template.write",
+"reputation/review.write",
+"reputation/listing.write",
+"reputation/reviewsAIAgents.write",
+"reputation/gbp.write",
+"conversations.write",
+"conversations.readonly",
+"conversations/message.readonly",
+"conversations/message.write",
+"contentAI.write",
+"ai-studio.readonly",
+"ai-studio.write",
+"dashboard/stats.readonly",
+"locations/tags.write",
+"locations/tags.readonly",
+"marketing.write",
+"eliza.write",
+"settings.write",
+"socialplanner/post.write",
+"socialplanner/account.readonly",
+"socialplanner/account.write",
+"socialplanner/category.readonly",
+"socialplanner/category.write",
+"socialplanner/csv.readonly",
+"socialplanner/csv.write",
+"socialplanner/group.write",
+"socialplanner/hashtag.readonly",
+"socialplanner/hashtag.write",
+"socialplanner/oauth.readonly",
+"socialplanner/oauth.write",
+"socialplanner/post.readonly",
+"socialplanner/recurring.readonly",
+"socialplanner/recurring.write",
+"socialplanner/review.readonly",
+"socialplanner/review.write",
+"socialplanner/rss.readonly",
+"socialplanner/rss.write",
+"socialplanner/search.readonly",
+"socialplanner/setting.readonly",
+"socialplanner/setting.write",
+"socialplanner/stat.readonly",
+"socialplanner/tag.readonly",
+"socialplanner/tag.write",
+"socialplanner/filters.readonly",
+"socialplanner/medias.readonly",
+"socialplanner/medias.write",
+"socialplanner/watermarks.readonly",
+"socialplanner/watermarks.write",
+"socialplanner/metatag.readonly",
+"socialplanner/facebook.readonly",
+"socialplanner/linkedin.readonly",
+"socialplanner/twitter.readonly",
+"socialplanner/notification.readonly",
+"socialplanner/notification.write",
+"socialplanner/snapshot.readonly",
+"socialplanner/snapshot.write",
+"marketing/affiliate.write",
+"blogs.write",
+"membership.write",
+"communities.write",
+"gokollab.write",
+"certificates.write",
+"certificates.readonly",
+"adPublishing.write",
+"adPublishing.readonly",
+"prospecting.write",
+"prospecting.readonly",
+"prospecting/reports.readonly",
+"private-integration-location.readonly",
+"private-integration-location.write",
+"private-integration-company.readonly",
+"private-integration-company.write",
+"native-integrations.readonly",
+"native-integrations.write",
+"wordpress.write",
+"wordpress.read",
+"custom-menu-link.write",
+"qrcodes.write",
+"users/team-management.write",
+"users/team-management.readonly",
+"loginas.write",
+"users-sso-login-management.write",
+"users-sso-login-management.readonly",
+"sso-config.write",
+"snapshots/api.readonly",
+"snapshots/api.create",
+"snapshots/api.edit",
+"snapshots/api.push",
+"snapshots/api.refresh",
+"snapshots/api.share",
+"snapshots/api.delete",
+"internaltools.location-transfer.write",
+"internaltools.location-transfer.readonly",
+"affiliateportal.write",
+"affiliateportal.readonly",
+"companies.write",
+"internaltools.billing.write",
+"internaltools.billing.readonly",
+"internaltools.billing-common.readonly",
+"internaltools.billing-common.write",
+"voice-ai-agents.write",
+"voice-ai-agents.readonly",
+"voice-ai-common.readonly",
+"voice-ai-common.write",
+"voice-ai-agent-goals.readonly",
+"voice-ai-agent-goals.write",
+"voice-ai-dashboard.readonly",
+"agency/launchpad.write",
+"agency/launchpad.readonly",
+"launchpad/location.write",
+"launchpad/location.readonly",
+"text-ai-agents.write",
+"text-ai-agent-goals.readonly",
+"text-ai-agent-goals.write",
+"text-ai-agent-training.write",
+"text-ai-agents-dashboard.readonly",
+"locations.create",
+"locations.delete",
+"askai.write",
+"copilot.readonly",
+"locations.export.list",
+"locations.features-limits.manage",
+"locations.pause-resume",
+"locations.agency-subaccounts.manage",
+"locations.billing.manage",
+"locations.details.manage",
+"audit-logs.readonly",
+"audit-logs.export"
+]
+},
+"roles": {
+"allOf": [
+{
+"$ref": "users.RoleSchema"
+}
+]
+},
+"deleted": {
+"type": "boolean"
+},
+"lcPhone": {
+"type": "object"
+},
+"platformLanguage": {
+"type": "string",
+"enum": [
+"en_US",
+"es",
+"fr_CA",
+"fr_FR",
+"nl",
+"de",
+"pt_PT",
+"pt_BR",
+"it",
+"sv",
+"da",
+"fi",
+"no"
+]
+}
+}
+},
+"products.ListProductsResponseDto": {
+"type": "object",
+"properties": {
+"products": {
+"type": "array",
+"items": {
+"$ref": "products.DefaultProductResponseDto"
+}
+},
+"total": {
+"type": "array",
+"items": {
+"$ref": "products.ListProductsStats"
+}
+}
+},
+"required": [
+"products",
+"total"
+]
+},
+"products.DefaultProductResponseDto": {
+"type": "object",
+"properties": {
+"_id": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"variants": {
+"type": "array",
+"items": {
+"$ref": "products.ProductVariantDto"
+}
+},
+"locationId": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"productType": {
+"type": "string"
+},
+"availableInStore": {
+"type": "boolean"
+},
+"createdAt": {
+"format": "date-time",
+"type": "string"
+},
+"updatedAt": {
+"format": "date-time",
+"type": "string"
+},
+"statementDescriptor": {
+"type": "string"
+},
+"image": {
+"type": "string"
+},
+"collectionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"isTaxesEnabled": {
+"type": "boolean",
+"default": false
+},
+"taxes": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"automaticTaxCategoryId": {
+"type": "string"
+},
+"label": {
+"allOf": [
+{
+"$ref": "products.ProductLabelDto"
+}
+]
+},
+"slug": {
+"type": "string"
+}
+},
+"required": [
+"_id",
+"locationId",
+"name",
+"productType",
+"createdAt",
+"updatedAt"
+]
+},
+"products.ProductVariantDto": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"options": {
+"type": "array",
+"items": {
+"$ref": "products.ProductVariantOptionDto"
+}
+}
+},
+"required": [
+"id",
+"name",
+"options"
+]
+},
+"products.ProductVariantOptionDto": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+}
+},
+"required": [
+"id",
+"name"
+]
+},
+"products.ProductLabelDto": {
+"type": "object",
+"properties": {
+"title": {
+"type": "string"
+},
+"startDate": {
+"type": "string"
+},
+"endDate": {
+"type": "string"
+}
+},
+"required": [
+"title"
+]
+},
+"products.ListProductsStats": {
+"type": "object",
+"properties": {
+"total": {
+"type": "number"
+}
+},
+"required": [
+"total"
+]
+},
+"products.CreateProductDto": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"productType": {
+"type": "string",
+"enum": [
+"DIGITAL",
+"PHYSICAL",
+"SERVICE",
+"PHYSICAL/DIGITAL"
+]
+},
+"image": {
+"type": "string"
+},
+"statementDescriptor": {
+"type": "string"
+},
+"availableInStore": {
+"type": "boolean"
+},
+"medias": {
+"type": "array",
+"items": {
+"$ref": "products.ProductMediaDto"
+}
+},
+"variants": {
+"type": "array",
+"items": {
+"$ref": "products.ProductVariantDto"
+}
+},
+"collectionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"isTaxesEnabled": {
+"type": "boolean",
+"default": false
+},
+"taxes": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"automaticTaxCategoryId": {
+"type": "string"
+},
+"isLabelEnabled": {
+"type": "boolean",
+"default": false
+},
+"label": {
+"allOf": [
+{
+"$ref": "products.ProductLabelDto"
+}
+]
+},
+"slug": {
+"type": "string"
+},
+"seo": {
+"allOf": [
+{
+"$ref": "products.ProductSEODto"
+}
+]
+},
+"taxInclusive": {
+"type": "boolean",
+"default": false
+}
+},
+"required": [
+"name",
+"locationId",
+"productType"
+]
+},
+"products.ProductMediaDto": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"title": {
+"type": "string"
+},
+"url": {
+"type": "string"
+},
+"type": {
+"type": "string",
+"enum": [
+"image",
+"video"
+]
+},
+"isFeatured": {
+"type": "boolean"
+},
+"priceIds": {
+"type": "array",
+"items": {
+"type": "array"
+}
+}
+},
+"required": [
+"id",
+"url",
+"type"
+]
+},
+"products.ProductSEODto": {
+"type": "object",
+"properties": {
+"title": {
+"type": "string"
+},
+"description": {
+"type": "string"
+}
+}
+},
+"products.CreateProductResponseDto": {
+"type": "object",
+"properties": {
+"_id": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"variants": {
+"type": "array",
+"items": {
+"$ref": "products.ProductVariantDto"
+}
+},
+"locationId": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"productType": {
+"type": "string"
+},
+"availableInStore": {
+"type": "boolean"
+},
+"createdAt": {
+"format": "date-time",
+"type": "string"
+},
+"updatedAt": {
+"format": "date-time",
+"type": "string"
+},
+"statementDescriptor": {
+"type": "string"
+},
+"image": {
+"type": "string"
+},
+"collectionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"isTaxesEnabled": {
+"type": "boolean",
+"default": false
+},
+"taxes": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"automaticTaxCategoryId": {
+"type": "string"
+},
+"label": {
+"allOf": [
+{
+"$ref": "products.ProductLabelDto"
+}
+]
+},
+"slug": {
+"type": "string"
+}
+},
+"required": [
+"_id",
+"locationId",
+"name",
+"productType",
+"createdAt",
+"updatedAt"
+]
+},
+"products.ListPricesResponseDto": {
+"type": "object",
+"properties": {
+"prices": {
+"type": "array",
+"items": {
+"$ref": "products.DefaultPriceResponseDto"
+}
+},
+"total": {
+"type": "number",
+"default": "Total number of prices available"
+}
+},
+"required": [
+"prices",
+"total"
+]
+},
+"products.DefaultPriceResponseDto": {
+"type": "object",
+"properties": {
+"_id": {
+"type": "string"
+},
+"membershipOffers": {
+"type": "array",
+"items": {
+"$ref": "products.MembershipOfferDto"
+}
+},
+"variantOptionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"locationId": {
+"type": "string"
+},
+"product": {
+"type": "string"
+},
+"userId": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"type": {
+"type": "string",
+"enum": [
+"one_time",
+"recurring"
+]
+},
+"currency": {
+"type": "string"
+},
+"amount": {
+"type": "number"
+},
+"recurring": {
+"allOf": [
+{
+"$ref": "products.RecurringDto"
+}
+]
+},
+"createdAt": {
+"format": "date-time",
+"type": "string"
+},
+"updatedAt": {
+"format": "date-time",
+"type": "string"
+},
+"compareAtPrice": {
+"type": "number"
+},
+"trackInventory": {
+"type": "boolean"
+},
+"availableQuantity": {
+"type": "number"
+},
+"allowOutOfStockPurchases": {
+"type": "boolean"
+}
+},
+"required": [
+"_id",
+"name",
+"type",
+"currency",
+"amount"
+]
+},
+"products.MembershipOfferDto": {
+"type": "object",
+"properties": {
+"label": {
+"type": "string"
+},
+"value": {
+"type": "string"
+},
+"_id": {
+"type": "string"
+}
+},
+"required": [
+"label",
+"value",
+"_id"
+]
+},
+"products.RecurringDto": {
+"type": "object",
+"properties": {
+"interval": {
+"type": "string",
+"enum": [
+"day",
+"month",
+"week",
+"year"
+]
+},
+"intervalCount": {
+"type": "number"
+}
+},
+"required": [
+"interval",
+"intervalCount"
+]
+},
+"products.CreatePriceDto": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string"
+},
+"type": {
+"type": "string",
+"enum": [
+"one_time",
+"recurring"
+]
+},
+"currency": {
+"type": "string"
+},
+"amount": {
+"type": "number"
+},
+"recurring": {
+"allOf": [
+{
+"$ref": "products.RecurringDto"
+}
+]
+},
+"description": {
+"type": "string"
+},
+"membershipOffers": {
+"type": "array",
+"items": {
+"$ref": "products.MembershipOfferDto"
+}
+},
+"trialPeriod": {
+"type": "number"
+},
+"totalCycles": {
+"type": "number"
+},
+"setupFee": {
+"type": "number"
+},
+"variantOptionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"compareAtPrice": {
+"type": "number"
+},
+"locationId": {
+"type": "string"
+},
+"userId": {
+"type": "string"
+},
+"meta": {
+"allOf": [
+{
+"$ref": "products.PriceMetaDto"
+}
+]
+},
+"trackInventory": {
+"type": "boolean"
+},
+"availableQuantity": {
+"type": "number"
+},
+"allowOutOfStockPurchases": {
+"type": "boolean"
+},
+"sku": {
+"type": "string"
+},
+"shippingOptions": {
+"allOf": [
+{
+"$ref": "products.ShippingOptionsDto"
+}
+]
+},
+"isDigitalProduct": {
+"type": "boolean"
+},
+"digitalDelivery": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"name",
+"type",
+"currency",
+"amount",
+"locationId"
+]
+},
+"products.PriceMetaDto": {
+"type": "object",
+"properties": {
+"source": {
+"type": "string",
+"enum": [
+"stripe",
+"woocommerce",
+"shopify"
+]
+},
+"sourceId": {
+"type": "string"
+},
+"stripePriceId": {
+"type": "string"
+},
+"internalSource": {
+"type": "string",
+"enum": [
+"agency_plan",
+"funnel",
+"membership",
+"communities",
+"gokollab",
+"calendar"
+]
+}
+},
+"required": [
+"source",
+"stripePriceId",
+"internalSource"
+]
+},
+"products.ShippingOptionsDto": {
+"type": "object",
+"properties": {
+"weight": {
+"allOf": [
+{
+"$ref": "products.WeightOptionsDto"
+}
+]
+},
+"dimensions": {
+"allOf": [
+{
+"$ref": "products.PriceDimensionsDto"
+}
+]
+}
+}
+},
+"products.WeightOptionsDto": {
+"type": "object",
+"properties": {
+"value": {
+"type": "number"
+},
+"unit": {
+"type": "string",
+"enum": [
+"kg",
+"lb",
+"g",
+"oz"
+]
+}
+},
+"required": [
+"value",
+"unit"
+]
+},
+"products.PriceDimensionsDto": {
+"type": "object",
+"properties": {
+"height": {
+"type": "number"
+},
+"width": {
+"type": "number"
+},
+"length": {
+"type": "number"
+},
+"unit": {
+"type": "string",
+"enum": [
+"cm",
+"in",
+"m"
+]
+}
+},
+"required": [
+"height",
+"width",
+"length",
+"unit"
+]
+},
+"products.CreatePriceResponseDto": {
+"type": "object",
+"properties": {
+"_id": {
+"type": "string"
+},
+"membershipOffers": {
+"type": "array",
+"items": {
+"$ref": "products.MembershipOfferDto"
+}
+},
+"variantOptionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"locationId": {
+"type": "string"
+},
+"product": {
+"type": "string"
+},
+"userId": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"type": {
+"type": "string",
+"enum": [
+"one_time",
+"recurring"
+]
+},
+"currency": {
+"type": "string"
+},
+"amount": {
+"type": "number"
+},
+"recurring": {
+"allOf": [
+{
+"$ref": "products.RecurringDto"
+}
+]
+},
+"createdAt": {
+"format": "date-time",
+"type": "string"
+},
+"updatedAt": {
+"format": "date-time",
+"type": "string"
+},
+"compareAtPrice": {
+"type": "number"
+},
+"trackInventory": {
+"type": "boolean"
+},
+"availableQuantity": {
+"type": "number"
+},
+"allowOutOfStockPurchases": {
+"type": "boolean"
+}
+},
+"required": [
+"_id",
+"name",
+"type",
+"currency",
+"amount"
+]
+},
+"v3/workflows-v3.StepTypesResponseDto": {
+"type": "object",
+"properties": {
+"locationId": {
+"type": "string"
+},
+"total": {
+"type": "number"
+},
+"count": {
+"type": "number"
+},
+"skip": {
+"type": "number"
+},
+"stepTypes": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.StepTypeDto"
+}
+},
+"notFound": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.StepTypeNotFoundDto"
+}
+},
+"warnings": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionWarningDto"
+}
+}
+},
+"required": [
+"locationId",
+"total",
+"count",
+"skip",
+"stepTypes",
+"notFound",
+"warnings"
+]
+},
+"v3/workflows-v3.StepTypeDto": {
+"type": "object",
+"properties": {
+"kind": {
+"type": "string"
+},
+"type": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"category": {
+"type": "string"
+},
+"provider": {
+"type": "string"
+},
+"availability": {
+"allOf": [
+{
+"$ref": "v3/workflows-v3.StepTypeAvailabilityDto"
+}
+]
+},
+"fields": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.StepTypeFieldDto"
+}
+},
+"assetReferences": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.StepTypeAssetReferenceDto"
+}
+},
+"triggerFilters": {
+"type": "object",
+"additionalProperties": true
+},
+"conditionContract": {
+"type": "object",
+"additionalProperties": true
+}
+},
+"required": [
+"kind",
+"type",
+"name"
+]
+},
+"v3/workflows-v3.StepTypeAvailabilityDto": {
+"type": "object",
+"properties": {
+"canAdd": {
+"type": "boolean"
+},
+"reason": {
+"type": "string"
+}
+},
+"required": [
+"canAdd"
+]
+},
+"v3/workflows-v3.StepTypeFieldDto": {
+"type": "object",
+"properties": {
+"field": {
+"type": "string"
+},
+"fieldType": {
+"type": "string"
+},
+"required": {
+"type": "boolean"
+},
+"requiredEnforcement": {
+"type": "string",
+"enum": [
+"builder-and-ir",
+"builder-only"
+]
+},
+"itemsType": {
+"type": "string"
+},
+"title": {
+"type": "string"
+},
+"helpText": {
+"type": "string"
+},
+"options": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"assetType": {
+"type": "string"
+},
+"hasDynamicOptions": {
+"type": "boolean"
+}
+},
+"required": [
+"field",
+"fieldType",
+"required"
+]
+},
+"v3/workflows-v3.StepTypeAssetReferenceDto": {
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+},
+"assetType": {
+"type": "string"
+}
+},
+"required": [
+"path",
+"assetType"
+]
+},
+"v3/workflows-v3.StepTypeNotFoundDto": {
+"type": "object",
+"properties": {
+"type": {
+"type": "string"
+}
+},
+"required": [
+"type"
+]
+},
+"v3/workflows-v3.WorkflowDefinitionWarningDto": {
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+},
+"message": {
+"type": "string"
+},
+"type": {
+"type": "string"
+}
+}
+},
+"v3/workflows-v3.WorkflowApiNotEnabledDto": {
+"type": "object",
+"properties": {
+"statusCode": {
+"type": "number"
+},
+"error": {
+"type": "string"
+},
+"code": {
+"type": "string"
+},
+"message": {
+"type": "string"
+}
+}
+},
+"v3/workflows-v3.WorkflowDefinitionUnprocessableDto": {
+"type": "object",
+"properties": {
+"statusCode": {
+"type": "number"
+},
+"message": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"error": {
+"type": "string"
+},
+"errors": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionErrorDto"
+}
+}
+}
+},
+"v3/workflows-v3.WorkflowDefinitionErrorDto": {
+"type": "object",
+"properties": {
+"code": {
+"type": "string"
+},
+"message": {
+"type": "string"
+},
+"path": {
+"type": "string"
+},
+"stage": {
+"type": "string"
+},
+"context": {
+"type": "object",
+"additionalProperties": true
+}
+}
+},
+"v3/workflows-v3.WorkflowRateLimitedDto": {
+"type": "object",
+"properties": {
+"statusCode": {
+"type": "number"
+},
+"message": {
+"type": "string"
+}
+}
+},
+"v3/workflows-v3.ValidateWorkflowDefinitionDto": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string",
+"maxLength": 500
+},
+"source": {
+"allOf": [
+{
+"$ref": "v3/workflows-v3.WorkflowDefinitionSourceDto"
+}
+]
+},
+"triggers": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionTriggerDto"
+}
+},
+"triggerRelation": {
+"type": "string",
+"enum": [
+"and",
+"or"
+]
+},
+"actions": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionActionDto"
+}
+},
+"edges": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionEdgeDto"
+}
+},
+"settings": {
+"allOf": [
+{
+"$ref": "v3/workflows-v3.WorkflowDefinitionSettingsDto"
+}
+]
+},
+"folderName": {
+"type": "string"
+},
+"folderPath": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"createFolderIfMissing": {
+"type": "boolean"
+},
+"version": {
+"type": "number"
+},
+"workflowId": {
+"type": "string"
+}
+},
+"required": [
+"name",
+"source",
+"triggers",
+"actions",
+"edges"
+]
+},
+"v3/workflows-v3.WorkflowDefinitionSourceDto": {
+"type": "object",
+"properties": {
+"system": {
+"type": "string"
+},
+"workflowId": {
+"type": "string"
+}
+},
+"required": [
+"system"
+]
+},
+"v3/workflows-v3.WorkflowDefinitionTriggerDto": {
+"type": "object",
+"properties": {
+"type": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"conditions": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": true
+}
+},
+"scheduleConfig": {
+"allOf": [
+{
+"$ref": "v3/workflows-v3.WorkflowDefinitionScheduleConfigDto"
+}
+]
+},
+"id": {
+"type": "string",
+"maxLength": 200
+},
+"position": {
+"allOf": [
+{
+"$ref": "v3/workflows-v3.WorkflowDefinitionPositionDto"
+}
+]
+},
+"testResponse": {
+"type": "object",
+"additionalProperties": true
+},
+"metadata": {
+"type": "object",
+"additionalProperties": true
+},
+"workflowsTriggerType": {
+"type": "string"
+},
+"integrationAccountId": {
+"type": "string"
+},
+"masterType": {
+"type": "string"
+},
+"targetActionId": {
+"type": "string"
+}
+},
+"required": [
+"type"
+]
+},
+"v3/workflows-v3.WorkflowDefinitionScheduleConfigDto": {
+"type": "object",
+"properties": {
+"stopAt": {
+"type": "number"
+},
+"skipWeekends": {
+"type": "boolean"
+}
+}
+},
+"v3/workflows-v3.WorkflowDefinitionPositionDto": {
+"type": "object",
+"properties": {
+"x": {
+"type": "number"
+},
+"y": {
+"type": "number"
+}
+},
+"required": [
+"x",
+"y"
+]
+},
+"v3/workflows-v3.WorkflowDefinitionActionDto": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string",
+"maxLength": 200
+},
+"type": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"attributes": {
+"type": "object",
+"additionalProperties": true
+},
+"position": {
+"allOf": [
+{
+"$ref": "v3/workflows-v3.WorkflowDefinitionPositionDto"
+}
+]
+},
+"metadata": {
+"type": "object",
+"additionalProperties": true
+},
+"workflowsActionType": {
+"type": "string"
+},
+"isMarketplaceAction": {
+"type": "boolean"
+},
+"container": {
+"type": "string"
+}
+},
+"required": [
+"id",
+"type"
+]
+},
+"v3/workflows-v3.WorkflowDefinitionEdgeDto": {
+"type": "object",
+"properties": {
+"from": {
+"type": "string"
+},
+"to": {
+"type": "string"
+},
+"branch": {
+"type": "string"
+},
+"goto": {
+"type": "boolean"
+}
+},
+"required": [
+"from",
+"to"
+]
+},
+"v3/workflows-v3.WorkflowDefinitionSettingsDto": {
+"type": "object",
+"properties": {
+"allowReEntry": {
+"type": "boolean"
+},
+"allowMultipleOpportunities": {
+"type": "boolean"
+},
+"stopOnResponse": {
+"type": "boolean"
+},
+"isConversationsMarkAsRead": {
+"type": "boolean"
+},
+"timezone": {
+"type": "string",
+"enum": [
+"account",
+"contact"
+]
+},
+"window": {
+"allOf": [
+{
+"$ref": "v3/workflows-v3.WorkflowDefinitionWindowDto"
+}
+]
+},
+"senderAddress": {
+"type": "object",
+"additionalProperties": true
+}
+}
+},
+"v3/workflows-v3.WorkflowDefinitionWindowDto": {
+"type": "object",
+"properties": {
+"condition": {
+"type": "string"
+},
+"start": {
+"type": "string"
+},
+"end": {
+"type": "string"
+},
+"days": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"condition",
+"start"
+]
+},
+"v3/workflows-v3.ValidateWorkflowDefinitionResponseDto": {
+"type": "object",
+"properties": {
+"valid": {
+"type": "boolean"
+},
+"errors": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionErrorDto"
+}
+},
+"warnings": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionWarningDto"
+}
+}
+},
+"required": [
+"valid",
+"errors",
+"warnings"
+]
+},
+"v3/workflows-v3.WorkflowUnsupportedMediaTypeDto": {
+"type": "object",
+"properties": {
+"statusCode": {
+"type": "number"
+},
+"message": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"error": {
+"type": "string"
+}
+}
+},
+"v3/workflows-v3.WorkflowSearchDto": {
+"type": "object",
+"properties": {
+"filters": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowSearchFilterDto"
+}
+},
+"sort": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowSearchSortDto"
+}
+},
+"limit": {
+"type": "number",
+"default": 20
+},
+"offset": {
+"type": "number"
+},
+"searchAfter": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+}
+},
+"v3/workflows-v3.WorkflowSearchFilterDto": {
+"type": "object",
+"properties": {
+"field": {
+"type": "string",
+"enum": [
+"workflowId",
+"name",
+"status",
+"type",
+"customObjectType",
+"folderId",
+"updatedBy",
+"createdAt",
+"updatedAt"
+]
+},
+"operator": {
+"type": "string",
+"enum": [
+"eq",
+"not_eq",
+"in",
+"contains",
+"not_contains",
+"gt",
+"gte",
+"lt",
+"lte"
+]
+},
+"value": {
+"oneOf": [
+{
+"type": "string"
+},
+{
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+]
+}
+},
+"required": [
+"field",
+"operator",
+"value"
+]
+},
+"v3/workflows-v3.WorkflowSearchSortDto": {
+"type": "object",
+"properties": {
+"field": {
+"type": "string",
+"enum": [
+"workflowId",
+"name",
+"status",
+"type",
+"customObjectType",
+"folderId",
+"updatedBy",
+"createdAt",
+"updatedAt"
+]
+},
+"direction": {
+"type": "string",
+"enum": [
+"asc",
+"desc"
+]
+}
+},
+"required": [
+"field",
+"direction"
+]
+},
+"v3/workflows-v3.WorkflowSearchResponseDto": {
+"type": "object",
+"properties": {
+"total": {
+"type": "number"
+},
+"count": {
+"type": "number"
+},
+"offset": {
+"type": "number"
+},
+"workflows": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowSearchResultDto"
+}
+},
+"searchAfter": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"total",
+"count",
+"workflows"
+]
+},
+"v3/workflows-v3.WorkflowSearchResultDto": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"description": {
+"type": "string",
+"nullable": true
+},
+"status": {
+"type": "string"
+},
+"folderId": {
+"type": "string",
+"nullable": true
+},
+"workflowType": {
+"type": "string"
+},
+"createdBy": {
+"type": "string",
+"nullable": true
+},
+"updatedBy": {
+"type": "string"
+},
+"createdAt": {
+"type": "string"
+},
+"updatedAt": {
+"type": "string"
+}
+},
+"required": [
+"id"
+]
+},
+"v3/workflows-v3.CreateWorkflowDefinitionDto": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string",
+"maxLength": 500
+},
+"source": {
+"allOf": [
+{
+"$ref": "v3/workflows-v3.WorkflowDefinitionSourceDto"
+}
+]
+},
+"triggers": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionTriggerDto"
+}
+},
+"triggerRelation": {
+"type": "string",
+"enum": [
+"and",
+"or"
+]
+},
+"actions": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionActionDto"
+}
+},
+"edges": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionEdgeDto"
+}
+},
+"settings": {
+"allOf": [
+{
+"$ref": "v3/workflows-v3.WorkflowDefinitionSettingsDto"
+}
+]
+},
+"folderName": {
+"type": "string"
+},
+"folderPath": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"createFolderIfMissing": {
+"type": "boolean"
+},
+"version": {
+"type": "number"
+}
+},
+"required": [
+"name",
+"source",
+"triggers",
+"actions",
+"edges"
+]
+},
+"v3/workflows-v3.CreateWorkflowDefinitionResponseDto": {
+"type": "object",
+"properties": {
+"workflowId": {
+"type": "string"
+},
+"status": {
+"type": "string",
+"enum": [
+"draft",
+"published"
+]
+},
+"definition": {
+"type": "object",
+"additionalProperties": true
+},
+"warnings": {
+"type": "array",
+"items": {
+"$ref": "v3/workflows-v3.WorkflowDefinitionWarningDto"
+}
+}
+},
+"required": [
+"workflowId",
+"warnings"
+]
+},
+"locations.CustomFieldsListSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"customFields": {
+"type": "array",
+"items": {
+"$ref": "locations.CustomFieldSchema"
+}
+}
+}
+},
+"locations.CustomFieldSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"fieldKey": {
+"type": "string"
+},
+"placeholder": {
+"type": "string"
+},
+"dataType": {
+"type": "string",
+"enum": [
+"TEXT",
+"LARGE_TEXT",
+"NUMERICAL",
+"PHONE",
+"MONETORY",
+"CHECKBOX",
+"SINGLE_OPTIONS",
+"MULTIPLE_OPTIONS",
+"FLOAT",
+"TIME",
+"DATE",
+"TEXTBOX_LIST",
+"FILE_UPLOAD",
+"SIGNATURE",
+"RADIO",
+"URL",
+"DATE_TIME",
+"USER",
+"RICH_TEXT"
+]
+},
+"position": {
+"type": "number"
+},
+"picklistOptions": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"picklistImageOptions": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"isAllowedCustomOption": {
+"type": "boolean"
+},
+"isMultiFileAllowed": {
+"type": "boolean"
+},
+"maxFileLimit": {
+"type": "number"
+},
+"locationId": {
+"type": "string"
+},
+"model": {
+"type": "string",
+"enum": [
+"contact",
+"opportunity"
+]
+},
+"urlValidation": {
+"allOf": [
+{
+"$ref": "locations.UrlValidationDto"
+}
+]
+},
+"dateTimeValidation": {
+"allOf": [
+{
+"$ref": "locations.DateTimeValidationDto"
+}
+]
+},
+"userFieldConfig": {
+"allOf": [
+{
+"$ref": "locations.UserFieldConfigDto"
+}
+]
+},
+"optionDisplayType": {
+"type": "string",
+"enum": [
+"TEXT_ONLY",
+"TEXT_WITH_ICON",
+"TEXT_WITH_IMAGE"
+]
+}
+}
+},
+"locations.UrlValidationDto": {
+"type": "object",
+"properties": {
+"mode": {
+"type": "string",
+"enum": [
+"allow_all",
+"allow_only",
+"block"
+]
+},
+"allowedDomains": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"blockedDomains": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+}
+},
+"locations.DateTimeValidationDto": {
+"type": "object",
+"properties": {
+"mode": {
+"type": "string",
+"enum": [
+"any",
+"future_only",
+"past_only",
+"range"
+]
+},
+"bufferDays": {
+"type": "number"
+},
+"rollingDays": {
+"type": "number"
+},
+"rangeMin": {
+"type": "string"
+},
+"rangeMax": {
+"type": "string"
+},
+"daysAllowed": {
+"type": "array",
+"items": {
+"type": "number"
+}
+},
+"inputType": {
+"type": "string",
+"enum": [
+"date_only",
+"time_only",
+"date_and_time"
+]
+}
+}
+},
+"locations.UserFieldConfigDto": {
+"type": "object",
+"properties": {
+"multiSelect": {
+"type": "boolean"
+}
+}
+},
+"locations.CreateCustomFieldsDTO": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string"
+},
+"dataType": {
+"type": "string",
+"enum": [
+"TEXT",
+"LARGE_TEXT",
+"NUMERICAL",
+"PHONE",
+"MONETORY",
+"CHECKBOX",
+"SINGLE_OPTIONS",
+"MULTIPLE_OPTIONS",
+"FLOAT",
+"TIME",
+"DATE",
+"TEXTBOX_LIST",
+"FILE_UPLOAD",
+"SIGNATURE",
+"RADIO",
+"URL",
+"DATE_TIME",
+"USER",
+"RICH_TEXT"
+]
+},
+"placeholder": {
+"type": "string"
+},
+"acceptedFormat": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"isMultipleFile": {
+"type": "boolean"
+},
+"maxNumberOfFiles": {
+"type": "number"
+},
+"textBoxListOptions": {
+"type": "array",
+"items": {
+"anyOf": [
+{
+"$ref": "locations.textBoxListOptionsSchema"
+},
+{
+"$ref": "locations.textBoxListOptionsSchema"
+}
+]
+}
+},
+"position": {
+"type": "number",
+"default": 0
+},
+"model": {
+"type": "string",
+"enum": [
+"contact",
+"opportunity"
+]
+},
+"urlValidation": {
+"allOf": [
+{
+"$ref": "locations.UrlValidationDto"
+}
+]
+},
+"dateTimeValidation": {
+"allOf": [
+{
+"$ref": "locations.DateTimeValidationDto"
+}
+]
+},
+"userFieldConfig": {
+"allOf": [
+{
+"$ref": "locations.UserFieldConfigDto"
+}
+]
+},
+"optionDisplayType": {
+"type": "string",
+"enum": [
+"TEXT_ONLY",
+"TEXT_WITH_ICON",
+"TEXT_WITH_IMAGE"
+]
+}
+},
+"required": [
+"name",
+"dataType"
+]
+},
+"locations.textBoxListOptionsSchema": {
+"type": "object",
+"properties": {
+"label": {
+"type": "string"
+},
+"prefillValue": {
+"type": "string"
+}
+}
+},
+"locations.CustomFieldSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"customField": {
+"$ref": "locations.CustomFieldSchema"
+}
+}
+},
+"locations.CustomValuesListSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"customValues": {
+"type": "array",
+"items": {
+"$ref": "locations.CustomValueSchema"
+}
+}
+}
+},
+"locations.CustomValueSchema": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"fieldKey": {
+"type": "string"
+},
+"value": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+}
+}
+},
+"locations.customValuesDTO": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string"
+},
+"value": {
+"type": "string"
+}
+},
+"required": [
+"name"
+]
+},
+"locations.CustomValueIdSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"customValue": {
+"allOf": [
+{
+"$ref": "locations.CustomValueSchema"
+}
+]
+}
+}
+},
+"locations.DuplicateKeyBadRequestDTO": {
+"type": "object",
+"properties": {
+"statusCode": {
+"type": "number"
+},
+"message": {
+"type": "string"
+},
+"error": {
+"type": "string"
+},
+"meta": {
+"allOf": [
+{
+"$ref": "locations.DuplicateKeyMetaDto"
+}
+]
+}
+},
+"required": [
+"statusCode",
+"message"
+]
+},
+"locations.DuplicateKeyMetaDto": {
+"type": "object",
+"properties": {
+"existingId": {
+"type": "string"
+},
+"fieldKey": {
+"type": "string"
+}
+},
+"required": [
+"existingId",
+"fieldKey"
+]
+},
+"locations.LocationTagsSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"tags": {
+"type": "array",
+"items": {
+"$ref": "locations.LocationTagsSchema"
+}
+}
+}
+},
+"locations.LocationTagsSchema": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"id": {
+"type": "string"
+},
+"categoryId": {
+"type": "string",
+"nullable": true
+},
+"description": {
+"type": "string",
+"nullable": true
+},
+"color": {
+"type": "string",
+"nullable": true
+}
+}
+},
+"locations.tagBody": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string"
+},
+"categoryId": {
+"type": "string",
+"nullable": true
+},
+"description": {
+"type": "string"
+},
+"color": {
+"type": "string"
+}
+},
+"required": [
+"name"
+]
+},
+"locations.LocationTagSuccessfulResponseDto": {
+"type": "object",
+"properties": {
+"tag": {
+"$ref": "locations.LocationTagsSchema"
+}
+}
+},
+"locations.TagBadRequestDto": {
+"type": "object",
+"properties": {
+"statusCode": {
+"type": "number"
+},
+"message": {
+"type": "string"
+},
+"error": {
+"type": "string"
+},
+"meta": {
+"allOf": [
+{
+"$ref": "locations.TagBadRequestMetaDto"
+}
+]
+}
+}
+},
+"locations.TagBadRequestMetaDto": {
+"type": "object",
+"properties": {
+"existingId": {
+"type": "string"
+}
+},
+"required": [
+"existingId"
+]
+},
+"payments.ListSubscriptionResponseDto": {
+"type": "object",
+"properties": {
+"data": {
+"type": "array",
+"items": {
+"$ref": "payments.SubscriptionResponseSchema"
+}
+},
+"totalCount": {
+"type": "number"
+}
+},
+"required": [
+"data",
+"totalCount"
+]
+},
+"payments.SubscriptionResponseSchema": {
+"type": "object",
+"properties": {
+"_id": {
+"type": "string"
+},
+"altId": {
+"type": "string"
+},
+"altType": {
+"type": "string",
+"enum": [
+"location"
+]
+},
+"contactId": {
+"type": "string"
+},
+"contactName": {
+"type": "string"
+},
+"contactEmail": {
+"type": "string"
+},
+"currency": {
+"type": "string"
+},
+"amount": {
+"type": "number"
+},
+"status": {
+"type": "object"
+},
+"liveMode": {
+"type": "boolean"
+},
+"entityType": {
+"type": "string"
+},
+"entityId": {
+"type": "string"
+},
+"entitySourceType": {
+"type": "string"
+},
+"entitySourceName": {
+"type": "string"
+},
+"entitySourceId": {
+"type": "string"
+},
+"entitySourceMeta": {
+"type": "object"
+},
+"subscriptionId": {
+"type": "string"
+},
+"subscriptionSnapshot": {
+"type": "object"
+},
+"paymentProviderType": {
+"type": "string"
+},
+"paymentProviderConnectedAccount": {
+"type": "string"
+},
+"ipAddress": {
+"type": "string"
+},
+"createdAt": {
+"format": "date-time",
+"type": "string"
+},
+"updatedAt": {
+"format": "date-time",
+"type": "string"
+},
+"createdBy": {
+"type": "string"
+}
+},
+"required": [
+"_id",
+"altId",
+"altType",
+"status",
+"entitySourceType",
+"createdAt",
+"updatedAt"
+]
+},
+"payments.ListTxnsResponseDto": {
+"type": "object",
+"properties": {
+"data": {
+"type": "array",
+"items": {
+"$ref": "payments.TxnResponseSchema"
+}
+},
+"totalCount": {
+"type": "number"
+}
+},
+"required": [
+"data",
+"totalCount"
+]
+},
+"payments.TxnResponseSchema": {
+"type": "object",
+"properties": {
+"_id": {
+"type": "string"
+},
+"altId": {
+"type": "string"
+},
+"altType": {
+"type": "string"
+},
+"contactId": {
+"type": "string"
+},
+"mergedFromContactId": {
+"type": "string"
+},
+"contactName": {
+"type": "string"
+},
+"contactEmail": {
+"type": "string"
+},
+"currency": {
+"type": "string"
+},
+"amount": {
+"type": "number"
+},
+"status": {
+"type": "object"
+},
+"liveMode": {
+"type": "boolean"
+},
+"entityType": {
+"type": "string"
+},
+"entityId": {
+"type": "string"
+},
+"entitySourceType": {
+"type": "string"
+},
+"entitySourceSubType": {
+"type": "string"
+},
+"entitySourceName": {
+"type": "string"
+},
+"entitySourceId": {
+"type": "string"
+},
+"entitySourceMeta": {
+"type": "object"
+},
+"subscriptionId": {
+"type": "string"
+},
+"chargeId": {
+"type": "string"
+},
+"chargeSnapshot": {
+"type": "object"
+},
+"paymentProviderType": {
+"type": "string"
+},
+"paymentProviderConnectedAccount": {
+"type": "string"
+},
+"ipAddress": {
+"type": "string"
+},
+"createdAt": {
+"format": "date-time",
+"type": "string"
+},
+"updatedAt": {
+"format": "date-time",
+"type": "string"
+},
+"amountRefunded": {
+"type": "number"
+},
+"paymentMethod": {
+"type": "object"
+},
+"fulfilledAt": {
+"format": "date-time",
+"type": "string"
+},
+"createdBy": {
+"type": "string"
+}
+},
+"required": [
+"_id",
+"altId",
+"altType",
+"status",
+"entitySourceType",
+"createdAt",
+"updatedAt",
+"fulfilledAt"
+]
+},
+"conversations.SendMessageBodyDto": {
+"type": "object",
+"properties": {
+"type": {
+"type": "string",
+"enum": [
+"SMS",
+"RCS",
+"Email",
+"WhatsApp",
+"IG",
+"FB",
+"Custom",
+"Live_Chat",
+"TIKTOK"
+]
+},
+"contactId": {
+"type": "string"
+},
+"appointmentId": {
+"type": "string"
+},
+"attachments": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"emailFrom": {
+"type": "string"
+},
+"emailCc": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"emailBcc": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"html": {
+"type": "string"
+},
+"message": {
+"type": "string"
+},
+"subject": {
+"type": "string"
+},
+"replyMessageId": {
+"type": "string"
+},
+"templateId": {
+"type": "string"
+},
+"threadId": {
+"type": "string"
+},
+"scheduledTimestamp": {
+"type": "number",
+"minimum": 0
+},
+"conversationProviderId": {
+"type": "string"
+},
+"emailTo": {
+"type": "string"
+},
+"emailReplyMode": {
+"type": "string",
+"enum": [
+"reply",
+"reply_all"
+]
+},
+"fromNumber": {
+"type": "string"
+},
+"toNumber": {
+"type": "string"
+},
+"status": {
+"type": "string",
+"enum": [
+"delivered",
+"failed",
+"pending",
+"read"
+]
+},
+"mentions": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"userId": {
+"type": "string"
+},
+"subType": {
+"type": "string"
+},
+"opportunityId": {
+"type": "string"
+},
+"autoMarkAsRead": {
+"type": "boolean"
+},
+"customSubtypeId": {
+"type": "string"
+},
+"whatsapp": {
+"allOf": [
+{
+"$ref": "conversations.WhatsappPayloadDto"
+}
+]
+},
+"followId": {
+"type": "string"
+},
+"forward": {
+"allOf": [
+{
+"$ref": "conversations.ForwardConfigDto"
+}
+]
+}
+},
+"required": [
+"type",
+"contactId"
+]
+},
+"conversations.WhatsappPayloadDto": {
+"type": "object",
+"properties": {
+"type": {
+"type": "string",
+"enum": [
+"media"
+]
+},
+"media": {
+"allOf": [
+{
+"$ref": "conversations.WhatsAppAttachment"
+}
+]
+}
+},
+"required": [
+"type"
+]
+},
+"conversations.WhatsAppAttachment": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string"
+},
+"type": {
+"type": "string",
+"enum": [
+"image",
+"video",
+"audio",
+"document"
+]
+},
+"url": {
+"type": "string"
+}
+},
+"required": [
+"name",
+"type",
+"url"
+]
+},
+"conversations.ForwardConfigDto": {
+"type": "object",
+"properties": {
+"isForwarded": {
+"type": "boolean"
+},
+"forwardWholeThread": {
+"type": "boolean"
+},
+"messageId": {
+"type": "string"
+},
+"emailMessageId": {
+"type": "string"
+},
+"sourceContactId": {
+"type": "string"
+},
+"sourceConversationId": {
+"type": "string"
+},
+"toEmail": {
+"type": "string"
+},
+"recipientContactId": {
+"type": "string"
+},
+"recipientConversationId": {
+"type": "string"
+}
+},
+"required": [
+"isForwarded"
+]
+},
+"conversations.SendMessageResponseDto": {
+"type": "object",
+"properties": {
+"conversationId": {
+"type": "string"
+},
+"emailMessageId": {
+"type": "string"
+},
+"messageId": {
+"type": "string"
+},
+"messageIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"threadId": {
+"type": "string"
+},
+"msg": {
+"type": "string"
+},
+"forwardData": {
+"allOf": [
+{
+"$ref": "conversations.ForwardResponseDto"
+}
+]
+},
+"status": {
+"type": "string",
+"enum": [
+"delivered",
+"failed",
+"pending",
+"read"
+]
+}
+},
+"required": [
+"conversationId",
+"messageId"
+]
+},
+"conversations.ForwardResponseDto": {
+"type": "object",
+"properties": {
+"forwardWholeThread": {
+"type": "boolean"
+},
+"messageId": {
+"type": "string"
+},
+"emailMessageId": {
+"type": "string"
+},
+"sourceContactId": {
+"type": "string"
+},
+"sourceConversationId": {
+"type": "string"
+},
+"forwardToEmail": {
+"type": "string"
+},
+"recipientContactId": {
+"type": "string"
+},
+"recipientConversationId": {
+"type": "string"
+}
+}
+},
+"conversations.ConversationUnprocessableEntityDto": {
+"type": "object",
+"properties": {
+"statusCode": {
+"type": "integer"
+},
+"message": {
+"oneOf": [
+{
+"type": "string"
+},
+{
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+]
+},
+"error": {
+"type": "string"
+}
+}
+}
+}
+}

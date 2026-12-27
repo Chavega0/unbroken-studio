@@ -1,0 +1,6 @@
+project_id = "unbroken-app"
+
+# La app trae su propia sesión: el servidor la revisa en cada petición.
+[functions.api]
+verify_jwt = false
+entrypoint = "./functions/api/index.js"

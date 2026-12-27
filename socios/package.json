@@ -1,0 +1,42 @@
+{
+  "name": "unbroken-socios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/construir.ts",
+    "local": "node scripts/local.ts",
+    "demo": "node scripts/demo.ts",
+    "revisa": "tsc -p .",
+    "prueba": "vitest run",
+    "instructivo": "node scripts/instructivo.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@supabase/auth-js": "^2.121.0",
+    "@vercel/functions": "^4.0.8",
+    "jsqr": "^1.4.0",
+    "postgres": "^3.4.12",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stripe": "^23.4.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/montserrat": "^6.0.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "@types/node": "^22.20.8",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "supabase": "^3.8.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
