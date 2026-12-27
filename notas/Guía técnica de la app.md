@@ -45,13 +45,21 @@ La app no cobra: abre la liga de pago de Go High Level y lee ahí mismo quién p
 - La revisión nocturna empieza a las 4:00 am, 40 contactos por vuelta.
 - Para quien revisa la app en las tiendas: `REVISION_CORREO` y `REVISION_CODIGO`.
 
-## Para las tiendas
+## iPhone y Android
 
-- Identificador propuesto: `com.unbrokenstudio.app`. Solo celular, vertical y modo claro.
-- iPhone: textos de cámara, micrófono y fotos; `PrivacyInfo.xcprivacy`; `ITSAppUsesNonExemptEncryption = false`; `UIViewControllerBasedStatusBarAppearance = YES`.
-- Android: permisos `CAMERA`, `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS` y `POST_NOTIFICATIONS`; `allowBackup = false`.
-- Icono y pantalla de carga salen de `marca/icono.svg`.
-- Plan: GitHub Actions arma Android para la prueba interna de Google Play y iPhone para TestFlight.
+Los proyectos están en `app/ios` y `app/android`. Los escribe Capacitor: `npm run app` arma las pantallas y las pasa a los dos. La dirección del servidor se pone al armarla, con `VITE_SERVIDOR=https://… npm run app`; sin ella solo funciona el ejemplo.
+
+- Identificador: `com.unbrokenstudio.app`. No se puede cambiar después de publicar.
+- iPhone: vertical, desde iOS 16. Textos de cámara, micrófono y fotos en `Info.plist`; datos que recopila en `PrivacyInfo.xcprivacy`.
+- Android: desde Android 8, armada para Android 17. Permisos de cámara, micrófono y avisos. Los recordatorios no piden la hora exacta, así que pueden llegar unos minutos después.
+- La sesión no se copia a la nube ni a un celular nuevo: ahí se vuelve a entrar con el código.
+- Desde 600 puntos de ancho la app ocupa toda la pantalla; desde 840, el menú se va a la izquierda. Sirve para celulares acostados, plegables y tabletas.
+- `marca/hace-iconos.mjs` dibuja los iconos y las pantallas de carga de los dos desde `marca/icono.svg`.
+- La llave para firmar Android nunca se guarda aquí. Se pasa con `ANDROID_LLAVE`, `ANDROID_LLAVE_CLAVE` y `ANDROID_LLAVE_ALIAS`. Sin ella se firma con una de prueba: se puede instalar, pero no subir a la tienda. `APP_NUMERO` es el número de cada versión que se sube.
+
+### Se arma y se prueba en GitHub
+
+`.github/workflows/app.yml` corre cuando cambia algo de los dos proyectos y también a mano, en Actions, «App para iPhone y Android», «Run workflow». Revisa los tipos, corre las pruebas, arma las dos versiones y las abre en un Android y en un iPhone simulados con `herramientas/celular`. En cada corrida quedan las fotos y un archivo para instalar el ejemplo en un Android. No sube nada a las tiendas.
 
 ## Detalles por corregir
 
@@ -74,4 +82,5 @@ Primero, dentro de `app`: `npx vite build` y `npx vite build -c ../herramientas/
 | --- | --- |
 | `flujos.mjs` | Todo lo que se puede tocar, en cuatro tamaños de celular, uno con letra grande |
 | `estados.mjs` | Tarjeta que no pasa, pausa, baja, sin carta, cinco corazones, Élite por terminar, quien no llegó a su prueba y Kids con plan |
+| `anchas.mjs` | La app acostada, en un plegable abierto y en una tableta |
 | `uno.mjs` y `dos.mjs` | Alguien que ya entrena y alguien que llega por primera vez |

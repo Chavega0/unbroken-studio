@@ -22,6 +22,7 @@ Para iPhone y Android, solo para clientes. El equipo trabaja en [Go High Level](
 - El 27 de diciembre de 2026 pasan las 66 pruebas y la revisión de tipos sale sin errores.
 - Las pantallas se revisaron en cuatro tamaños de celular, uno de ellos con letra grande.
 - El servidor ya armado pasó una prueba de punta a punta, desde crear la cuenta hasta cancelar, con un Go High Level de mentira.
+- Las versiones de iPhone y Android se arman y se abren en celulares simulados.
 - No se ha probado con cuentas reales ni en un celular real. El servidor todavía no está en internet.
 
 ## Límites
@@ -30,7 +31,7 @@ Para iPhone y Android, solo para clientes. El equipo trabaja en [Go High Level](
 - Un pago puede tardar en verse. La app lo revisa sola durante tres minutos y después con un botón.
 - La primera versión manda recordatorios del propio celular. Los demás mensajes salen por WhatsApp desde Go High Level.
 - Cualquier usuario de Go High Level con acceso al contacto puede leer la carta.
-- La versión de iPhone se arma en una Mac o en un servicio con Mac.
+- La versión de iPhone se arma en una Mac. GitHub presta una sin costo mientras el proyecto sea público.
 
 ## Reglas de pago
 
