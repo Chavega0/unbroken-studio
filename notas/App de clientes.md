@@ -22,7 +22,7 @@ Para iPhone y Android, solo para clientes. El equipo trabaja en [Go High Level](
 - El 27 de diciembre de 2026 pasan las 66 pruebas y la revisión de tipos sale sin errores.
 - Las pantallas se revisaron en cuatro tamaños de celular, uno de ellos con letra grande.
 - El servidor ya armado pasó una prueba de punta a punta, desde crear la cuenta hasta cancelar, con un Go High Level de mentira.
-- Las versiones de iPhone y Android se arman y se abren en celulares simulados.
+- Las versiones de iPhone y Android se arman en GitHub y ahí mismo se recorren solas en un iPhone 17 y en dos Android simulados: registro, inicio, clases, HITs, carta y pagos.
 - Hay un [ejemplo que se puede tocar](https://claude.ai/artifact/E7NdjteSeYt6xGtKCCyiuL), con datos inventados. Solo lo abre quien tenga permiso.
 - No se ha probado con cuentas reales ni en un celular real. El servidor todavía no está en internet.
 

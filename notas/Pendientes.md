@@ -38,11 +38,12 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las cinco ligas de
 - [x] Armar de nuevo el servidor y probarlo de punta a punta, con un Go High Level de mentira.
 - [x] Escribir la tarea que corre sola cada diez minutos.
 - [ ] Subir el servidor a Supabase. Falta el visto bueno del estudio para crear ahí el proyecto.
-- [x] Preparar la versión de Android y la de iPhone. Se arman en GitHub.
+- [x] Preparar la versión de Android y la de iPhone. Se arman en GitHub y pasan el recorrido completo en un iPhone y dos Android simulados.
 - [x] Que se vea bien acostada, en plegables y en tabletas.
 - [x] Escribir los [textos](Textos%20para%20las%20tiendas.md) y hacer las imágenes para las tiendas.
 - [ ] Probarla en un iPhone y en un Android de verdad: cámara, micrófono, avisos y pago.
 - [ ] Subirla a la prueba de [App Store y Google Play](App%20Store%20y%20Google%20Play.md). Faltan las cuentas.
+- [ ] Borrar en GitHub, en Releases, los borradores «fotos-2» y «fotos-4». Solo tienen fotos de prueba.
 
 ## 4. Go High Level
 
