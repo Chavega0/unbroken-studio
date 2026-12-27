@@ -117,7 +117,6 @@ async function foto(b, ruta, ancho) {
   const generales = ancho => async ({ p, abre }) => {
     const titulos = new Map(), estados = []
     let espera = [0, '']
-    const rayas = [], hoja = await (await b.newContext()).newPage()
     for (const ruta of [...(con === 'cerrada' ? cerrada.ABIERTAS : CON_CUENTAS), '/no-existe']) {
       const r = await abre(ruta)
       estados.push(`${ruta} ${r.status()}`)
@@ -144,13 +143,22 @@ async function foto(b, ruta, ancho) {
       ve(!x.rotas.length, `${ruta}: no cargan ${x.rotas.slice(0, 3).join(', ')}`)
       ve(!x.letra.length, `${ruta}: no cargó la letra ${x.letra.join(' ni ')}`)
       ve(x.seSale <= 1, `${ruta}: se sale ${x.seSale} px a los lados`)
+    }
+    return `la foto más lenta tardó ${(espera[0] / 1000).toFixed(1)} s en ${espera[1] || 'ninguna'}${ancho === 390 ? ` · ${estados.join(', ')}` : ''}`
+  }
+  const seguidas = async ({ p, abre }) => {
+    const rayas = [], c = await b.newContext(), hoja = await c.newPage()
+    for (const ruta of con === 'cerrada' ? cerrada.ABIERTAS : CON_CUENTAS) {
+      await abre(ruta)
+      await lista(p)
       const claras = await lineas(p, hoja)
       if (claras.length) rayas.push(`${ruta} (${claras.slice(0, 4).join(', ')})`)
     }
+    await c.close()
     ve(!rayas.length, `se ve una línea clara entre dos partes negras en ${rayas.join(', ')}`)
-    return `la foto más lenta tardó ${(espera[0] / 1000).toFixed(1)} s en ${espera[1] || 'ninguna'}${ancho === 390 ? ` · ${estados.join(', ')}` : ''}`
   }
-  const fila = [390, 1440].map(a => [`Cada página abre con su título, sus letras y sus imágenes (${a})`, a, generales(a), a < 700 ? 2 : 1])
+  const fila = [390, 1440].map(a => [`Cada página abre con su título, sus letras y sus imágenes (${a})`, a, generales(a)])
+  for (const [ancho, escala] of [[390, 1], [390, 2], [390, 3], [1440, 1], [1440, 2]]) fila.push([`Sin líneas entre las partes negras (${ancho}, pantalla de ${escala}x)`, ancho, seguidas, escala])
   if (con === 'cerrada') fila.push(
     ['Ninguna página pide datos (celular)', 390, x => cerrada.noPide(x.p, x.abre)],
     ['Ninguna página pide datos (computadora)', 1440, x => cerrada.noPide(x.p, x.abre)],
