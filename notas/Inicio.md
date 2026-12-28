@@ -6,7 +6,7 @@ Estudio de muay thai, box y acondicionamiento en Av. División del Norte 3396, X
 
 ## Cómo va
 
-Al 27 de diciembre de 2026.
+Al 28 de diciembre de 2026.
 
 | Parte | Cómo está | Qué sigue |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Al 27 de diciembre de 2026.
 | [Automatizaciones](Automatizaciones.md) | Las 28 están escritas | Crearlas como borrador |
 | [Mercado Pago](Mercado%20Pago.md) | Se conecta dentro de Go High Level | Conectarlo y crear las cinco ligas de pago |
 | [App Store y Google Play](App%20Store%20y%20Google%20Play.md) | [Textos](Textos%20para%20las%20tiendas.md), respuestas e imágenes listos | Las cuentas de Apple y de Google a nombre del estudio |
+| [Respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md) | Las 70 preguntas tienen respuesta: 26 cerradas, 17 por aprobar y 27 con algo que falta | Completar lo que falta |
 | [Documentos](Documentos.md) | Plan, sistema y wireframe entregados | Cambiar Stripe por Mercado Pago, si el estudio lo pide |
 
 ## Para continuar

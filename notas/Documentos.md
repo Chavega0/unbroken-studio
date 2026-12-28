@@ -4,6 +4,7 @@
 | --- | --- | --- | --- |
 | Plan de marketing 2027 | [PDF](../documentos/plan/Unbroken-Studio-plan-de-marketing-2027.pdf) · [texto](../documentos/plan/Plan%20de%20marketing.md) | [Abrir](https://claude.ai/artifact/1uf3fmkEJZZEsuitmqXfLy) | `documentos/plan/index.html` y `documentos/plan/fuente` |
 | Sistema | [texto](../documentos/sistema/Sistema.md) | [Abrir](https://claude.ai/artifact/V6gA9cXWoqbcJ6boxJBw2N) | `documentos/sistema/index.html` y `documentos/sistema/fuente` |
+| Respuestas para el lanzamiento | [PDF](../documentos/respuestas/Unbroken%20Studio,%20respuestas%20para%20el%20lanzamiento.pdf) · [texto](Respuestas%20para%20el%20lanzamiento.md) | [Abrir](https://claude.ai/artifact/WfaUmfx1S6o3jQkgXF8mVB) | La nota y `documentos/respuestas/pdf.cjs`, que arma el PDF |
 | Wireframe | [PDF](../documentos/wireframe/Wireframe-Unbroken-Studio.pdf) | [Abrir](https://claude.ai/artifact/GCgfq51rRruArBijdULvgV) | `documentos/wireframe` |
 | App de clientes, ejemplo | | [Abrir](https://claude.ai/artifact/E7NdjteSeYt6xGtKCCyiuL) | `app` |
 | Área de socios, demostración | | [Abrir](https://claude.ai/artifact/6e6RmUAtWg6uisALzyFW22) | `socios/demo` |

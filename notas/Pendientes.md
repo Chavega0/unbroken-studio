@@ -1,6 +1,6 @@
 # Pendientes
 
-Al 27 de diciembre de 2026. Va en orden.
+Al 28 de diciembre de 2026. Va en orden.
 
 ## 1. Página web
 
@@ -60,13 +60,16 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las cinco ligas de
 
 ## 5. Documentos
 
+- [x] Responder las 70 preguntas del lanzamiento: [Respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md).
+- [ ] Pasar a la página, a la app y a Go High Level lo que se apruebe o cambie en esas respuestas.
 - [ ] Cambiar Stripe por Mercado Pago en la página del sistema y en el wireframe, si el estudio lo pide.
 
 ## Lo que hace falta del estudio
 
 - [ ] Encender en Go High Level, Settings, Labs, la opción «Workflows API & MCP». Si no aparece, la enciende alguien con cuenta de administrador de la agencia.
 - [ ] Conectar [Mercado Pago](Mercado%20Pago.md) en Go High Level y crear las cinco ligas de pago.
-- [ ] Fecha exacta de apertura. Los calendarios ya aceptan reservas desde el lunes 28 de diciembre: con la fecha se cierran los días anteriores. También hay que revisar si la oferta de socio fundador sigue hasta el 31 de enero.
+- [ ] Completar las 27 [respuestas](Respuestas%20para%20el%20lanzamiento.md) que tienen algo pendiente y aprobar las propuestas. Al final de la nota está quién contesta cada una.
+- [ ] Fecha exacta de apertura. Se habla del 15 de enero de 2027 y falta confirmarla. Los calendarios ya aceptan reservas desde el lunes 28 de diciembre: con la fecha se cierran los días anteriores. También hay que revisar si la oferta de socio fundador sigue hasta el 31 de enero.
 - [ ] Quién da cada clase.
 - [ ] WhatsApp del estudio.
 - [ ] Dominio de la página.
