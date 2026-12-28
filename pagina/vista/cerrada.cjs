@@ -17,6 +17,8 @@ const plano = x => x.replace(/\u00a0/g, ' ')
 
 /** Los únicos precios que pueden salir. Cambian junto con los de sitio/app/assets/estudio.ts. */
 const PRECIOS = ['$17,999', '$1,799', '$1,299', '$999', '$2,798', '$2,298']
+/** La garantía del socio fundador. Cambia junto con DEVUELVE, en ese mismo archivo. */
+const GARANTIA = 'Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos tu primer mes.'
 
 /** Revisa la página que está abierta y devuelve sus ligas. */
 async function limpia(p, ruta) {
@@ -27,6 +29,7 @@ async function limpia(p, ruta) {
   const oculto = await p.locator('head meta[name=description], head meta[property="og:description"], script[type="application/ld+json"]').evaluateAll(l => l.map(e => e.content || e.textContent).join(' '))
   const raro = `${texto} ${plano(oculto)}`.match(/\$\d{1,3}(?:,\d{3})*/g)?.find(x => !PRECIOS.includes(x))
   ve(!raro, `${ruta}: dice ${raro}, que no es un precio de hoy`)
+  ve(!/devolvemos/i.test(texto.replaceAll(GARANTIA, '')), `${ruta}: promete devolver algo que no es la garantía`)
   const campos = await p.locator('form, input, textarea, select, [contenteditable=true]').count()
   ve(!campos, `${ruta}: tiene ${campos} campos para llenar`)
   ve(texto.includes('Abrimos en enero de 2027'), `${ruta}: no dice cuándo abre`)
@@ -42,16 +45,18 @@ module.exports = {
   ABIERTAS,
   async precios(p, abre) {
     const dice = {
-      '/planes': [...PRECIOS, 'Sin inscripción'], '/promociones': ['$1,799', '$1,299', '$17,999', 'Sin inscripción'],
-      '/socio-fundador': ['$1,799', 'Sin inscripción'], '/2x1': ['$1,299', '$2,298', '$999'], '/kids': ['$1,299', '$2,298', '$999'],
+      '/planes': [...PRECIOS, 'Sin inscripción', 'Garantía en tus primeras cuatro semanas'], '/promociones': ['$1,799', '$1,299', '$17,999', 'Sin inscripción', 'guantes incluidos y garantía'],
+      '/socio-fundador': ['$1,799', 'Sin inscripción', GARANTIA], '/2x1': ['$1,299', '$2,298', '$999'], '/kids': ['$1,299', '$2,298', '$999'],
     }
     for (const [ruta, lista] of Object.entries(dice)) {
       await abre(ruta)
       await limpia(p, ruta)
       const texto = plano(await p.locator('main').innerText()), falta = lista.find(x => !texto.includes(x))
       ve(!falta, `${ruta}: no dice ${falta}`)
-      ve(!/garantía|devolvemos/i.test(texto), `${ruta}: ofrece la garantía`)
     }
+    await abre('/planes')
+    await p.getByText('¿Cómo funciona la garantía del socio fundador?').click()
+    await p.getByText(GARANTIA).waitFor({ timeout: 4000 })
   },
   async noPide(p, abre) {
     for (const ruta of ABIERTAS) { await abre(ruta); await limpia(p, ruta) }

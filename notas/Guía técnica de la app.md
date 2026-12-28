@@ -24,7 +24,8 @@ Está en `app`. Qué hace: [App de clientes](App%20de%20clientes.md).
 La app no cobra: abre la liga de pago de Go High Level y lee ahí mismo quién pagó.
 
 - `servidor/servicio.ts`: `cobros()` lee suscripciones y transacciones y decide con lo que de verdad se cobró. Con un estado que no conoce, cuentan solo los pagos que sí pasaron. `pagadoDe()` lo junta con lo que el equipo escribe a mano: gana la fecha que llega más lejos.
-- `PLANES`, en `compartido/reglas.ts`, lleva los precios. Fighters va con `invitacion`: la app lo reconoce y no lo ofrece. Fundador y Comercial cobran lo mismo al mes, así que al fundador solo lo distingue el nombre de su liga o de su producto. `GARANTIA` dice qué se le devuelve; en `null` no se ofrece.
+- `PLANES`, en `compartido/reglas.ts`, lleva los precios. Fighters va con `invitacion`: la app lo reconoce y no lo ofrece. Fundador y Comercial cobran lo mismo al mes, así que al fundador solo lo distingue el nombre de su liga o de su producto. 
+- Garantía del fundador: `GARANTIA`, en `compartido/reglas.ts`, dice qué se le devuelve; en `null` no se ofrece. `garantiaDe()` cuenta las ocho clases de sus primeras cuatro semanas y dice hasta cuándo se pide. Cuando alguien que ya las completó cancela, `devuelve()` le deja al equipo una sola tarea, «Devolver su primer mes a…». La revisión de la madrugada hace lo mismo con quien canceló en Go High Level o completó sus clases después de cancelar.
 - `compartido/reglas.ts`: `estatusDe()` dice en qué va la persona y `cubre()`, si su plan alcanza para una clase de cierto día.
 - La liga se abre con `firstName`, `lastName`, `email` y `phone` de quien paga. En Kids, los de su mamá o su papá.
 - Kids: el cobro llega a nombre de quien paga. Al abrir la liga se guarda `paga:<id>` tres días y el cobro nuevo es de ese hijo. Queda escrito en «App Cobro».
@@ -110,6 +111,6 @@ Primero, dentro de `app`: `npx vite build` y `npx vite build -c ../herramientas/
 | Archivo de `herramientas/ver` | Qué recorre |
 | --- | --- |
 | `flujos.mjs` | Todo lo que se puede tocar, en cuatro tamaños de celular, uno con letra grande |
-| `estados.mjs` | Tarjeta que no pasa, pausa, baja, sin carta, cinco corazones, Élite por terminar, quien no llegó a su prueba y Kids con plan |
+| `estados.mjs` | Tarjeta que no pasa, pausa, baja, sin carta, garantía completa, cinco corazones, Élite por terminar, quien no llegó a su prueba y Kids con plan |
 | `anchas.mjs` | La app acostada, en un plegable abierto y en una tableta |
 | `uno.mjs` y `dos.mjs` | Alguien que ya entrena y alguien que llega por primera vez |

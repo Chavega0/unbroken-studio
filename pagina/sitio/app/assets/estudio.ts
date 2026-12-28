@@ -84,7 +84,7 @@ export interface Plan {
 }
 const SIEMPRE = ['Clases ilimitadas de UBKN 12', 'Un coach que conoce tu meta', 'Tu carta para dentro de un año', 'Running club y eventos'] as const
 /** Qué se le devuelve al socio fundador que vino ocho veces y no quiere seguir, como 'tu primer mes'. Mientras es `null`, no se ofrece garantía. */
-const DEVUELVE = null as string | null
+const DEVUELVE = 'tu primer mes' as string | null
 export const GARANTIA = DEVUELVE ? `Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos ${DEVUELVE}.` : null
 export const PLANES: Record<ClavePlan, Plan> = {
   elite: {

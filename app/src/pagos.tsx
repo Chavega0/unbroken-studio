@@ -1,7 +1,7 @@
 // El plan, los pagos y lo que se puede pedir. El cobro lo hace Go High Level en su propia página.
 import { useEffect, useState } from 'react'
-import { pesos } from '../compartido/fechas.ts'
-import { GARANTIA, primerNombre } from '../compartido/reglas.ts'
+import { pesos, textoFecha } from '../compartido/fechas.ts'
+import { GARANTIA, primerNombre, VISITAS_GARANTIA } from '../compartido/reglas.ts'
 import type { Pago, Pagos as TipoPagos, Panel } from '../compartido/tipos.ts'
 import { Fallo } from './cliente.ts'
 import { Yo } from './inicio.tsx'
@@ -123,12 +123,13 @@ function Pide({ titulo, que, etiqueta, ejemplo, boton, listo, cierra, children }
   return <Hoja titulo={titulo} cierra={cierra}><p>{children}</p><CampoLargo etiqueta={etiqueta} placeholder={ejemplo} rows={2} maxLength={600} value={t} onChange={(e) => setT(e.target.value)} /><Boton hace={async () => { await haz('pide', { que, detalle: t }); avisa(listo); cierra() }}>{boton}</Boton></Hoja>
 }
 function Cancela({ p, cierra, platica }: { p: Panel; cierra: () => void; platica: () => void }) {
-  const { avisa, hoy } = useApp(), haz = useHaz(), [m, setM] = useState(''), hasta = p.estatus.proximo && p.estatus.proximo >= hoy ? fecha(p.estatus.proximo, hoy) : null, nombre = p.persona.kid ? primerNombre(p.persona.nombre) : null
+  const { avisa, hoy } = useApp(), haz = useHaz(), [m, setM] = useState(''), hasta = p.estatus.proximo && p.estatus.proximo >= hoy ? fecha(p.estatus.proximo, hoy) : null, nombre = p.persona.kid ? primerNombre(p.persona.nombre) : null, g = p.garantia
   return (
     <Hoja titulo={nombre ? `Cancelar el plan de ${nombre}` : 'Cancelar tu plan'} cierra={cierra}>
       <p>{hasta ? <>{nombre ? 'Entrena' : 'Entrenas'} hasta el <b>{hasta}</b> y ya no se vuelve a cobrar. {nombre ? 'Sus' : 'Tus'} clases apartadas después de ese día se cancelan.</> : `${nombre ? 'Su' : 'Tu'} plan termina hoy y ya no se vuelve a cobrar. ${nombre ? 'Sus' : 'Tus'} clases apartadas se cancelan.`} Si un día {nombre ? 'regresa, sus' : 'regresas, tus'} HITs {nombre ? 'le' : 'te'} esperan y no {nombre ? 'paga' : 'pagas'} inscripción.</p>
+      {g && (g.lista ? <p><b>Te devolvemos {GARANTIA}.</b> Completaste las ocho clases de tu garantía.</p> : <p className="nota"><b>Tu garantía:</b> llevas {g.van} de {VISITAS_GARANTIA} clases. Si las completas a más tardar el {textoFecha(g.hasta)}, te devolvemos {GARANTIA}.</p>)}
       <fieldset className="opciones"><legend>¿Por qué? Es opcional</legend><div className="fichas">{MOTIVOS.map((x) => <button key={x} type="button" aria-pressed={m === x} onClick={() => setM(m === x ? '' : x)}>{x}</button>)}</div></fieldset>
-      <Boton hace={async () => { const { hasta: h } = await haz('pide', { que: 'cancelar', detalle: m && `Motivo: ${m}` }); avisa(h && h >= hoy ? `Listo. ${nombre ? `${nombre} puede` : 'Puedes'} entrenar hasta el ${fecha(h, hoy)}.` : 'Listo. El plan quedó cancelado.'); cierra() }}>{nombre ? 'Cancelar su plan' : 'Cancelar mi plan'}</Boton>
+      <Boton hace={async () => { const { hasta: h } = await haz('pide', { que: 'cancelar', detalle: m && `Motivo: ${m}` }); avisa(h && h >= hoy ? `Listo. ${nombre ? `${nombre} puede` : 'Puedes'} entrenar hasta el ${fecha(h, hoy)}${g?.lista ? ` y te devolvemos ${GARANTIA}` : ''}.` : 'Listo. El plan quedó cancelado.'); cierra() }}>{nombre ? 'Cancelar su plan' : 'Cancelar mi plan'}</Boton>
       <Boton tipo="linea" hace={cierra}>{nombre ? 'Conservar su plan' : 'Conservar mi plan'}</Boton>
       <Boton tipo="liga" hace={platica}>Mejor quiero platicar</Boton>
     </Hoja>

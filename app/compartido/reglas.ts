@@ -1,5 +1,5 @@
 // Las reglas del estudio. No dependen de dónde se guardan los datos.
-import { diasEntre, diaSemana, masDias } from './fechas.ts'
+import { diasEntre, diaSemana, masDias, masMeses } from './fechas.ts'
 
 export const HITS_POR_CLASE = 12
 /** Cada corazón son los doce HITs de una clase. Son cinco por semana. */
@@ -122,8 +122,24 @@ export const PLANES: readonly Plan[] = [
   { clave: 'kids', nombre: 'Kids', precio: '$2,298 hoy', detalle: 'De lunes a jueves, 5:00 pm. Inscripción de $999 y su primer mes. Después, $1,299 al mes. Se cobra solo.', kids: true, monto: 1299, inscripcion: 999, meses: 1 },
   { clave: 'fighters', nombre: 'Fighters', precio: '$1,499 al mes', detalle: 'Para el equipo de pelea, por invitación. Se cobra solo.', kids: false, monto: 1499, inscripcion: 0, meses: 1, invitacion: true },
 ]
-/** Qué se le devuelve al socio fundador que vino ocho veces en sus primeras cuatro semanas y no quiere seguir, como 'tu primer mes'. Con `null` no se ofrece garantía. */
-export const GARANTIA = null as string | null
+/** Qué se le devuelve al socio fundador que vino ocho veces en sus primeras cuatro semanas y no quiere seguir. Con `null` no se ofrece garantía. */
+export const GARANTIA = 'tu primer mes' as string | null
+export const VISITAS_GARANTIA = 8
+export interface Garantia {
+  /** Cuántas de sus ocho clases lleva y hasta qué día las puede juntar. */
+  van: number; hasta: string
+  /** Se pide antes de este día, que es cuando se cobra el segundo mes. */
+  antes: string
+  /** Ya vino ocho veces. */
+  lista: boolean
+}
+/** La garantía de una persona, o nada si no le toca o ya pasó. A quien canceló a tiempo le dura una semana más, mientras llega su devolución. */
+export function garantiaDe(x: { plan: string | null; desde: string | null; dias: readonly string[]; cancelo: string | null; hoy: string }): Garantia | null {
+  if (!GARANTIA || x.plan !== 'Fundador' || !x.desde) return null
+  const hasta = masDias(x.desde, 27), antes = masMeses(x.desde, 1), van = x.dias.filter((d) => d >= x.desde! && d <= hasta).length, lista = van >= VISITAS_GARANTIA
+  const aTiempo = x.cancelo ? x.cancelo < antes && x.hoy <= masDias(antes, 7) : x.hoy < antes
+  return x.hoy <= hasta || (lista && aTiempo) ? { van, hasta, antes, lista } : null
+}
 /** Reconoce el plan por el nombre que tenga en Go High Level y, si no dice, por lo que se cobró. Fundador y Comercial cobran lo mismo al mes: al fundador solo lo distingue el nombre. */
 export function planDe(nombre: string | null | undefined, monto?: number): Plan | null {
   const n = sinAcentos(nombre ?? '')

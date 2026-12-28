@@ -405,6 +405,14 @@ var PLANES = [
   { clave: "kids", nombre: "Kids", precio: "$2,298 hoy", detalle: "De lunes a jueves, 5:00 pm. Inscripci\xF3n de $999 y su primer mes. Despu\xE9s, $1,299 al mes. Se cobra solo.", kids: true, monto: 1299, inscripcion: 999, meses: 1 },
   { clave: "fighters", nombre: "Fighters", precio: "$1,499 al mes", detalle: "Para el equipo de pelea, por invitaci\xF3n. Se cobra solo.", kids: false, monto: 1499, inscripcion: 0, meses: 1, invitacion: true }
 ];
+var GARANTIA = "tu primer mes";
+var VISITAS_GARANTIA = 8;
+function garantiaDe(x) {
+  if (!GARANTIA || x.plan !== "Fundador" || !x.desde) return null;
+  const hasta = masDias(x.desde, 27), antes = masMeses(x.desde, 1), van = x.dias.filter((d) => d >= x.desde && d <= hasta).length, lista = van >= VISITAS_GARANTIA;
+  const aTiempo = x.cancelo ? x.cancelo < antes && x.hoy <= masDias(antes, 7) : x.hoy < antes;
+  return x.hoy <= hasta || lista && aTiempo ? { van, hasta, antes, lista } : null;
+}
 function planDe(nombre, monto) {
   const n = sinAcentos(nombre ?? "");
   const clave = !n ? null : /\bkids?\b/.test(n) ? "kids" : /\bfighters?\b/.test(n) ? "fighters" : /\b2 ?x ?1\b/.test(n) ? "2x1" : /\bfundador/.test(n) ? "fundador" : /\b(elite|anual|ano)\b/.test(n) ? "elite" : /\b(comercial|mensual|mensualidad|mes)\b/.test(n) ? "comercial" : null;
@@ -664,6 +672,12 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
     await ghl.ponEtiquetas(id, [etiqueta]);
   }
   const tarea = (p, title, body) => ghl.tarea(p.f.id, { title, body, dueDate: new Date(ahora().getTime() + 6 * 36e5).toISOString() });
+  const laGarantia = (p) => garantiaDe({ plan: p.plan, desde: p.desde, dias: p.citas.filter((c) => c.estado === "vino").map((c) => c.fecha), cancelo: p.pagado.cancelado ? p.f.campos.cancelo ?? masDias(hoy(), -1) : null, hoy: hoy() });
+  async function devuelve(p) {
+    const g = p.pagado.cancelado ? laGarantia(p) : null;
+    if (!g?.lista || !await almacen.candado("garantia:" + p.f.id, 90 * 86400)) return;
+    await tarea(p, `Devolver su primer mes a ${p.f.nombre}`, `Cancel\xF3 y cumpli\xF3 su garant\xEDa: vino ${g.van} veces en sus primeras cuatro semanas. Devu\xE9lvele ${pesos(p.monto ?? planDe(p.plan).monto)}.`);
+  }
   const reserva = (m) => ({ cita: m.cita, clase: m.clase, inicia: m.inicia.toISOString(), fecha: m.fecha, hora: m.hora, nombre: m.cal.nombre, coach: m.cal.coach });
   const porVenir = (p) => p.citas.filter((c) => c.estado === "apartada" && c.inicia.getTime() + LLEGADA.despues * MIN > ahora().getTime());
   const permisosDe = (f) => ({ palabras: f.campos.palabras === SI, mandar: f.campos.mandar === SI, llamadas: f.campos.llamadas === SI, fotos: f.campos.fotos === SI });
@@ -674,7 +688,7 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
   async function panelDe(p) {
     const c = await comun(), x = cuentas(p, cerradosDe(c)), t = ahora().getTime(), f = p.f, entregados = sinAcentos(f.campos.entregados ?? ""), venir = porVenir(p), a = avance(x.hits), h = hoy();
     const [coach, cola] = await Promise.all([coachDe(f), almacen.espera.de(f.id)]);
-    const plan = p.plan ? PLANES.find((y) => y.nombre === p.plan) : null, hayCarta = Boolean(f.campos.carta || f.archivos.length), garantia = p.desde ? masDias(p.desde, 27) : null;
+    const plan = p.plan ? PLANES.find((y) => y.nombre === p.plan) : null, hayCarta = Boolean(f.campos.carta || f.archivos.length);
     const llegar = venir.find((m) => t >= m.inicia.getTime() - LLEGADA.antes * MIN);
     return {
       persona: { id: f.id, nombre: f.nombre, correo: f.correo, whatsapp: f.whatsapp, kid: p.kid, meta: f.campos.meta ?? null, freno: f.campos.freno ?? null, talla: f.campos.talla ?? null, dias: x.fijos, hora: horaDeTexto(f.campos.hora), coach, desde: p.desde },
@@ -694,7 +708,7 @@ function crearServicio({ ghl, almacen, ahora, config, anota = () => {
       premios: PREMIOS.map((y) => ({ cosa: y.cosa, hits: y.hits, nombre: y.nombre, estado: x.hits < y.hits ? "falta" : entregados.includes(sinAcentos(y.nombre)) ? "entregado" : "recoger" })),
       carta: { hay: hayCarta, fecha: f.campos.cartaFecha ?? null, hojas: f.archivos.filter((y) => !esVoz(y.tipo, y.nombre)).length, voz: f.archivos.some((y) => esVoz(y.tipo, y.nombre)), abre: c.valores.abre?.slice(0, 10) ?? null, abierta: hayCarta && Boolean(c.valores.abre) && h >= c.valores.abre.slice(0, 10) && (f.campos.cartaFecha ?? h) < c.valores.abre.slice(0, 10) },
       permisos: permisosDe(f),
-      garantia: garantia && h <= garantia && p.plan === "Fundador" ? { van: x.dias.filter((d) => d >= p.desde).length, hasta: garantia } : null
+      garantia: laGarantia(p)
     };
   }
   const esVoz = (tipo, nombre) => /audio|mp4|mpeg/.test(tipo) || /\.(mp4|m4a|mpeg|mp3)$/i.test(nombre);
@@ -1133,7 +1147,7 @@ ${f.archivos.map((y) => y.url).join("\n")}`].filter(Boolean).join("\n\n"));
         pausa: [ETIQUETAS.pausa, `${n} pide una pausa de un mes`, `${detalle}
 ${p.pagado.automatico ? "Para darla, pausa su cobro y pon" : `Para darla, recorre un mes \xABApp Pagado hasta\xBB y pon`} la fecha en que regresa en \xABApp Pausa hasta\xBB.`],
         platicar: [ETIQUETAS.platicar, `${n} quiere platicar`, detalle],
-        sigue: [ETIQUETAS.platicar, `${n} ya no cancela`, activo ? "Revisa que su cobro siga activo." : "Su cobro ya se hab\xEDa quitado. M\xE1ndale su liga, sin inscripci\xF3n."],
+        sigue: [ETIQUETAS.platicar, `${n} ya no cancela`, `${activo ? "Revisa que su cobro siga activo." : "Su cobro ya se hab\xEDa quitado. M\xE1ndale su liga, sin inscripci\xF3n."}${p.pagado.cancelado && laGarantia(p)?.lista ? " Ya no le devuelvas su primer mes." : ""}`],
         cancelar: [ETIQUETAS.cancelar, `Cancelar hoy el cobro de ${n}`, `${detalle}
 Cancel\xF3 desde la app el ${textoLargo(h)}. ${p.pagado.hasta && p.pagado.hasta >= h ? `Entrena hasta el ${textoFecha(p.pagado.hasta)}.` : "Su plan termina hoy."}`]
       };
@@ -1150,8 +1164,12 @@ Cancel\xF3 desde la app el ${textoLargo(h)}. ${p.pagado.hasta && p.pagado.hasta 
         }
         await suelta(p);
       }
-      if (que === "sigue") await guarda(p.f.id, { cancelo: null });
+      if (que === "sigue") {
+        await guarda(p.f.id, { cancelo: null });
+        await almacen.borra("garantia:" + p.f.id);
+      }
       await tarea(p, x[1], x[2].trim() || "Lo pidi\xF3 desde la app.");
+      if (que === "cancelar") await devuelve(p);
       await avisa(a, x[0]);
       return { hasta: p.pagado.hasta, activo };
     },
@@ -1255,6 +1273,7 @@ Cancel\xF3 desde la app el ${textoLargo(h)}. ${p.pagado.hasta && p.pagado.hasta 
               if (!dudosos.has((titular ?? f).id)) {
                 await suelta(p);
                 await revisaCobros(p);
+                await devuelve(p);
               }
               await escribe(p);
             } catch (e) {

@@ -2,7 +2,7 @@
 import { ETIQUETAS, VALORES, type Campo, type Valor } from '../compartido/campos.ts'
 import { DIAS, diaSemana, fechaDe, horaDe, instante, masDias, masMeses, pesos, textoFecha, textoFechaAnio, textoHora, textoLargo } from '../compartido/fechas.ts'
 import {
-  ANTICIPACION, avance, CORAZONES, CORAZONES_KIDS, correoBien, cubre, ESPERA_MINIMA, estatusDe, faltas, HITS_POR_CLASE, LLEGADA, lugares, lunesDe, metasCruzadas, PLANES, planDe, PREMIOS, primerNombre, semanas, sinAcentos, telefono,
+  ANTICIPACION, avance, CORAZONES, CORAZONES_KIDS, correoBien, cubre, ESPERA_MINIMA, estatusDe, faltas, garantiaDe, HITS_POR_CLASE, LLEGADA, lugares, lunesDe, metasCruzadas, PLANES, planDe, PREMIOS, primerNombre, semanas, sinAcentos, telefono,
   type Estatus, type Pagado,
 } from '../compartido/reglas.ts'
 import type { Carta, Clase, CodigoFallo, Cuenta, Llegada, Pago, Pagos, Panel, Permisos, Reserva } from '../compartido/tipos.ts'
@@ -132,7 +132,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
   }
   function estadoPago(x: TransaccionGhl): Pago['estado'] {
     const s = String(x.status ?? '').toLowerCase(), monto = Number(x.amount ?? 0), devuelto = Number(x.amountRefunded ?? 0)
-    // Devolver una parte, como la inscripción de la garantía, no quita el mes.
+    // Devolver una parte no quita el mes.
     if (devuelto > 0 && devuelto < monto) return 'pagado'
     return devuelto > 0 || /^refund/.test(s) ? 'devuelto' : /^(succe|paid|complet|partial)/.test(s) ? 'pagado' : /^(fail|declin|cancel|reject|error)/.test(s) ? 'fallido' : 'pendiente'
   }
@@ -243,6 +243,15 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
   async function avisa(id: string, etiqueta: string) { await ghl.quitaEtiquetas(id, [etiqueta]); await ghl.ponEtiquetas(id, [etiqueta]) }
   const tarea = (p: Persona, title: string, body: string) => ghl.tarea(p.f.id, { title, body, dueDate: new Date(ahora().getTime() + 6 * 3600e3).toISOString() })
 
+  /** Cancelar en Go High Level no deja escrita la fecha: cuenta como ayer, que es lo que ve la revisión de la madrugada. */
+  const laGarantia = (p: Persona) => garantiaDe({ plan: p.plan, desde: p.desde, dias: p.citas.filter((c) => c.estado === 'vino').map((c) => c.fecha), cancelo: p.pagado.cancelado ? p.f.campos.cancelo ?? masDias(hoy(), -1) : null, hoy: hoy() })
+  /** A quien canceló y cumplió su garantía se le devuelve su primer mes. El equipo recibe la tarea una sola vez, sin importar por dónde canceló ni si completó sus clases después. */
+  async function devuelve(p: Persona) {
+    const g = p.pagado.cancelado ? laGarantia(p) : null
+    if (!g?.lista || !(await almacen.candado('garantia:' + p.f.id, 90 * 86400))) return
+    await tarea(p, `Devolver su primer mes a ${p.f.nombre}`, `Canceló y cumplió su garantía: vino ${g.van} veces en sus primeras cuatro semanas. Devuélvele ${pesos(p.monto ?? planDe(p.plan)!.monto)}.`)
+  }
+
   // ---------- Lo que ve la app ----------
   const reserva = (m: Mia): Reserva => ({ cita: m.cita, clase: m.clase, inicia: m.inicia.toISOString(), fecha: m.fecha, hora: m.hora, nombre: m.cal.nombre, coach: m.cal.coach })
   const porVenir = (p: Persona) => p.citas.filter((c) => c.estado === 'apartada' && c.inicia.getTime() + LLEGADA.despues * MIN > ahora().getTime())
@@ -251,7 +260,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
   async function panelDe(p: Persona): Promise<Panel> {
     const c = await comun(), x = cuentas(p, cerradosDe(c)), t = ahora().getTime(), f = p.f, entregados = sinAcentos(f.campos.entregados ?? ''), venir = porVenir(p), a = avance(x.hits), h = hoy()
     const [coach, cola] = await Promise.all([coachDe(f), almacen.espera.de(f.id)])
-    const plan = p.plan ? PLANES.find((y) => y.nombre === p.plan) : null, hayCarta = Boolean(f.campos.carta || f.archivos.length), garantia = p.desde ? masDias(p.desde, 27) : null
+    const plan = p.plan ? PLANES.find((y) => y.nombre === p.plan) : null, hayCarta = Boolean(f.campos.carta || f.archivos.length)
     const llegar = venir.find((m) => t >= m.inicia.getTime() - LLEGADA.antes * MIN)
     return {
       persona: { id: f.id, nombre: f.nombre, correo: f.correo, whatsapp: f.whatsapp, kid: p.kid, meta: f.campos.meta ?? null, freno: f.campos.freno ?? null, talla: f.campos.talla ?? null, dias: x.fijos, hora: horaDeTexto(f.campos.hora), coach, desde: p.desde },
@@ -260,7 +269,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
       llegar: llegar ? reserva(llegar) : null, hits: { ...a, clases: x.vino }, semanas: x.semanas, tope: x.tope, vinoHoy: x.dias.includes(h),
       premios: PREMIOS.map((y) => ({ cosa: y.cosa, hits: y.hits, nombre: y.nombre, estado: x.hits < y.hits ? 'falta' : entregados.includes(sinAcentos(y.nombre)) ? 'entregado' : 'recoger' })),
       carta: { hay: hayCarta, fecha: f.campos.cartaFecha ?? null, hojas: f.archivos.filter((y) => !esVoz(y.tipo, y.nombre)).length, voz: f.archivos.some((y) => esVoz(y.tipo, y.nombre)), abre: c.valores.abre?.slice(0, 10) ?? null, abierta: hayCarta && Boolean(c.valores.abre) && h >= c.valores.abre!.slice(0, 10) && (f.campos.cartaFecha ?? h) < c.valores.abre!.slice(0, 10) },
-      permisos: permisosDe(f), garantia: garantia && h <= garantia && p.plan === 'Fundador' ? { van: x.dias.filter((d) => d >= p.desde!).length, hasta: garantia } : null,
+      permisos: permisosDe(f), garantia: laGarantia(p),
     }
   }
   const esVoz = (tipo: string, nombre: string) => /audio|mp4|mpeg/.test(tipo) || /\.(mp4|m4a|mpeg|mp3)$/i.test(nombre)
@@ -602,7 +611,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
       await tope('pide:' + p.f.id, 12, 3600)
       const pasos: Record<string, [string, string, string]> = {
         horario: [ETIQUETAS.horario, `${n} pide otro horario`, detalle], pausa: [ETIQUETAS.pausa, `${n} pide una pausa de un mes`, `${detalle}\n${p.pagado.automatico ? 'Para darla, pausa su cobro y pon' : `Para darla, recorre un mes «App Pagado hasta» y pon`} la fecha en que regresa en «App Pausa hasta».`],
-        platicar: [ETIQUETAS.platicar, `${n} quiere platicar`, detalle], sigue: [ETIQUETAS.platicar, `${n} ya no cancela`, activo ? 'Revisa que su cobro siga activo.' : 'Su cobro ya se había quitado. Mándale su liga, sin inscripción.'],
+        platicar: [ETIQUETAS.platicar, `${n} quiere platicar`, detalle], sigue: [ETIQUETAS.platicar, `${n} ya no cancela`, `${activo ? 'Revisa que su cobro siga activo.' : 'Su cobro ya se había quitado. Mándale su liga, sin inscripción.'}${p.pagado.cancelado && laGarantia(p)?.lista ? ' Ya no le devuelvas su primer mes.' : ''}`],
         cancelar: [ETIQUETAS.cancelar, `Cancelar hoy el cobro de ${n}`, `${detalle}\nCanceló desde la app el ${textoLargo(h)}. ${p.pagado.hasta && p.pagado.hasta >= h ? `Entrena hasta el ${textoFecha(p.pagado.hasta)}.` : 'Su plan termina hoy.'}`],
       }
       const x = Object.hasOwn(pasos, que) ? pasos[que]! : null
@@ -613,8 +622,9 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
         if (!p.pagado.cancelado) { await guarda(p.f.id, { cancelo: h }); p.f.campos.cancelo = h; Object.assign(p, pagadoDe(p.f, p.cobros)); p.estatus = estatusDe(p.pagado, h) }
         await suelta(p)
       }
-      if (que === 'sigue') await guarda(p.f.id, { cancelo: null })
+      if (que === 'sigue') { await guarda(p.f.id, { cancelo: null }); await almacen.borra('garantia:' + p.f.id) }
       await tarea(p, x[1], x[2].trim() || 'Lo pidió desde la app.')
+      if (que === 'cancelar') await devuelve(p)
       await avisa(a, x[0])
       return { hasta: p.pagado.hasta, activo }
     },
@@ -708,7 +718,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
             try {
               const f = fichaDe(k, ids), titular = f.campos.titular ? await ficha(f.campos.titular) : null, p = await arma(f, titular, await ghl.citasDe(f.id))
               // Si esa noche no se pudieron leer sus pagos, no se le quita nada.
-              if (!dudosos.has((titular ?? f).id)) { await suelta(p); await revisaCobros(p) }
+              if (!dudosos.has((titular ?? f).id)) { await suelta(p); await revisaCobros(p); await devuelve(p) }
               await escribe(p)
             } catch (e) { anota('revision', e) }
           }))

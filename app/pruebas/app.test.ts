@@ -274,7 +274,7 @@ describe('llegar, HITs y corazones', () => {
     m = mundo({ fecha: '2027-01-25', hora: '12:00' })
     const s = await m.socio('Sofia')
     m.tomo(s.id, ['2027-01-06', '2027-01-11', '2027-01-13'])
-    expect((await s.llama('panel')).garantia).toEqual({ van: 3, hasta: '2027-02-02' })
+    expect((await s.llama('panel')).garantia).toEqual({ van: 3, hasta: '2027-02-02', antes: '2027-02-06', lista: false })
     // es solo del plan Fundador
     m.falso.pon(s.id, { plan: 'comercial' })
     const p = await s.llama('panel')
@@ -405,6 +405,55 @@ describe('los pagos', () => {
   const tx = (contactId: string, cuando: string, x = {}) => ({ _id: 't' + contactId + cuando, altId: 'L', altType: 'location', contactId, amount: 1799, currency: 'MXN', status: 'succeeded', entitySourceType: 'payment_link', entitySourceName: 'Fundador', createdAt: cuando + 'T15:00:00.000Z', updatedAt: cuando + 'T15:00:00.000Z', fulfilledAt: cuando + 'T15:00:00.000Z', ...x })
   /** Alguien que se inscribió el 6 de enero y no tiene nada escrito a mano. */
   const inscrito = async (nombre: string, x = {}) => { const s = await m.socio(nombre); m.falso.pon(s.id, { plan: null, pagado: null, desde: null }); m.falso.suscripciones.push(sus(s.id, { createdAt: '2027-01-06T15:00:00Z', ...x })); m.falso.transacciones.push(tx(s.id, '2027-01-06', { amount: 1799 })); return s }
+  const OCHO = ['2027-01-06', '2027-01-08', '2027-01-11', '2027-01-13', '2027-01-15', '2027-01-18', '2027-01-20', '2027-01-22'], porDevolver = () => m.falso.tareas.filter((x) => x.title === 'Devolver su primer mes a Sofia Prueba')
+  it('quien completó sus ocho clases y cancela recupera su primer mes, y el equipo recibe la tarea una sola vez', async () => {
+    m = mundo({ fecha: '2027-01-25', hora: '12:00' })
+    const s = await inscrito('Sofia')
+    m.tomo(s.id, OCHO)
+    // La puede pedir también entre el día 28 y su segundo cobro.
+    m.es('2027-02-05', '12:00')
+    expect((await s.llama('panel')).garantia).toEqual({ van: 8, hasta: '2027-02-02', antes: '2027-02-06', lista: true })
+    expect(porDevolver()).toHaveLength(0)
+    expect(await s.llama('pide', { que: 'cancelar', detalle: 'Motivo: Esto no es para mí' })).toMatchObject({ hasta: '2027-02-06' })
+    expect(m.falso.tareas.map((x) => x.title)).toEqual(['Cancelar hoy el cobro de Sofia Prueba', 'Devolver su primer mes a Sofia Prueba'])
+    expect(porDevolver()[0]!.body).toBe('Canceló y cumplió su garantía: vino 8 veces en sus primeras cuatro semanas. Devuélvele $1,799.')
+    await s.llama('pide', { que: 'cancelar' }); m.falso.suscripciones[0]!.status = 'canceled'
+    m.es('2027-02-06', '04:10'); await m.reloj()
+    expect(porDevolver()).toHaveLength(1)
+    // Lo sigue viendo una semana, mientras llega su devolución.
+    expect((await s.llama('panel')).garantia).toMatchObject({ lista: true })
+    m.es('2027-02-14', '12:00'); expect((await s.llama('panel')).garantia).toBeNull()
+    // Si se arrepiente, el equipo sabe que ya no se le devuelve.
+    m.es('2027-02-08', '12:00'); await s.llama('pide', { que: 'sigue' })
+    expect(m.falso.tareas.at(-1)!.body).toContain('Ya no le devuelvas su primer mes.')
+  })
+  it('la garantía también se cumple si completa sus clases después de cancelar, o si canceló en Go High Level', async () => {
+    m = mundo({ fecha: '2027-01-16', hora: '12:00' })
+    const s = await inscrito('Sofia')
+    m.tomo(s.id, OCHO.slice(0, 5))
+    await s.llama('pide', { que: 'cancelar' }); m.falso.suscripciones[0]!.status = 'canceled'
+    expect(porDevolver()).toHaveLength(0)
+    m.tomo(s.id, OCHO.slice(5)); m.es('2027-01-23', '04:10'); await m.reloj()
+    expect(porDevolver()).toHaveLength(1)
+    m = mundo({ fecha: '2027-01-25', hora: '12:00' })
+    const b = await inscrito('Sofia', { status: 'canceled' })
+    m.tomo(b.id, OCHO); m.es('2027-01-26', '04:10'); await m.reloj(); m.es('2027-01-27', '04:10'); await m.reloj()
+    expect(porDevolver()).toHaveLength(1)
+  })
+  it('no se devuelve nada a quien no completó sus clases, canceló después de su segundo cobro o tiene otro plan', async () => {
+    m = mundo({ fecha: '2027-01-25', hora: '12:00' })
+    const s = await inscrito('Sofia')
+    m.tomo(s.id, OCHO.slice(0, 7)); await s.llama('pide', { que: 'cancelar' })
+    m.es('2027-02-03', '04:10'); await m.reloj(); expect(porDevolver()).toHaveLength(0)
+    m = mundo({ fecha: '2027-02-06', hora: '16:00' })
+    const b = await inscrito('Sofia')
+    m.falso.transacciones.push(tx(b.id, '2027-02-06')); m.tomo(b.id, OCHO)
+    expect((await b.llama('panel')).garantia).toBeNull()
+    await b.llama('pide', { que: 'cancelar' }); m.es('2027-02-07', '04:10'); await m.reloj(); expect(porDevolver()).toHaveLength(0)
+    m = mundo({ fecha: '2027-01-25', hora: '12:00' })
+    const c = await m.socio('Sofia'); m.falso.pon(c.id, { plan: 'Comercial' }); m.tomo(c.id, OCHO)
+    await c.llama('pide', { que: 'cancelar' }); expect(porDevolver()).toHaveLength(0)
+  })
   it('si la tarjeta falla avisa desde ese día, y al pasar el cobro todo vuelve a la normalidad', async () => {
     m = mundo({ fecha: '2027-02-06' })
     const s = await inscrito('Sofia')

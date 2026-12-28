@@ -28,7 +28,7 @@ Para iPhone y Android, solo para clientes. El equipo trabaja en [Go High Level](
 
 ## Límites
 
-- Un cobro no se cancela desde la app: queda una tarea para que una persona lo haga el mismo día.
+- Un cobro no se cancela desde la app: queda una tarea para que una persona lo haga el mismo día. Si el socio fundador ya cumplió su garantía, queda otra para devolverle su primer mes.
 - Un pago puede tardar en verse. La app lo revisa sola durante tres minutos y después con un botón.
 - La primera versión manda recordatorios del propio celular. Los demás mensajes salen por WhatsApp desde Go High Level.
 - Cualquier usuario de Go High Level con acceso al contacto puede leer la carta.

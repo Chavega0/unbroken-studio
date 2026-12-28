@@ -14,7 +14,7 @@
 
 - Los planes y la inscripción terminan en 99.
 - Al entrar se pagan la inscripción y el primer mes: $2,798 en Comercial y $2,298 en 2x1 y en Kids. El fundador paga $1,799.
-- **Garantía del fundador, por decidir.** Ese plan entra sin inscripción, así que la propuesta es devolver el primer mes a quien vino ocho veces en sus primeras cuatro semanas y no quiere seguir. Mientras se decide, la página y la app no la ofrecen.
+- **Garantía del fundador.** A quien vino ocho veces en sus primeras cuatro semanas y no quiere seguir se le devuelve su primer mes, $1,799. Por aprobar: se pide en recepción o al cancelar en la app, antes del segundo cobro.
 - **Fighters** no sale en la página ni se ofrece en la app. La app sí reconoce a quien ya lo tiene. Faltan su inscripción, sus clases y sus beneficios.
 - El plan de marketing propone además Integral, desde $4,500 al mes, con nutrición y apoyo psicológico. Depende de los aliados y no está en la página ni en la app.
 - Cada plan mensual se cobra solo hasta que la persona cancela. Élite no se renueva solo.

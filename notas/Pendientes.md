@@ -16,6 +16,7 @@ Está publicada, sin crear cuentas todavía. Dirección y qué lleva: [Página w
 - [x] Rediseñarla con imagen y movimiento: el costal, los doce HITs y una imagen en cada página.
 - [x] Poner «Agenda tu primera clase» en el botón principal.
 - [x] Poner los precios terminados en 99 y al socio fundador sin inscripción, en lo publicado y en el diseño nuevo.
+- [x] Poner la garantía del socio fundador, que devuelve el primer mes, en lo publicado y en el diseño nuevo.
 - [ ] Publicar el diseño nuevo, con la pantalla de carga con el logo. Está en el borrador y probado; falta el visto bueno del estudio.
 - [ ] Abrir las cuentas: `legal` y `correo`, en `pagina/sitio/app/assets/estudio.ts`, y la fecha de ese día en `FECHA_LEGAL`, en `pagina/sitio/app/assets/legal.ts`. También van en la app, en `app/compartido/privacidad.ts`. El estudio ya aprobó publicarla así en cuanto dé los dos datos.
 - [ ] Conectar el dominio.
@@ -69,9 +70,9 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las ligas de pago.
 
 - [ ] Encender en Go High Level, Settings, Labs, la opción «Workflows API & MCP». Si no aparece, la enciende alguien con cuenta de administrador de la agencia.
 - [ ] Conectar [Mercado Pago](Mercado%20Pago.md) en Go High Level y crear las seis ligas de pago.
-- [ ] Decidir si el socio fundador lleva garantía. Entra sin inscripción, así que la propuesta es devolver el primer mes. Con la respuesta se escribe `DEVUELVE`, en `pagina/sitio/app/assets/estudio.ts`, y `GARANTIA`, en `app/compartido/reglas.ts`.
+- [ ] Aprobar hasta cuándo se pide la garantía del socio fundador. La app dice que antes del segundo cobro.
 - [ ] Fighters: inscripción, clases, beneficios y el horario del equipo de pelea.
-- [ ] Completar las 29 [respuestas](Respuestas%20para%20el%20lanzamiento.md) que tienen algo pendiente y aprobar las propuestas. Al final de la nota está quién contesta cada una.
+- [ ] Completar las 28 [respuestas](Respuestas%20para%20el%20lanzamiento.md) que tienen algo pendiente y aprobar las propuestas. Al final de la nota está quién contesta cada una.
 - [ ] Fecha exacta de apertura. Se habla del 15 de enero de 2027 y falta confirmarla. Los calendarios ya aceptan reservas desde el lunes 28 de diciembre: con la fecha se cierran los días anteriores. También hay que revisar si la oferta de socio fundador sigue hasta el 31 de enero.
 - [ ] Quién da cada clase.
 - [ ] WhatsApp del estudio.

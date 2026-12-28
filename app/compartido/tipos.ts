@@ -1,5 +1,5 @@
 // Lo que viaja entre la app y el servidor.
-import type { Cosa, Estatus, Plan } from './reglas.ts'
+import type { Cosa, Estatus, Garantia, Plan } from './reglas.ts'
 
 export interface Clase {
   id: string; inicia: string; fecha: string; hora: string; nombre: string; coach: string | null; corre: boolean
@@ -30,8 +30,8 @@ export interface Panel {
   premios: { cosa: Cosa; hits: number; nombre: string; estado: 'entregado' | 'recoger' | 'falta' }[]
   carta: { hay: boolean; fecha: string | null; hojas: number; voz: boolean; abre: string | null; abierta: boolean }
   permisos: Permisos
-  /** Ocho clases en las primeras cuatro semanas. Nulo cuando ya pasó. */
-  garantia: { van: number; hasta: string } | null
+  /** Solo del socio fundador. Nulo cuando ya pasó. */
+  garantia: Garantia | null
 }
 export interface Carta { texto: string; respuesta: string; fecha: string | null; archivos: { n: number; tipo: 'foto' | 'voz' }[]; permisos: Permisos }
 export interface Llegada { ya: boolean; antes: number; despues: number; corazones: number; tope: number; premio: { cosa: Cosa; nombre: string } | null; clase: string }

@@ -41,7 +41,7 @@ Unbroken Studio, al 28 de diciembre de 2026.
 
 **7. Beneficios.** Socio fundador, Comercial, 2x1 y Élite incluyen un coach que conoce su meta, una carta para dentro de un año, running club y eventos. Cada plan suma lo suyo:
 
-- Socio fundador: sin inscripción, guantes y el mismo precio por doce meses.
+- Socio fundador: sin inscripción, guantes, garantía y el mismo precio por doce meses.
 - Comercial: guantes.
 - Élite: inscripción, guantes y playera UBKN.
 - Kids: su propio grupo y un coach que conoce su avance.
@@ -49,7 +49,7 @@ Unbroken Studio, al 28 de diciembre de 2026.
 
 **Falta:** si 2x1 y Kids también llevan guantes.
 
-**8. Garantía.** **Propuesta:** para socio fundador, «Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos tu primer mes.» Las ocho visitas se cuentan con la asistencia registrada. **Falta:** decidir si se ofrece, porque ese plan entra sin inscripción.
+**8. Garantía.** Para socio fundador: «Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos tu primer mes.» Las ocho visitas se cuentan con la asistencia registrada. **Propuesta:** se pide en recepción o al cancelar en la app, antes del segundo cobro.
 
 ## 2. Mercado Pago y pagos
 
@@ -232,7 +232,6 @@ El equipo de pelea va aparte, por invitación y con el plan Fighters. **Falta:**
 
 - Fighters: inscripción, clases y beneficios (1).
 - Guantes en 2x1 y Kids (7).
-- Garantía de socio fundador (8).
 - Si un plan se puede transferir (17).
 - WhatsApp del estudio (64).
 

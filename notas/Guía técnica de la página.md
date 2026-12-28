@@ -39,7 +39,7 @@ Precios, horarios, fechas y ligas están en un solo archivo: `sitio/app/assets/e
 | `PRIMER_DIA` | La fecha de apertura, como `'2027-01-18'`. En `null`, la página no ofrece horas |
 | `APERTURA` | Lo que dice mientras no hay fecha: «Abrimos en enero de 2027» |
 | `BOTON` | El texto de los dos botones que más se repiten, en cada caso |
-| `DEVUELVE` | Lo que se le devuelve al socio fundador, como `'tu primer mes'`. En `null`, la página no ofrece garantía |
+| `DEVUELVE` | Lo que se le devuelve al socio fundador: `'tu primer mes'`. En `null`, la página no ofrece garantía. Cambia junto con `GARANTIA`, en `vista/cerrada.cjs` y en `app/compartido/reglas.ts` |
 
 Para probar los otros casos sin cambiar ese archivo: `CUENTAS=1 node vista/arma.mjs carpeta` y `PRIMER_DIA=2027-01-04 node vista/arma.mjs carpeta`.
 
