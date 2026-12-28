@@ -15,6 +15,8 @@ const BASE = (process.env.DIRECCION || fs.readFileSync(path.join(__dirname, '../
 const SALIDA = path.join(process.cwd(), 'salida')
 const CON_CUENTAS = ['/', '/quienes-somos', '/agenda', '/clase-de-prueba', '/kids', '/planes', '/2x1', '/socio-fundador', '/promociones', '/tienda', '/contacto', '/soporte', '/borrar-cuenta', '/sign-in', '/sign-up', '/legal/privacy-policy', '/legal/terms-of-service']
 const ve = (cond, que) => { if (!cond) throw new Error(que) }
+/** Los avisos de GitHub son públicos: ahí no va ningún identificador de la cuenta. */
+const tapa = x => String(x).replace(/[0-9a-f]{8}-[0-9a-f-]{20,}|[A-Za-z0-9]{18,}/g, '…')
 const aviso = (tipo, titulo, texto) => GITHUB_ACTIONS && console.log(`::${tipo} title=${titulo}::${texto.replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A')}`)
 const una = (b, ancho, escala = 1) => b.newContext({ viewport: { width: ancho, height: ancho < 700 ? 844 : 900 }, deviceScaleFactor: escala, locale: 'es-MX', timezoneId: 'America/Mexico_City', hasTouch: ancho < 700, isMobile: ancho < 700 })
 
@@ -80,22 +82,22 @@ async function foto(b, ruta, ancho) {
 
   const lugares = new Map(), malas = new Map(), errores = new Map(), mando = new Map(), dicho = []
   const suma = (m, k) => m.set(k, (m.get(k) ?? 0) + 1)
-  const corto = u => { const d = new URL(u); return `${d.host}${d.pathname}`.replace(/[0-9a-f]{8}-[0-9a-f-]{20,}|[A-Za-z0-9]{18,}/g, '…').slice(0, 160) }
+  const corto = u => { const d = new URL(u); return tapa(`${d.host}${d.pathname}`).slice(0, 160) }
 
   async function corre(nombre, ancho, f, escala = 1) {
     const c = await una(b, ancho, escala), p = await c.newPage(), antes = Date.now()
     p.setDefaultTimeout(20000)
     p.on('request', q => { if (!/^https?:/.test(q.url())) return; suma(lugares, new URL(q.url()).host.replace(/^[0-9a-f-]{36}/, '…')); if (!['GET', 'OPTIONS', 'HEAD'].includes(q.method())) suma(mando, `${q.method()} ${corto(q.url())} ${(q.postData() ?? '').slice(0, 200)}`) })
     p.on('response', r => { if (r.status() >= 400) suma(malas, `${r.status()} ${corto(r.url())}`) })
-    p.on('requestfailed', q => { if (!/ERR_ABORTED|cancelled|NS_BINDING_ABORTED/i.test(q.failure()?.errorText ?? '')) suma(malas, `${q.failure()?.errorText} ${corto(q.url())}`) })
-    p.on('pageerror', e => suma(errores, e.message.slice(0, 200)))
+    p.on('requestfailed', q => { if (!/ERR_ABORTED|cancelled|NS_BINDING_ABORTED/i.test(q.failure()?.errorText ?? '')) suma(malas, `${tapa(q.failure()?.errorText ?? '')} ${corto(q.url())}`) })
+    p.on('pageerror', e => suma(errores, tapa(e.message).slice(0, 200)))
     const t = que => p.waitForFunction(q => document.body.innerText.replace(/\u00a0/g, ' ').includes(q), que).catch(() => { throw new Error(`no aparece «${que}»`) })
     try {
       const mas = await f({ p, t, abre: ruta => p.goto(BASE + ruta) })
       dicho.push(`bien  ${nombre} (${((Date.now() - antes) / 1000).toFixed(0)} s)${mas ? `\n      ${mas}` : ''}`)
     } catch (e) {
-      dicho.push(`MAL   ${nombre}\n      ${String(e.message).slice(0, 500)}`)
-      aviso('error', nombre, String(e.message).slice(0, 1500))
+      dicho.push(`MAL   ${nombre}\n      ${tapa(e.message).slice(0, 500)}`)
+      aviso('error', nombre, tapa(e.message).slice(0, 1500))
       process.exitCode = 1
       fs.mkdirSync(SALIDA, { recursive: true })
       await p.screenshot({ path: path.join(SALIDA, `mal-${NAVEGADOR}-${dicho.length}.png`) }).catch(() => {})
@@ -179,4 +181,4 @@ async function foto(b, ruta, ancho) {
   const informe = [`${dicho.filter(x => x.startsWith('bien')).length} de ${dicho.length} bien en ${NAVEGADOR}`, ...dicho, di('Errores de la página', errores), di('Respuestas malas', malas), di('Lo que mandó', mando), di('Con quién habla', lugares)].join('\n')
   console.log(`\n${informe}`)
   aviso('notice', `Página publicada en ${NAVEGADOR}`, informe.slice(0, 4000))
-})().catch(e => { console.log(e); aviso('error', 'Se atoró', String(e.stack ?? e).slice(0, 2000)); process.exit(1) })
+})().catch(e => { const que = tapa(e.stack ?? e).slice(0, 2000); console.log(que); aviso('error', 'Se atoró', que); process.exit(1) })
