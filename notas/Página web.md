@@ -9,10 +9,10 @@ Es lo principal del proyecto y vive dentro de Go High Level, en su constructor d
 - Todavía no pide datos: nadie puede crear cuenta, apartar ni pagar desde la página. Eso se abre con el nombre legal y el correo de privacidad.
 - Las cuentas y las reservas ya están hechas y probadas con respuestas de ejemplo: crear cuenta, entrar, apartar, cancelar y las fallas posibles.
 - Los cinco calendarios de clase ya aceptan reservas desde la cuenta de cada persona.
-- En un celular sencillo y con internet lento tarda de 5 a 6 segundos en abrir. Con buena conexión, alrededor de 2.
+- En un celular sencillo y con internet lento enseña lo principal en menos de 4 segundos. Con buena conexión, en menos de 2.
 - Si Go High Level contesta con error al abrir, la página se ve igual.
 
-**En el borrador, sin publicar:** el diseño nuevo. Está probado y espera el visto bueno del estudio.
+## Cómo se ve
 
 - La portada es un costal negro de Unbroken que cuelga y se mueve al tocarlo. Doce golpes son 12 HITs y llenan un corazón.
 - Al bajar, un anillo de doce partes llena otro corazón. Siguen las playeras que se ganan, los planes, el horario y cómo llegar.
