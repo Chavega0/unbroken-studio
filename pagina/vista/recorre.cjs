@@ -109,7 +109,7 @@ prueba('Ve su plan con código y lo cancela', 'socio', ENERO, async (p, t) => {
   if (await b.count()) await b.first().click()
   await t('Plan Comercial')
   const x = await p.locator('main').innerText()
-  ve(x.includes('1,800'), 'no dice el precio')
+  ve(x.includes('1,799'), 'no dice el precio')
   await p.screenshot({ path: `${process.env.FOTOS ?? '.'}/plan-abierto.png`, fullPage: true })
   await p.getByRole('button', { name: 'Cancelar mi plan' }).click()
   await p.getByRole('alertdialog').getByRole('button', { name: 'Cancelar mi plan' }).click()
@@ -218,6 +218,7 @@ for (const quien of ['visita', 'nueva', 'socio']) for (const ancho of [390, 1440
 }, ancho)
 
 for (const quien of ['visita', 'socio']) for (const ancho of [390, 1440]) sinCuentas(`ninguna página pide datos (${quien}, ${ancho})`, quien, cerrada.noPide, ancho)
+sinCuentas('los precios son los de hoy', 'visita', cerrada.precios)
 sinCuentas('las páginas de cuenta llevan a otra', 'visita', cerrada.llevan)
 sinCuentas('las páginas de cuenta llevan a otra, aunque ya haya entrado', 'socio', cerrada.llevan)
 sinCuentas('toda liga abre una página que existe', 'visita', cerrada.ligas, 1440)

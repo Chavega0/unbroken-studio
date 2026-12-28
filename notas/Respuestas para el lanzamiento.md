@@ -11,7 +11,7 @@ Unbroken Studio, al 28 de diciembre de 2026.
 ## Con qué contamos
 
 - La [página web](Página%20web.md) está publicada, con planes, horario y ubicación. Todavía no se crean cuentas, no se aparta y no se cobra.
-- En Go High Level ya están los calendarios de las clases, los cinco planes con su precio y los datos que se guardan de cada persona. Sigue conectar Mercado Pago.
+- En Go High Level ya están los calendarios de las clases, los seis planes con su precio y los datos que se guardan de cada persona. Sigue conectar Mercado Pago.
 - La app de socios está hecha y probada con datos de ejemplo. Sigue ponerla en internet.
 - Están escritas 28 automatizaciones, con sus mensajes. Sigue crearlas.
 - El nombre corto es **UBKN**, como en el logo.
@@ -20,34 +20,36 @@ Unbroken Studio, al 28 de diciembre de 2026.
 
 | Plan | Precio | Inscripción | Al entrar | Clases |
 | --- | --- | --- | --- | --- |
-| Socio fundador | $1,799 al mes | $699 | $2,498 | Ilimitadas |
-| Comercial | $1,800 al mes | $1,000 | $2,800 | Ilimitadas |
-| 2x1, cada persona | $1,300 al mes | $1,000 | $2,300 | Ilimitadas |
-| Kids | $1,300 al mes | $1,000 | $2,300 | Hasta cuatro por semana |
-| Élite | $18,000 al año | Incluida | $18,000 | Ilimitadas |
+| Socio fundador | $1,799 al mes | Sin inscripción | $1,799 | Ilimitadas |
+| Comercial | $1,799 al mes | $999 | $2,798 | Ilimitadas |
+| 2x1, cada persona | $1,299 al mes | $999 | $2,298 | Ilimitadas |
+| Kids | $1,299 al mes | $999 | $2,298 | Hasta cuatro por semana |
+| Élite | $17,999 al año | Incluida | $17,999 | Ilimitadas |
+| Fighters | $1,499 al mes | Por definir | Por definir | Por definir |
 
-**1. Planes.** Cinco: Socio fundador, Comercial, 2x1, Kids y Élite, que es anual. Además, la primera clase es gratis.
+**1. Planes.** Seis: Socio fundador, Comercial, 2x1, Kids, Élite y Fighters. Élite es anual. Fighters es para el equipo de pelea y se entra por invitación. Además, la primera clase es gratis. **Propuesta:** no poner Fighters en la página. **Falta:** su inscripción, y qué clases y beneficios incluye.
 
-**2. Precios.** Los de la tabla, en pesos mexicanos. Así están publicados en la página. Élite equivale a $1,500 al mes.
+**2. Precios.** Los de la tabla, en pesos mexicanos. Los planes y la inscripción terminan en 99. En Élite se pagan diez meses y se entrenan doce.
 
 **3. Clases incluidas.** Las de la tabla. No hay paquetes por número de clases.
 
 **4. Vigencia.** Los planes mensuales duran un mes y se renuevan solos hasta que la persona cancela. Al socio fundador se le respeta su precio doce meses. Élite dura un año y no se renueva solo.
 
-**5. Clases sin usar.** No se acumulan: los planes son ilimitados y Kids ya incluye las cuatro de su semana. Lo que se acumula son los HITs.
+**5. Clases sin usar.** No se acumulan: Kids ya incluye las cuatro de su semana, y Socio fundador, Comercial, 2x1 y Élite son ilimitados. Lo que se acumula son los HITs.
 
-**6. Clase de prueba y promociones.** La clase de prueba es gratis, una por persona, con guantes prestados. La promoción de inscripción es la de socio fundador: $699 en lugar de $1,000, para 50 lugares o hasta el 31 de enero de 2027. **Propuesta:** no vender clases sueltas.
+**6. Clase de prueba y promociones.** La clase de prueba es gratis, una por persona, con guantes prestados. La promoción es la de socio fundador: sin inscripción, para 50 lugares o hasta el 31 de enero de 2027. **Propuesta:** no vender clases sueltas.
 
-**7. Beneficios.** Los planes de adultos incluyen un coach que conoce su meta, una carta para dentro de un año, running club y eventos. Cada plan suma lo suyo:
+**7. Beneficios.** Socio fundador, Comercial, 2x1 y Élite incluyen un coach que conoce su meta, una carta para dentro de un año, running club y eventos. Cada plan suma lo suyo:
 
-- Socio fundador: guantes, el mismo precio por doce meses y la garantía.
+- Socio fundador: sin inscripción, guantes y el mismo precio por doce meses.
 - Comercial: guantes.
 - Élite: inscripción, guantes y playera UBKN.
 - Kids: su propio grupo y un coach que conoce su avance.
+- Fighters: los shorts negros, que se entregan al entrar al equipo.
 
 **Falta:** si 2x1 y Kids también llevan guantes.
 
-**8. Garantía.** Es para socio fundador: «Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos la inscripción.» Se devuelven los $699, no la mensualidad. Las ocho visitas se cuentan con la asistencia registrada.
+**8. Garantía.** **Propuesta:** para socio fundador, «Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos tu primer mes.» Las ocho visitas se cuentan con la asistencia registrada. **Falta:** decidir si se ofrece, porque ese plan entra sin inscripción.
 
 ## 2. Mercado Pago y pagos
 
@@ -55,7 +57,7 @@ Unbroken Studio, al 28 de diciembre de 2026.
 
 **10. Cobros de hoy.** En Go High Level todavía no hay ninguno. **Falta:** confirmar si ya se cobró algo directo en Mercado Pago.
 
-**11. Cobros automáticos.** Sí, en Socio fundador, Comercial, 2x1 y Kids. Élite es un solo pago. Antes hay que pedirle a Mercado Pago que active en la cuenta los cobros sin CVV.
+**11. Cobros automáticos.** Sí, en los planes mensuales: Socio fundador, Comercial, 2x1, Kids y Fighters. Élite es un solo pago. Antes hay que pedirle a Mercado Pago que active en la cuenta los cobros sin CVV.
 
 **12. Efectivo y transferencia.** **Propuesta:** sí. Se paga el mes completo por adelantado y recepción lo anota en Go High Level.
 
@@ -81,7 +83,7 @@ Unbroken Studio, al 28 de diciembre de 2026.
 - Kids: técnica, juego y disciplina, con su propio grupo.
 - Running club: abierto al público.
 
-El equipo de pelea va aparte y por invitación. **Falta:** las edades de Kids, y desde cuándo y en qué horario se toma el sparring opcional.
+El equipo de pelea va aparte, por invitación y con el plan Fighters. **Falta:** las edades de Kids, el horario del equipo de pelea, y desde cuándo y a qué hora se toma el sparring opcional.
 
 **21. Horario.** El estudio abre de lunes a viernes de 7:00 am a 9:00 pm y el sábado de 8:00 a 11:00 am.
 
@@ -164,7 +166,7 @@ El equipo de pelea va aparte y por invitación. **Falta:** las edades de Kids, y
 
 **55. HITs por comprar.** **Propuesta:** no. Los HITs se ganan entrenando.
 
-**56. Membresía con mercancía.** Ya la hay: Socio fundador y Comercial incluyen guantes; Élite, guantes y playera UBKN.
+**56. Membresía con mercancía.** Ya la hay: Socio fundador y Comercial incluyen guantes; Élite, guantes y playera UBKN; Fighters, los shorts negros.
 
 ## 6. Portal del socio
 
@@ -221,14 +223,16 @@ El equipo de pelea va aparte y por invitación. **Falta:** las edades de Kids, y
 
 **Arturo**
 
-- Edades de Kids y sparring opcional (20).
+- Edades de Kids, sparring opcional y horario del equipo de pelea (20).
 - Coach de cada clase (23).
 - Horas mínimas para cancelar (25).
 - Bono por tres clases y beneficio por referir (29, 32 y 33).
 
 **Los dos**
 
+- Fighters: inscripción, clases y beneficios (1).
 - Guantes en 2x1 y Kids (7).
+- Garantía de socio fundador (8).
 - Si un plan se puede transferir (17).
 - WhatsApp del estudio (64).
 

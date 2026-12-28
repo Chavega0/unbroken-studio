@@ -1,5 +1,5 @@
 /** El aviso de privacidad y los términos. El aviso dice lo mismo que el de la app. */
-import { ESTUDIO, HAY_CUENTAS } from './estudio'
+import { ESTUDIO, GARANTIA, HAY_CUENTAS } from './estudio'
 
 const quien = ESTUDIO.legal ? `${ESTUDIO.legal} (${ESTUDIO.nombre})` : ESTUDIO.nombre
 const donde = ESTUDIO.correo ? `por correo a ${ESTUDIO.correo}` : 'por escrito en la recepción del estudio'
@@ -47,7 +47,7 @@ export const TERMINOS = [
     'La inscripción se paga una vez. Si te vas y regresas, no la vuelves a pagar.',
   ] },
   { titulo: 'Pausas y cancelación', parrafos: ['Puedes pausar tu plan dos veces al año. Tu fecha se recorre y tus HITs se conservan. Para cancelar, avísanos en recepción.'] },
-  { titulo: 'Garantía del socio fundador', parrafos: ['Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos la inscripción.'] },
+  ...(GARANTIA ? [{ titulo: 'Garantía del socio fundador', parrafos: [GARANTIA] }] : []),
   { titulo: 'HITs y premios', parrafos: ['Cada clase a la que vienes suma 12 HITs. La playera UBKN se entrega en recepción con 100 HITs y la playera negra con 1,000.'] },
 ] as const
 export const FECHA_LEGAL = '1 de enero de 2027'

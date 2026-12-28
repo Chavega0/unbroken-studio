@@ -1,7 +1,7 @@
 // El plan, los pagos y lo que se puede pedir. El cobro lo hace Go High Level en su propia página.
 import { useEffect, useState } from 'react'
 import { pesos } from '../compartido/fechas.ts'
-import { primerNombre } from '../compartido/reglas.ts'
+import { GARANTIA, primerNombre } from '../compartido/reglas.ts'
 import type { Pago, Pagos as TipoPagos, Panel } from '../compartido/tipos.ts'
 import { Fallo } from './cliente.ts'
 import { Yo } from './inicio.tsx'
@@ -67,9 +67,9 @@ function Planes({ p, d, hecho }: { p: Panel; d: TipoPagos; hecho: (x: 'pago' | '
     <div className="opciones" role="radiogroup" aria-label="Planes">
       {d.planes.map((y) => <Opcion key={y.clave} tipo="una" nombre="plan" marcada={y.clave === x.clave} cambia={() => setClave(y.clave)} titulo={y.nombre} extra={y.precio}>{y.detalle}{y.quedan !== null && ` ${y.quedan === 1 ? 'Queda' : 'Quedan'} ${plural(y.quedan, 'lugar', 'lugares')}.`}</Opcion>)}
     </div>
-    {x.clave === 'fundador' && <p className="nota"><b>Garantía:</b> ven ocho veces en tus primeras cuatro semanas. Si no es para ti, te devolvemos la inscripción.</p>}
+    {GARANTIA && x.clave === 'fundador' && <p className="nota"><b>Garantía:</b> ven ocho veces en tus primeras cuatro semanas. Si no es para ti, te devolvemos {GARANTIA}.</p>}
     <div className="acciones">
-      <p>{x.meses === 1 ? <><b>Se cobra solo cada mes hasta que canceles:</b> {pesos(x.monto + x.inscripcion)} hoy y después {pesos(x.monto)} al mes. Cancelas aquí mismo, cuando quieras.</> : <><b>Es un solo pago de {pesos(x.monto + x.inscripcion)}.</b> No se renueva solo.</>}</p>
+      <p>{x.meses === 1 ? <><b>Se cobra solo cada mes hasta que canceles:</b> {x.inscripcion ? `${pesos(x.monto + x.inscripcion)} hoy y después ${pesos(x.monto)} al mes` : `${pesos(x.monto)} hoy y lo mismo cada mes`}. Cancelas aquí mismo, cuando quieras.</> : <><b>Es un solo pago de {pesos(x.monto + x.inscripcion)}.</b> No se renueva solo.</>}</p>
       {p.persona.correo && <p>Paga con este correo: <b className="corta">{p.persona.correo}</b></p>}
       {x.liga ? <Boton hace={() => paga(x.liga!, x.clave)}>Ir a pagar</Boton> : <Escribe texto={`${saluda(p)} Quiero el plan ${x.nombre}.`}>Pedir mi liga de pago</Escribe>}
     </div>

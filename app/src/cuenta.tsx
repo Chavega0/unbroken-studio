@@ -34,7 +34,7 @@ function Todo({ p, error }: { p: Panel; error: Fallo | undefined }) {
         {!kid && <Renglon titulo="Kids" nota={hijos.length ? junta(hijos.map((x) => primerNombre(x.nombre))) : 'Inscribe a tus hijos'} hace={() => ir('cuenta/familia')} />}
       </div>
       {nativo && !cli.ejemplo && <Opcion tipo="varias" nombre="avisos" marcada={avisos} titulo="Recordarme mis clases" cambia={async (si) => { setAvisos(si); const r = await permiteAvisos(si); setAvisos(r); if (si && !r) avisa('Enciende los avisos de Unbroken en los Ajustes de tu celular.'); await reprograma(cli.ahora()) }}>La tarde anterior y dos horas antes</Opcion>}
-      {!kid && <section className="tarjeta gris"><h2>Entrenen juntos</h2><p>Invita a alguien y paguen $1,300 al mes cada quien.</p><Boton tipo="chico" className="negro" hace={fuera(() => comparte(`Entreno en ${ESTUDIO.nombre}, en ${ESTUDIO.colonia}. Ven a tu clase de prueba, es gratis, y si nos inscribimos los dos pagamos $1,300 al mes cada quien.`, a.sitio))}>Invitar a alguien</Boton></section>}
+      {!kid && <section className="tarjeta gris"><h2>Entrenen juntos</h2><p>Invita a alguien y paguen $1,299 al mes cada quien.</p><Boton tipo="chico" className="negro" hace={fuera(() => comparte(`Entreno en ${ESTUDIO.nombre}, en ${ESTUDIO.colonia}. Ven a tu clase de prueba, es gratis, y si nos inscribimos los dos pagamos $1,299 al mes cada quien.`, a.sitio))}>Invitar a alguien</Boton></section>}
       <div className="lista">
         {a.tienda && <Renglon titulo="Tienda" nota="Paga aquí y recógelo en recepción" hace={fuera(() => abre(a.tienda!))} />}
         {a.whatsapp && <Renglon titulo="Escribir al estudio" nota="Por WhatsApp" hace={fuera(() => sale(whatsapp(a.whatsapp, saluda(p))))} />}

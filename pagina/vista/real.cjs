@@ -228,6 +228,7 @@ const sinCuentas = (nombre, f, opciones = {}) => prueba(`Sin cuentas: ${nombre}`
   ve(!mando, `mandó ${mando?.metodo} ${mando?.ruta}`)
 })
 for (const entro of [false, true]) for (const ancho of [390, 1440]) sinCuentas(`ninguna página pide datos (${entro ? 'con sesión' : 'visita'}, ${ancho})`, cerrada.noPide, { entro, ancho })
+sinCuentas('los precios son los de hoy', cerrada.precios)
 sinCuentas('las páginas de cuenta llevan a otra', cerrada.llevan)
 sinCuentas('toda liga abre una página que existe', cerrada.ligas, { ancho: 1440 })
 sinCuentas('de la portada a cómo llegar', cerrada.camino)

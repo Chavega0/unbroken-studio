@@ -15,12 +15,18 @@ const CERRADAS = {
 const OFRECE = /\bEntrar\b|\b[Cc]re(a|ar) (mi|tu|su) cuenta|\bMi cuenta\b|[Cc]ontraseña|\bAparta[r]?\b|\bInscríbete\b|\bComprar\b|Elige (tu|su) día|Quiero mi primera|Conoce tu primera|undefined|null|NaN|Invalid/
 const plano = x => x.replace(/\u00a0/g, ' ')
 
+/** Los únicos precios que pueden salir. Cambian junto con los de sitio/app/assets/estudio.ts. */
+const PRECIOS = ['$17,999', '$1,799', '$1,299', '$999', '$2,798', '$2,298']
+
 /** Revisa la página que está abierta y devuelve sus ligas. */
 async function limpia(p, ruta) {
   await p.locator('main h1').first().waitFor()
   await p.waitForTimeout(400)
   const texto = plano(await p.locator('body').innerText()), malo = OFRECE.exec(texto)
   ve(!malo, `${ruta}: dice «${malo?.[0]}»`)
+  const oculto = await p.locator('head meta[name=description], head meta[property="og:description"], script[type="application/ld+json"]').evaluateAll(l => l.map(e => e.content || e.textContent).join(' '))
+  const raro = `${texto} ${plano(oculto)}`.match(/\$\d{1,3}(?:,\d{3})*/g)?.find(x => !PRECIOS.includes(x))
+  ve(!raro, `${ruta}: dice ${raro}, que no es un precio de hoy`)
   const campos = await p.locator('form, input, textarea, select, [contenteditable=true]').count()
   ve(!campos, `${ruta}: tiene ${campos} campos para llenar`)
   ve(texto.includes('Abrimos en enero de 2027'), `${ruta}: no dice cuándo abre`)
@@ -34,6 +40,19 @@ async function limpia(p, ruta) {
 
 module.exports = {
   ABIERTAS,
+  async precios(p, abre) {
+    const dice = {
+      '/planes': [...PRECIOS, 'Sin inscripción'], '/promociones': ['$1,799', '$1,299', '$17,999', 'Sin inscripción'],
+      '/socio-fundador': ['$1,799', 'Sin inscripción'], '/2x1': ['$1,299', '$2,298', '$999'], '/kids': ['$1,299', '$2,298', '$999'],
+    }
+    for (const [ruta, lista] of Object.entries(dice)) {
+      await abre(ruta)
+      await limpia(p, ruta)
+      const texto = plano(await p.locator('main').innerText()), falta = lista.find(x => !texto.includes(x))
+      ve(!falta, `${ruta}: no dice ${falta}`)
+      ve(!/garantía|devolvemos/i.test(texto), `${ruta}: ofrece la garantía`)
+    }
+  },
   async noPide(p, abre) {
     for (const ruta of ABIERTAS) { await abre(ruta); await limpia(p, ruta) }
   },

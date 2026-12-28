@@ -278,7 +278,7 @@ describe('llegar, HITs y corazones', () => {
     // es solo del plan Fundador
     m.falso.pon(s.id, { plan: 'comercial' })
     const p = await s.llama('panel')
-    expect([p.plan, p.garantia]).toEqual([{ nombre: 'Comercial', precio: '$1,800 al mes' }, null])
+    expect([p.plan, p.garantia]).toEqual([{ nombre: 'Comercial', precio: '$1,799 al mes' }, null])
     m.falso.pon(s.id, { plan: 'Fundador' }); m.es('2027-02-03', '12:00')
     expect((await s.llama('panel')).garantia).toBeNull()
   })
@@ -346,9 +346,9 @@ describe('los pagos', () => {
     const datos = '?firstName=Sof%C3%ADa&email=sofia%40example.com&phone=%2B525512345678'
     expect(p.planes.map((x) => [x.clave, x.liga, x.quedan])).toEqual([['elite', 'https://example.com/pago/elite' + datos, null], ['fundador', 'https://example.com/pago/fundador' + datos, 50], ['2x1', 'https://example.com/pago/2x1' + datos, null]])
     m.falso.suscripciones.push(sus(id, { createdAt: '2027-01-20T15:00:00.000Z', subscriptionSnapshot: { items: { data: [{ current_period_end: Date.parse('2027-02-20T15:00:00Z') / 1000 }] } } }))
-    m.falso.transacciones.push({ _id: 't1', altId: 'L', altType: 'location', contactId: id, amount: 2498, currency: 'MXN', status: 'succeeded', entitySourceType: 'payment_link', entitySourceName: 'Fundador', paymentMethod: { card: { brand: 'visa', last4: '4242' } }, createdAt: '2027-01-20T15:00:00.000Z', updatedAt: '2027-01-20T15:00:00.000Z', fulfilledAt: '2027-01-20T15:00:00.000Z' })
+    m.falso.transacciones.push({ _id: 't1', altId: 'L', altType: 'location', contactId: id, amount: 1799, currency: 'MXN', status: 'succeeded', entitySourceType: 'payment_link', entitySourceName: 'Fundador', paymentMethod: { card: { brand: 'visa', last4: '4242' } }, createdAt: '2027-01-20T15:00:00.000Z', updatedAt: '2027-01-20T15:00:00.000Z', fulfilledAt: '2027-01-20T15:00:00.000Z' })
     p = await c.llama('pagos', { fresco: true })
-    expect([p.hechos, p.tarjeta]).toEqual([[{ fecha: '2027-01-20', monto: 2498, concepto: 'Fundador', estado: 'pagado', forma: 'Visa 4242' }], 'Visa 4242'])
+    expect([p.hechos, p.tarjeta]).toEqual([[{ fecha: '2027-01-20', monto: 1799, concepto: 'Fundador', estado: 'pagado', forma: 'Visa 4242' }], 'Visa 4242'])
     const x = await c.llama('panel')
     expect(x).toMatchObject({ estatus: { clave: 'corriente', entra: true, proximo: '2027-02-20', automatico: true }, plan: { nombre: 'Fundador' }, prueba: 'tomada' })
     expect([m.campo(id, 'plan'), m.campo(id, 'pagado'), m.campo(id, 'desde')]).toEqual(['Fundador', '2027-02-20', '2027-01-20'])
@@ -361,9 +361,9 @@ describe('los pagos', () => {
     // una compra en la tienda no es un plan
     m.falso.transacciones.push(tx({ _id: 't0', amount: 499, entitySourceName: 'Playera Élite' }))
     expect((await s.llama('panel')).plan?.nombre).toBe('Fundador')
-    m.falso.transacciones.push(tx({ _id: 't1', amount: 18000, entitySourceName: 'Plan Élite' }))
+    m.falso.transacciones.push(tx({ _id: 't1', amount: 17999, entitySourceName: 'Plan Élite' }))
     m.pasan(6)
-    expect(await s.llama('panel')).toMatchObject({ plan: { nombre: 'Élite', precio: '$18,000 al año' }, estatus: { clave: 'corriente', entra: true, proximo: '2028-02-08', automatico: false } })
+    expect(await s.llama('panel')).toMatchObject({ plan: { nombre: 'Élite', precio: '$17,999 al año' }, estatus: { clave: 'corriente', entra: true, proximo: '2028-02-08', automatico: false } })
     expect([m.campo(s.id, 'plan'), m.campo(s.id, 'pagado')]).toEqual(['Élite', '2028-02-08'])
     m.falso.transacciones[1]!.status = 'refunded'; m.falso.pon(s.id, { plan: 'Fundador', pagado: '2027-03-06' }); m.pasan(6)
     expect((await s.llama('panel')).plan?.nombre).toBe('Fundador')
@@ -380,7 +380,15 @@ describe('los pagos', () => {
     m = mundo()
     m.falso.valores.push({ id: 'v', name: 'App Precio Comercial', value: '$1,900 al mes' })
     const s = await m.socio('Sofia')
-    expect((await s.llama('pagos')).planes.map((x) => x.precio)).toEqual(['$18,000 al año', '$1,900 al mes', '$2,300 hoy'])
+    expect((await s.llama('pagos')).planes.map((x) => x.precio)).toEqual(['$17,999 al año', '$1,900 al mes', '$2,298 hoy'])
+  })
+  it('Fighters es por invitación: no se ofrece, pero quien lo tiene entra y aparta', async () => {
+    m = mundo()
+    const s = await m.socio('Sofia', '2027-02-10')
+    m.falso.suscripciones.push(sus(s.id, { amount: 1499, entitySourceName: 'Plan Fighters', createdAt: '2027-01-06T15:00:00Z' }))
+    expect(await s.llama('panel')).toMatchObject({ plan: { nombre: 'Fighters', precio: '$1,499 al mes' }, estatus: { clave: 'corriente', entra: true, automatico: true } })
+    expect(m.campo(s.id, 'plan')).toBe('Fighters')
+    expect((await s.llama('pagos')).planes.map((x) => x.clave)).toEqual(['elite', 'comercial', '2x1'])
   })
   it('cancela desde la app: entrena hasta lo pagado y el equipo recibe la tarea', async () => {
     m = mundo()
@@ -396,7 +404,7 @@ describe('los pagos', () => {
   })
   const tx = (contactId: string, cuando: string, x = {}) => ({ _id: 't' + contactId + cuando, altId: 'L', altType: 'location', contactId, amount: 1799, currency: 'MXN', status: 'succeeded', entitySourceType: 'payment_link', entitySourceName: 'Fundador', createdAt: cuando + 'T15:00:00.000Z', updatedAt: cuando + 'T15:00:00.000Z', fulfilledAt: cuando + 'T15:00:00.000Z', ...x })
   /** Alguien que se inscribió el 6 de enero y no tiene nada escrito a mano. */
-  const inscrito = async (nombre: string, x = {}) => { const s = await m.socio(nombre); m.falso.pon(s.id, { plan: null, pagado: null, desde: null }); m.falso.suscripciones.push(sus(s.id, { createdAt: '2027-01-06T15:00:00Z', ...x })); m.falso.transacciones.push(tx(s.id, '2027-01-06', { amount: 2498 })); return s }
+  const inscrito = async (nombre: string, x = {}) => { const s = await m.socio(nombre); m.falso.pon(s.id, { plan: null, pagado: null, desde: null }); m.falso.suscripciones.push(sus(s.id, { createdAt: '2027-01-06T15:00:00Z', ...x })); m.falso.transacciones.push(tx(s.id, '2027-01-06', { amount: 1799 })); return s }
   it('si la tarjeta falla avisa desde ese día, y al pasar el cobro todo vuelve a la normalidad', async () => {
     m = mundo({ fecha: '2027-02-06' })
     const s = await inscrito('Sofia')
@@ -446,7 +454,7 @@ describe('los pagos', () => {
   })
   it('dos años de Élite pagados juntos valen por los dos', async () => {
     m = mundo({ fecha: '2027-02-10' })
-    const s = await m.socio('Sofia'), e = { amount: 18000, entitySourceName: 'Plan Élite' }
+    const s = await m.socio('Sofia'), e = { amount: 17999, entitySourceName: 'Plan Élite' }
     m.falso.pon(s.id, { plan: null, pagado: null })
     m.falso.transacciones.push(tx(s.id, '2027-02-01', e), tx(s.id, '2027-02-08', e))
     expect((await s.llama('panel')).estatus).toMatchObject({ clave: 'corriente', proximo: '2029-02-01', automatico: false })
@@ -502,10 +510,10 @@ describe('los pagos', () => {
   it('si alguien cambia de plan y se quedan dos cobros, avisa una sola vez', async () => {
     m = mundo({ fecha: '2027-01-25' })
     const s = await inscrito('Sofia'), van = () => m.falso.tareas.filter((x) => x.title === 'Sofia Prueba tiene dos cobros activos')
-    m.falso.transacciones.push(tx(s.id, '2027-01-25', { amount: 18000, entitySourceName: 'Plan Élite' }))
+    m.falso.transacciones.push(tx(s.id, '2027-01-25', { amount: 17999, entitySourceName: 'Plan Élite' }))
     m.es('2027-01-26', '04:10'); await m.reloj(); m.es('2027-01-27', '04:10'); await m.reloj()
     expect(van()).toHaveLength(1)
-    expect(van()[0]!.body).toContain('Fundador, $1,799\nÉlite, $18,000')
+    expect(van()[0]!.body).toContain('Fundador, $1,799\nÉlite, $17,999')
   })
   it('si los pagos no contestan, la app sigue con la última fecha guardada', async () => {
     m = mundo()
@@ -528,7 +536,7 @@ describe('la familia', () => {
     await s.llama('aparta', { persona: id, clase: l[0]!.id })
     expect((await s.llama('panel', { persona: id })).prueba).toBe('apartada')
     expect((await s.llama('pagos', { persona: id })).planes.map((x) => x.clave)).toEqual(['kids'])
-    m.falso.suscripciones.push({ _id: 'k', altId: 'L', altType: 'location', contactId: s.id, amount: 1300, status: 'active', entitySourceType: 'payment_link', entitySourceName: 'UBKN Kids', createdAt: '2027-02-08T15:00:00Z', updatedAt: '2027-02-08T15:00:00Z' })
+    m.falso.suscripciones.push({ _id: 'k', altId: 'L', altType: 'location', contactId: s.id, amount: 1299, status: 'active', entitySourceType: 'payment_link', entitySourceName: 'UBKN Kids', createdAt: '2027-02-08T15:00:00Z', updatedAt: '2027-02-08T15:00:00Z' })
     m.pasan(6)
     expect(await s.llama('panel', { persona: id })).toMatchObject({ estatus: { clave: 'corriente', proximo: '2027-03-08' }, plan: { nombre: 'Kids' }, tope: 4 })
     expect((await s.llama('panel')).plan!.nombre).toBe('Fundador')
@@ -541,7 +549,7 @@ describe('la familia', () => {
     const paga = async (id: string, n: string, cuando: string) => {
       const { planes } = await s.llama('pagos', { persona: id, abre: 'kids' })
       expect(planes[0]!.liga).toBe(`https://example.com/pago/kids?firstName=Sofia&lastName=Prueba&email=${encodeURIComponent(s.correo)}&phone=${encodeURIComponent(m.falso.contactos.get(s.id)!.phone)}`)
-      m.falso.suscripciones.push({ _id: n, altId: 'L', altType: 'location', contactId: s.id, amount: 1300, status: 'active', entitySourceType: 'payment_link', entitySourceName: 'UBKN Kids', createdAt: cuando, updatedAt: cuando })
+      m.falso.suscripciones.push({ _id: n, altId: 'L', altType: 'location', contactId: s.id, amount: 1299, status: 'active', entitySourceType: 'payment_link', entitySourceName: 'UBKN Kids', createdAt: cuando, updatedAt: cuando })
       await s.llama('pagos', { persona: id, fresco: true })
     }
     // Primero se paga el de Mia, aunque Leo se haya inscrito antes.

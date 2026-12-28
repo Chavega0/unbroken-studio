@@ -120,7 +120,7 @@ Quien ya tomó o apartó una clase no ve otra prueba: ve los planes.
 | Página | Botón | Cuándo |
 | --- | --- | --- |
 | Primera clase | Agenda tu primera clase | Siempre |
-| Socio fundador | Paga $2,498 | Hasta 50 lugares o el 31 de enero de 2027 |
+| Socio fundador | Paga $1,799 | Hasta 50 lugares o el 31 de enero de 2027 |
 | Evento de apertura | Aparta tu hora | Antes del evento, en grupos de diez. Se escribe cuando haya fecha |
 | 2x1 | Inscríbanse juntos | Siempre |
 | Kids | Agenda su primera clase | Cuando haya horario y coach |

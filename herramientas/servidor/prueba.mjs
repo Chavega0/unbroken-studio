@@ -75,7 +75,7 @@ try {
   const pago = await abierta; await pago.waitForLoadState(); igual(Object.fromEntries(new URL(pago.url()).searchParams), { firstName: 'Mariana', lastName: 'Torres', email: 'mariana@example.com', phone: '+525587654321' }, 'liga'); await pago.close()
   await dice('Si ya pagaste') // el cobro llega un poco después
   const t = new Date().toISOString(), base = { altId: LUGAR, altType: 'location', contactId: k.id, currency: 'MXN', entitySourceType: 'payment_link', entitySourceName: 'Fundador', createdAt: t, updatedAt: t }
-  f.transacciones.push({ ...base, _id: 'pago1', amount: 2498, status: 'succeeded', fulfilledAt: t, subscriptionId: 'sus1', paymentMethod: { card: { brand: 'visa', last4: '4242' } } }); f.suscripciones.push({ ...base, _id: 'sus1', amount: 1799, status: 'active' })
+  f.transacciones.push({ ...base, _id: 'pago1', amount: 1799, status: 'succeeded', fulfilledAt: t, subscriptionId: 'sus1', paymentMethod: { card: { brand: 'visa', last4: '4242' } } }); f.suscripciones.push({ ...base, _id: 'sus1', amount: 1799, status: 'active' })
   await dice('Ya puedes apartar tus clases', 20_000); await dice('Se cobra solo el'); await foto('04-pagado'); paso('paga con la liga y la app lo ve')
 
   await menu('Clases'); await dice('Aparta tus clases'); await p.getByRole('button', { name: /^Apartar, / }).first().waitFor(); await p.getByRole('button', { name: /^Apartar, / }).first().click(); await dice(/^Listo\./); await p.getByRole('button', { name: /^Apartada, / }).first().waitFor(); await foto('05-clases'); paso('aparta una clase como socio')

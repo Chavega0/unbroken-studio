@@ -398,16 +398,17 @@ var sinAcentos = (x) => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 var primerNombre = (x) => x.trim().split(/\s+/)[0] ?? "";
 var correoBien = (x) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x) && x.length <= 120;
 var PLANES = [
-  { clave: "elite", nombre: "\xC9lite", precio: "$18,000 al a\xF1o", detalle: "Pagas diez meses y entrenas doce. Incluye inscripci\xF3n, guantes y playera.", kids: false, monto: 18e3, inscripcion: 0, meses: 12 },
-  { clave: "fundador", nombre: "Fundador", precio: "$2,498 hoy", detalle: "Inscripci\xF3n de $699 y tu primer mes. Despu\xE9s, $1,799 al mes, fijo por doce meses. Se cobra solo. Incluye guantes.", kids: false, monto: 1799, inscripcion: 699, meses: 1 },
-  { clave: "comercial", nombre: "Comercial", precio: "$2,800 hoy", detalle: "Inscripci\xF3n de $1,000 y tu primer mes. Despu\xE9s, $1,800 al mes. Se cobra solo. Incluye guantes.", kids: false, monto: 1800, inscripcion: 1e3, meses: 1 },
-  { clave: "2x1", nombre: "2x1", precio: "$2,300 hoy", detalle: "Por persona, si vienen dos. Inscripci\xF3n de $1,000 y tu primer mes. Despu\xE9s, $1,300 al mes. Se cobra solo.", kids: false, monto: 1300, inscripcion: 1e3, meses: 1 },
-  { clave: "kids", nombre: "Kids", precio: "$2,300 hoy", detalle: "De lunes a jueves, 5:00 pm. Inscripci\xF3n de $1,000 y su primer mes. Despu\xE9s, $1,300 al mes. Se cobra solo.", kids: true, monto: 1300, inscripcion: 1e3, meses: 1 }
+  { clave: "elite", nombre: "\xC9lite", precio: "$17,999 al a\xF1o", detalle: "Pagas diez meses y entrenas doce. Incluye inscripci\xF3n, guantes y playera.", kids: false, monto: 17999, inscripcion: 0, meses: 12 },
+  { clave: "fundador", nombre: "Fundador", precio: "$1,799 al mes", detalle: "Sin inscripci\xF3n y con el mismo precio por doce meses. Se cobra solo. Incluye guantes.", kids: false, monto: 1799, inscripcion: 0, meses: 1 },
+  { clave: "comercial", nombre: "Comercial", precio: "$2,798 hoy", detalle: "Inscripci\xF3n de $999 y tu primer mes. Despu\xE9s, $1,799 al mes. Se cobra solo. Incluye guantes.", kids: false, monto: 1799, inscripcion: 999, meses: 1 },
+  { clave: "2x1", nombre: "2x1", precio: "$2,298 hoy", detalle: "Por persona, si vienen dos. Inscripci\xF3n de $999 y tu primer mes. Despu\xE9s, $1,299 al mes. Se cobra solo.", kids: false, monto: 1299, inscripcion: 999, meses: 1 },
+  { clave: "kids", nombre: "Kids", precio: "$2,298 hoy", detalle: "De lunes a jueves, 5:00 pm. Inscripci\xF3n de $999 y su primer mes. Despu\xE9s, $1,299 al mes. Se cobra solo.", kids: true, monto: 1299, inscripcion: 999, meses: 1 },
+  { clave: "fighters", nombre: "Fighters", precio: "$1,499 al mes", detalle: "Para el equipo de pelea, por invitaci\xF3n. Se cobra solo.", kids: false, monto: 1499, inscripcion: 0, meses: 1, invitacion: true }
 ];
 function planDe(nombre, monto) {
   const n = sinAcentos(nombre ?? "");
-  const clave = !n ? null : /\bkids?\b/.test(n) ? "kids" : /\b2 ?x ?1\b/.test(n) ? "2x1" : /\bfundador/.test(n) ? "fundador" : /\b(elite|anual|ano)\b/.test(n) ? "elite" : /\b(comercial|mensual|mensualidad|mes)\b/.test(n) ? "comercial" : null;
-  return PLANES.find((p) => p.clave === clave) ?? (monto ? PLANES.find((p) => p.monto === monto || p.monto + p.inscripcion === monto) : void 0) ?? null;
+  const clave = !n ? null : /\bkids?\b/.test(n) ? "kids" : /\bfighters?\b/.test(n) ? "fighters" : /\b2 ?x ?1\b/.test(n) ? "2x1" : /\bfundador/.test(n) ? "fundador" : /\b(elite|anual|ano)\b/.test(n) ? "elite" : /\b(comercial|mensual|mensualidad|mes)\b/.test(n) ? "comercial" : null;
+  return PLANES.find((p) => p.clave === clave) ?? (monto ? PLANES.find((p) => p.clave !== "fundador" && (p.monto === monto || p.monto + p.inscripcion === monto)) : void 0) ?? null;
 }
 
 // servidor/servicio.ts
@@ -1116,7 +1117,7 @@ ${f.archivos.map((y) => y.url).join("\n")}`].filter(Boolean).join("\n\n"));
       })) : null;
       const fundador = h <= fin && quedan !== 0;
       return {
-        planes: PLANES.filter((x) => x.kids === p.kid && !(x.clave === "fundador" && !fundador) && !(x.clave === "comercial" && fundador)).map((x) => ({ ...x, precio: v2[`precio_${x.clave}`] ?? x.precio, liga: conDatos(liga(v2[`liga_${x.clave}`]), paga), quedan: x.clave === "fundador" ? quedan : null })),
+        planes: PLANES.filter((x) => !x.invitacion && x.kids === p.kid && !(x.clave === "fundador" && !fundador) && !(x.clave === "comercial" && fundador)).map((x) => ({ ...x, precio: v2[`precio_${x.clave}`] ?? x.precio, liga: conDatos(liga(v2[`liga_${x.clave}`]), paga), quedan: x.clave === "fundador" ? quedan : null })),
         hechos,
         tarjeta: hechos.find((x) => x.estado === "pagado" && x.forma)?.forma ?? null,
         cambiar: liga(v2.tarjeta)

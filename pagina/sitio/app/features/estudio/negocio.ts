@@ -26,7 +26,7 @@ export function datosDelEstudio() {
           ],
         }
       : {}),
-    priceRange: '$1,300 a $1,800 al mes',
+    priceRange: '$1,299 a $1,799 al mes',
     ...(ESTUDIO.whatsapp ? { telephone: `+52${ESTUDIO.whatsapp}` } : {}),
   }
 }

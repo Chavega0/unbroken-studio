@@ -1,7 +1,7 @@
 // Lo primero que se ve: los corazones de la semana, los HITs y la siguiente clase.
 import { useState } from 'react'
 import { diasEntre, textoFecha } from '../compartido/fechas.ts'
-import { primerNombre } from '../compartido/reglas.ts'
+import { GARANTIA, primerNombre } from '../compartido/reglas.ts'
 import type { Panel } from '../compartido/tipos.ts'
 import { ESTUDIO } from './estudio.ts'
 import { Prueba } from './prueba.tsx'
@@ -26,7 +26,7 @@ export function Inicio() {
       </section>
       <Pendientes p={p} />
       <TarjetaHits p={p} />
-      {p.garantia && <Garantia van={p.garantia.van} hasta={p.garantia.hasta} />}
+      {GARANTIA && p.garantia && <Garantia van={p.garantia.van} hasta={p.garantia.hasta} />}
       <section className="tarjeta">
         <h2 className="suave">Tu siguiente clase</h2>
         {sig ? <><p className="medio">{fechaHora(sig, hoy)}</p><p>{claseTexto(sig)}. Ya tienes lugar.</p></>
@@ -51,7 +51,7 @@ export function Pago({ p }: { p: Panel }) {
   return <section className="tarjeta gris"><h2>{x.titulo}</h2><p>{x.nota}</p>{x.boton && <Boton tipo="chico" className="negro" hace={() => ir('pagos')}>{x.boton}</Boton>}</section>
 }
 function Garantia({ van, hasta }: { van: number; hasta: string }) {
-  return <section className="tarjeta"><h2 className="suave">Tu garantía</h2><p className="medio">{van >= 8 ? 'Completaste tus ocho clases' : `Llevas ${van} de 8 clases`}</p><p>{van >= 8 ? 'Si esto no es para ti, te devolvemos la inscripción.' : `Tienes hasta el ${textoFecha(hasta)}. Si no es para ti, te devolvemos la inscripción.`}</p></section>
+  return <section className="tarjeta"><h2 className="suave">Tu garantía</h2><p className="medio">{van >= 8 ? 'Completaste tus ocho clases' : `Llevas ${van} de 8 clases`}</p><p>{van >= 8 ? `Si esto no es para ti, te devolvemos ${GARANTIA}.` : `Tienes hasta el ${textoFecha(hasta)}. Si no es para ti, te devolvemos ${GARANTIA}.`}</p></section>
 }
 function TarjetaHits({ p }: { p: Panel }) {
   const { ir } = useApp(), t = textoHits(p), meta = p.hits.siguiente?.hits

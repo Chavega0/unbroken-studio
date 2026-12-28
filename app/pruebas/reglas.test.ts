@@ -67,7 +67,7 @@ describe('las reglas', () => {
   })
   it('entiende teléfonos, planes y horas', () => {
     expect([telefono('55 1234 5678'), telefono('+52 1 55 1234 5678'), telefono('+1 415 555 0123'), telefono('12345')]).toEqual(['+525512345678', '+525512345678', '+14155550123', null])
-    expect([planDe('Plan Fundador')?.clave, planDe('UBKN Kids')?.clave, planDe('Link 3', 18000)?.clave, planDe('Mensualidad')?.clave, planDe('Guantes'), planDe('Manoplas')]).toEqual(['fundador', 'kids', 'elite', 'comercial', null, null])
+    expect([planDe('Plan Fundador')?.clave, planDe('UBKN Kids')?.clave, planDe('Link 3', 17999)?.clave, planDe('Mensualidad')?.clave, planDe('Plan Fighters')?.clave, planDe('Link 4', 1499)?.clave, planDe('Link 5', 1799)?.clave, planDe('Link 6', 2798)?.clave, planDe('Guantes'), planDe('Manoplas')]).toEqual(['fundador', 'kids', 'elite', 'comercial', 'fighters', 'fighters', 'comercial', 'comercial', null, null])
     const d = instante('2027-02-10', '07:00')
     expect([momento('2027-02-10 07:00:00'), momento('2027-02-10T07:00:00-06:00'), momento(d.getTime()), momento('2027-02-10T13:00:00.000Z')]).toEqual([d, d, d, d])
     expect(partesDe(claseId('calMananas0001', d))).toEqual({ cal: 'calMananas0001', inicia: d })

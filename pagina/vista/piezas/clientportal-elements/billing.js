@@ -14,7 +14,7 @@ export const useBillingAccess = () => ({
 })
 const hojas = { page: computed(() => 1), pageCount: computed(() => 1), total: computed(() => 1), setPage() {}, pageSize: ref(10), pageSizes: [10], search: ref('') }
 const planes = ref(conPlan
-  ? [{ id: 'sub-1', name: quien === 'kids' ? 'Plan Kids' : 'Plan Comercial', source: '', state: 'active', price: { amount: quien === 'kids' ? 1300 : 1800, currency: 'MXN' }, startedAt: '2027-01-04T18:00:00Z', can: { cancel: true, updatePayment: true } }]
+  ? [{ id: 'sub-1', name: quien === 'kids' ? 'Plan Kids' : 'Plan Comercial', source: '', state: 'active', price: { amount: quien === 'kids' ? 1299 : 1799, currency: 'MXN' }, startedAt: '2027-01-04T18:00:00Z', can: { cancel: true, updatePayment: true } }]
   : [])
 const abierta = lista => {
   const listo = alRato(500)
@@ -26,7 +26,7 @@ export const useSubscriptions = () => ({
   cancel: async id => { await espera(); planes.value = planes.value.map(p => (p.id === id ? { ...p, state: 'canceled', can: { cancel: false, updatePayment: false } } : p)) },
   openUpdatePayment: async () => undefined,
 })
-const pagos = ref(conPlan ? [{ id: 'p1', name: 'Inscripción y primer mes', source: '', provider: '', state: 'succeeded', amount: { amount: quien === 'kids' ? 2300 : 2800, currency: 'MXN' }, createdAt: '2027-01-04T18:00:00Z' }] : [])
+const pagos = ref(conPlan ? [{ id: 'p1', name: 'Inscripción y primer mes', source: '', provider: '', state: 'succeeded', amount: { amount: quien === 'kids' ? 2298 : 2798, currency: 'MXN' }, createdAt: '2027-01-04T18:00:00Z' }] : [])
 export const useTransactions = () => ({ ...abierta(pagos), loadDetail: async () => pagos.value[0] })
 export const usePaymentMethods = () => ({ ...abierta(ref([])), remove: async () => undefined, removingId: computed(() => null) })
 export const useBillingDetails = () => ({ details: computed(() => null), status: computed(() => 'empty'), error: computed(() => null), locked: computed(() => true), refresh: async () => undefined })

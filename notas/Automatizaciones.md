@@ -51,7 +51,7 @@ Son 28: 8 para vender, 11 para cuidar y 9 para cobrar y para volver. Los nombres
 | --- | --- | --- | --- |
 | Faltan cinco días para su cobro | Hola, Sofía. El 6 de marzo toca el pago de $1,799 por tu plan. Cómo se paga: solo, con tu tarjeta. Si algo cambió, contesta este mensaje. | Nadie, sale completo |  |
 | Paga | Hola, Sofía. Recibimos tu pago de $1,799. Tu plan cubre hasta el 6 de abril. Ya se ve en tu cuenta. | Nadie, sale completo |  |
-| Su tarjeta no pasa | Hola, Daniela. Tu tarjeta no pasó. Tienes hasta el 9 de febrero para pagar $1,300 con otra tarjeta o en OXXO, desde tu cuenta. | El cobro se intenta otra vez el tercer y el quinto día. Ese día llama Charly. |  |
+| Su tarjeta no pasa | Hola, Daniela. Tu tarjeta no pasó. Tienes hasta el 9 de febrero para pagar $1,299 con otra tarjeta o en OXXO, desde tu cuenta. | El cobro se intenta otra vez el tercer y el quinto día. Ese día llama Charly. |  |
 | Pide una pausa | Hola, Diego. Tu plan está en pausa hasta el 2 de marzo. No se cobra y los HITs se conservan. | Su coach le escribe antes de que vuelva. |  |
 | Termina su pausa | Hola, Diego. Qué gusto que regreses. El próximo pago es el 2 de marzo y ya puedes apartar clases en tu cuenta. | Su coach le espera en su primer día. |  |
 | Pide cancelar | Hola, Sofía. Tu cancelación quedó lista hoy. Entrenas hasta el 6 de marzo. ¿Nos cuentas qué pasó? | Charly o dirección le invita a platicar diez minutos. |  |

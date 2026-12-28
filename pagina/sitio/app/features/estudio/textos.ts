@@ -1,3 +1,5 @@
+import { GARANTIA } from '@/assets/estudio'
+
 /** Lo que se repite en varias páginas y las respuestas a lo que más se pregunta. */
 export const SISTEMA = [
   { titulo: 'Entrenas', texto: 'Puños, patadas, rodillazos y acondicionamiento. Llegas a tu nivel y subes desde ahí.' },
@@ -10,7 +12,7 @@ export const DE_PLANES = [
   { p: '¿Cómo se cobra?', r: 'Los planes mensuales se cobran solos cada mes hasta que los cancelas. Élite es un solo pago al año y no se renueva solo.' },
   { p: '¿Puedo pausar mi plan?', r: 'Sí, dos veces al año. Tu fecha se recorre y tus HITs se conservan.' },
   { p: '¿Y si me voy y regreso?', r: 'No vuelves a pagar inscripción y tus HITs te esperan.' },
-  { p: '¿Cómo funciona la garantía del socio fundador?', r: 'Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos la inscripción.' },
+  ...(GARANTIA ? [{ p: '¿Cómo funciona la garantía del socio fundador?', r: GARANTIA }] : []),
   { p: '¿Hay sparring?', r: 'El sparring es opcional. Las ganas, no.' },
 ] as const
 

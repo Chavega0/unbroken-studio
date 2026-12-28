@@ -40,7 +40,7 @@ En Google se usan las palabras que la gente busca: box, kickboxing y muay thai.
 ## Datos que no cambian
 
 - La clase dura una hora.
-- La mensualidad base es de $1,800, en pesos mexicanos.
+- La mensualidad base es de $1,799, en pesos mexicanos. Los planes y la inscripción terminan en 99.
 - La clase de prueba es gratis y hay una por persona.
 - Son cinco corazones por semana. Cada corazón son 12 HITs, lo que suma una clase.
 - El equipo de pelea va aparte y por invitación.

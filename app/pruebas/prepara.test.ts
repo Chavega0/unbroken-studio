@@ -3,7 +3,7 @@ import { CAMPOS, ETIQUETAS } from '../compartido/campos.ts'
 import { instante } from '../compartido/fechas.ts'
 import { ghlFalso } from '../demo/ghl-falso.ts'
 import { crearGhl, idsDe } from '../servidor/ghl.ts'
-import { compruebaHorarios, crea, HORARIOS, revisa } from '../scripts/prepara.ts'
+import { compruebaHorarios, crea, cuadraPrecios, HORARIOS, revisa } from '../scripts/prepara.ts'
 import { conContrato } from './contrato.ts'
 
 function cuenta() {
@@ -14,14 +14,14 @@ function cuenta() {
 describe('preparar Go High Level', () => {
   it('crea todo lo que falta, cumple con la documentación y la segunda vez no crea nada', async () => {
     const { falso, errores, ahora, ghl } = cuenta(), r = await revisa(ghl)
-    expect([r.falta.campos.length, r.falta.etiquetas.length, r.falta.horarios.length, r.falta.planes.length, r.avisos]).toEqual([Object.keys(CAMPOS).length, Object.keys(ETIQUETAS).length, HORARIOS.length, 5, []])
+    expect([r.falta.campos.length, r.falta.etiquetas.length, r.falta.horarios.length, r.falta.planes.length, r.avisos]).toEqual([Object.keys(CAMPOS).length, Object.keys(ETIQUETAS).length, HORARIOS.length, 6, []])
     expect((await crea(ghl, r.falta, 'dueno00000001', undefined, 0)).fallas).toEqual([])
     expect(idsDe(await ghl.campos()).faltan).toEqual([])
     expect(await compruebaHorarios(ghl, ahora)).toEqual([])
     const otra = await revisa(ghl)
     expect([otra.falta, otra.avisos]).toEqual([{ campos: [], valores: [], etiquetas: [], horarios: [], agendas: [], planes: [] }, []])
     // los cobros: la inscripción va una sola vez y Élite no se vuelve a cobrar solo
-    expect(falso.precios.map((p) => [p.name, p.type, p.amount, p.setupFee ?? 0, p.currency])).toEqual([['Élite', 'one_time', 18000, 0, 'MXN'], ['Fundador', 'recurring', 1799, 699, 'MXN'], ['Comercial', 'recurring', 1800, 1000, 'MXN'], ['2x1', 'recurring', 1300, 1000, 'MXN'], ['Kids', 'recurring', 1300, 1000, 'MXN']])
+    expect(falso.precios.map((p) => [p.name, p.type, p.amount, p.setupFee ?? 0, p.currency])).toEqual([['Élite', 'one_time', 17999, 0, 'MXN'], ['Fundador', 'recurring', 1799, 0, 'MXN'], ['Comercial', 'recurring', 1799, 999, 'MXN'], ['2x1', 'recurring', 1299, 999, 'MXN'], ['Kids', 'recurring', 1299, 999, 'MXN'], ['Fighters', 'recurring', 1499, 0, 'MXN']])
     expect(falso.valores.find((v) => v.name === 'App Código de entrada')?.value).toMatch(/^UBKN-[A-Z0-9]{6}$/)
     // cada calendario lleva su propio horario, con las horas exactas: así abre el sábado
     expect(falso.agendas.map((a) => [a.name, a.calendarIds.length, a.userId, a.timezone, a.rules.length, a.rules[0].day, a.rules[0].intervals.map((y: { from: string; to: string }) => `${y.from}-${y.to}`).join(' ')])).toEqual([
@@ -61,6 +61,18 @@ describe('preparar Go High Level', () => {
     expect(r.falta.planes.map((p) => p.clave)).not.toContain('comercial')
     expect(r.avisos.join(' ')).toMatch(/App Meta.*LARGE_TEXT.*Yoga/)
     expect(JSON.stringify([falso.campos, falso.calendarios, falso.productos])).toBe(antes)
+  })
+  it('si un precio no cuadra con la app lo avisa, y lo cambia solo cuando se le pide', async () => {
+    const { falso, errores, ghl } = cuenta()
+    await crea(ghl, (await revisa(ghl)).falta, 'dueno00000001', undefined, 0)
+    falso.productos.push({ _id: 'suyo', name: 'Mensualidad Comercial', locationId: 'L', productType: 'SERVICE', createdAt: '2026-12-01T15:00:00.000Z', updatedAt: '2026-12-01T15:00:00.000Z' }); falso.precios.push({ _id: 'px', product: 'suyo', name: 'Comercial', amount: 900 })
+    const f = falso.precios.find((p) => p.name === 'Fundador')!, kids = falso.precios.find((p) => p.name === 'Kids')!
+    Object.assign(f, { amount: 1500, setupFee: 699 }); Object.assign(kids, { setupFee: 1000 })
+    const antes = JSON.stringify(falso.precios)
+    expect((await revisa(ghl)).avisos).toEqual(['El producto «Plan Fundador» cobra $1,500 y $699 de inscripción; la app dice $1,799. Se cambia con --precios.', 'El producto «Plan Kids» cobra $1,299 y $1,000 de inscripción; la app dice $1,299 y $999 de inscripción. Se cambia con --precios.'])
+    expect(JSON.stringify(falso.precios)).toBe(antes)
+    expect(await cuadraPrecios(ghl, true)).toHaveLength(2)
+    expect([f.amount, f.setupFee, f.type, kids.setupFee, falso.precios.at(-1)!.amount, (await revisa(ghl)).avisos, errores]).toEqual([1799, 0, 'recurring', 999, 900, [], []])
   })
   it('dice qué permiso falta y sigue con lo demás', async () => {
     const { falso, ghl } = cuenta()

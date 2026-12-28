@@ -4,15 +4,18 @@
 
 | Plan | Precio | Inscripción | Lo que lo distingue |
 | --- | --- | --- | --- |
-| Socio fundador | $1,799 al mes | $699 | Mismo precio por 12 meses, guantes incluidos y garantía. 50 lugares o hasta el 31 de enero de 2027 |
-| Comercial | $1,800 al mes | $1,000 | Clases ilimitadas de UBKN 12, guantes, carta, coach, running club y eventos |
-| 2x1 | $1,300 al mes por persona | $1,000 | Dos personas que se inscriben juntas |
-| Kids | $1,300 al mes | $1,000 | Clase en la tarde con su propio grupo |
-| Élite, anual | $18,000 al año, equivale a $1,500 al mes | Incluida | Un solo pago. Guantes y playera incluidos |
+| Socio fundador | $1,799 al mes | Sin inscripción | Mismo precio por 12 meses y guantes incluidos. 50 lugares o hasta el 31 de enero de 2027 |
+| Comercial | $1,799 al mes | $999 | Clases ilimitadas de UBKN 12, guantes, carta, coach, running club y eventos |
+| 2x1 | $1,299 al mes por persona | $999 | Dos personas que se inscriben juntas |
+| Kids | $1,299 al mes | $999 | Clase en la tarde con su propio grupo |
+| Élite, anual | $17,999 al año | Incluida | Un solo pago: diez meses pagados, doce de clases. Guantes y playera incluidos |
+| Fighters | $1,499 al mes | Por definir | Para el equipo de pelea, por invitación |
 | Primera clase | Gratis | | Una hora de UBKN 12 con guantes prestados y diez minutos de plática sobre la meta |
 
-- **Garantía del fundador:** «Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos la inscripción.»
-- El fundador paga $2,498 al entrar: $699 de inscripción y $1,799 del primer mes.
+- Los planes y la inscripción terminan en 99.
+- Al entrar se pagan la inscripción y el primer mes: $2,798 en Comercial y $2,298 en 2x1 y en Kids. El fundador paga $1,799.
+- **Garantía del fundador, por decidir.** Ese plan entra sin inscripción, así que la propuesta es devolver el primer mes a quien vino ocho veces en sus primeras cuatro semanas y no quiere seguir. Mientras se decide, la página y la app no la ofrecen.
+- **Fighters** no sale en la página ni se ofrece en la app. La app sí reconoce a quien ya lo tiene. Faltan su inscripción, sus clases y sus beneficios.
 - El plan de marketing propone además Integral, desde $4,500 al mes, con nutrición y apoyo psicológico. Depende de los aliados y no está en la página ni en la app.
 - Cada plan mensual se cobra solo hasta que la persona cancela. Élite no se renueva solo.
 - Hay dos pausas al año.

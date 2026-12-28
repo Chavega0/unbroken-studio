@@ -83,30 +83,33 @@ export interface Plan {
   readonly liga: string | null
 }
 const SIEMPRE = ['Clases ilimitadas de UBKN 12', 'Un coach que conoce tu meta', 'Tu carta para dentro de un año', 'Running club y eventos'] as const
+/** Qué se le devuelve al socio fundador que vino ocho veces y no quiere seguir, como 'tu primer mes'. Mientras es `null`, no se ofrece garantía. */
+const DEVUELVE = null as string | null
+export const GARANTIA = DEVUELVE ? `Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos ${DEVUELVE}.` : null
 export const PLANES: Record<ClavePlan, Plan> = {
   elite: {
-    clave: 'elite', nombre: 'Élite', precio: '$1,500', cada: 'al mes', resumen: 'Pagas diez meses y entrenas doce.',
-    alEntrar: 'Un solo pago de $18,000 al año. No se renueva solo.',
+    clave: 'elite', nombre: 'Élite', precio: '$17,999', cada: 'al año', resumen: 'Pagas diez meses y entrenas doce.',
+    alEntrar: 'Un solo pago. No se renueva solo.',
     incluye: [...SIEMPRE, 'Inscripción incluida', 'Guantes y playera incluidos'], boton: 'Inscríbete', liga: null,
   },
   fundador: {
     clave: 'fundador', nombre: 'Socio fundador', precio: '$1,799', cada: 'al mes', resumen: 'El mismo precio por doce meses.',
-    alEntrar: 'Al entrar pagas $2,498: $699 de inscripción y tu primer mes.',
-    incluye: [...SIEMPRE, 'Guantes incluidos', 'Garantía en tus primeras cuatro semanas'], boton: 'Paga $2,498', liga: null,
+    alEntrar: 'Al entrar pagas $1,799, tu primer mes.',
+    incluye: [...SIEMPRE, 'Sin inscripción', 'Guantes incluidos', ...(GARANTIA ? ['Garantía en tus primeras cuatro semanas'] : [])], boton: 'Paga $1,799', liga: null,
   },
   comercial: {
-    clave: 'comercial', nombre: 'Comercial', precio: '$1,800', cada: 'al mes', resumen: 'Todo el sistema, mes a mes.',
-    alEntrar: 'Al entrar pagas $2,800: $1,000 de inscripción y tu primer mes.',
+    clave: 'comercial', nombre: 'Comercial', precio: '$1,799', cada: 'al mes', resumen: 'Todo el sistema, mes a mes.',
+    alEntrar: 'Al entrar pagas $2,798: $999 de inscripción y tu primer mes.',
     incluye: [...SIEMPRE, 'Guantes incluidos'], boton: 'Inscríbete', liga: null,
   },
   '2x1': {
-    clave: '2x1', nombre: '2x1', precio: '$1,300', cada: 'al mes por persona', resumen: 'Para dos personas que se inscriben juntas.',
-    alEntrar: 'Al entrar, cada quien paga $2,300: $1,000 de inscripción y su primer mes.',
+    clave: '2x1', nombre: '2x1', precio: '$1,299', cada: 'al mes por persona', resumen: 'Para dos personas que se inscriben juntas.',
+    alEntrar: 'Al entrar, cada quien paga $2,298: $999 de inscripción y su primer mes.',
     incluye: [...SIEMPRE], boton: 'Inscríbanse juntos', liga: null,
   },
   kids: {
-    clave: 'kids', nombre: 'Kids', precio: '$1,300', cada: 'al mes', resumen: 'De lunes a jueves, 5:00 pm, con su propio grupo.',
-    alEntrar: 'Al entrar pagas $2,300: $1,000 de inscripción y su primer mes.',
+    clave: 'kids', nombre: 'Kids', precio: '$1,299', cada: 'al mes', resumen: 'De lunes a jueves, 5:00 pm, con su propio grupo.',
+    alEntrar: 'Al entrar pagas $2,298: $999 de inscripción y su primer mes.',
     incluye: ['Hasta cuatro clases por semana', 'Su propio grupo, de doce lugares', 'Un coach que conoce su avance'], boton: 'Inscribir a Kids', liga: null,
   },
 }

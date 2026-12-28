@@ -1831,6 +1831,84 @@
 "forms.write",
 "forms.write"
 ]
+},
+"PUT /products/{productId}": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "productId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "products.UpdateProductDto"
+},
+"respuestas": {
+"200": {
+"$ref": "products.UpdateProductResponseDto"
+}
+},
+"permisos": [
+"products.write",
+"products.write"
+]
+},
+"PUT /products/{productId}/price/{priceId}": {
+"parametros": [
+{
+"name": "Version",
+"in": "header",
+"required": true,
+"schema": {
+"type": "string",
+"enum": [
+"2021-07-28"
+]
+}
+},
+{
+"name": "productId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "priceId",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"cuerpo": {
+"$ref": "products.UpdatePriceDto"
+},
+"respuestas": {
+"200": {
+"$ref": "products.UpdatePriceResponseDto"
+}
+},
+"permisos": [
+"products/prices.write",
+"products/prices.write"
+]
 }
 },
 "esquemas": {
@@ -9219,6 +9297,367 @@
 "type": "string"
 }
 }
+},
+"products.UpdateProductDto": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string"
+},
+"locationId": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"productType": {
+"type": "string",
+"enum": [
+"DIGITAL",
+"PHYSICAL",
+"SERVICE",
+"PHYSICAL/DIGITAL"
+]
+},
+"image": {
+"type": "string"
+},
+"statementDescriptor": {
+"type": "string"
+},
+"availableInStore": {
+"type": "boolean"
+},
+"medias": {
+"type": "array",
+"items": {
+"$ref": "products.ProductMediaDto"
+}
+},
+"variants": {
+"type": "array",
+"items": {
+"$ref": "products.ProductVariantDto"
+}
+},
+"collectionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"isTaxesEnabled": {
+"type": "boolean",
+"default": false
+},
+"taxes": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"automaticTaxCategoryId": {
+"type": "string"
+},
+"isLabelEnabled": {
+"type": "boolean",
+"default": false
+},
+"label": {
+"allOf": [
+{
+"$ref": "products.ProductLabelDto"
+}
+]
+},
+"slug": {
+"type": "string"
+},
+"seo": {
+"allOf": [
+{
+"$ref": "products.ProductSEODto"
+}
+]
+},
+"taxInclusive": {
+"type": "boolean",
+"default": false
+},
+"prices": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"name",
+"locationId",
+"productType"
+]
+},
+"products.UpdateProductResponseDto": {
+"type": "object",
+"properties": {
+"_id": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"variants": {
+"type": "array",
+"items": {
+"$ref": "products.ProductVariantDto"
+}
+},
+"locationId": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"productType": {
+"type": "string"
+},
+"availableInStore": {
+"type": "boolean"
+},
+"createdAt": {
+"format": "date-time",
+"type": "string"
+},
+"updatedAt": {
+"format": "date-time",
+"type": "string"
+},
+"statementDescriptor": {
+"type": "string"
+},
+"image": {
+"type": "string"
+},
+"collectionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"isTaxesEnabled": {
+"type": "boolean",
+"default": false
+},
+"taxes": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"automaticTaxCategoryId": {
+"type": "string"
+},
+"label": {
+"allOf": [
+{
+"$ref": "products.ProductLabelDto"
+}
+]
+},
+"slug": {
+"type": "string"
+}
+},
+"required": [
+"_id",
+"locationId",
+"name",
+"productType",
+"createdAt",
+"updatedAt"
+]
+},
+"products.UpdatePriceDto": {
+"type": "object",
+"properties": {
+"name": {
+"type": "string"
+},
+"type": {
+"type": "string",
+"enum": [
+"one_time",
+"recurring"
+]
+},
+"currency": {
+"type": "string"
+},
+"amount": {
+"type": "number"
+},
+"recurring": {
+"allOf": [
+{
+"$ref": "products.RecurringDto"
+}
+]
+},
+"description": {
+"type": "string"
+},
+"membershipOffers": {
+"type": "array",
+"items": {
+"$ref": "products.MembershipOfferDto"
+}
+},
+"trialPeriod": {
+"type": "number"
+},
+"totalCycles": {
+"type": "number"
+},
+"setupFee": {
+"type": "number"
+},
+"variantOptionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"compareAtPrice": {
+"type": "number"
+},
+"locationId": {
+"type": "string"
+},
+"userId": {
+"type": "string"
+},
+"meta": {
+"allOf": [
+{
+"$ref": "products.PriceMetaDto"
+}
+]
+},
+"trackInventory": {
+"type": "boolean"
+},
+"availableQuantity": {
+"type": "number"
+},
+"allowOutOfStockPurchases": {
+"type": "boolean"
+},
+"sku": {
+"type": "string"
+},
+"shippingOptions": {
+"allOf": [
+{
+"$ref": "products.ShippingOptionsDto"
+}
+]
+},
+"isDigitalProduct": {
+"type": "boolean"
+},
+"digitalDelivery": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"name",
+"type",
+"currency",
+"amount",
+"locationId"
+]
+},
+"products.UpdatePriceResponseDto": {
+"type": "object",
+"properties": {
+"_id": {
+"type": "string"
+},
+"membershipOffers": {
+"type": "array",
+"items": {
+"$ref": "products.MembershipOfferDto"
+}
+},
+"variantOptionIds": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"locationId": {
+"type": "string"
+},
+"product": {
+"type": "string"
+},
+"userId": {
+"type": "string"
+},
+"name": {
+"type": "string"
+},
+"type": {
+"type": "string",
+"enum": [
+"one_time",
+"recurring"
+]
+},
+"currency": {
+"type": "string"
+},
+"amount": {
+"type": "number"
+},
+"recurring": {
+"allOf": [
+{
+"$ref": "products.RecurringDto"
+}
+]
+},
+"createdAt": {
+"format": "date-time",
+"type": "string"
+},
+"updatedAt": {
+"format": "date-time",
+"type": "string"
+},
+"compareAtPrice": {
+"type": "number"
+},
+"trackInventory": {
+"type": "boolean"
+},
+"availableQuantity": {
+"type": "number"
+},
+"allowOutOfStockPurchases": {
+"type": "boolean"
+}
+},
+"required": [
+"_id",
+"name",
+"type",
+"currency",
+"amount"
+]
 }
 }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { BOTON, FUNDADOR } from '@/assets/estudio'
+  import { BOTON, FUNDADOR, GARANTIA } from '@/assets/estudio'
   import { hayFundador, textoFecha } from '@/assets/fechas'
   import { Button } from '@/design-system/primitives/button'
   import BotonPlan from '@/features/estudio/BotonPlan.vue'
@@ -9,7 +9,7 @@
 
   pagina({
     titulo: 'Socio fundador | Unbroken Studio',
-    descripcion: 'El mismo precio por doce meses, guantes incluidos y garantía. Cincuenta lugares para quienes abren Unbroken Studio con nosotros.',
+    descripcion: 'Sin inscripción, el mismo precio por doce meses y guantes incluidos. Cincuenta lugares para quienes abren Unbroken Studio con nosotros.',
   })
   const abierto = hayFundador()
 </script>
@@ -20,8 +20,8 @@
     plan="fundador"
     imagen="logo-cuero"
     titulo="Sé socio fundador."
-    :texto="`Son ${FUNDADOR.lugares} lugares, hasta el ${textoFecha(FUNDADOR.hasta)}. Tu precio no cambia en doce meses.`"
-    nota="Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos la inscripción."
+    :texto="`Entras sin inscripción y tu precio no cambia en doce meses. Son ${FUNDADOR.lugares} lugares, hasta el ${textoFecha(FUNDADOR.hasta)}.`"
+    :nota="GARANTIA ?? ''"
   >
     <BotonPlan plan="fundador" negro :prueba="BOTON.prueba" />
   </Oferta>

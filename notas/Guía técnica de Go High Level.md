@@ -39,11 +39,12 @@ Tipo `class_booking`, 60 minutos, con 14 días de anticipación. El calendario p
 
 | Producto | Precio |
 | --- | --- |
-| Élite | $18,000, un solo pago |
-| Fundador | $1,799 al mes y $699 de inscripción |
-| Comercial | $1,800 al mes y $1,000 |
-| 2x1 | $1,300 al mes y $1,000 |
-| Kids | $1,300 al mes y $1,000 |
+| Élite | $17,999, un solo pago |
+| Fundador | $1,799 al mes, sin inscripción |
+| Comercial | $1,799 al mes y $999 de inscripción |
+| 2x1 | $1,299 al mes y $999 de inscripción |
+| Kids | $1,299 al mes y $999 de inscripción |
+| Fighters | $1,499 al mes |
 
 ## Embudos
 
@@ -64,7 +65,9 @@ Desde `app`:
 GHL_TOKEN=proxy-injected GHL_LOCATION_ID=<Location ID> NODE_USE_ENV_PROXY=1 node scripts/prepara.ts
 ```
 
-Sin opciones solo dice qué falta. Con `--crea --coach=ID` lo crea y con `--horarios` incluye los horarios. Solo agrega.
+Sin opciones solo dice qué falta y si algún precio no cuadra con la app. Con `--crea --coach=ID` lo crea y con `--horarios` incluye los horarios. Solo agrega.
+
+Con `--precios` pone en los productos «Plan …» el precio, la inscripción y la descripción que dice la app, y los lee de regreso. Es lo único que cambia algo que ya existe, y solo en esos productos.
 
 ## La hoja de llegada
 

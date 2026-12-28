@@ -1,11 +1,12 @@
-// Deja listo Go High Level para la app: crea lo que falte. Nunca cambia ni borra lo que ya existe.
+// Deja listo Go High Level para la app: crea lo que falte. No cambia ni borra lo que ya existe; solo con --precios cambia los precios de los productos que creó.
 //   npm run prepara                          revisa y dice qué falta
 //   npm run prepara -- --crea                lo crea
 //   npm run prepara -- --crea --coach=ID     pone a esa persona al frente de las clases nuevas
+//   npm run prepara -- --precios             pone en los productos «Plan …» los precios de la app
 // Lee GHL_TOKEN y GHL_LOCATION_ID.
 import { fileURLToPath } from 'node:url'
 import { CAMPOS, ETIQUETAS, llaveDe, PISTAS, QUE_ES, VALORES, type Campo, type Valor } from '../compartido/campos.ts'
-import { DIAS, diaSemana, fechaDe, horaDe, masDias, textoHora, ZONA } from '../compartido/fechas.ts'
+import { DIAS, diaSemana, fechaDe, horaDe, masDias, pesos, textoHora, ZONA } from '../compartido/fechas.ts'
 import { PLANES, planDe, sinAcentos, type Plan } from '../compartido/reglas.ts'
 import { crearGhl, FalloGhl, type CalendarioGhl, type Ghl } from '../servidor/ghl.ts'
 
@@ -62,6 +63,26 @@ async function faltanAgendas(ghl: Ghl, cals: CalendarioGhl[]): Promise<Agenda[]>
   return r
 }
 
+const productoDe = (p: Plan, l: string) => ({ locationId: l, name: `Plan ${p.nombre}`, description: p.detalle, productType: 'SERVICE', availableInStore: false })
+const precioDe = (p: Plan, l: string) => ({ locationId: l, name: p.nombre, currency: 'MXN', amount: p.monto, ...(p.meses === 1 ? { type: 'recurring', recurring: { interval: 'month', intervalCount: 1 }, ...(p.inscripcion ? { setupFee: p.inscripcion } : {}) } : { type: 'one_time' }) })
+/** Compara los productos que creó esta herramienta con los planes de la app y dice qué no cuadra. Con `cambia`, los deja como en la app. */
+export async function cuadraPrecios(ghl: Ghl, cambia = false): Promise<string[]> {
+  const l = ghl.lugar, query = { locationId: l }, dice: string[] = [], texto = (monto: number, inscripcion: number) => pesos(monto) + (inscripcion ? ` y ${pesos(inscripcion)} de inscripción` : '')
+  const hay = (await ghl.llama<{ products?: { _id: string; name: string; description?: string }[] }>('GET', '/products/', { query: { ...query, limit: 100 } })).products ?? []
+  for (const p of PLANES) {
+    const x = hay.find((y) => plano(y.name) === plano(`Plan ${p.nombre}`)); if (!x) continue
+    const precio = ((await ghl.llama<{ prices?: { _id: string; name: string; amount: number; setupFee?: number | null }[] }>('GET', `/products/${x._id}/price`, { query })).prices ?? []).find((y) => plano(y.name) === plano(p.nombre))
+    if (!precio) { dice.push(`El producto «${x.name}» no tiene su precio «${p.nombre}».`); continue }
+    const igual = precio.amount === p.monto && (precio.setupFee ?? 0) === p.inscripcion
+    if (igual && x.description === p.detalle) continue
+    dice.push(igual ? `El producto «${x.name}» tiene otra descripción.${cambia ? '' : ' Se cambia con --precios.'}` : `El producto «${x.name}» cobra ${texto(precio.amount, precio.setupFee ?? 0)}; la app dice ${texto(p.monto, p.inscripcion)}.${cambia ? '' : ' Se cambia con --precios.'}`)
+    if (!cambia) continue
+    if (!igual) await ghl.llama('PUT', `/products/${x._id}/price/${precio._id}`, { cuerpo: { ...precioDe(p, l), setupFee: p.inscripcion } })
+    if (x.description !== p.detalle) await ghl.llama('PUT', `/products/${x._id}`, { cuerpo: productoDe(p, l) })
+  }
+  return dice
+}
+
 export async function revisa(ghl: Ghl): Promise<Revision> {
   const avisos: string[] = [], de = { locationId: ghl.lugar }
   async function lee<T>(que: string, permiso: string, f: () => Promise<T>): Promise<T | null> {
@@ -91,7 +112,7 @@ export async function revisa(ghl: Ghl): Promise<Revision> {
     if (cerradas.length) avisos.push(`Desde la página no se puede apartar en: ${cerradas.map((c) => c.name).join(', ')}. Se enciende en cada calendario, en Advanced settings, Booking channels, «Client Portal booking».`)
     if (otras.length) avisos.push(`Estos calendarios de clase ya existían y también se van a ver en la app: ${otras.map((c) => c.name).join(', ')}.`)
   }
-  if (prods) { const p = new Set(prods.map((x) => planDe(x.name)?.clave)); falta.planes = PLANES.filter((x) => !p.has(x.clave)) }
+  if (prods) { const p = new Set(prods.map((x) => planDe(x.name)?.clave)); falta.planes = PLANES.filter((x) => !p.has(x.clave)); avisos.push(...((await lee('los precios', 'products/prices.readonly', () => cuadraPrecios(ghl))) ?? [])) }
   return {
     hay: { campos: campos?.length ?? 0, valores: valores?.length ?? 0, etiquetas: tags?.length ?? 0, clases: (cals ?? []).map((c) => `${c.name} (${c.calendarType ?? '?'}${c.isActive === false ? ', apagado' : ''})`), planes: (prods ?? []).map((p) => p.name), equipo: equipo ?? [], automatizaciones: flujos?.map((f) => f.name ?? '') ?? null },
     falta, avisos,
@@ -125,8 +146,8 @@ export async function crea(ghl: Ghl, falta: Falta, coach: string | null, dice: (
   // Los calendarios recién creados también necesitan el suyo, por eso se vuelve a preguntar.
   if (falta.horarios.length || falta.agendas.length) for (const a of await faltanAgendas(ghl, await ghl.calendarios())) await uno('agendas', `horario de ${a.horario.nombre}`, () => ghl.llama('POST', '/calendars/schedules', { cuerpo: { locationId: l, name: a.horario.nombre, userId: a.persona, timezone: ZONA, rules: reglasAgenda(a.horario), calendarIds: [a.calendario] } }))
   for (const p of falta.planes) await uno('productos', `plan ${p.nombre}`, async () => {
-    const x = await ghl.llama<{ _id: string }>('POST', '/products/', { cuerpo: { locationId: l, name: `Plan ${p.nombre}`, description: p.detalle, productType: 'SERVICE', availableInStore: false } })
-    await ghl.llama('POST', `/products/${x._id}/price`, { cuerpo: { locationId: l, name: p.nombre, currency: 'MXN', amount: p.monto, ...(p.meses === 1 ? { type: 'recurring', recurring: { interval: 'month', intervalCount: 1 }, setupFee: p.inscripcion } : { type: 'one_time' }) } })
+    const x = await ghl.llama<{ _id: string }>('POST', '/products/', { cuerpo: productoDe(p, l) })
+    await ghl.llama('POST', `/products/${x._id}/price`, { cuerpo: precioDe(p, l) })
   })
   return { creados, fallas }
 }
@@ -155,5 +176,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const f = r.falta, total = f.campos.length + f.valores.length + f.etiquetas.length + f.horarios.length + f.agendas.length + f.planes.length
   console.log(`\nFalta crear: ${n(f.campos.length, 'campo', 'campos')}, ${n(f.valores.length, 'valor', 'valores')}, ${n(f.etiquetas.length, 'etiqueta', 'etiquetas')}, ${n(f.horarios.length, 'calendario', 'calendarios')}, ${n(f.agendas.length, 'horario de clases', 'horarios de clases')} y ${n(f.planes.length, 'plan', 'planes')}.`)
   if (process.argv.includes('--crea') && total) { const x = await crea(ghl, f, arg('coach') ?? (r.hay.equipo.length === 1 ? r.hay.equipo[0]!.id : null), console.log); console.log(`\n${n(x.creados, 'cosa creada', 'cosas creadas')}. ${x.fallas.length ? 'Fallas:\n- ' + x.fallas.join('\n- ') : 'Sin fallas.'}`) }
+  if (process.argv.includes('--precios')) { const m = await cuadraPrecios(ghl, true), queda = await cuadraPrecios(ghl); console.log(m.length ? `\nCambiados:\n- ${m.join('\n- ')}` : '\nLos precios ya cuadran.'); console.log(queda.length ? `No quedaron:\n- ${queda.join('\n- ')}` : 'Leídos de regreso: cuadran con la app.') }
   if (process.argv.includes('--horarios')) { const m = await compruebaHorarios(ghl, new Date()); console.log(m.length ? 'Horarios que no cuadran:\n- ' + m.join('\n- ') : 'Los horarios cuadran con el de la semana.') }
 }

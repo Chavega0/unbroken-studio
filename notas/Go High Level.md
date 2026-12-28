@@ -13,7 +13,7 @@ Todo se leyó de regreso después de crearlo.
 | Etiquetas | 11 | Empiezan con `app-` y sirven para arrancar automatizaciones |
 | Calendarios de clase | 5 | UBKN 12 Mañanas, Tardes y Sábado; UBKN Kids; Running club. Se pueden apartar desde la página |
 | Horarios de atención | 5 | Uno por calendario |
-| Productos con precio | 5 | Élite, Fundador, Comercial, 2x1 y Kids |
+| Productos con precio | 6 | Élite, Fundador, Comercial, 2x1, Kids y Fighters |
 | Proyecto de la página | 1 | Publicada, sin crear cuentas todavía |
 
 Cómo leerlo y crear lo que falte: [Guía técnica de Go High Level](Guía%20técnica%20de%20Go%20High%20Level.md).
@@ -25,7 +25,7 @@ Seis campos (Meta, Horario preferido, Experiencia previa, Origen, Camino y Plan)
 ## Lo que falta
 
 - [ ] **Permiso para las automatizaciones.** Settings, Labs, «Workflows API & MCP». Sin eso no se pueden crear las [28 automatizaciones](Automatizaciones.md).
-- [ ] **Mercado Pago** y las cinco ligas de pago: [cómo se hace](Mercado%20Pago.md).
+- [ ] **Mercado Pago** y las seis ligas de pago: [cómo se hace](Mercado%20Pago.md).
 - [ ] Valores por llenar: App WhatsApp, App Tienda, App Página, App Cambiar tarjeta, App Apertura de cartas, App Días cerrados y las cinco App Liga.
 - [ ] Coach de cada clase. Se ve en la app si la descripción del calendario dice «Coach: Nombre».
 

@@ -20,7 +20,7 @@ Con la copia encendida, y con Playwright instalado:
 | Comando | Hace |
 | --- | --- |
 | `node vista/mira.cjs fotos` | Fotografía todas las páginas en celular y computadora, y avisa si algo se sale o quedó en inglés |
-| `node vista/recorre.cjs` | Recorre la página como una persona: aparta, crea su cuenta, ve su plan y cancela. Si la copia no tiene cuentas, revisa que ninguna página pida datos y le pega doce veces al costal para ver que llene el corazón. Ve sola en qué caso está y corre lo que le toca |
+| `node vista/recorre.cjs` | Recorre la página como una persona: aparta, crea su cuenta, ve su plan y cancela. Si la copia no tiene cuentas, revisa que ninguna página pida datos, que los precios sean los de hoy (`PRECIOS`, en `cerrada.cjs`) y le pega doce veces al costal para ver que llene el corazón. Ve sola en qué caso está y corre lo que le toca |
 
 Después de cambiar algo en `sitio`, corre otra vez `node vista/arma.mjs`.
 

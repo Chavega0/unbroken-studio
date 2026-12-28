@@ -12,7 +12,7 @@
 
   pagina({
     titulo: 'Planes y precios | Unbroken Studio',
-    descripcion: 'Clases ilimitadas de box, muay thai y kickboxing en Coyoacán desde $1,300 al mes. Comercial, 2x1, Kids y Élite.',
+    descripcion: 'Clases ilimitadas de box, muay thai y kickboxing en Coyoacán desde $1,299 al mes. Comercial, 2x1, Kids y Élite.',
   })
 </script>
 

@@ -25,7 +25,7 @@ export const llaveDe = (nombre: string) => nombre.trim().replace(/\s+/g, '_').re
 
 /** Lo que se lee en gris dentro del campo vacío, en los que a veces escribe el equipo. */
 export const PISTAS: Partial<Record<Campo, string>> = {
-  plan: 'Élite, Fundador, Comercial, 2x1 o Kids', dias: 'lunes, miércoles', hora: '7:00 am', extra: 'HITs que se suman a mano', entregados: 'Playera UBKN, Reconocimiento, Playera negra', palabras: 'Sí o No', mandar: 'Sí o No', llamadas: 'Sí o No', fotos: 'Sí o No',
+  plan: 'Élite, Fundador, Comercial, 2x1, Kids o Fighters', dias: 'lunes, miércoles', hora: '7:00 am', extra: 'HITs que se suman a mano', entregados: 'Playera UBKN, Reconocimiento, Playera negra', palabras: 'Sí o No', mandar: 'Sí o No', llamadas: 'Sí o No', fotos: 'Sí o No',
 }
 /** Etiquetas que arrancan las automatizaciones en Go High Level. */
 export const ETIQUETAS = {

@@ -590,7 +590,7 @@ export function crearServicio({ ghl, almacen, ahora, config, anota = () => {} }:
       const quedan = !p.kid && h <= fin && total ? Math.max(0, total - (await copia('fundadores', 600, async () => (await ghl.busca([{ field: `customFields.${c.ids.plan}`, operator: 'eq', value: 'Fundador' }], 1)).total ?? 0).catch((e) => { anota('fundadores', e); return 0 }))) : null
       const fundador = h <= fin && quedan !== 0
       return {
-        planes: PLANES.filter((x) => x.kids === p.kid && !(x.clave === 'fundador' && !fundador) && !(x.clave === 'comercial' && fundador)).map((x) => ({ ...x, precio: v[`precio_${x.clave}` as Valor] ?? x.precio, liga: conDatos(liga(v[`liga_${x.clave}` as Valor]), paga), quedan: x.clave === 'fundador' ? quedan : null })),
+        planes: PLANES.filter((x) => !x.invitacion && x.kids === p.kid && !(x.clave === 'fundador' && !fundador) && !(x.clave === 'comercial' && fundador)).map((x) => ({ ...x, precio: v[`precio_${x.clave}` as Valor] ?? x.precio, liga: conDatos(liga(v[`liga_${x.clave}` as Valor]), paga), quedan: x.clave === 'fundador' ? quedan : null })),
         hechos, tarjeta: hechos.find((x) => x.estado === 'pagado' && x.forma)?.forma ?? null, cambiar: liga(v.tarjeta),
       }
     },

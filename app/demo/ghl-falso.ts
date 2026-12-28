@@ -129,6 +129,8 @@ export function ghlFalso(ahora: () => Date, lugar = LUGAR): Falso {
     if (en('POST', /^\/products\/$/)) { const x = { _id: id(), ...b, createdAt: ahora().toISOString(), updatedAt: ahora().toISOString() }; f.productos.push(x); return si(x, 201) }
     if ((m = en('GET', /^\/products\/([\w-]+)\/price$/))) { const l = f.precios.filter((x) => x.product === m![1]); return si({ prices: l, total: l.length }) }
     if ((m = en('POST', /^\/products\/([\w-]+)\/price$/))) { const x = { _id: id(), product: m[1], ...b }; f.precios.push(x); return si(x, 201) }
+    if ((m = en('PUT', /^\/products\/([\w-]+)\/price\/([\w-]+)$/))) { const x = f.precios.find((y) => y.product === m![1] && y._id === m![2]); return x ? si(Object.assign(x, b)) : no(404, 'Price not found') }
+    if ((m = en('PUT', /^\/products\/([\w-]+)$/))) { const x = f.productos.find((y) => y._id === m![1]); return x ? si(Object.assign(x, b)) : no(404, 'Product not found') }
     if (en('POST', /^\/workflows\/search$/)) return si({ total: f.flujos.length, count: f.flujos.length, offset: 0, workflows: f.flujos.map(({ id: i, name, status }) => ({ id: i, name, status })) })
     if ((m = en('GET', /^\/users\/([\w-]+)$/))) { const x = f.usuarios.find((y) => y.id === m![1]); return x ? si(x) : no(400, 'User not found') }
 

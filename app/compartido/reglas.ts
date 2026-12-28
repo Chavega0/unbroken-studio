@@ -111,17 +111,22 @@ export interface Plan {
   monto: number; inscripcion: number
   /** Cuántos meses cubre cada cobro. */
   meses: number
+  /** La app lo reconoce, pero no lo ofrece: se entra por invitación del estudio. */
+  invitacion?: true
 }
 export const PLANES: readonly Plan[] = [
-  { clave: 'elite', nombre: 'Élite', precio: '$18,000 al año', detalle: 'Pagas diez meses y entrenas doce. Incluye inscripción, guantes y playera.', kids: false, monto: 18000, inscripcion: 0, meses: 12 },
-  { clave: 'fundador', nombre: 'Fundador', precio: '$2,498 hoy', detalle: 'Inscripción de $699 y tu primer mes. Después, $1,799 al mes, fijo por doce meses. Se cobra solo. Incluye guantes.', kids: false, monto: 1799, inscripcion: 699, meses: 1 },
-  { clave: 'comercial', nombre: 'Comercial', precio: '$2,800 hoy', detalle: 'Inscripción de $1,000 y tu primer mes. Después, $1,800 al mes. Se cobra solo. Incluye guantes.', kids: false, monto: 1800, inscripcion: 1000, meses: 1 },
-  { clave: '2x1', nombre: '2x1', precio: '$2,300 hoy', detalle: 'Por persona, si vienen dos. Inscripción de $1,000 y tu primer mes. Después, $1,300 al mes. Se cobra solo.', kids: false, monto: 1300, inscripcion: 1000, meses: 1 },
-  { clave: 'kids', nombre: 'Kids', precio: '$2,300 hoy', detalle: 'De lunes a jueves, 5:00 pm. Inscripción de $1,000 y su primer mes. Después, $1,300 al mes. Se cobra solo.', kids: true, monto: 1300, inscripcion: 1000, meses: 1 },
+  { clave: 'elite', nombre: 'Élite', precio: '$17,999 al año', detalle: 'Pagas diez meses y entrenas doce. Incluye inscripción, guantes y playera.', kids: false, monto: 17999, inscripcion: 0, meses: 12 },
+  { clave: 'fundador', nombre: 'Fundador', precio: '$1,799 al mes', detalle: 'Sin inscripción y con el mismo precio por doce meses. Se cobra solo. Incluye guantes.', kids: false, monto: 1799, inscripcion: 0, meses: 1 },
+  { clave: 'comercial', nombre: 'Comercial', precio: '$2,798 hoy', detalle: 'Inscripción de $999 y tu primer mes. Después, $1,799 al mes. Se cobra solo. Incluye guantes.', kids: false, monto: 1799, inscripcion: 999, meses: 1 },
+  { clave: '2x1', nombre: '2x1', precio: '$2,298 hoy', detalle: 'Por persona, si vienen dos. Inscripción de $999 y tu primer mes. Después, $1,299 al mes. Se cobra solo.', kids: false, monto: 1299, inscripcion: 999, meses: 1 },
+  { clave: 'kids', nombre: 'Kids', precio: '$2,298 hoy', detalle: 'De lunes a jueves, 5:00 pm. Inscripción de $999 y su primer mes. Después, $1,299 al mes. Se cobra solo.', kids: true, monto: 1299, inscripcion: 999, meses: 1 },
+  { clave: 'fighters', nombre: 'Fighters', precio: '$1,499 al mes', detalle: 'Para el equipo de pelea, por invitación. Se cobra solo.', kids: false, monto: 1499, inscripcion: 0, meses: 1, invitacion: true },
 ]
-/** Reconoce el plan por el nombre que tenga en Go High Level y, si no dice, por lo que se cobró. */
+/** Qué se le devuelve al socio fundador que vino ocho veces en sus primeras cuatro semanas y no quiere seguir, como 'tu primer mes'. Con `null` no se ofrece garantía. */
+export const GARANTIA = null as string | null
+/** Reconoce el plan por el nombre que tenga en Go High Level y, si no dice, por lo que se cobró. Fundador y Comercial cobran lo mismo al mes: al fundador solo lo distingue el nombre. */
 export function planDe(nombre: string | null | undefined, monto?: number): Plan | null {
   const n = sinAcentos(nombre ?? '')
-  const clave = !n ? null : /\bkids?\b/.test(n) ? 'kids' : /\b2 ?x ?1\b/.test(n) ? '2x1' : /\bfundador/.test(n) ? 'fundador' : /\b(elite|anual|ano)\b/.test(n) ? 'elite' : /\b(comercial|mensual|mensualidad|mes)\b/.test(n) ? 'comercial' : null
-  return PLANES.find((p) => p.clave === clave) ?? (monto ? PLANES.find((p) => p.monto === monto || p.monto + p.inscripcion === monto) : undefined) ?? null
+  const clave = !n ? null : /\bkids?\b/.test(n) ? 'kids' : /\bfighters?\b/.test(n) ? 'fighters' : /\b2 ?x ?1\b/.test(n) ? '2x1' : /\bfundador/.test(n) ? 'fundador' : /\b(elite|anual|ano)\b/.test(n) ? 'elite' : /\b(comercial|mensual|mensualidad|mes)\b/.test(n) ? 'comercial' : null
+  return PLANES.find((p) => p.clave === clave) ?? (monto ? PLANES.find((p) => p.clave !== 'fundador' && (p.monto === monto || p.monto + p.inscripcion === monto)) : undefined) ?? null
 }

@@ -39,8 +39,27 @@ Precios, horarios, fechas y ligas están en un solo archivo: `sitio/app/assets/e
 | `PRIMER_DIA` | La fecha de apertura, como `'2027-01-18'`. En `null`, la página no ofrece horas |
 | `APERTURA` | Lo que dice mientras no hay fecha: «Abrimos en enero de 2027» |
 | `BOTON` | El texto de los dos botones que más se repiten, en cada caso |
+| `DEVUELVE` | Lo que se le devuelve al socio fundador, como `'tu primer mes'`. En `null`, la página no ofrece garantía |
 
 Para probar los otros casos sin cambiar ese archivo: `CUENTAS=1 node vista/arma.mjs carpeta` y `PRIMER_DIA=2027-01-04 node vista/arma.mjs carpeta`.
+
+### Cambiar un precio
+
+1. La página: `PLANES` en `estudio.ts`, y los textos de `pages/2x1.vue`, `pages/planes.vue` y `features/estudio/negocio.ts`.
+2. La revisión: `PRECIOS` en `vista/cerrada.cjs`. Marca cualquier otro precio que aparezca en una página.
+3. La app: `PLANES` en `app/compartido/reglas.ts`.
+4. Go High Level: `node scripts/prepara.ts --precios`, desde `app`.
+5. [Planes y horarios](Planes%20y%20horarios.md) y [Respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md), con su PDF y su versión en línea.
+
+### Lo publicado y el borrador
+
+`sitio` es el diseño nuevo, el que está en el borrador. Lo publicado es `pagina/sitio` del cambio `0e9afd4` con `pagina/publicada.patch` encima. Para cambiar solo lo publicado:
+
+1. `git worktree add <carpeta> 0e9afd4` y, adentro, `git apply` con `publicada.patch`.
+2. Copiar ahí `proyecto.local` y `subido.local.json`, hacer el cambio y correr `sube.mjs`, `baja-armada.mjs`, `vista/real.cjs` y `publica.mjs --ya`.
+3. Traer de regreso `subido.local.json` y `publicado.local.json`, y volver a correr `sube.mjs` en `pagina` para que el diseño nuevo regrese al borrador.
+
+Al publicar el diseño nuevo se borran `publicada.patch` y este apartado.
 
 Una página que necesita cuenta lleva `definePageMeta({ middleware: conCuentas() })`, de `features/estudio/pagina.ts`.
 

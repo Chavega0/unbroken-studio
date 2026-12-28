@@ -28,7 +28,7 @@ export async function crearEjemplo(que: 'socio' | 'nueva' = 'socio') {
     for (const d of ['2027-01-06', '2027-01-11', '2027-01-13', '2027-01-18', '2027-01-20', '2027-01-25', '2027-01-27', '2027-02-01']) cita(sofia, d, '07:00', 'showed')
     cita(sofia, '2027-02-10', '07:00', 'confirmed')
     const pago = (id: string, fecha: string, amount: number) => ({ _id: id, altId: 'ejemplo', altType: 'location', contactId: sofia, amount, currency: 'MXN', status: 'succeeded', entitySourceType: 'payment_link', entitySourceName: 'Fundador', paymentMethod: { card: { brand: 'visa', last4: '4242' } }, createdAt: fecha, updatedAt: fecha, fulfilledAt: fecha })
-    f.transacciones.push(pago('t1', '2027-01-06T14:30:00Z', 2498), pago('t2', '2027-02-06T14:30:00Z', 1799))
+    f.transacciones.push(pago('t1', '2027-01-06T14:30:00Z', 1799), pago('t2', '2027-02-06T14:30:00Z', 1799))
     f.suscripciones.push({ _id: 's1', altId: 'ejemplo', altType: 'location', contactId: sofia, amount: 1799, currency: 'MXN', status: 'active', entitySourceType: 'payment_link', entitySourceName: 'Fundador', createdAt: '2027-01-06T14:30:00Z', updatedAt: '2027-02-06T14:30:00Z', subscriptionSnapshot: { current_period_end: Date.parse('2027-03-06T14:30:00Z') / 1000 } })
   }
   // Más gente en las clases de la semana, para que los lugares se vean como en un día normal.

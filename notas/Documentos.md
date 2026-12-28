@@ -15,6 +15,7 @@ El wireframe también está en Vercel: [abrir](https://claude-design-7de4a2ace07
 ## Qué revisar
 
 - El sistema y el wireframe todavía dicen Stripe. Los pagos van con [Mercado Pago](Mercado%20Pago.md).
+- El plan, el sistema, el wireframe y la demostración del área de socios llevan otros precios. Los que valen están en [Planes y horarios](Planes%20y%20horarios.md).
 - El sistema describe el área de socios sobre Supabase. Hoy la información de cada persona vive en [Go High Level](Go%20High%20Level.md).
 
 Dónde dice Stripe:

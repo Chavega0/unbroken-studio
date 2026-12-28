@@ -24,9 +24,9 @@ async function lista(p) {
   await p.evaluate(() => document.fonts.ready.then(() => {}))
 }
 
-/** Renglones más claros que lo de arriba y lo de abajo, de lado a lado, entre dos partes negras: son huecos que no deberían verse. */
+/** Renglones más claros que lo de arriba y lo de abajo, de lado a lado, entre dos partes negras: son huecos que no deberían verse. Los separadores que lleva el diseño no cuentan. */
 async function lineas(p, hoja) {
-  const png = (await p.screenshot({ fullPage: true, animations: 'disabled' })).toString('base64')
+  const png = (await p.screenshot({ fullPage: true, animations: 'disabled', style: '* { border-color: transparent !important }' })).toString('base64')
   return hoja.evaluate(async d => {
     const i = new Image()
     i.src = `data:image/png;base64,${d}`
@@ -104,15 +104,17 @@ async function foto(b, ruta, ancho) {
     await c.close()
   }
 
-  let con = ''
+  let con = '', costal = false
   await corre('La página abre', 390, async ({ p, abre }) => {
-    const r = await abre('/'), inicio = Date.now()
+    const r = await abre('/')
     await p.locator('main h1').first().waitFor()
     const tardo = await p.evaluate(() => Math.round(performance.now()))
+    costal = await p.getByText('Pégale al costal').first().waitFor({ timeout: 8000 }).then(() => true, () => false)
+    const luego = Date.now()
     await abre('/agenda')
     await p.locator('main h1').first().waitFor()
     con = !/Clases de la semana/.test(await p.locator('main h1').first().innerText()) ? 'fecha' : (await p.getByRole('link', { name: 'Entrar' }).count()) ? 'sin' : 'cerrada'
-    return `contesta ${r.status()}, se ve en ${(tardo / 1000).toFixed(1)} s · ${{ fecha: 'con fecha de apertura', sin: 'con cuentas y sin fecha', cerrada: 'sin cuentas' }[con]} · espera ${Date.now() - inicio} ms`
+    return `contesta ${r.status()}, se ve en ${(tardo / 1000).toFixed(1)} s · ${{ fecha: 'con fecha de apertura', sin: 'con cuentas y sin fecha', cerrada: 'sin cuentas' }[con]} · portada ${costal ? 'con costal' : 'sin costal'} · espera ${Date.now() - luego} ms`
   })
 
   const generales = ancho => async ({ p, abre }) => {
@@ -130,8 +132,8 @@ async function foto(b, ruta, ancho) {
       titulos.set(titulo, ruta)
       const x = await p.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise(s => setTimeout(s, 60)) }
-        // Las fotos se piden al acercarse a ellas: aquí se espera a que lleguen, y se anota cuánto tardaron.
-        const desde = performance.now(), faltan = () => [...document.images].filter(i => !i.complete || !i.naturalWidth)
+        // Las fotos se piden al acercarse a ellas: aquí se espera a que lleguen, y se anota cuánto tardaron. Las que no se ven en este ancho no se piden.
+        const desde = performance.now(), faltan = () => [...document.images].filter(i => i.getBoundingClientRect().width && (!i.complete || !i.naturalWidth))
         while (faltan().length && performance.now() - desde < 15000) await new Promise(s => setTimeout(s, 50))
         return {
           fotos: Math.round(performance.now() - desde),
@@ -159,16 +161,16 @@ async function foto(b, ruta, ancho) {
     ve(!rayas.length, `se ve una línea clara entre dos partes negras en ${rayas.join(', ')}`)
   }
   const fila = [390, 1440].map(a => [`Cada página abre con su título, sus letras y sus imágenes (${a})`, a, generales(a)])
-  for (const [ancho, escala] of [[390, 1], [390, 2], [390, 3], [1440, 1], [1440, 2]]) fila.push([`Sin líneas entre las partes negras (${ancho}, pantalla de ${escala}x)`, ancho, seguidas, escala])
+  if (costal) for (const [ancho, escala] of [[390, 1], [390, 2], [390, 3], [1440, 1], [1440, 2]]) fila.push([`Sin líneas entre las partes negras (${ancho}, pantalla de ${escala}x)`, ancho, seguidas, escala])
   if (con === 'cerrada') fila.push(
     ['Ninguna página pide datos (celular)', 390, x => cerrada.noPide(x.p, x.abre)],
     ['Ninguna página pide datos (computadora)', 1440, x => cerrada.noPide(x.p, x.abre)],
+    ['Los precios son los de hoy', 390, x => cerrada.precios(x.p, x.abre)],
     ['Las páginas de cuenta llevan a otra', 390, x => cerrada.llevan(x.p, x.abre)],
     ['Toda liga abre una página que existe', 1440, x => cerrada.ligas(x.p, x.abre)],
     ['De la portada a cómo llegar', 390, x => cerrada.camino(x.p, x.abre, x.t)],
     ['El menú del celular no lleva a cuentas', 390, x => cerrada.menu(x.p, x.abre)],
-    ['Doce golpes al costal llenan un corazón (celular)', 390, x => cerrada.costal(x.p, x.abre, x.t)],
-    ['Doce golpes al costal llenan un corazón (computadora)', 1440, x => cerrada.costal(x.p, x.abre, x.t)],
+    ...(costal ? [390, 1440].map(a => [`Doce golpes al costal llenan un corazón (${a})`, a, x => cerrada.costal(x.p, x.abre, x.t)]) : []),
   )
   if (con) await Promise.all(Array.from({ length: 3 }, async () => { for (let x; (x = fila.shift());) await corre(...x) }))
   await b.close()

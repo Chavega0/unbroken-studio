@@ -95,6 +95,8 @@ th { text-align: left; font-weight: 600; border-bottom: 1pt solid #161616; paddi
 td { border-bottom: .6pt solid #cfcfcf; padding: 1.5mm 2.4mm 1.5mm 0; vertical-align: top }
 td:first-child { font-weight: 600 }
 .precios td:nth-child(-n+4) { white-space: nowrap }
+.precios td, .precios th { padding-right: 3.4mm }
+.precios td:last-child, .precios th:last-child { padding-right: 0 }
 .quien { break-inside: avoid }
 .quien p { margin-top: 4mm }
 .quien ul { margin-top: 1mm }

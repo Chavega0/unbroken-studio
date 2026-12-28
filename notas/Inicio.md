@@ -14,9 +14,9 @@ Al 28 de diciembre de 2026.
 | [App de clientes](App%20de%20clientes.md) | Pantallas, pagos y servidor hechos y probados de punta a punta con datos de mentira. Las versiones de iPhone y Android ya se arman y se probaron en celulares simulados | Subir el servidor a internet y probarla en celulares de verdad |
 | [Go High Level](Go%20High%20Level.md) | Campos, etiquetas, calendarios y productos creados y revisados. Los cinco calendarios están listos para apartar desde la página cuando haya fecha | Encender el permiso para crear automatizaciones |
 | [Automatizaciones](Automatizaciones.md) | Las 28 están escritas | Crearlas como borrador |
-| [Mercado Pago](Mercado%20Pago.md) | Se conecta dentro de Go High Level | Conectarlo y crear las cinco ligas de pago |
+| [Mercado Pago](Mercado%20Pago.md) | Se conecta dentro de Go High Level | Conectarlo y crear las seis ligas de pago |
 | [App Store y Google Play](App%20Store%20y%20Google%20Play.md) | [Textos](Textos%20para%20las%20tiendas.md), respuestas e imágenes listos | Las cuentas de Apple y de Google a nombre del estudio |
-| [Respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md) | Las 70 preguntas tienen respuesta: 26 cerradas, 17 por aprobar y 27 con algo que falta | Completar lo que falta |
+| [Respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md) | Las 70 preguntas tienen respuesta: 24 cerradas, 17 por aprobar y 29 con algo que falta | Completar lo que falta |
 | [Documentos](Documentos.md) | Plan, sistema y wireframe entregados | Cambiar Stripe por Mercado Pago, si el estudio lo pide |
 
 ## Para continuar

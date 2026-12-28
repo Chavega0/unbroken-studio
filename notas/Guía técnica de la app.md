@@ -24,6 +24,7 @@ Está en `app`. Qué hace: [App de clientes](App%20de%20clientes.md).
 La app no cobra: abre la liga de pago de Go High Level y lee ahí mismo quién pagó.
 
 - `servidor/servicio.ts`: `cobros()` lee suscripciones y transacciones y decide con lo que de verdad se cobró. Con un estado que no conoce, cuentan solo los pagos que sí pasaron. `pagadoDe()` lo junta con lo que el equipo escribe a mano: gana la fecha que llega más lejos.
+- `PLANES`, en `compartido/reglas.ts`, lleva los precios. Fighters va con `invitacion`: la app lo reconoce y no lo ofrece. Fundador y Comercial cobran lo mismo al mes, así que al fundador solo lo distingue el nombre de su liga o de su producto. `GARANTIA` dice qué se le devuelve; en `null` no se ofrece.
 - `compartido/reglas.ts`: `estatusDe()` dice en qué va la persona y `cubre()`, si su plan alcanza para una clase de cierto día.
 - La liga se abre con `firstName`, `lastName`, `email` y `phone` de quien paga. En Kids, los de su mamá o su papá.
 - Kids: el cobro llega a nombre de quien paga. Al abrir la liga se guarda `paga:<id>` tres días y el cobro nuevo es de ese hijo. Queda escrito en «App Cobro».

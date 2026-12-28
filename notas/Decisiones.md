@@ -39,5 +39,8 @@
 | Decisión | Detalle |
 | --- | --- |
 | Tope de anuncios al inicio: $10,000 al mes | Sube conforme llega más gente. Al abrir todavía no hay presupuesto de anuncios |
+| Los planes y la inscripción terminan en 99 | Lo que se paga al entrar suma dos precios: $2,798 y $2,298 |
+| El socio fundador entra sin inscripción | Falta decidir si lleva garantía |
+| Fighters es por invitación | La app reconoce a quien lo tiene y no lo ofrece |
 | Élite se ofrece primero | Deja más en el primer pago |
 | Eslogan: «Hoy le ganas al de ayer» | Ver [Reglas de marca y textos](Reglas%20de%20marca%20y%20textos.md) |
