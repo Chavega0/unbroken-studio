@@ -5,8 +5,8 @@ here = pathlib.Path(__file__).parent
 css = (here / 'style.css').read_text()
 js = (here / 'app.js').read_text()
 hot = (here / 'hot.html').read_text().strip()
-search = ("Plan de marketing de Unbroken Studio para su apertura en División del Norte 3396, Coyoacán: mercado, cliente, marca y oferta con plan anual, contenido, ads, ventas y CRM, "
-          "Customer Experience con el ciclo de vida del cliente y cinco prácticas de permanencia, datos e IA, calendario y decisiones. Documento largo en blanco y negro con muchos gráficos y una calculadora de punto de equilibrio.")
+search = ("Plan de marketing de Unbroken Studio para su apertura en División del Norte 3396, Coyoacán: mercado y comparativa con estudios aspiracionales como Commando, Síclo y HYROX, rentas e ingresos de la zona, cliente, marca y oferta con plan anual, contenido, ads, ventas y CRM, "
+          "Customer Experience con el ciclo de vida del cliente, datos e IA, calendario y decisiones. Documento largo en blanco y negro con muchos gráficos y una calculadora de punto de equilibrio.")
 assert len(search) < 600
 body = '\n'.join([s1.resumen(), s1.mercado(), s2.cliente(), s3.marca(), s4.organico(), s4.ads(), s5.ventas(), s6.experiencia(), s7.datos(), s7.cierre()])
 # Espacio duro entre cifra y unidad para que no se separen al final del renglón
@@ -33,7 +33,7 @@ html = f'''<!DOCTYPE html>
   <div class="wrap">
     <div class="mark"><img src="logo.jpg" alt="UBKN Unbroken Studio"></div>
     <h1>Plan de marketing 2027</h1>
-    <p>Documento para socios · Av. División del Norte 3396, Coyoacán · 24 de diciembre de 2026</p>
+    <p>Documento para socios · Av. División del Norte 3396, Coyoacán · 28 de diciembre de 2026</p>
     <div class="values"><span>Striking fitness</span><span>El sistema</span><span>Comunidad</span><span>Inquebrantable</span></div>
   </div>
 </header>
@@ -49,6 +49,6 @@ html = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-out = pathlib.Path('/home/user/unbroken-plan/index.html')
+import os; out = pathlib.Path(os.environ.get("SALIDA", str(here.parent / "index.html")))
 out.write_text(html)
 print(out, len(html.encode()), 'bytes', html.count('<figure'), 'figuras', html.count('class="tw'), 'tablas')

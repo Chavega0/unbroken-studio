@@ -17,7 +17,7 @@ Al 28 de diciembre de 2026.
 | [Mercado Pago](Mercado%20Pago.md) | Se conecta dentro de Go High Level | Conectarlo y crear las seis ligas de pago |
 | [App Store y Google Play](App%20Store%20y%20Google%20Play.md) | [Textos](Textos%20para%20las%20tiendas.md), respuestas e imágenes listos | Las cuentas de Apple y de Google a nombre del estudio |
 | [Respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md) | Las 70 preguntas tienen respuesta: 24 cerradas, 18 por aprobar y 28 con algo que falta | Completar lo que falta |
-| [Documentos](Documentos.md) | Plan, sistema y wireframe entregados | Cambiar Stripe por Mercado Pago, si el estudio lo pide |
+| [Documentos](Documentos.md) | Plan, sistema y wireframe entregados. El plan compara a Unbroken con Commando, Síclo, HYROX y los estudios de la zona, con rentas e ingresos | Cambiar Stripe por Mercado Pago, si el estudio lo pide |
 
 ## Para continuar
 

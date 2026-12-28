@@ -63,6 +63,9 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las ligas de pago.
 ## 5. Documentos
 
 - [x] Responder las 70 preguntas del lanzamiento: [Respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md).
+- [x] Comparar a Unbroken en el plan con Commando, Síclo, HYROX y los estudios de la zona, con rentas e ingresos.
+- [x] Poner en el plan los precios de hoy, al socio fundador sin inscripción y su garantía.
+- [ ] Confirmar en persona lo que se publicó de los otros estudios: precio de Commando Coyoacán, los dos precios de Sports Hub, los paquetes de Be Studio y si Síclo Altavista sigue abierto.
 - [ ] Pasar a la página, a la app y a Go High Level lo que se apruebe o cambie en esas respuestas.
 - [ ] Cambiar Stripe por Mercado Pago en la página del sistema y en el wireframe, si el estudio lo pide.
 
@@ -74,6 +77,9 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las ligas de pago.
 - [ ] Fighters: inscripción, clases, beneficios y el horario del equipo de pelea.
 - [ ] Completar las 28 [respuestas](Respuestas%20para%20el%20lanzamiento.md) que tienen algo pendiente y aprobar las propuestas. Al final de la nota está quién contesta cada una.
 - [ ] Fecha exacta de apertura. Se habla del 15 de enero de 2027 y falta confirmarla. Los calendarios ya aceptan reservas desde el lunes 28 de diciembre: con la fecha se cierran los días anteriores. También hay que revisar si la oferta de socio fundador sigue hasta el 31 de enero.
+- [ ] Metros y renta del local. Con eso sale cuántos socios lo pagan: el plan calcula que la renta no pase de 20% del ingreso.
+- [ ] Decidir cuándo sube el precio de lista, si hay clase a las 6:00 y en domingo, y cómo se ve y suena la sala. Las propuestas están en el plan, en «Decisiones pendientes».
+- [ ] Decidir si el estudio entra a Wellhub y a TotalPass.
 - [ ] Quién da cada clase.
 - [ ] WhatsApp del estudio.
 - [ ] Dominio de la página.

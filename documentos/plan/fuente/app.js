@@ -16,7 +16,7 @@
   addEventListener('scroll', hide, { passive: true });
 
   // Barra de costo fijo: cuántos socios pagan la operación
-  const inp = document.getElementById('costo-fijo'), top = 240000 / 1300;
+  const inp = document.getElementById('costo-fijo'), top = 240000 / 1299;
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const draw = () => {
     const f = +inp.value;

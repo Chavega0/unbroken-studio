@@ -118,7 +118,7 @@ def experiencia():
 {plano}
   <h3>Cuánto vale que se queden</h3>
 {fig("De 90% a 97% de permanencia, un mismo socio vale más del triple", "Ingreso que deja un socio según cuántos siguen de un mes al otro", ltv,
-     "Mensualidad de $1,800, antes de costos. Como referencia, la mediana de un estudio boutique es de 12 meses (HFA 2026).")}
+     f"Mensualidad de {money(MENS)}, antes de costos. Como referencia, la mediana de un estudio boutique es de 12 meses (HFA 2026).")}
 {fig("Con las mismas 12 inscripciones al mes, 97% da casi el doble de socios que 90%", "Socios activos mes a mes durante dos años", crecimiento() + crecimiento(narrow=True),
      "Cálculo propio: 12 socios nuevos cada mes y permanencia constante. No considera el cupo del local, que falta definir.",
      "De 100 socios, al año siguen 54 con 95% y 69 con 97%. Esos 15 pagan unos $27,000 al mes. La meta del primer año es 95%; la siguiente, 97%.")}

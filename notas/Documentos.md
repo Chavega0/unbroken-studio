@@ -12,10 +12,24 @@
 
 El wireframe también está en Vercel: [abrir](https://claude-design-7de4a2ace07c6783665b592ca419bce2-re2frop8h.vercel.app). Solo entra quien tiene acceso a esa cuenta de Vercel.
 
+## Cómo se arma el plan
+
+Se edita en `documentos/plan/fuente`. Desde `documentos/plan`:
+
+| Comando | Hace |
+| --- | --- |
+| `python3 fuente/build.py` | Arma `index.html` |
+| `python3 fuente/texto.py` | Revisa las cuentas, los precios y las palabras |
+| `node fuente/check.js` | Revisa que nada se salga en celular ni en computadora |
+| `node fuente/pdf.js crudo.pdf .8` y `python3 fuente/sello.py crudo.pdf final.pdf` | Saca el PDF y numera sus páginas |
+| `python3 fuente/md.py` | Saca la versión de texto |
+
+La comparativa de estudios, las rentas y los ingresos de la zona están en `s1.py`. Son precios anunciados en diciembre de 2026: se confirman en persona.
+
 ## Qué revisar
 
 - El sistema y el wireframe todavía dicen Stripe. Los pagos van con [Mercado Pago](Mercado%20Pago.md).
-- El plan, el sistema, el wireframe y la demostración del área de socios llevan otros precios. Los que valen están en [Planes y horarios](Planes%20y%20horarios.md).
+- El sistema, el wireframe y la demostración del área de socios llevan otros precios. Los que valen están en [Planes y horarios](Planes%20y%20horarios.md).
 - El sistema describe el área de socios sobre Supabase. Hoy la información de cada persona vive en [Go High Level](Go%20High%20Level.md).
 
 Dónde dice Stripe:

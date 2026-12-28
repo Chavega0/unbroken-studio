@@ -43,4 +43,6 @@
 | El socio fundador entra sin inscripción | Su garantía devuelve el primer mes |
 | Fighters es por invitación | La app reconoce a quien lo tiene y no lo ofrece |
 | Élite se ofrece primero | Deja más en el primer pago |
+| Unbroken se compara con estudios aspiracionales | Commando, Síclo, HYROX y los que hay en el sur de la ciudad. Las academias de barrio son la alternativa barata y no marcan el precio |
+| El precio no va en el anuncio | Se dice en la página y en la plática, junto con lo que incluye |
 | Eslogan: «Hoy le ganas al de ayer» | Ver [Reglas de marca y textos](Reglas%20de%20marca%20y%20textos.md) |

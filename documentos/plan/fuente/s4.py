@@ -125,12 +125,12 @@ def ads():
 
     zon = '''<div class="lanes zf">
     <div class="lane"><h4>↓ Abarata</h4><ul>
-      <li><strong>No hay competencia directa.</strong> Ningún estudio a 4 km anuncia striking para principiantes.</li>
+      <li><strong>Hay poca competencia directa.</strong> A menos de 5 km ningún estudio tiene el striking como centro; Eleva ofrece box entre otras cuatro disciplinas.</li>
       <li><strong>El ingreso.</strong> Los hogares de Coyoacán ganan 49% más que el promedio nacional.</li>
       <li><strong>Hay público cerca.</strong> Unas 320 mil personas viven a menos de 3 km; el Tren Ligero y tres universidades quedan a menos de 2 km.</li>
     </ul></div>
     <div class="lane"><h4>↑ Encarece</h4><ul>
-      <li><strong>El precio.</strong> $1,800 contra $570 a $1,000 de las academias cercanas. Se responde con el coach que da seguimiento y con el plan anual.</li>
+      <li><strong>Verse como academia.</strong> Junto a una de $570 a $1,000, $1,799 parece caro; junto a un estudio de $2,500 o más, no. El anuncio enseña sala, coach y grupo.</li>
       <li><strong>La marca nueva.</strong> Aún no hay reseñas. Se le pide una a cada fundador en su primera semana.</li>
       <li><strong>Enero.</strong> Todos los gimnasios se anuncian a la vez. Se arranca con $6,000 y se sube al encontrar el anuncio ganador.</li>
     </ul></div>
@@ -165,8 +165,8 @@ def ads():
     {"".join(f'<s style="--x:{X(e["cac"])};--c:{e["col"]}"></s>' for e in ESC)}
     <div class="pin l" style="--x:{X(400)}"><span>Optimista</span> <span>$400</span></div><div class="pin" style="--x:{X(800)}"><span>Moderado</span> <span>$800</span></div><div class="pin r"><span>Conservador</span> <span>$2,500</span></div>
     <div><i style="--c:#fff"></i><b>Menos de $1,000</b>Se sube al siguiente escalón cuando se cumple la meta de socios.</div>
-    <div><i style="--c:#8a8a8a"></i><b>$1,000 a $1,800</b>Se mantiene el gasto y se arregla el paso más débil.</div>
-    <div><i style="--c:#3f3f3f"></i><b>Más de $1,800</b>El primer mes es parte de la prueba. Si el segundo sigue igual, se detiene y se revisan respuesta, guion y oferta.</div>
+    <div><i style="--c:#8a8a8a"></i><b>$1,000 a $1,799</b>Se mantiene el gasto y se arregla el paso más débil.</div>
+    <div><i style="--c:#3f3f3f"></i><b>Más de $1,799</b>El primer mes es parte de la prueba. Si el segundo sigue igual, se detiene y se revisan respuesta, guion y oferta.</div>
   </div>'''
 
     return f'''<section id="ads">
@@ -202,7 +202,7 @@ def ads():
   <p>Antes del primer anuncio nadie sabe el costo exacto. Sí se puede acotar con lo que reportan otros gimnasios del país y de la ciudad, y decidir desde hoy qué se hace en cada caso.</p>
 {fig("Traer un socio puede costar $400, $800 o $2,500", "Escenarios para el estudio en Coyoacán; el moderado es el de este plan", tres,
      "Lo que queda es después de anuncio, comisión de venta y comisión de cobro; falta restar guantes, playera y operación. Los costos van redondeados (el moderado da $786) y Meta cobra IVA aparte. Los 12 meses son la mediana de un estudio boutique (HFA 2026).",
-     "En el conservador, el anuncio se paga con la segunda mensualidad del socio. Si se queda 12 meses paga $21,600, más de ocho veces lo que costó traerlo. El riesgo es la velocidad: 4 socios al mes.")}
+     f"En el conservador, el anuncio se paga con la segunda mensualidad del socio. Si se queda 12 meses paga {money(12*MENS)}, más de ocho veces lo que costó traerlo. El riesgo es la velocidad: 4 socios al mes.")}
 {fig("En la ciudad, un lead de gimnasio cuesta de $60 a $140 y un socio, de $850 a $2,800", "Lo que se publica, contra los tres escenarios del plan", rng,
      "Cifras de agencias y proveedores, no de estudios independientes; varias no coinciden entre sí. Two-Brain: de 420 leads al año, 84 llegan a una plática y se inscribe 60.9% de ellos.")}
 {ul([
@@ -222,7 +222,7 @@ def ads():
  "<strong>El primer mes da la primera señal,</strong> con 30 a 90 leads. A los 60 días los supuestos se cambian por datos propios.",
 ])}  <h3>Presupuesto</h3>
 {fig("El presupuesto sube con los socios", "Inversión mensual en anuncios por etapa", stp,
-     "Con $1,570 de ingreso promedio por socio, 50 socios dan $78,500 al mes, y 20% son $15,700.",
+     f"Con {money(MIX)} de ingreso promedio por socio, 50 socios dan unos {money(round(50*MIX, -2))} al mes, y 20% son unos {money(round(10*MIX, -2))}.",
      "Regla: los anuncios no pasan de 20% del ingreso mensual por membresías, y solo se sube si el costo por socio está debajo de $1,000.")}
 {fig("Solo con anuncios, el conservador junta 50 socios hasta el mes 20", "Mes en que se llega a 50 socios activos con $10,000 al mes", cinc,
      "Cálculo propio con 95% de permanencia mensual. Son socios traídos por anuncios; los demás canales se suman aparte.",

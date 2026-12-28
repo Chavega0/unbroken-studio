@@ -2,19 +2,19 @@
 
 # Plan de marketing 2027
 
-Documento para socios · Av. División del Norte 3396, Coyoacán · 24 de diciembre de 2026
+Documento para socios · Av. División del Norte 3396, Coyoacán · 28 de diciembre de 2026
 
 Striking fitness El sistema Comunidad Inquebrantable
 
 ## Resumen El plan en una página
 
-Unbroken Studio vende un sistema: una hora de box, muay thai, kickboxing y acondicionamiento, avalada por peleadores profesionales y con sparring opcional. El plan trae a la gente de la zona a conocerlo, la inscribe de preferencia por un año y la acompaña para que se quede.
+Unbroken Studio busca en el striking el lugar que Commando, Síclo y HYROX tienen en lo suyo: el del estudio al que la gente quiere pertenecer. Vende un sistema: una hora de box, muay thai, kickboxing y acondicionamiento, avalada por peleadores profesionales y con sparring opcional. El plan trae a la gente de la zona a conocerlo, la inscribe de preferencia por un año y la acompaña para que se quede.
 
 **12** socios nuevos al mes Contenido y ads, partes 4 y 5
 
 ×
 
-**$1,800** al mes por socio Oferta y ventas, partes 3 y 6
+**$1,799** al mes por socio Oferta y ventas, partes 3 y 6
 
 ×
 
@@ -22,17 +22,17 @@ Unbroken Studio vende un sistema: una hora de box, muay thai, kickboxing y acond
 
 =
 
-**$432,000** deja cada grupo de 12 que entra Ingreso, antes de costos
+**$431,760** deja cada grupo de 12 que entra Ingreso, antes de costos
 
-Cálculo: $800 de anuncios por socio nuevo y 95% de permanencia mensual, que equivale a 20 meses en promedio. Los 20 meses son la meta. Con los 12 meses que la HFA reporta como mediana de un estudio boutique, el mismo grupo deja $259,200. Con el mismo dinero, el escenario conservador trae 4 socios al mes y el optimista 25 (parte 5).
+Cálculo: $800 de anuncios por socio nuevo y 95% de permanencia mensual, que equivale a 20 meses en promedio. Los 20 meses son la meta. Con los 12 meses que la HFA reporta como mediana de un estudio boutique, el mismo grupo deja $259,056. Con el mismo dinero, el escenario conservador trae 4 socios al mes y el optimista 25 (parte 5).
 
 **Tres cosas mueven el ingreso, y se multiplican** Escenario moderado con $10,000 de anuncios al mes
 
-Con el mismo gasto en anuncios, pasar de 95% a 97% de permanencia mensual sube esos $432,000 a $720,000. Equivale a traer ocho socios más cada mes. Por eso la parte 7 recibe tanta atención como los anuncios.
+Con el mismo gasto en anuncios, pasar de 95% a 97% de permanencia mensual sube esos $431,760 a $719,600. Equivale a traer ocho socios más cada mes. Por eso la parte 7 recibe tanta atención como los anuncios.
 
 ### Las cinco reglas
 
-1.  **El plan anual se ofrece primero.** Élite cuesta $18,000 y deja $14,141 después de anuncio, comisión de venta y comisión de cobro. Con eso se pagan los anuncios de 17 socios más. Lo que deja una mensualidad de fundador alcanza para uno.
+1.  **El plan anual se ofrece primero.** Élite cuesta $17,999 y deja $14,140 después de anuncio, comisión de venta y comisión de cobro. Con eso se pagan los anuncios de 17 socios más. Lo que deja una mensualidad de fundador alcanza para uno.
 2.  **Todo mensaje se contesta en cinco minutos.** Es la mejora más barata del embudo y la que más inscripciones agrega.
 3.  **Ocho clases en el primer mes.** Quien entrena dos veces por semana al inicio se queda casi el doble de tiempo.
 4.  **Cada dos semanas, una persona le escribe a cada socio.** El CRM avisa a quién le toca; el mensaje lo escribe alguien que lo conoce.
@@ -40,13 +40,13 @@ Con el mismo gasto en anuncios, pasar de 95% a 97% de permanencia mensual sube e
 
 ### En qué se apoya
 
-**0** estudios a 4 km anuncian un programa de striking para principiantes Estudio de competencia, dic 2026
+**0 de 4** estudios de la comparativa a menos de 5 km tienen el striking como centro Parte 1, dic 2026
+
+**31%** menos cuesta Comercial que el pase más barato de un estudio de Commando, y sin límite de clases Precios anunciados en 2026
 
 **52%** de quienes dejan el ejercicio lo dejan por falta de tiempo; 2.7% por dinero INEGI MOPRADEF 2024
 
 **21.9** meses se queda quien entrena 2 o más veces por semana en sus primeras 12 semanas HFA 2026, global
-
-**41%** de los referidos se inscribe, contra 1 a 3% del anuncio en frío Glofox 2025
 
 El plan tiene ocho partes que se alimentan entre sí. Las partes 2 a 7 se ajustan cada mes con lo que aprende la parte 8.
 
@@ -54,18 +54,183 @@ Cada cifra dice de dónde viene. Lo marcado como meta, supuesto o estimación es
 
 ## Parte 01 Mercado
 
-La zona tiene ingreso, estudios y transporte. Lo que le falta a la gente es tiempo, y cerca del local nadie ofrece striking como clase de fitness.
+La zona ya paga estudios aspiracionales: Commando abrió en Coyoacán en 2025. A menos de 5 km ninguno tiene el striking como centro, y ese es el lugar de Unbroken.
 
 ### Hallazgos del estudio
 
-1.  **Hay un hueco real.** En 4 km ningún estudio anuncia un programa de striking para principiantes. La oferta es academia técnica o gimnasio de cadena.
-2.  **La zona puede pagarlo.** Coyoacán es la cuarta alcaldía de la ciudad por ingreso del hogar, 49% arriba del promedio nacional.
-3.  **A un kilómetro conviven dos públicos.** Colonias residenciales de ingreso medio y medio-alto, y colonias populares más sensibles al precio. El estudio se dirige al primero.
-4.  **El obstáculo es el tiempo.** 52% deja el ejercicio por falta de tiempo y 15% por cansancio del trabajo; solo 2.7% por dinero.
-5.  **Las mujeres son el segmento que más crece.** Su actividad física subió de 34.0% a 40.7% en dos años, y son 52.9% de la alcaldía.
-6.  **Es zona de barrio y de paso.** El flujo viene del Tren Ligero, de hospitales y de universidades. Las horas fuertes serán temprano y de 6 a 9 de la noche.
-7.  **La competencia cercana deja libres mediodía y domingo**, y ninguna le habla a la principiante.
-8.  **El box fitness de franquicia está en retirada.** 9Round, Rumble y Title Boxing se encogieron. La categoría está libre en la ciudad, pero el formato solo no sostiene el negocio.
+1.  **La zona ya paga estudios aspiracionales, y ninguno es de striking.** A menos de 5 km están Commando, Eleva, con box entre cinco disciplinas, e Inpeak, afiliado a HYROX. El más parecido, The Jab, da box en Pedregal y Del Valle, a más de 6 km.
+2.  **Hacia Coapa e Iztapalapa no hay sede de ninguna de estas marcas.** Commando, Síclo, The Jab, Orangetheory y los gimnasios HYROX quedan al poniente de Calzada de Tlalpan. Para quien vive del otro lado, Unbroken queda más cerca que cualquiera de ellas.
+3.  **Unbroken entra en la parte baja del grupo.** Cobra $1,799 por clases ilimitadas, contra $2,500 de The Jab y $2,599 o más del pase de un estudio de Commando.
+4.  **El ingreso alcanza.** Coyoacán es la quinta alcaldía de la ciudad por ingreso del hogar, 49% arriba del promedio nacional. $1,799 son 4.6% de lo que gana al mes un hogar promedio.
+5.  **La zona se encarece.** La renta anunciada de un departamento subió 16.2% en un año, el alza más alta entre las alcaldías con dato. Es señal de vecinos que pueden pagar más.
+6.  **El obstáculo es el tiempo.** 52% deja el ejercicio por falta de tiempo y 15% por cansancio del trabajo; solo 2.7% por dinero.
+7.  **Las mujeres son el segmento que más crece.** Su actividad física subió de 34.0% a 40.7% en dos años, y son 52.9% de la alcaldía.
+8.  **Es zona de barrio y de paso.** El flujo viene del Tren Ligero, de hospitales y de universidades. Las horas fuertes serán temprano y de 6 a 9 de la noche.
+9.  **La renta del local decide el tamaño del estudio.** Cada 50 m² piden unos 67 socios más para que la renta no pase de 20% del ingreso.
+10. **Crece la marca con comunidad y se encoge la franquicia.** Commando pasó de 11 a 19 estudios en ocho meses; 9Round, de 40 a 9 en México.
+
+### Con quién nos comparamos
+
+Unbroken se mide con los estudios que la gente presume: Commando, Síclo y los gimnasios HYROX. **Aspiracional quiere decir que se paga por pertenecer, además de por entrenar.** Hay marca, sala, música, coach y grupo. HYROX es una carrera; en la zona se vive en los gimnasios que preparan para ella.
+
+*Gráfico: Mapa con anillos de 3, 6 y 9 kilómetros alrededor del local. Los ocho estudios numerados quedan al norte y al poniente. Hacia Coapa e Iztapalapa no hay ninguno.*
+
+1.  **Eleva Fitness** box entre cinco disciplinas *2.2 km*
+2.  **Commando Coyoacán** caminadora, fuerza y bici *3.4 km*
+3.  **Inpeak** funcional, afiliado a HYROX *3.8 km*
+4.  **Sports Hub** club con clases HYROX *6.0 km*
+5.  **The Jab Pedregal** box en formato de estudio *6.1 km*
+6.  **The Jab Del Valle** su otra sede *7.0 km*
+7.  **Orangetheory Pedregal** intervalos con pulso en pantalla *7.4 km*
+8.  **Síclo y Commando** bici con música, en Artz Pedregal *8.3 km*
+
+Ubicaciones de Overture Maps, diciembre de 2026; las de Inpeak y The Jab Del Valle son aproximadas. En gris, otras sedes de Commando y Orangetheory. Be Studio, de pilates y yoga, está a 800 m y no se dibuja porque taparía el punto del local. Síclo también aparece en Altavista 147, a 6.1 km; falta confirmar que siga abierto.
+
+**Estas marcas quedan al norte y al poniente; hacia Coapa e Iztapalapa no hay ninguna** Distancia en línea recta desde el local
+
+Unbroken box y muay thai
+
+**$1,299–1,799**
+
+Sports Hub HYROX, 6 km
+
+**$1,490–3,840**
+
+Be Studio pilates, 0.8 km
+
+**$1,600–3,800**
+
+Eleva Fitness box y otras, 2.2 km
+
+**$2,099–3,999**
+
+Orangetheory intervalos, 7.4 km
+
+**$2,384–3,499**
+
+The Jab box, 6.1 km
+
+**$2,430–3,000**
+
+Síclo bici, 8.3 km
+
+**$2,520**
+
+Commando fuerza y bici, 3.4 km
+
+**$2,599–4,720**
+
+Inpeak HYROX, 3.8 km
+
+**$2,650–3,250**
+
+$0 $5,000
+
+Precios anunciados en diciembre de 2026; cambian por sede y por promoción. Síclo no publica plan ilimitado para sus estudios. Commando no publica el precio de Coyoacán: el rango es el de sus demás sedes. Sports Hub e Inpeak publican dos precios para algunos planes y aquí va el rango. Los paquetes de Be Studio vienen de un directorio.
+
+**Unbroken entra en la parte baja del grupo, y sus clases son ilimitadas** De unas ocho clases al mes al plan más alto, en pesos; la franja clara va del 2x1 a Comercial
+
+| Estudio       | Qué vende                              | Dónde                               | Una clase          | Unas ocho clases al mes                           | Plan más alto                       |
+|---------------|----------------------------------------|-------------------------------------|--------------------|---------------------------------------------------|-------------------------------------|
+| Unbroken      | Box, muay thai y kickboxing            | División del Norte 3396             | La primera, gratis | $1,799, ilimitadas                               | $1,799, o $1,500 con el anual     |
+| Be Studio     | Pilates, yoga y barré                  | El Centinela, 0.8 km                | $280              | $1,600                                           | $3,800, ilimitado                  |
+| Eleva Fitness | Reformer, funcional, box, bici y pádel | San Lucas, 2.2 km                   | $350              | $2,099 por nueve                                 | $3,999 por 50 clases               |
+| Commando      | Caminadora con pesas, fuerza y bici    | Miguel Ángel de Quevedo 520, 3.4 km | $365              | $2,599 a $2,999: un estudio, 20 clases          | $4,720, todos los estudios         |
+| Inpeak        | Funcional; afiliado a HYROX            | General Anaya, 3.8 km               | $500              | $2,650 a $2,790, hasta cuatro por semana        | $3,100 a $3,250, ilimitado        |
+| Sports Hub    | Club deportivo con clases HYROX        | Tizapán San Ángel, 6 km             | $300              | $1,490 a $1,990, plan HYROX                     | $2,790 a $3,840, con todo el club |
+| The Jab       | Box en formato de estudio              | Pedregal, 6.1 km; Del Valle, 7 km   | $300              | $2,430 por nueve; $2,500 ilimitadas en una sede | $3,000, las dos sedes              |
+| Orangetheory  | Intervalos con pulso en pantalla       | Pedregal, 7.4 km                    | $500              | $2,384                                           | $3,499, ilimitado                  |
+| Síclo         | Bici con música                        | Artz Pedregal, 8.3 km               | $335              | $2,520, de un paquete de diez                    | No publica                          |
+
+- **Commando es la referencia.** Abrió en Coyoacán en mayo de 2025, su estudio 17. Comercial cuesta 31% menos que su pase más barato de un solo estudio y 40% menos que el más caro, y no limita las clases.
+- **The Jab es el más parecido.** Enseña box en formato de estudio y cobra $2,500 por clases ilimitadas en una sede. Comercial queda 28% abajo.
+- **Con $1,799 se compran cinco clases en Commando o en Síclo.** En Unbroken se entrena todo el mes. Es la comparación más fácil de contar.
+- **La costumbre de pagar un estudio ya existe.** A menos de 3 km el mapa abierto lista cerca de 20 estudios de pilates, yoga y ciclismo. Be Studio, a 800 m, cobra $1,600 por ocho clases de pilates y $3,800 por el plan ilimitado.
+- **Hay espacio hacia arriba.** De $1,799 a los $2,500 de The Jab quedan $701. Usarlo depende de que la sala, el trato y los coaches se vean a la altura: en este grupo, el precio más bajo también puede leerse como que vale menos.
+- **Quien tiene Wellhub entra por menos.** Esa plataforma se contrata a través de la empresa donde trabajas y abre Commando Coyoacán y Síclo por $1,300 a $1,400 al mes.
+
+### Rentas e ingresos de la zona
+
+**+49%** gana un hogar de Coyoacán sobre el promedio nacional; es la quinta alcaldía de la ciudad INEGI, 2024
+
+**$17,876** renta anunciada de un departamento de 65 m² Inmuebles24, oct 2026
+
+**+16.2%** subió esa renta en un año; en la ciudad subió 7% Inmuebles24, oct 2026
+
+**$59,600** gana al mes quien la paga sin pasar de 30% de su ingreso Cálculo propio
+
+Renta anunciada Ingreso promedio del hogar
+
+Benito Juárez 35%
+
+**$20,519**
+
+**$58,900**
+
+Miguel Hidalgo 53%
+
+**$27,402**
+
+**$51,800**
+
+Cuauhtémoc 69%
+
+**$29,722**
+
+**$43,300**
+
+Coyoacán 46%
+
+**$17,876**
+
+**$38,700**
+
+Álvaro Obregón 56%
+
+**$20,525**
+
+**$37,000**
+
+Tlalpan 41%
+
+**$14,671**
+
+**$35,800**
+
+Pesa menos que en Cuauhtémoc, Álvaro Obregón o Miguel Hidalgo, y más que en Benito Juárez y Tlalpan. The Jab, Síclo y Orangetheory ya cobran sus precios en Álvaro Obregón, donde el hogar promedio gana menos: cuenta más la colonia que la alcaldía.
+
+Renta: índice de Inmuebles24, octubre de 2026, precio pedido en anuncios. Ingreso: INEGI, 2024, dividido entre tres meses. El hogar promedio no siempre renta; la comparación sirve para ver la holgura de cada alcaldía.
+
+**En Coyoacán la renta equivale a 46% del ingreso de un hogar promedio** Departamento de 65 m² e ingreso del hogar, en pesos al mes; el porcentaje es la renta entre el ingreso
+
+Smart Fit $599 **1.5%**
+
+Academia de la zona $1,000 **2.6%**
+
+Unbroken, 2x1$1,299 **3.4%**
+
+Unbroken, Comercial $1,799 **4.6%**
+
+The Jab, una sede $2,500 **6.5%**
+
+Commando, un estudio $2,599 **6.7%**
+
+Orangetheory, ilimitado $3,499 **9.0%**
+
+Commando, todos $4,720 **12.2%**
+
+Para el hogar que paga la renta de referencia sin pasar de 30%, Comercial es 3.0% y el pase de un estudio de Commando, 4.4%.
+
+Cálculo propio con el ingreso de INEGI y los precios anunciados.
+
+**Comercial se lleva 4.6% del ingreso mensual de un hogar promedio de Coyoacán** Qué parte de $38,700 al mes cuesta cada mensualidad
+
+| Público a 1–2 km                  | Colonias                                                                                                                   | Señales                                                                                  |
+|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
+| Residencial medio y medio-alto    | Xotepingo, Ciudad Jardín, Residencial Coyoacán, Avante, El Rosario, Educación, Atlántida, El Rosedal, Campestre Churubusco | Departamentos anunciados en $4.1 a $5.3 millones; rentas de $10,000 a $27,500 al mes |
+| Popular y unidades habitacionales | La Candelaria, San Pablo Tepetlapa, Díaz Ordaz, Ajusco, Santo Domingo, Santa Úrsula, CTM Culhuacán                         | Alta densidad; el sustituto natural es el gimnasio de $299 a $599                      |
+
+El estudio se dirige al primer público. Precios pedidos en portales inmobiliarios, diciembre de 2026. No hay nivel socioeconómico publicado por colonia: la clasificación es una lectura a partir de esos precios.
 
 ### La zona
 
@@ -90,7 +255,7 @@ HMG Hospital Coyoacán
 
 Tren Ligero La Virgen y Xotepingo
 
-**350 m**
+**350 a 450 m**
 
 Metro Tasqueña y terminal de autobuses
 
@@ -98,7 +263,7 @@ Metro Tasqueña y terminal de autobuses
 
 Tres universidades Latina, UNID y UVM
 
-**1.6 a 2 km**
+**1.5 a 1.9 km**
 
 Naval e ISSSTE Churubusco hospitales
 
@@ -118,28 +283,9 @@ Ciudad Universitaria
 
 Local 5 km
 
-Distancias sobre OpenStreetMap. El Tren Ligero se renovó en mayo de 2026 y llegó a 145 mil usuarios en un día. Junto al local, en División del Norte 3406, se entrega un edificio residencial hacia julio de 2027.
+Distancias sobre OpenStreetMap y Overture Maps. El Tren Ligero se renovó en mayo de 2026 y llegó a 145 mil usuarios en un día. Junto al local, en División del Norte 3406, se entrega un edificio residencial hacia julio de 2027.
 
 **El hospital, el Tren Ligero y tres universidades quedan a menos de 2 km** Distancia en línea recta desde el local
-
-| Público a 1–2 km                  | Colonias                                                                                                                   | Señales                                                                                  |
-|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
-| Residencial medio y medio-alto    | Xotepingo, Ciudad Jardín, Residencial Coyoacán, Avante, El Rosario, Educación, Atlántida, El Rosedal, Campestre Churubusco | Departamentos anunciados en $4.1 a $5.3 millones; rentas de $10,000 a $27,500 al mes |
-| Popular y unidades habitacionales | La Candelaria, San Pablo Tepetlapa, Díaz Ordaz, Ajusco, Santo Domingo, Santa Úrsula, CTM Culhuacán                         | Alta densidad; el sustituto natural es el gimnasio de $299 a $599                      |
-
-Precios pedidos en portales inmobiliarios, diciembre de 2026. No hay nivel socioeconómico publicado por colonia: la clasificación es una lectura a partir de esos precios.
-
-Benito Juárez **$176,661**
-
-Coyoacán **$116,197**
-
-Tlalpan **$107,473**
-
-Promedio nacional **$77,864**
-
-INEGI, ingreso corriente por municipio 2024. 34% de los mayores de 15 años en Coyoacán tiene licenciatura (Censo 2020).
-
-**Coyoacán gana 49% más que el promedio nacional** Ingreso promedio del hogar por trimestre, en pesos
 
 **614 mil** habitantes en Coyoacán; 52.9% mujeres Censo 2020
 
@@ -200,110 +346,113 @@ Estimación con densidad promedio de la alcaldía, 81.4% de adultos, 44.5% de ad
 
 **De 320 mil vecinos, entre 14 y 22 mil ya pagan un gimnasio** Del total de habitantes al mercado alcanzable
 
-### La competencia
+### Las alternativas de barrio
 
-Smart Fit misma avenida, 1.8 km
+Son las más cercanas y las más baratas. No marcan el precio de Unbroken, pero son lo primero que alguien compara al pasar por la avenida.
 
-**$299–599**
-
-OK Muay Thai Gym 1 a 1.5 km, Wellhub
-
-**$570**
-
-Chilango Box 2 a 3 km, Wellhub
-
-**$570**
-
-Coyoacán Boxing 2 a 3 km
-
-**$800**
-
-Galaxy Fitness 3 km, plan de box
-
-**$899**
-
-Soul Punch Club 3.5 a 4 km, Wellhub
-
-**$1,000**
-
-TOA MMA4 km, Wellhub
-
-**$1,000**
-
-Anytime Fitness Coyoacán, sin medir
-
-**$1,197**
-
-Unbroken 2x1 y Kids, Élite, Comercial
-
-**$1,300–1,800**
-
-La Vieja Guardia Coapa 4 km, Wellhub
-
-**$2,400**
-
-$0 $2,600
-
-El precio en Wellhub es el del plan de la plataforma que da acceso, no la mensualidad propia. Distancias aproximadas por colonia. 9Round (Mixcoac, 6 a 7 km) no publica precio. Faltan calificaciones de Google: se cierran con una visita.
-
-**Entre $1,200 y $2,400 no hay nadie: ahí entran los planes de Unbroken** Precio mensual de los gimnasios a unos 4 km; la franja clara va de $1,300 a $1,800
-
-Abre Cierra ? Sin dato
-
-|                                                   | Mañana Mañ. | Mediodía Med. | Noche Noc. | Sábado Sáb. | Domingo Dom. |
-|---------------------------------------------------|-------------|---------------|------------|-------------|--------------|
-| Chilango Box box y acondi­cionamiento              | abre        | abre          | abre       | abre        | cierra       |
-| TOA MMAmuay thai y jiu-jitsu                      | abre        | abre          | abre       | cierra      | cierra       |
-| OK Muay Thai Gym muay thai, adultos y niños       | abre        | cierra        | abre       | abre        | cierra       |
-| Coyoacán Boxing box, prueba gratis                | abre        | cierra        | abre       | abre        | cierra       |
-| La Vieja Guardia Coapa box, funcional y cafetería | abre        | cierra        | abre       | ?           | ?            |
-| Soul Punch Club muay thai, HIIT y box             | ?           | ?             | ?          | cierra      | cierra       |
-
-Horarios publicados, diciembre de 2026. Smart Fit (horario amplio) y Anytime (24 horas) no aparecen porque son gimnasios de aparatos.
-
-**Mediodía y domingo están casi libres** Quién abre en cada franja
-
-- **Hay tres escalones de precio en la zona:** academias de $570 a $900, estudios de $1,000 y un solo jugador premium de $2,400 en Coapa.
-- **Todos venden «aprender a pelear».** Ninguno comunica una experiencia de estudio ni un programa para principiantes.
-
-Gimnasio de bajo costo
+Cadena de bajo costo Smart Fit
 
 **$299–599**
 
-Academia de striking
+Academia de striking la zona
 
-**$650–1,500**
+**$570–1,000**
 
-Gimnasio medio
+Gimnasio medio Galaxy, Round 12, Anytime
 
-**$700–1,700**
+**$899–1,197**
 
-CrossFit ilimitado
+CrossFit la ciudad
 
 **$800–2,000**
 
 Unbroken
 
-**$1,300–1,800**
+**$1,299–1,799**
 
-Boutique ilimitado
+Club deportivo Sports Hub, Sport City, Sports World
 
-**$1,500–3,600**
+**$1,490–3,840**
 
-Listados y prensa 2024–2026; los de boutique son de 2024 y sirven como piso.
+Estudio aspiracional los de la comparativa
 
-**En la ciudad, un estudio boutique llega a cobrar el doble** Rango de precio mensual por tipo de gimnasio, en pesos
+**$1,600–4,720**
 
-### El box fitness de franquicia
+$0 $5,000
+
+Precios publicados y listados de prensa y directorios, 2026. En las academias que solo aparecen en Wellhub es el plan de la plataforma que da acceso, no la mensualidad propia. En esa misma plataforma, La Vieja Guardia Coapa pide un plan de $2,400.
+
+**Unbroken queda entre el barrio y los estudios aspiracionales** Precio mensual por tipo de gimnasio, en pesos; la franja clara va del 2x1 a Comercial
+
+- **Striking hay mucho; estudio de striking, ninguno.** El mapa abierto lista 28 lugares de box, muay thai o artes marciales mixtas a 4 km. Los revisados venden «aprender a pelear»; ninguno comunica una experiencia de estudio ni un programa para principiantes.
+- **Los dos más cercanos** son OK Muay Thai, a 400 m, desde $570 en Wellhub, y Perro Negro, a 300 m sobre División del Norte, que no publica precio ni horario.
+
+Abre Cierra ? Sin dato
+
+|                                                   | Mañana Mañ. | Mediodía Med. | Noche Noc. | Sábado Sáb. | Domingo Dom. |
+|---------------------------------------------------|-------------|---------------|------------|-------------|--------------|
+| Unbroken horario de arranque, desde las 7:00      | abre        | cierra        | abre       | abre        | cierra       |
+| Commando Coyoacán desde las 5:00                  | abre        | abre          | abre       | abre        | abre         |
+| Eleva Fitness desde las 7:00                      | abre        | abre          | abre       | abre        | abre         |
+| The Jab Pedregal desde las 6:00                   | abre        | cierra        | abre       | abre        | cierra       |
+| Chilango Box box y acondi­cionamiento              | abre        | abre          | abre       | abre        | cierra       |
+| TOA MMAmuay thai y jiu-jitsu                      | abre        | abre          | abre       | cierra      | cierra       |
+| OK Muay Thai Gym muay thai, adultos y niños       | abre        | cierra        | abre       | ?           | cierra       |
+| Coyoacán Boxing box, prueba gratis                | abre        | cierra        | abre       | abre        | cierra       |
+| La Vieja Guardia Coapa box, funcional y cafetería | abre        | cierra        | abre       | ?           | ?            |
+| Soul Punch Club muay thai, HIIT y box             | ?           | ?             | ?          | cierra      | cierra       |
+
+Commando abre a las 5:00 y The Jab a las 6:00. Una clase a las 6:00 y otra en domingo son las dos horas que conviene probar primero.
+
+Horarios publicados, diciembre de 2026. Smart Fit (horario amplio) y Anytime (24 horas) no aparecen porque son gimnasios de aparatos.
+
+**De los que publican horario, en domingo solo abren Commando y Eleva** Quién abre en cada franja
+
+### La renta del local y el ingreso del estudio
+
+100 m²$42,000 de renta **134**
+
+150 m²$63,000 de renta **201**
+
+200 m²$84,000 de renta **268**
+
+250 m²$105,000 de renta **335**
+
+El horario de arranque tiene 26 clases de UBKN 12 a la semana, con 14 lugares para socios en cada una. Llenas, alcanzan para unos 182 socios que vengan dos veces por semana, y eso sostiene cerca de $57,000 de renta: unos 136 m² a ese precio. Un local más grande pide más clases, más lugares por clase o un precio de lista más alto.
+
+En Coyoacán se piden de $330 a $500 por m² al mes, con mediana de $420 (Spot2, diciembre de 2026); lo mismo pide una plaza sobre División del Norte a 600 m, más mantenimiento. En estudios boutique, una renta sana es de 10 a 15% del ingreso y 20% es el tope. Ingreso promedio por socio: $1,569, con la mezcla de planes de la parte 3.
+
+**Cada 50 m² de local piden unos 67 socios más** Socios que hacen falta para que la renta no pase de 20% del ingreso, a $420 por m²
+
+### Marca con comunidad contra franquicia
+
+Antes Dato más reciente
+
+Commando nov 2024 a jul 2025
+
+**11**
+
+**19**
+
+9Round en México 2019 a 2026
+
+**40**
+
+**9**
+
+Commando: ACON, noviembre de 2024, y El Financiero, julio de 2025. 9Round: Expansión, 2019, y estudios localizados en Wellhub, 2026.
+
+**Commando creció 73% en ocho meses; 9Round perdió tres de cada cuatro estudios** Número de estudios
+
+**× 4.8** participantes de HYROX en México en una temporada: de 2,800 a más de 13,500 Crónica Puebla, 2023–24 a 2024–25
 
 **−24%** unidades de 9Round en tres años Entrepreneur
 
 **148 mil** dólares al año de ingreso promedio por estudio 9Round en EE. UU. Resumen de su FDD 2024
 
-**40 → 9** estudios 9Round en México: los de 2019 contra los localizados hoy Expansión; Wellhub
-
 **5** sedes de UFC Gym en México; planeaba 35 México Emprende
 
+- **Lo que hace crecer a Commando y a HYROX:** coach al centro, un ambiente propio y gente que presume que va.
 - **9Round quitó al coach del centro.** Desde 2023 empuja un formato de autoservicio 24/7 con el coach opcional, y compró una marca de clases grupales para recuperar comunidad.
 - **Sus quejas públicas son de cobros y cancelaciones**, no del entrenamiento.
 - **No es solo 9Round.** Rumble se vendió por 6.7 millones de dólares junto con otra marca en 2025 y Title Boxing perdió más de 50 unidades.
@@ -312,31 +461,32 @@ Listados y prensa 2024–2026; los de boutique son de 2024 y sirven como piso.
 
 ### Los huecos que puede ocupar Unbroken
 
-1.  Una hora de striking para quien empieza de cero, con sparring opcional.
-2.  Una marca de estudio, con reserva, seguimiento y comunidad, a precio intermedio.
-3.  Horarios de mediodía y domingo.
+1.  Un estudio aspiracional de striking en Coyoacán, hecho para quien empieza de cero y con sparring opcional.
+2.  El oriente de Calzada de Tlalpan y Coapa, donde ninguna de estas marcas tiene sede.
+3.  Clases ilimitadas por lo que otros cobran por cinco a ocho clases.
 4.  Un programa pensado para mujeres principiantes.
 5.  Clase de Kids en la tarde, cuando el estudio estaría vacío.
 6.  Cobro y cancelación claros.
 
-**Conclusión:** hay hueco en la zona, pero el box fitness sin comunidad ya demostró que no se sostiene. La ventaja se construye en la marca y en el Customer Experience, que son las partes 3 y 7.
+**Conclusión:** el lugar está libre. Para ocuparlo, Unbroken tiene que verse, sonar y tratar a la gente como los estudios a los que hoy aspira. Eso se construye en la marca y en el Customer Experience, que son las partes 3 y 7.
 
 ## Parte 02 Cliente y segmentación
 
-El cliente ideal es una profesionista de 25 a 40 años que vive o trabaja a menos de 3 km, ya pagó un gimnasio y lo dejó, y nunca ha entrado a una academia de box o muay thai porque le intimida.
+El cliente ideal es una profesionista de 25 a 40 años que vive o trabaja a menos de 3 km, ya pagó un gimnasio o un estudio y lo dejó, y nunca ha entrado a una academia de box o muay thai porque le intimida.
 
 ### El ICP principal
 
-| Rasgo                     | Definición                                                                                                                      | Por qué                                                                                                                                        |
-|---------------------------|---------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| Quién                     | Mujer en primer lugar; hombre profesionista en segundo                                                                          | 52.9% de la alcaldía son mujeres y su actividad física es la que más crece. 28% se siente intimidada en el gimnasio, contra 16% de los hombres |
-| Edad                      | 25 a 40 años                                                                                                                    | Los grupos de 20 a 29 son los más grandes de la alcaldía; el socio típico de gimnasio en México tiene de 26 a 35                               |
-| Dónde vive o trabaja      | A menos de 3 km: Xotepingo, Ciudad Jardín, Residencial Coyoacán, Avante, Educación, Atlántida, El Rosedal, Campestre Churubusco | Con 40 minutos de traslado al trabajo, nadie cruza la ciudad para una clase de una hora                                                        |
-| Ingreso                   | Hogar de ingreso medio-alto; profesionista o con carrera en curso                                                               | Ingreso promedio del hogar cercano a $38,700 al mes y 34% con licenciatura                                                                    |
-| Historia con el ejercicio | Ya pagó gimnasio, clases o un estudio y lo dejó                                                                                 | Sabe pagar una mensualidad; le faltó tiempo y algo que la hiciera volver                                                                       |
-| Qué busca                 | Descargar estrés, sentirse fuerte y pertenecer a un grupo                                                                       | Son los motivos que la prensa recoge entre mujeres que boxean. Se confirma con datos propios                                                   |
-| Qué la frena              | Miedo al golpe y a no estar a la altura                                                                                         | Las academias cercanas venden «aprender a pelear»                                                                                              |
-| Cuándo entrena            | Antes de las 9 de la mañana o de 6 a 9 de la noche                                                                              | Vive en la zona y trabaja fuera                                                                                                                |
+| Rasgo                     | Definición                                                                                                                      | Por qué                                                                                                                                               |
+|---------------------------|---------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Quién                     | Mujer en primer lugar; hombre profesionista en segundo                                                                          | 52.9% de la alcaldía son mujeres y su actividad física es la que más crece. 28% se siente intimidada en el gimnasio, contra 16% de los hombres        |
+| Edad                      | 25 a 40 años                                                                                                                    | Los grupos de 20 a 29 son los más grandes de la alcaldía; el socio típico de gimnasio en México tiene de 26 a 35                                      |
+| Dónde vive o trabaja      | A menos de 3 km: Xotepingo, Ciudad Jardín, Residencial Coyoacán, Avante, Educación, Atlántida, El Rosedal, Campestre Churubusco | Con 40 minutos de traslado al trabajo, nadie cruza la ciudad para una clase de una hora                                                               |
+| Ingreso                   | Hogar de ingreso medio-alto; profesionista o con carrera en curso                                                               | El hogar promedio de Coyoacán gana cerca de $38,700 al mes; Comercial es 4.6% de eso. 34% tiene licenciatura                                         |
+| Historia con el ejercicio | Ya pagó gimnasio, clases o un estudio y lo dejó                                                                                 | Sabe pagar una mensualidad; le faltó tiempo y algo que la hiciera volver                                                                              |
+| Con qué nos compara       | Commando, Síclo, un gimnasio HYROX o un estudio de pilates; no con la academia de box                                           | Commando abrió en Coyoacán en 2025 y a menos de 3 km hay cerca de 20 estudios de pilates, yoga y ciclismo. Es hipótesis: se confirma en el formulario |
+| Qué busca                 | Descargar estrés, sentirse fuerte y pertenecer a un grupo                                                                       | Son los motivos que la prensa recoge entre mujeres que boxean. Se confirma con datos propios                                                          |
+| Qué la frena              | Miedo al golpe y a no estar a la altura                                                                                         | Las academias cercanas venden «aprender a pelear»                                                                                                     |
+| Cuándo entrena            | Antes de las 9 de la mañana o de 6 a 9 de la noche                                                                              | Vive en la zona y trabaja fuera                                                                                                                       |
 
 Datos de INEGI y Censo 2020 para la alcaldía; no existen por colonia. El perfil es la mejor hipótesis con información pública y se corrige con datos propios desde el primer mes.
 
@@ -535,17 +685,18 @@ Aparte está quien busca competir y viene por los fundadores del estudio, sin im
 
 **De la hipótesis al perfil real en tres meses**
 
-| Hipótesis                    | Se confirma si                             | De dónde sale el dato                    |
-|------------------------------|--------------------------------------------|------------------------------------------|
-| La mayoría son mujeres       | Más de 55% de los socios a 90 días         | Registro en el CRM                       |
-| Viven o trabajan cerca       | 70% a menos de 3 km                        | Colonia o código postal en el formulario |
-| Vienen de otro gimnasio      | 60% ya había pagado uno                    | Pregunta del formulario                  |
-| Buscan descargar estrés      | Es el motivo más repetido                  | Plática de ventas y carta                |
-| El miedo es el freno         | Aparece en más de la mitad de las pláticas | Resumen de llamadas con IA               |
-| Entrenan temprano y de noche | Esas franjas se llenan primero             | Calendario de reservas                   |
+| Hipótesis                    | Se confirma si                                       | De dónde sale el dato                    |
+|------------------------------|------------------------------------------------------|------------------------------------------|
+| La mayoría son mujeres       | Más de 55% de los socios a 90 días                   | Registro en el CRM                       |
+| Viven o trabajan cerca       | 70% a menos de 3 km                                  | Colonia o código postal en el formulario |
+| Vienen de otro gimnasio      | 60% ya había pagado uno                              | Pregunta del formulario                  |
+| Nos comparan con un estudio  | Más de la mitad ha tomado clase en uno o lo menciona | Formulario y plática de ventas           |
+| Buscan descargar estrés      | Es el motivo más repetido                            | Plática de ventas y carta                |
+| El miedo es el freno         | Aparece en más de la mitad de las pláticas           | Resumen de llamadas con IA               |
+| Entrenan temprano y de noche | Esas franjas se llenan primero                       | Calendario de reservas                   |
 
 - **Lo que Meta sí dice:** edad, sexo, zona y ubicación del anuncio, siempre en grupo. No dice quién es cada seguidor.
-- **Lo que dice el formulario:** bastan cuatro preguntas: tu meta, si has entrenado antes, qué te ha frenado y tu colonia.
+- **Lo que dice el formulario:** bastan cuatro preguntas: tu meta, dónde has entrenado antes, qué te ha frenado y tu colonia.
 - **Lo que dicen la plática y la carta:** el motivo de fondo, con sus palabras. Es lo más valioso y solo el estudio lo tiene.
 - **La unidad de medida es el socio que sigue a los 90 días**, no el lead barato.
 
@@ -563,7 +714,7 @@ El centro de todo es el sistema: entrenas una hora, alguien te da seguimiento y 
 
 **INQUEBRANTABLE** Avalado por peleadores profesionales
 
-**Tres cosas que juntas nadie ofrece en la zona** Qué recibe un socio de Unbroken
+**Un entrenamiento, un coach que te acompaña y un grupo que te espera** Qué recibe un socio de Unbroken
 
 Así se explica en la página, en el evento de apertura y en la plática de ventas. La clase es una de las tres partes; el acompañamiento y el grupo son lo que hace que alguien se quede.
 
@@ -571,27 +722,36 @@ Así se explica en la página, en el evento de apertura y en la plática de vent
 
 ↑ Más conocimiento real de striking
 
-Academias de box y muay thai Saben, pero intimidan
+Academias de box y muay thai Técnica real, sin experiencia de estudio
 
-UNBROKENSistema de peleadores, hecho para principiantes
+UNBROKENSistema avalado por peleadores, con experiencia de estudio
 
-Box fitness de franquicia Accesible, sin coach al centro
+The Jab Box en formato de estudio
+
+Eleva Box entre cinco disciplinas
+
+Box fitness de franquicia Circuito, sin coach al centro
+
+Commando, Síclo y HYROXLa referencia en experiencia
 
 Gimnasios de bajo costo
 
-Más fácil para quien nunca ha entrenado →
+Más experiencia de estudio: marca, sala y comunidad →
 
-Lectura cualitativa propia a partir de la investigación de competencia; no es una medición.
+La técnica está en las academias y la experiencia está en estudios que entrenan otra cosa. The Jab es el que más se acerca y queda a más de 6 km.
 
-**Unbroken junta conocimiento real con una entrada fácil** Mapa de posicionamiento
+Lectura cualitativa propia a partir de la investigación del mercado; no es una medición. La posición de Unbroken es la meta.
 
-| Diferenciador | Box fitness de franquicia             | Unbroken                                                            | Se replica con                      |
-|---------------|---------------------------------------|---------------------------------------------------------------------|-------------------------------------|
-| Quién enseña  | Entrenador de piso, hoy opcional      | Coaches formados en un sistema avalado por peleadores profesionales | Certificación interna de coaches    |
-| Formato       | Circuito sin horario, cada quien solo | Una hora en grupo, doce HITs, con hora y coach                      | Planes de clase escritos por semana |
-| Venta         | Clase gratis y contrato               | Una plática que escucha la meta de fondo                            | Guion y embudo en el CRM            |
-| Permanencia   | Depende del hábito de cada quien      | Seguimiento personal, carta, hitos y eventos                        | Calendario de Customer Experience   |
-| Apoyo         | Guía de nutrición genérica            | Nutrición y apoyo psicológico con aliados                           | Convenio por local                  |
+**Striking real con experiencia de estudio: el lugar que busca Unbroken** Mapa de posicionamiento
+
+| Lo que hace aspiracional a un estudio | Commando, Síclo y HYROX                                                        | Unbroken                                                                                                          | Se replica con                                     |
+|---------------------------------------|--------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|----------------------------------------------------|
+| Un entrenamiento con nombre           | Bootcamp, Taller y Bici en Commando; HYROX es la misma prueba en todo el mundo | UBKN 12: doce HITs en 60 minutos                                                                                  | Planes de clase escritos por semana                |
+| Un lenguaje propio                    | Síclo usa frases de canciones mexicanas                                        | HIT 1, HIT 2 y «Hoy le ganas al de ayer»                                                                          | Guía de palabras para coaches, página y anuncios   |
+| Una sala que se siente                | Commando nació de la vida nocturna: música fuerte y barra de bebidas           | Propuesta: luz, música y un contador de HITs en pantalla                                                          | Plano de sala, equipo de sonido y listas de música |
+| Un número para presumir               | El tiempo de la carrera HYROX                                                  | HITs acumulados: 100, 500 y 1,000                                                                                 | Registro en recepción y en la app                  |
+| Un coach con nombre                   | Commando presenta a cada coach en su página                                    | Coaches formados en un sistema avalado por peleadores profesionales; leen tu carta y te escriben cada dos semanas | Certificación interna de coaches                   |
+| Un grupo                              | HYROX se corre solo, en dobles o en relevos                                    | Running club, un evento cada trimestre y 2x1                                                                      | Calendario de Customer Experience                  |
 
 El conocimiento de los fundadores del estudio no se copia a un segundo local; un sistema escrito sí. La última columna es el manual de la futura expansión.
 
@@ -631,7 +791,7 @@ Excepción: en Google se usan las palabras que la gente busca, como box, kickbox
 
 ### La oferta
 
-Las academias de la zona cobran de $570 a $1,000. Unbroken cobra $1,800, y esa diferencia se sostiene con cuatro cosas.
+Por clases ilimitadas, un estudio de este tipo cobra $2,500 o más; una academia de la zona, de $570 a $1,000. Unbroken cobra $1,799. Quien viene de un estudio lo ve accesible. Quien viene de una academia necesita ver la diferencia, y esa diferencia se sostiene con cuatro cosas.
 
 **Valor =**
 
@@ -639,7 +799,7 @@ Las academias de la zona cobran de $570 a $1,000. Unbroken cobra $1,800, y esa d
 
 ×
 
-*↑* **Qué tan seguro lo ve** Avalado por peleadores, garantía de las primeras 8 clases y avances de socios reales.
+*↑* **Qué tan seguro lo ve** Avalado por peleadores, garantía del primer mes y avances de socios reales.
 
 ------------------------------------------------------------------------
 
@@ -651,13 +811,15 @@ Las academias de la zona cobran de $570 a $1,000. Unbroken cobra $1,800, y esa d
 
 Ecuación de valor de Alex Hormozi, $100M Offers.
 
-**Se cobra más porque da más certeza y cuesta menos esfuerzo** Arriba, lo que hay que subir; abajo, lo que hay que bajar
+**Vale más que una academia porque da más certeza y cuesta menos esfuerzo** Arriba, lo que hay que subir; abajo, lo que hay que bajar
+
+**El precio no va en el anuncio.** Un estudio aspiracional enseña su sala, a sus coaches y a su gente. El precio se dice en la página y en la plática, junto con todo lo que incluye.
 
 ### Planes y precios
 
 #### Comercial
 
-$1,800al mes
+$1,799al mes
 
 - Clases ilimitadas de UBKN 12
 - Carta, seguimiento del coach, running club y eventos
@@ -665,16 +827,16 @@ $1,800al mes
 
 #### 2x1
 
-$1,300por persona al mes
+$1,299por persona al mes
 
 - Lo mismo que Comercial para dos personas que se inscriben juntas
-- $2,600 al mes entre las dos
+- $2,598 al mes entre las dos
 
 Parejas, amistades, compañeros de trabajo
 
 #### Kids
 
-$1,300al mes
+$1,299al mes
 
 - Clase en la tarde con su propio grupo
 - Técnica, juego y disciplina
@@ -683,7 +845,7 @@ Niñas y niños de la zona; edades por definir
 
 #### Élite, plan anual
 
-$1,500al mes, $18,000 al año
+$1,500al mes, $17,999 al año
 
 - **Paga 10 meses y entrena 12**
 - Inscripción, guantes y playera incluidos
@@ -707,39 +869,39 @@ Gratis
 
 Todo interesado, una sola vez
 
-**Comercial pone la referencia y Élite es la mejor compra** Precios propuestos
+**Comercial pone la referencia y Élite es la mejor compra** Precios del estudio; Integral es propuesta
 
 - **2x1:** un solo anuncio trae dos socios, así que el costo de traerlos se divide entre dos. Además se acompañan: quien hace un amigo en el gimnasio se queda más, con 40% menos riesgo de cancelar (TRP, 10,000 socios).
 - **Kids:** ocupa de 4 a 6 de la tarde, cuando el estudio estaría casi vacío, y pone a los papás dentro del estudio una hora por clase.
 - **Integral:** se ofrece en la plática del día 30, cuando la meta lo pide. Sube el ingreso por socio sin ocupar más lugares.
-- **Equipo de pelea:** va aparte y por invitación. No es un plan comercial.
+- **Equipo de pelea:** va aparte, por invitación, y cuesta $1,499 al mes. No es un plan comercial.
 
 ### Socio fundador
 
-| Plan Comercial                    | Precio de lista | Socio fundador |
-|-----------------------------------|-----------------|----------------|
-| Inscripción                       | $1,000         | $699          |
-| Primera mensualidad               | $1,800         | $1,799        |
-| Guantes                           | Incluidos       | Incluidos      |
-| Mismo precio por 12 meses         | No              | Sí             |
-| Garantía de las primeras 8 clases | No              | Sí             |
-| Hoy paga                          | $2,800         | $2,498        |
+| Plan Comercial            | Precio de lista | Socio fundador |
+|---------------------------|-----------------|----------------|
+| Inscripción               | $999           | Sin costo      |
+| Primera mensualidad       | $1,799         | $1,799        |
+| Guantes                   | Incluidos       | Incluidos      |
+| Mismo precio por 12 meses | No              | Sí             |
+| Garantía del primer mes   | No              | Sí             |
+| Hoy paga                  | $2,798         | $1,799        |
 
-Cupo propuesto: 50 lugares o hasta el 31 de enero de 2027, lo que ocurra primero.
+Cupo: 50 lugares o hasta el 31 de enero de 2027, lo que ocurra primero.
 
-**Un fundador entra con $2,498 y precio fijo por un año** Primer pago de lista contra primer pago de fundador
+**Un fundador entra con $1,799 y precio fijo por un año** Primer pago de lista contra primer pago de fundador
 
-La rebaja es chica a propósito: $302 en total. Lo que hace atractivo entrar hoy son los guantes, el precio fijo, la garantía y un cupo que sí se cierra. Una rebaja grande se vuelve el precio que todos esperan después.
+El fundador se ahorra la inscripción, $999. La mensualidad no se rebaja, porque un precio rebajado se vuelve el que todos esperan después. Lo que hace atractivo entrar hoy son los guantes, el precio fijo, la garantía y un cupo que sí se cierra.
 
-«Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos la inscripción.»
+«Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos tu primer mes.»
 
-Esa es la garantía propuesta. Quita el riesgo de empezar y empuja lo que más hace que alguien se quede: venir dos veces por semana.
+Esa es la garantía. Quita el riesgo de empezar y empuja lo que más hace que alguien se quede: venir dos veces por semana.
 
 ### Por qué el anual va primero
 
 Anuncios Comisión de venta Comisión de cobro Queda en el estudio
 
-Élite, anual a 6 meses sin intereses **$18,000**
+Élite, anual a 6 meses sin intereses **$17,999**
 
 Anuncios
 $800
@@ -751,27 +913,27 @@ Cobro
 $2,339
 
 Queda
-$14,141
+$14,140
 
-Comercial, primer pago de fundador **$2,498**
+Comercial, primer pago de fundador **$1,799**
 
 Anuncios
 $800
 
 Venta
-$100
+$72
 
 Cobro
-$106
+$77
 
 Queda
-$1,492
+$850
 
-Los $14,141 que deja Élite pagan los anuncios de 17 socios más. Los $1,492 de la mensualidad, los de uno.
+Los $14,140 que deja Élite pagan los anuncios de 17 socios más. Los $850 de la mensualidad, los de uno.
 
 Supuestos: $800 de anuncios por socio (escenario moderado), 4% de comisión de venta y tarifas de Mercado Pago (3.49% + $4; a 6 meses, 7.69% adicional; más IVA). Faltan por restar guantes, playera y operación.
 
-**El primer pago de Élite deja nueve veces más que el de una mensualidad** En qué se va el primer pago, en pesos; las dos barras usan la misma escala
+**El primer pago de Élite deja más de dieciséis veces lo que deja una mensualidad** En qué se va el primer pago, en pesos; las dos barras usan la misma escala
 
 Mes a mes con 90% de permanencia **7.2**
 
@@ -779,35 +941,35 @@ Anual de $15,600 **8.7**
 
 Mes a mes con 95% de permanencia **9.2**
 
-Anual de $18,000 **10.0**
+Anual de $17,999 **10.0**
 
 Mes a mes con 97% de permanencia **10.2**
 
-Con 95% de permanencia, un socio mes a mes paga en promedio 9.2 mensualidades en el año. Élite a $18,000 cobra 10 y por adelantado, así que el descuento no cuesta. A $15,600 cobraría 8.7. Por eso la propuesta es $18,000.
+Con 95% de permanencia, un socio mes a mes paga en promedio 9.2 mensualidades en el año. Élite cobra 10 y por adelantado, así que el descuento no cuesta. A $15,600 cobraría 8.7. Por eso el precio es $17,999.
 
 Cálculo propio: suma de la probabilidad de seguir activo cada mes durante doce meses.
 
-**A $18,000 el anual cobra más que el promedio mes a mes; a $15,600 cobra menos** Mensualidades de $1,800 que paga en promedio un socio durante su primer año
+**A $17,999 el anual cobra más que el promedio mes a mes; a $15,600 cobra menos** Mensualidades de $1,799 que paga en promedio un socio durante su primer año
 
-Transferencia **$18,000**
+Transferencia **$17,999**
 
-Tarjeta, un pago **$17,267**
+Tarjeta, un pago **$17,266**
 
-3 meses sin intereses **$16,287**
+3 meses sin intereses **$16,286**
 
-6 meses sin intereses **$15,661**
+6 meses sin intereses **$15,660**
 
-9 meses sin intereses **$14,930**
+9 meses sin intereses **$14,929**
 
-12 meses sin intereses **$14,575**
+12 meses sin intereses **$14,574**
 
 A 12 meses la comisión se lleva casi dos mensualidades. La propuesta es ofrecer transferencia, un pago o hasta 6 meses.
 
 Tarifas publicadas por Mercado Pago, más IVA; se confirman en la cuenta del estudio. El estudio recibe el total aunque el socio pague a meses.
 
-**Hasta 6 meses sin intereses, Élite sigue siendo buen negocio** Lo que recibe el estudio de una anualidad de $18,000 según la forma de pago
+**Hasta 6 meses sin intereses, Élite sigue siendo buen negocio** Lo que recibe el estudio de una anualidad de $17,999 según la forma de pago
 
-**Cuidado con la caja:** el anual se cobra hoy y se entrega en doce meses. Para decidir cuánto gastar, cada anualidad cuenta como $1,500 al mes, no como $18,000 de golpe.
+**Cuidado con la caja:** el anual se cobra hoy y se entrega en doce meses. Para decidir cuánto gastar, cada anualidad cuenta como $1,500 al mes, no como $17,999 de golpe.
 
 ### Cuántos socios pagan la operación
 
@@ -815,19 +977,19 @@ Costo fijo del estudio al mes
 
 $120,000
 
-Todos en 2x1 o Kids $1,300 por socio **93**
+Todos en 2x1 o Kids $1,299 por socio **93**
 
 Todos en Élite $1,500 por socio **80**
 
-Mezcla de planes $1,570 por socio **77**
+Mezcla de planes $1,569 por socio **77**
 
-Todos en Comercial $1,800 por socio **67**
+Todos en Comercial $1,799 por socio **67**
 
 Con 100 socios, el precio que apenas cubre la operación es **$1,200** al mes.
 
-Con esa mezcla, $80,000 de costo piden 51 socios; $160,000 piden 102, y $200,000 piden 128. El precio mínimo sale de dividir el costo entre los socios que caben; el máximo lo pone el mercado, que en la zona llega a $2,400.
+Con esa mezcla, $80,000 de costo piden 51 socios; $160,000 piden 102, y $200,000 piden 128. El precio mínimo sale de dividir el costo entre los socios que caben; el máximo lo pone el mercado, y el estudio más parecido cobra $2,500.
 
-Mezcla supuesta: 40% Comercial, 35% Élite, 25% 2x1 y Kids, que da $1,570 por socio al mes. No incluye ventas de tienda ni Integral.
+Mezcla supuesta: 40% Comercial, 35% Élite, 25% 2x1 y Kids, que da $1,569 por socio al mes. No incluye ventas de tienda ni Integral.
 
 **El costo fijo dice cuántos socios hacen falta** Mueve el costo fijo mensual; $120,000 $120,000 al mes es un ejemplo mientras se tienen renta, nómina y servicios
 
@@ -1061,11 +1223,11 @@ Antes del primer anuncio nadie sabe el costo exacto. Sí se puede acotar con lo 
 | Costo por socio solo anuncios                  | $2,500                               | $800                        | $400                             |
 | Socios al mes con $6,000                      | 2                                     | 7                            | 15                                |
 | Socios al mes con $10,000                     | 4                                     | 12                           | 25                                |
-| Queda del primer pago fundador, $2,498        | −$208                                | $1,492                      | $1,892                           |
-| Queda si paga el año Élite, $18,000           | $12,441                              | $14,141                     | $14,541                          |
+| Queda del primer pago fundador, $1,799        | −$850                                | $850                        | $1,250                           |
+| Queda si paga el año Élite, $17,999           | $12,440                              | $14,140                     | $14,540                          |
 | Para qué se usa                                | Calcular el dinero de enero y febrero | Fijar las metas de este plan | Saber hasta dónde se puede llegar |
 
-En el conservador, el anuncio se paga con la segunda mensualidad del socio. Si se queda 12 meses paga $21,600, más de ocho veces lo que costó traerlo. El riesgo es la velocidad: 4 socios al mes.
+En el conservador, el anuncio se paga con la segunda mensualidad del socio. Si se queda 12 meses paga $21,588, más de ocho veces lo que costó traerlo. El riesgo es la velocidad: 4 socios al mes.
 
 Lo que queda es después de anuncio, comisión de venta y comisión de cobro; falta restar guantes, playera y operación. Los costos van redondeados (el moderado da $786) y Meta cobra IVA aparte. Los 12 meses son la mediana de un estudio boutique (HFA 2026).
 
@@ -1149,13 +1311,13 @@ Cifras de agencias y proveedores, no de estudios independientes; varias no coinc
 
 #### ↓ Abarata
 
-- **No hay competencia directa.** Ningún estudio a 4 km anuncia striking para principiantes.
+- **Hay poca competencia directa.** A menos de 5 km ningún estudio tiene el striking como centro; Eleva ofrece box entre otras cuatro disciplinas.
 - **El ingreso.** Los hogares de Coyoacán ganan 49% más que el promedio nacional.
 - **Hay público cerca.** Unas 320 mil personas viven a menos de 3 km; el Tren Ligero y tres universidades quedan a menos de 2 km.
 
 #### ↑ Encarece
 
-- **El precio.** $1,800 contra $570 a $1,000 de las academias cercanas. Se responde con el coach que da seguimiento y con el plan anual.
+- **Verse como academia.** Junto a una de $570 a $1,000, $1,799 parece caro; junto a un estudio de $2,500 o más, no. El anuncio enseña sala, coach y grupo.
 - **La marca nueva.** Aún no hay reseñas. Se le pide una a cada fundador en su primera semana.
 - **Enero.** Todos los gimnasios se anuncian a la vez. Se arranca con $6,000 y se sube al encontrar el anuncio ganador.
 
@@ -1229,7 +1391,7 @@ Conversión de lead a socio
 
 Regla: los anuncios no pasan de 20% del ingreso mensual por membresías, y solo se sube si el costo por socio está debajo de $1,000.
 
-Con $1,570 de ingreso promedio por socio, 50 socios dan $78,500 al mes, y 20% son $15,700.
+Con $1,569 de ingreso promedio por socio, 50 socios dan unos $78,500 al mes, y 20% son unos $15,700.
 
 **El presupuesto sube con los socios** Inversión mensual en anuncios por etapa
 
@@ -1270,9 +1432,9 @@ Conservador $2,500
 
 **Menos de $1,000** Se sube al siguiente escalón cuando se cumple la meta de socios.
 
-**$1,000 a $1,800** Se mantiene el gasto y se arregla el paso más débil.
+**$1,000 a $1,799** Se mantiene el gasto y se arregla el paso más débil.
 
-**Más de $1,800** El primer mes es parte de la prueba. Si el segundo sigue igual, se detiene y se revisan respuesta, guion y oferta.
+**Más de $1,799** El primer mes es parte de la prueba. Si el segundo sigue igual, se detiene y se revisan respuesta, guion y oferta.
 
 El tope es una mensualidad por socio nuevo.
 
@@ -1369,15 +1531,15 @@ Estructura CLOSER de Alex Hormozi, adaptada al estudio. Los gimnasios que venden
 
 **Seis pasos que venden escuchando** Guion para la llamada y para la mesa de inscripción
 
-**Élite $18,000 al año** «Tu meta es a seis meses. Te conviene el año completo: pagas diez y entrenas doce.»
+**Élite $17,999 al año** «Tu meta es a seis meses. Te conviene el año completo: pagas diez y entrenas doce.»
 
 Si hoy no puede
 
-**Comercial $1,800 al mes** «Empieza mes a mes. En tu plática del día 30 vemos si te conviene el año.»
+**Comercial $1,799 al mes** «Empieza mes a mes. En tu plática del día 30 vemos si te conviene el año.»
 
 Si el precio pesa
 
-**2x1$1,300 por persona** «¿Con quién te gustaría venir?»
+**2x1$1,299 por persona** «¿Con quién te gustaría venir?»
 
 Si todavía no decide
 
@@ -1385,29 +1547,30 @@ Si todavía no decide
 
 **Élite siempre va primero; nunca se baja el precio del mismo plan** Orden en que se ofrecen los planes
 
-| Lo que dice           | Lo que hay detrás                      | Qué se responde                                                                                                    |
-|-----------------------|----------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| «Está caro»           | Lo compara con un gimnasio de aparatos | «¿Comparado con qué? Aquí hay un coach que te da seguimiento, guantes y eventos. En Élite sale en $1,500 al mes.» |
-| «No tengo tiempo»     | Teme fallar otra vez                   | «Son dos horas a la semana. ¿Qué dos días te quedan mejor? Te los aparto.»                                         |
-| «Lo tengo que pensar» | Falta una respuesta                    | «Claro. ¿Qué te falta saber para decidir?» Y se agenda fecha.                                                      |
-| «Nunca he entrenado»  | Miedo a hacer el ridículo              | «Para eso está hecho. Tu primera clase es a tu nivel y con un coach al lado.»                                      |
-| «¿Hay que combatir?»  | Miedo al golpe                         | «Solo si quieres. El sparring es opcional.»                                                                        |
+| Lo que dice             | Lo que hay detrás                          | Qué se responde                                                                                                                                          |
+|-------------------------|--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| «Está caro»             | Lo compara con un gimnasio de aparatos     | «¿Comparado con qué? Un estudio de este tipo cobra $2,500 o más por clases ilimitadas. Aquí son $1,799, con guantes y un coach que te da seguimiento.» |
+| «Ya voy a otro estudio» | Le gusta lo que hace y busca algo distinto | «Qué bueno, no tienes que dejarlo. Ven a tu primera clase: aquí además aprendes técnica.»                                                                |
+| «No tengo tiempo»       | Teme fallar otra vez                       | «Son dos horas a la semana. ¿Qué dos días te quedan mejor? Te los aparto.»                                                                               |
+| «Lo tengo que pensar»   | Falta una respuesta                        | «Claro. ¿Qué te falta saber para decidir?» Y se agenda fecha.                                                                                            |
+| «Nunca he entrenado»    | Miedo a hacer el ridículo                  | «Para eso está hecho. Tu primera clase es a tu nivel y con un coach al lado.»                                                                            |
+| «¿Hay que combatir?»    | Miedo al golpe                             | «Solo si quieres. El sparring es opcional.»                                                                                                              |
 
 ### Lo que cambia con el anual
 
-Ninguno en Élite **$29,976**
+Ninguno en Élite **$21,588**
 
-3 de 12 en Élite **$76,482**
+3 de 12 en Élite **$70,188**
 
-6 de 12 en Élite **$122,988**
+6 de 12 en Élite **$118,788**
 
 Una sola anualidad cubre casi dos meses de anuncios a $10,000.
 
-Primer pago de fundador, $2,498; Élite, $18,000, antes de comisiones.
+Primer pago de fundador, $1,799; Élite, $17,999, antes de comisiones.
 
-**Tres anualidades por cada doce socios nuevos multiplican la caja por 2.5** Dinero cobrado en el mes con 12 socios nuevos
+**Tres anualidades por cada doce socios nuevos multiplican la caja por más de tres** Dinero cobrado en el mes con 12 socios nuevos
 
-**Comisión propuesta:** 4% del primer pago, es decir $100 por una mensualidad y $720 por una anualidad. La mitad se paga al inscribir y la otra mitad cuando ese socio llega a su octava clase. Así conviene vender el anual y conviene que el socio venga.
+**Comisión propuesta:** 4% del primer pago, es decir $72 por una mensualidad y $720 por una anualidad. La mitad se paga al inscribir y la otra mitad cuando ese socio llega a su octava clase. Así conviene vender el anual y conviene que el socio venga.
 
 ### Preparación de Charly
 
@@ -1417,7 +1580,7 @@ Primer pago de fundador, $2,498; Élite, $18,000, antes de comisiones.
 
 **Élite** Precio, formas de pago y por qué conviene el año.
 
-**Las dudas** Las cuatro respuestas, con sus palabras.
+**Las dudas** Las seis respuestas, con sus palabras.
 
 **Simulacro** Una venta completa, grabada y comentada.
 
@@ -1451,13 +1614,13 @@ Después, cada semana se escuchan dos llamadas reales y se corrige una sola cosa
 
 2
 
-Comercial **$1,800**
+Comercial **$1,799**
 
-2x1 **$1,300**
+2x1 **$1,299**
 
-Kids **$1,300**
+Kids **$1,299**
 
-Élite, anual **$1,500**
+Élite, anual **$17,999**
 
 3 **Agenda de la semana**
 
@@ -1465,13 +1628,13 @@ Kids **$1,300**
 
 **Ven y conoce el sistema inquebrantable.** 60 minutos. Tú decides hasta dónde llegas. Agenda tu primera clase
 
-Comercial **$1,800**
+Comercial **$1,799**
 
-2x1 **$1,300**
+2x1 **$1,299**
 
-Kids **$1,300**
+Kids **$1,299**
 
-Élite **$1,500**
+Élite **$17,999**
 
 1.  Una promesa y un botón. Todo lleva a agendar la primera clase.
 2.  Los planes en orden: Comercial como referencia, 2x1 y Kids al centro, Élite destacado.
@@ -1527,13 +1690,13 @@ Cada etapa tiene un responsable y un número. En el CRM las etapas llevan estos 
 
 ### Cuánto vale que se queden
 
-90% cada mes 10 meses en promedio **$18,000**
+90% cada mes 10 meses en promedio **$17,990**
 
-95% cada mes 20 meses **$36,000**
+95% cada mes 20 meses **$35,980**
 
-97% cada mes 33 meses **$60,000**
+97% cada mes 33 meses **$59,967**
 
-Mensualidad de $1,800, antes de costos. Como referencia, la mediana de un estudio boutique es de 12 meses (HFA 2026).
+Mensualidad de $1,799, antes de costos. Como referencia, la mediana de un estudio boutique es de 12 meses (HFA 2026).
 
 **De 90% a 97% de permanencia, un mismo socio vale más del triple** Ingreso que deja un socio según cuántos siguen de un mes al otro
 
@@ -1987,7 +2150,7 @@ Responde por el resultado Apoya
 | Conoce el sistema    | Citas que llegan                                  | 65%, luego 70%      |
 | Se inscribe          | Primeras clases que terminan en inscripción       | 50%                 |
 | Se inscribe          | Leads que terminan inscritos                      | 14%, luego 20%      |
-| Se inscribe          | Costo por socio nuevo                             | $800, tope $1,800 |
+| Se inscribe          | Costo por socio nuevo                             | $800, tope $1,799 |
 | Se inscribe          | Inscripciones en Élite                            | 3 de cada 12        |
 | Arranca              | Socios nuevos con 8 clases en el mes              | 70%                 |
 | Arranca              | Cartas escritas en la primera semana              | 80%                 |
@@ -2002,18 +2165,18 @@ Las metas son propuestas para arrancar; se recalibran con los primeros 60 días 
 
 ### Antes de abrir
 
-| Decisión                            | Propuesta                                                                                                    | Quién         |
-|-------------------------------------|--------------------------------------------------------------------------------------------------------------|---------------|
-| Precio del plan anual               | $18,000, que son 10 mensualidades. A $15,600 cada anualidad deja $2,400 menos                             | Raúl          |
-| Primer pago de fundador             | $2,498, que es la suma de $699 y $1,799. Para anunciar $2,399, la inscripción tendría que bajar a $600  | Raúl          |
-| Cómo funciona el 2x1                | $1,300 por persona. Conviene llamarlo Dúo en público, porque «2x1» promete que uno de los dos no paga       | Raúl y Arturo |
-| Sparring opcional                   | Definir desde cuándo, en qué horario, con qué protección y responsiva, y si va incluido en la mensualidad    | Arturo        |
-| Cupo de fundadores                  | 50 lugares o hasta el 31 de enero, lo que ocurra primero                                                     | Arturo        |
-| Garantía                            | Devolver la inscripción a quien venga 8 veces en 4 semanas y no quiera seguir                                | Raúl          |
-| Comisión de venta                   | 4% del primer pago, mitad al inscribir y mitad en la octava clase                                            | Raúl          |
-| Costo fijo, metros y cupo por clase | Con esos tres datos salen el punto de equilibrio y el tope de socios                                         | Raúl          |
-| Fecha del evento de apertura        | Primer sábado con el estudio listo                                                                           | Arturo        |
-| Coordenadas de las playeras         | 19.42847, −99.12766 marca el Centro, a unos 10 km. Si deben señalar el estudio, se cambian antes de imprimir | Momentu       |
+| Decisión                            | Propuesta                                                                                                                                                                                | Quién          |
+|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
+| Cuándo sube el precio de lista      | Hay espacio hasta unos $2,500, lo que cobra The Jab. Subirlo solo para socios nuevos cuando las clases de la noche pasen de 80% de ocupación; los fundadores conservan el suyo 12 meses | Raúl           |
+| Cómo se ve y suena la sala          | Luz, música y un contador de HITs en pantalla, listos antes de la primera clase                                                                                                          | Momentu y Raúl |
+| Clase a las 6:00 y en domingo       | Commando abre a las 5:00 y en domingo; The Jab, a las 6:00. Probar primero las 6:00, dos días por semana durante un mes; el domingo, después                                             | Arturo         |
+| Cómo funciona el 2x1                | $1,299 por persona. Conviene llamarlo Dúo en público, porque «2x1» promete que uno de los dos no paga                                                                                   | Raúl y Arturo  |
+| Sparring opcional                   | Definir desde cuándo, en qué horario, con qué protección y responsiva, y si va incluido en la mensualidad                                                                                | Arturo         |
+| Cuándo se pide la garantía          | En recepción o al cancelar en la app, antes del segundo cobro                                                                                                                            | Raúl           |
+| Comisión de venta                   | 4% del primer pago, mitad al inscribir y mitad en la octava clase                                                                                                                        | Raúl           |
+| Costo fijo, metros y cupo por clase | Con esos tres datos salen el punto de equilibrio y el tope de socios. La renta no debe pasar de 20% del ingreso                                                                          | Raúl           |
+| Fecha del evento de apertura        | Primer sábado con el estudio listo                                                                                                                                                       | Arturo         |
+| Coordenadas de las playeras         | 19.42847, −99.12766 marca el Centro, a unos 10 km. Si deben señalar el estudio, se cambian antes de imprimir                                                                             | Momentu        |
 
 ### Durante enero
 
@@ -2027,7 +2190,9 @@ Las metas son propuestas para arrancar; se recalibran con los primeros 60 días 
 - Plan de Go High Level contratado y si se suma un sistema de membresías
 - Tarifa de los aliados para el plan Integral
 - Esquema de pago y bono de permanencia de los coaches
-- Visita a los competidores: precios, calificaciones y horarios
+- Una clase en Commando Coyoacán, Eleva, Inpeak y The Jab para comparar precio, sala, música y trato. Commando no publica el precio de Coyoacán
+- Visita a las academias cercanas, incluido Perro Negro, en División del Norte 3442
+- Wellhub y TotalPass: si el estudio entra, en qué plan y cuánto recibe por visita
 - Diseño y proveedor de los shorts blancos y negros
 - Estacionamiento propio o convenio cercano
 - Código postal correcto del local: 04610 o 04380
@@ -2037,6 +2202,28 @@ Las metas son propuestas para arrancar; se recalibran con los primeros 60 días 
 
 Consultadas a través de buscador en diciembre de 2026. Las cifras de INEGI, HFA, Glofox, Metricool y prensa se citan junto a cada dato.
 
+- [Precios de Commando](https://commandostudio.com/pricing) Commando Studio
+- [Cuánto cuesta una clase en Commando](https://www.elfinanciero.com.mx/estilo/2026/01/15/cuanto-cuesta-una-clase-en-commando-studio-el-gimnasio-de-erik-rubin-y-andrea-legarreta/) El Financiero
+- [Historia de Commando y sus 19 estudios](https://www.elfinanciero.com.mx/estilo/2025/07/12/la-historia-de-commando-studio-gym-boutique-fundado-por-erik-rubin-y-pedro-pico-garcia/) El Financiero
+- [Commando con 11 estudios en 2024](https://aconinvestments.com/news/acon-invests-in-mexican-fitness-studio-chain-commando/) ACON
+- [Apertura de Commando Coyoacán](https://www.tvazteca.com/aztecanoticias/commando-redefine-el-entrenamiento-en-coyoacan) TV Azteca
+- [Horario de Commando Coyoacán](https://wellhub.com/es-mx/search/partners/commando-coyoacan-santa-catarina/) Wellhub
+- [Paquetes de Síclo](https://www.siclo.com/purchases) Síclo
+- [Una década de Síclo](https://www.quien.com/circulos/2025/07/03/una-decada-de-siclo-el-estudio-de-ejercicio-que-lo-cambio-todo) Quién
+- [Participantes de HYROX en México](https://cronicapuebla.com/deportes/hyrox-llegara-al-parque-del-arte) Crónica Puebla
+- [Membresías de Inpeak](https://inpeak.fit/collections/all) Inpeak
+- [Membresías y plan HYROX](https://www.sportshub.mx/membresias/) Sports Hub
+- [Membresías de The Jab](https://thejab.odoo.com/) The Jab
+- [Paquetes de Eleva Fitness](https://elevafitness.com.mx/) Eleva Fitness
+- [Membresía ilimitada](https://shop.orangetheoryfitnessmexico.com/products/membresia-premier) Orangetheory
+- [Paquetes de Be Studio](https://chismecitopilates.com/estudios/be-studio-pilates-yoga-barre) Chismecito Pilates
+- [Ingreso de los hogares por municipio, 2024](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/icmm/ICMM2024_CP.pdf) INEGI
+- [Rentas por alcaldía, octubre de 2026](https://obras.expansion.mx/inmobiliario/2026/11/13/rentas-en-cdmx-precios-por-alcaldia) Obras
+- [Índice de rentas de la ciudad](https://www.inmuebles24.com/blog/wp-content/uploads/2026/11/INDEX_CDMX_REPORTE_2026-10.pdf) Inmuebles24
+- [Locales en renta en Coyoacán](https://spot2.mx/locales-comerciales/renta/ciudad-de-mexico/coyoacan) Spot2
+- [Local en Plaza Punta Museo](https://spot2.mx/spots/local-comercial-en-renta-xotepingo-coyoacan-plaza-punta-museo/117270) Spot2
+- [Renta contra ingreso en un estudio](https://thebusinessofpilates.substack.com/p/rent-to-revenue-ratio-the-number) The Business of Pilates
+- [Mapa abierto de lugares](https://overturemaps.org) Overture Maps
 - [Los factores de permanencia, The Game ep. 358](https://podscripts.co/podcasts/the-game-with-alex-hormozi/changed-the-entire-gym-industry-ep-358) Alex Hormozi
 - [Costo de cada práctica, The Game ep. 113](https://podscripts.co/podcasts/the-game-with-alex-hormozi/cost-of-retention-broken-down-dollars-cents-send-to-yo-ops-manager-ep-113) Alex Hormozi
 - [Modelos de dinero, resumen](https://www.supersummary.com/100m-money-models/summary/) Alex Hormozi

@@ -78,15 +78,16 @@ def cliente():
 
     return f'''<section id="cliente">
   <h2><span class="rd">Parte 02</span>Cliente y segmentación</h2>
-  <p class="lead">El cliente ideal es una profesionista de 25 a 40 años que vive o trabaja a menos de 3 km, ya pagó un gimnasio y lo dejó, y nunca ha entrado a una academia de box o muay thai porque le intimida.</p>
+  <p class="lead">El cliente ideal es una profesionista de 25 a 40 años que vive o trabaja a menos de 3 km, ya pagó un gimnasio o un estudio y lo dejó, y nunca ha entrado a una academia de box o muay thai porque le intimida.</p>
 
   <h3>El ICP principal</h3>
 {table(["Rasgo", "Definición", "Por qué"], [
  ["Quién", "Mujer en primer lugar; hombre profesionista en segundo", "52.9% de la alcaldía son mujeres y su actividad física es la que más crece. 28% se siente intimidada en el gimnasio, contra 16% de los hombres"],
  ["Edad", "25 a 40 años", "Los grupos de 20 a 29 son los más grandes de la alcaldía; el socio típico de gimnasio en México tiene de 26 a 35"],
  ["Dónde vive o trabaja", "A menos de 3 km: Xotepingo, Ciudad Jardín, Residencial Coyoacán, Avante, Educación, Atlántida, El Rosedal, Campestre Churubusco", "Con 40 minutos de traslado al trabajo, nadie cruza la ciudad para una clase de una hora"],
- ["Ingreso", "Hogar de ingreso medio-alto; profesionista o con carrera en curso", "Ingreso promedio del hogar cercano a $38,700 al mes y 34% con licenciatura"],
+ ["Ingreso", "Hogar de ingreso medio-alto; profesionista o con carrera en curso", f"El hogar promedio de Coyoacán gana cerca de $38,700 al mes; Comercial es {MENS/(116197/3)*100:.1f}% de eso. 34% tiene licenciatura"],
  ["Historia con el ejercicio", "Ya pagó gimnasio, clases o un estudio y lo dejó", "Sabe pagar una mensualidad; le faltó tiempo y algo que la hiciera volver"],
+ ["Con qué nos compara", "Commando, Síclo, un gimnasio HYROX o un estudio de pilates; no con la academia de box", "Commando abrió en Coyoacán en 2025 y a menos de 3 km hay cerca de 20 estudios de pilates, yoga y ciclismo. Es hipótesis: se confirma en el formulario"],
  ["Qué busca", "Descargar estrés, sentirse fuerte y pertenecer a un grupo", "Son los motivos que la prensa recoge entre mujeres que boxean. Se confirma con datos propios"],
  ["Qué la frena", "Miedo al golpe y a no estar a la altura", "Las academias cercanas venden «aprender a pelear»"],
  ["Cuándo entrena", "Antes de las 9 de la mañana o de 6 a 9 de la noche", "Vive en la zona y trabaja fuera"],
@@ -116,13 +117,14 @@ def cliente():
  ["La mayoría son mujeres", "Más de 55% de los socios a 90 días", "Registro en el CRM"],
  ["Viven o trabajan cerca", "70% a menos de 3 km", "Colonia o código postal en el formulario"],
  ["Vienen de otro gimnasio", "60% ya había pagado uno", "Pregunta del formulario"],
+ ["Nos comparan con un estudio", "Más de la mitad ha tomado clase en uno o lo menciona", "Formulario y plática de ventas"],
  ["Buscan descargar estrés", "Es el motivo más repetido", "Plática de ventas y carta"],
  ["El miedo es el freno", "Aparece en más de la mitad de las pláticas", "Resumen de llamadas con IA"],
  ["Entrenan temprano y de noche", "Esas franjas se llenan primero", "Calendario de reservas"],
 ])}
 {ul([
  "<strong>Lo que Meta sí dice:</strong> edad, sexo, zona y ubicación del anuncio, siempre en grupo. No dice quién es cada seguidor.",
- "<strong>Lo que dice el formulario:</strong> bastan cuatro preguntas: tu meta, si has entrenado antes, qué te ha frenado y tu colonia.",
+ "<strong>Lo que dice el formulario:</strong> bastan cuatro preguntas: tu meta, dónde has entrenado antes, qué te ha frenado y tu colonia.",
  "<strong>Lo que dicen la plática y la carta:</strong> el motivo de fondo, con sus palabras. Es lo más valioso y solo el estudio lo tiene.",
  "<strong>La unidad de medida es el socio que sigue a los 90 días</strong>, no el lead barato.",
 ])}</section>

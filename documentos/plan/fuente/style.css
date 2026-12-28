@@ -232,6 +232,15 @@ table.mx{table-layout:fixed;border-collapse:separate;border-spacing:3px;font-siz
 .eq .res b{color:#000}.eq .res small{color:#444;border-color:#ccc}
 
 /* Zona */
+.mapa{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:center}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa .ml{list-style:none;margin:0;padding:0;max-width:none;counter-reset:sede}
+.mapa .ml li{display:grid;grid-template-columns:24px 1fr auto;gap:0 10px;align-items:center;margin:0;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3;counter-increment:sede}
+.mapa .ml li:last-child{border-bottom:0}
+.mapa .ml li::before{content:counter(sede);position:static;width:22px;height:22px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--hi);background:none}
+.mapa .ml b{color:var(--hi);font-weight:700}
+.mapa .ml small{display:block;font-size:12px;color:var(--mute)}
+.mapa .ml em{font-style:normal;font-weight:700;color:var(--hi);font-variant-numeric:tabular-nums;white-space:nowrap}
 .zone{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center}
 .zone svg{width:100%;height:auto}
 .zone dl{margin:0;display:grid;gap:14px}
@@ -599,6 +608,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .dots>div,.axis{grid-template-columns:minmax(104px,38%) 1fr 66px;gap:0 10px}
   .dots>div>:first-child{padding:6px 0}
   .ad>div{grid-template-columns:1fr;gap:2px}
+  .mapa{grid-template-columns:1fr;gap:14px}
   .zone{grid-template-columns:1fr;gap:18px}
   .zone svg{max-width:230px;margin:0 auto}
   .zone dl{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -664,6 +674,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .stack td:first-child{font-size:15px}
   .stack td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:400}
   .stack .num{white-space:normal}
+  .par tr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .par td:first-child{grid-column:1/-1}
 }
 @media (max-width:380px){
   .kpis,.road,.yr{grid-template-columns:1fr}
@@ -688,6 +700,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   #calendario .mx td{height:28px}
   h3{margin-top:28px}
   .tw td{padding-block:7px}
+  ul.todo{columns:2;column-gap:32px;font-size:14px}
+  .src2{columns:3;font-size:13px}
   .say>div{padding:4px 0}
   footer,#tip,#costo-fijo,.web1{display:none}
   .pdf1{display:inline}

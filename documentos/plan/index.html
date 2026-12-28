@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unbroken Studio plan de marketing 2027</title>
-<meta name="claude:search" content="Plan de marketing de Unbroken Studio para su apertura en División del Norte 3396, Coyoacán: mercado, cliente, marca y oferta con plan anual, contenido, ads, ventas y CRM, Customer Experience con el ciclo de vida del cliente y cinco prácticas de permanencia, datos e IA, calendario y decisiones. Documento largo en blanco y negro con muchos gráficos y una calculadora de punto de equilibrio.">
+<meta name="claude:search" content="Plan de marketing de Unbroken Studio para su apertura en División del Norte 3396, Coyoacán: mercado y comparativa con estudios aspiracionales como Commando, Síclo y HYROX, rentas e ingresos de la zona, cliente, marca y oferta con plan anual, contenido, ads, ventas y CRM, Customer Experience con el ciclo de vida del cliente, datos e IA, calendario y decisiones. Documento largo en blanco y negro con muchos gráficos y una calculadora de punto de equilibrio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -242,6 +242,15 @@ table.mx{table-layout:fixed;border-collapse:separate;border-spacing:3px;font-siz
 .eq .res b{color:#000}.eq .res small{color:#444;border-color:#ccc}
 
 /* Zona */
+.mapa{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:center}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa .ml{list-style:none;margin:0;padding:0;max-width:none;counter-reset:sede}
+.mapa .ml li{display:grid;grid-template-columns:24px 1fr auto;gap:0 10px;align-items:center;margin:0;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3;counter-increment:sede}
+.mapa .ml li:last-child{border-bottom:0}
+.mapa .ml li::before{content:counter(sede);position:static;width:22px;height:22px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--hi);background:none}
+.mapa .ml b{color:var(--hi);font-weight:700}
+.mapa .ml small{display:block;font-size:12px;color:var(--mute)}
+.mapa .ml em{font-style:normal;font-weight:700;color:var(--hi);font-variant-numeric:tabular-nums;white-space:nowrap}
 .zone{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center}
 .zone svg{width:100%;height:auto}
 .zone dl{margin:0;display:grid;gap:14px}
@@ -609,6 +618,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .dots>div,.axis{grid-template-columns:minmax(104px,38%) 1fr 66px;gap:0 10px}
   .dots>div>:first-child{padding:6px 0}
   .ad>div{grid-template-columns:1fr;gap:2px}
+  .mapa{grid-template-columns:1fr;gap:14px}
   .zone{grid-template-columns:1fr;gap:18px}
   .zone svg{max-width:230px;margin:0 auto}
   .zone dl{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -674,6 +684,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .stack td:first-child{font-size:15px}
   .stack td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:400}
   .stack .num{white-space:normal}
+  .par tr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .par td:first-child{grid-column:1/-1}
 }
 @media (max-width:380px){
   .kpis,.road,.yr{grid-template-columns:1fr}
@@ -698,6 +710,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   #calendario .mx td{height:28px}
   h3{margin-top:28px}
   .tw td{padding-block:7px}
+  ul.todo{columns:2;column-gap:32px;font-size:14px}
+  .src2{columns:3;font-size:13px}
   .say>div{padding:4px 0}
   footer,#tip,#costo-fijo,.web1{display:none}
   .pdf1{display:inline}
@@ -709,7 +723,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div class="mark"><img src="logo.jpg" alt="UBKN Unbroken Studio"></div>
     <h1>Plan de marketing 2027</h1>
-    <p>Documento para socios · Av. División del Norte 3396, Coyoacán · 24 de diciembre de 2026</p>
+    <p>Documento para socios · Av. División del Norte 3396, Coyoacán · 28 de diciembre de 2026</p>
     <div class="values"><span>Striking fitness</span><span>El sistema</span><span>Comunidad</span><span>Inquebrantable</span></div>
   </div>
 </header>
@@ -717,23 +731,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section id="resumen">
   <h2><span class="rd">Resumen</span>El plan en una página</h2>
-  <p class="lead">Unbroken Studio vende un sistema: una hora de box, muay thai, kickboxing y acondicionamiento, avalada por peleadores profesionales y con sparring opcional. El plan trae a la gente de la zona a conocerlo, la inscribe de preferencia por un año y la acompaña para que se quede.</p>
+  <p class="lead">Unbroken Studio busca en el striking el lugar que Commando, Síclo y HYROX tienen en lo suyo: el del estudio al que la gente quiere pertenecer. Vende un sistema: una hora de box, muay thai, kickboxing y acondicionamiento, avalada por peleadores profesionales y con sparring opcional. El plan trae a la gente de la zona a conocerlo, la inscribe de preferencia por un año y la acompaña para que se quede.</p>
 <figure>
   <figcaption><b>Tres cosas mueven el ingreso, y se multiplican</b><span>Escenario moderado con $10,000 de anuncios al mes</span></figcaption>
   <div class="eq">
     <div><b>12</b>socios nuevos al mes<small>Contenido y ads, partes 4 y 5</small></div><span>×</span>
-    <div><b>$1,800</b>al mes por socio<small>Oferta y ventas, partes 3 y 6</small></div><span>×</span>
+    <div><b>$1,799</b>al mes por socio<small>Oferta y ventas, partes 3 y 6</small></div><span>×</span>
     <div><b>20</b>meses que se queda<small>Customer Experience, parte 7</small></div><span>=</span>
-    <div class="res"><b>$432,000</b>deja cada grupo de 12 que entra<small>Ingreso, antes de costos</small></div>
+    <div class="res"><b>$431,760</b>deja cada grupo de 12 que entra<small>Ingreso, antes de costos</small></div>
   </div>
-  <p class="src">Cálculo: $800 de anuncios por socio nuevo y 95% de permanencia mensual, que equivale a 20 meses en promedio. Los 20 meses son la meta. Con los 12 meses que la HFA reporta como mediana de un estudio boutique, el mismo grupo deja $259,200. Con el mismo dinero, el escenario conservador trae 4 socios al mes y el optimista 25 (parte 5).</p>
+  <p class="src">Cálculo: $800 de anuncios por socio nuevo y 95% de permanencia mensual, que equivale a 20 meses en promedio. Los 20 meses son la meta. Con los 12 meses que la HFA reporta como mediana de un estudio boutique, el mismo grupo deja $259,056. Con el mismo dinero, el escenario conservador trae 4 socios al mes y el optimista 25 (parte 5).</p>
 </figure>
 
-  <p>Con el mismo gasto en anuncios, pasar de 95% a 97% de permanencia mensual sube esos $432,000 a $720,000. Equivale a traer ocho socios más cada mes. Por eso la parte 7 recibe tanta atención como los anuncios.</p>
+  <p>Con el mismo gasto en anuncios, pasar de 95% a 97% de permanencia mensual sube esos $431,760 a $719,600. Equivale a traer ocho socios más cada mes. Por eso la parte 7 recibe tanta atención como los anuncios.</p>
 
   <h3>Las cinco reglas</h3>
 <ol>
-  <li><strong>El plan anual se ofrece primero.</strong> Élite cuesta $18,000 y deja $14,141 después de anuncio, comisión de venta y comisión de cobro. Con eso se pagan los anuncios de 17 socios más. Lo que deja una mensualidad de fundador alcanza para uno.</li>
+  <li><strong>El plan anual se ofrece primero.</strong> Élite cuesta $17,999 y deja $14,140 después de anuncio, comisión de venta y comisión de cobro. Con eso se pagan los anuncios de 17 socios más. Lo que deja una mensualidad de fundador alcanza para uno.</li>
   <li><strong>Todo mensaje se contesta en cinco minutos.</strong> Es la mejora más barata del embudo y la que más inscripciones agrega.</li>
   <li><strong>Ocho clases en el primer mes.</strong> Quien entrena dos veces por semana al inicio se queda casi el doble de tiempo.</li>
   <li><strong>Cada dos semanas, una persona le escribe a cada socio.</strong> El CRM avisa a quién le toca; el mensaje lo escribe alguien que lo conoce.</li>
@@ -742,10 +756,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   <h3>En qué se apoya</h3>
   <div class="kpis">
-    <div class="kpi"><b>0</b><span>estudios a 4 km anuncian un programa de striking para principiantes</span><small>Estudio de competencia, dic 2026</small></div>
+    <div class="kpi"><b>0 de 4</b><span>estudios de la comparativa a menos de 5 km tienen el striking como centro</span><small>Parte 1, dic 2026</small></div>
+    <div class="kpi"><b>31%</b><span>menos cuesta Comercial que el pase más barato de un estudio de Commando, y sin límite de clases</span><small>Precios anunciados en 2026</small></div>
     <div class="kpi"><b>52%</b><span>de quienes dejan el ejercicio lo dejan por falta de tiempo; 2.7% por dinero</span><small>INEGI MOPRADEF 2024</small></div>
     <div class="kpi"><b>21.9</b><span>meses se queda quien entrena 2 o más veces por semana en sus primeras 12 semanas</span><small>HFA 2026, global</small></div>
-    <div class="kpi"><b>41%</b><span>de los referidos se inscribe, contra 1 a 3% del anuncio en frío</span><small>Glofox 2025</small></div>
   </div>
   <p>El plan tiene ocho partes que se alimentan entre sí. Las partes 2 a 7 se ajustan cada mes con lo que aprende la parte 8.</p>
   <nav class="toc" aria-label="Partes del plan">
@@ -757,20 +771,126 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section id="mercado">
   <h2><span class="rd">Parte 01</span>Mercado</h2>
-  <p class="lead">La zona tiene ingreso, estudios y transporte. Lo que le falta a la gente es tiempo, y cerca del local nadie ofrece striking como clase de fitness.</p>
+  <p class="lead">La zona ya paga estudios aspiracionales: Commando abrió en Coyoacán en 2025. A menos de 5 km ninguno tiene el striking como centro, y ese es el lugar de Unbroken.</p>
 
   <h3>Hallazgos del estudio</h3>
 <ol>
-  <li><strong>Hay un hueco real.</strong> En 4 km ningún estudio anuncia un programa de striking para principiantes. La oferta es academia técnica o gimnasio de cadena.</li>
-  <li><strong>La zona puede pagarlo.</strong> Coyoacán es la cuarta alcaldía de la ciudad por ingreso del hogar, 49% arriba del promedio nacional.</li>
-  <li><strong>A un kilómetro conviven dos públicos.</strong> Colonias residenciales de ingreso medio y medio-alto, y colonias populares más sensibles al precio. El estudio se dirige al primero.</li>
+  <li><strong>La zona ya paga estudios aspiracionales, y ninguno es de striking.</strong> A menos de 5 km están Commando, Eleva, con box entre cinco disciplinas, e Inpeak, afiliado a HYROX. El más parecido, The Jab, da box en Pedregal y Del Valle, a más de 6 km.</li>
+  <li><strong>Hacia Coapa e Iztapalapa no hay sede de ninguna de estas marcas.</strong> Commando, Síclo, The Jab, Orangetheory y los gimnasios HYROX quedan al poniente de Calzada de Tlalpan. Para quien vive del otro lado, Unbroken queda más cerca que cualquiera de ellas.</li>
+  <li><strong>Unbroken entra en la parte baja del grupo.</strong> Cobra $1,799 por clases ilimitadas, contra $2,500 de The Jab y $2,599 o más del pase de un estudio de Commando.</li>
+  <li><strong>El ingreso alcanza.</strong> Coyoacán es la quinta alcaldía de la ciudad por ingreso del hogar, 49% arriba del promedio nacional. $1,799 son 4.6% de lo que gana al mes un hogar promedio.</li>
+  <li><strong>La zona se encarece.</strong> La renta anunciada de un departamento subió 16.2% en un año, el alza más alta entre las alcaldías con dato. Es señal de vecinos que pueden pagar más.</li>
   <li><strong>El obstáculo es el tiempo.</strong> 52% deja el ejercicio por falta de tiempo y 15% por cansancio del trabajo; solo 2.7% por dinero.</li>
   <li><strong>Las mujeres son el segmento que más crece.</strong> Su actividad física subió de 34.0% a 40.7% en dos años, y son 52.9% de la alcaldía.</li>
   <li><strong>Es zona de barrio y de paso.</strong> El flujo viene del Tren Ligero, de hospitales y de universidades. Las horas fuertes serán temprano y de 6 a 9 de la noche.</li>
-  <li><strong>La competencia cercana deja libres mediodía y domingo</strong>, y ninguna le habla a la principiante.</li>
-  <li><strong>El box fitness de franquicia está en retirada.</strong> 9Round, Rumble y Title Boxing se encogieron. La categoría está libre en la ciudad, pero el formato solo no sostiene el negocio.</li>
+  <li><strong>La renta del local decide el tamaño del estudio.</strong> Cada 50 m² piden unos 67 socios más para que la renta no pase de 20% del ingreso.</li>
+  <li><strong>Crece la marca con comunidad y se encoge la franquicia.</strong> Commando pasó de 11 a 19 estudios en ocho meses; 9Round, de 40 a 9 en México.</li>
 </ol>
 
+  <h3>Con quién nos comparamos</h3>
+  <p>Unbroken se mide con los estudios que la gente presume: Commando, Síclo y los gimnasios HYROX. <strong>Aspiracional quiere decir que se paga por pertenecer, además de por entrenar.</strong> Hay marca, sala, música, coach y grupo. HYROX es una carrera; en la zona se vive en los gimnasios que preparan para ella.</p>
+<figure>
+  <figcaption><b>Estas marcas quedan al norte y al poniente; hacia Coapa e Iztapalapa no hay ninguna</b><span>Distancia en línea recta desde el local</span></figcaption>
+  <div class="mapa"><svg viewBox="0 0 430 430" role="img" aria-label="Mapa con anillos de 3, 6 y 9 kilómetros alrededor del local. Los ocho estudios numerados quedan al norte y al poniente. Hacia Coapa e Iztapalapa no hay ninguno."><circle cx="215" cy="215" r="203" fill="#0b0b0b" stroke="#333"/><text class="m" x="411" y="221" text-anchor="end" font-size="16">9 km</text><circle cx="215" cy="215" r="136" fill="#141414" stroke="#3f3f3f"/><text class="m" x="344" y="221" text-anchor="end" font-size="16">6 km</text><circle cx="215" cy="215" r="68" fill="#1f1f1f" stroke="#5a5a5a"/><text class="m" x="276" y="221" text-anchor="end" font-size="16">3 km</text><text class="m" x="178" y="56" text-anchor="start" font-size="16">Del Valle</text><text class="m" x="66" y="140" text-anchor="middle" font-size="16">San Ángel</text><text class="m" x="70" y="292" text-anchor="middle" font-size="16">Pedregal</text><text class="m" x="150" y="348" text-anchor="middle" font-size="16">Tlalpan</text><text class="m" x="262" y="318" text-anchor="middle" font-size="16">Coapa</text><text class="m" x="330" y="142" text-anchor="middle" font-size="16">Iztapalapa</text><circle cx="109.2" cy="154.3" r="5" fill="#8a8a8a" stroke="#0e0e0e" stroke-width="2"/><circle cx="126.0" cy="113.5" r="5" fill="#8a8a8a" stroke="#0e0e0e" stroke-width="2"/><circle cx="178.2" cy="84.0" r="5" fill="#8a8a8a" stroke="#0e0e0e" stroke-width="2"/><circle cx="85.9" cy="165.0" r="5" fill="#8a8a8a" stroke="#0e0e0e" stroke-width="2"/><circle cx="134.3" cy="85.5" r="5" fill="#8a8a8a" stroke="#0e0e0e" stroke-width="2"/><circle cx="144.8" cy="50.5" r="5" fill="#8a8a8a" stroke="#0e0e0e" stroke-width="2"/><circle cx="215" cy="215" r="11" fill="#fff" stroke="#0e0e0e" stroke-width="2"/><text class="h" x="215" y="247" text-anchor="middle" font-size="17" font-weight="800">UBKN</text><circle cx="193.9" cy="169.8" r="12" fill="#0e0e0e" stroke="#fff" stroke-width="1.5"/><text class="h" x="193.9" y="175.3" text-anchor="middle" font-size="16">1</text><circle cx="150.9" cy="174.3" r="12" fill="#0e0e0e" stroke="#fff" stroke-width="1.5"/><text class="h" x="150.9" y="179.8" text-anchor="middle" font-size="16">2</text><circle cx="176.8" cy="139.0" r="12" fill="#0e0e0e" stroke="#fff" stroke-width="1.5"/><text class="h" x="176.8" y="144.5" text-anchor="middle" font-size="16">3</text><circle cx="81.2" cy="195.3" r="12" fill="#0e0e0e" stroke="#fff" stroke-width="1.5"/><text class="h" x="81.2" y="200.8" text-anchor="middle" font-size="16">4</text><circle cx="78.1" cy="223.2" r="12" fill="#0e0e0e" stroke="#fff" stroke-width="1.5"/><text class="h" x="78.1" y="228.7" text-anchor="middle" font-size="16">5</text><circle cx="157.3" cy="67.5" r="12" fill="#0e0e0e" stroke="#fff" stroke-width="1.5"/><text class="h" x="157.3" y="73.0" text-anchor="middle" font-size="16">6</text><circle cx="51.3" cy="242.5" r="12" fill="#0e0e0e" stroke="#fff" stroke-width="1.5"/><text class="h" x="51.3" y="248.0" text-anchor="middle" font-size="16">7</text><circle cx="30.6" cy="259.0" r="12" fill="#0e0e0e" stroke="#fff" stroke-width="1.5"/><text class="h" x="30.6" y="264.5" text-anchor="middle" font-size="16">8</text></svg>
+    <ol class="ml">
+    <li><span><b>Eleva Fitness</b><small>box entre cinco disciplinas</small></span><em>2.2 km</em></li>
+    <li><span><b>Commando Coyoacán</b><small>caminadora, fuerza y bici</small></span><em>3.4 km</em></li>
+    <li><span><b>Inpeak</b><small>funcional, afiliado a HYROX</small></span><em>3.8 km</em></li>
+    <li><span><b>Sports Hub</b><small>club con clases HYROX</small></span><em>6.0 km</em></li>
+    <li><span><b>The Jab Pedregal</b><small>box en formato de estudio</small></span><em>6.1 km</em></li>
+    <li><span><b>The Jab Del Valle</b><small>su otra sede</small></span><em>7.0 km</em></li>
+    <li><span><b>Orangetheory Pedregal</b><small>intervalos con pulso en pantalla</small></span><em>7.4 km</em></li>
+    <li><span><b>Síclo y Commando</b><small>bici con música, en Artz Pedregal</small></span><em>8.3 km</em></li>
+    </ol></div>
+  <p class="src">Ubicaciones de Overture Maps, diciembre de 2026; las de Inpeak y The Jab Del Valle son aproximadas. En gris, otras sedes de Commando y Orangetheory. Be Studio, de pilates y yoga, está a 800 m y no se dibuja porque taparía el punto del local. Síclo también aparece en Altavista 147, a 6.1 km; falta confirmar que siga abierto.</p>
+</figure>
+
+<figure>
+  <figcaption><b>Unbroken entra en la parte baja del grupo, y sus clases son ilimitadas</b><span>De unas ocho clases al mes al plan más alto, en pesos; la franja clara va del 2x1 a Comercial</span></figcaption>
+  <div class="dots">
+    <div><span class="us">Unbroken<small>box y muay thai</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:26.0%;--w:10.0%;background:#fff"></u></div><b>$1,299–1,799</b></div>
+    <div><span>Sports Hub<small>HYROX, 6 km</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:29.8%;--w:47.0%"></u></div><b>$1,490–3,840</b></div>
+    <div><span>Be Studio<small>pilates, 0.8 km</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:32.0%;--w:44.0%"></u></div><b>$1,600–3,800</b></div>
+    <div><span>Eleva Fitness<small>box y otras, 2.2 km</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:42.0%;--w:38.0%"></u></div><b>$2,099–3,999</b></div>
+    <div><span>Orangetheory<small>intervalos, 7.4 km</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:47.7%;--w:22.3%"></u></div><b>$2,384–3,499</b></div>
+    <div><span>The Jab<small>box, 6.1 km</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:48.6%;--w:11.4%"></u></div><b>$2,430–3,000</b></div>
+    <div><span>Síclo<small>bici, 8.3 km</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><i style="--x:50.4%"></i></div><b>$2,520</b></div>
+    <div><span>Commando<small>fuerza y bici, 3.4 km</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:52.0%;--w:42.4%"></u></div><b>$2,599–4,720</b></div>
+    <div><span>Inpeak<small>HYROX, 3.8 km</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:53.0%;--w:12.0%"></u></div><b>$2,650–3,250</b></div>
+  </div>
+  <div class="axis"><div><span>$0</span><span>$5,000</span></div></div>
+  <p class="src">Precios anunciados en diciembre de 2026; cambian por sede y por promoción. Síclo no publica plan ilimitado para sus estudios. Commando no publica el precio de Coyoacán: el rango es el de sus demás sedes. Sports Hub e Inpeak publican dos precios para algunos planes y aquí va el rango. Los paquetes de Be Studio vienen de un directorio.</p>
+</figure>
+
+<div class="tw stack par"><table>
+    <thead><tr><th scope="col">Estudio</th><th scope="col">Qué vende</th><th scope="col">Dónde</th><th scope="col">Una clase</th><th scope="col">Unas ocho clases al mes</th><th scope="col">Plan más alto</th></tr></thead>
+    <tbody>
+    <tr><td>Unbroken</td><td data-l="Qué vende">Box, muay thai y kickboxing</td><td data-l="Dónde">División del Norte 3396</td><td data-l="Una clase">La primera, gratis</td><td data-l="Unas ocho clases al mes">$1,799, ilimitadas</td><td data-l="Plan más alto">$1,799, o $1,500 con el anual</td></tr>
+    <tr><td>Be Studio</td><td data-l="Qué vende">Pilates, yoga y barré</td><td data-l="Dónde">El Centinela, 0.8 km</td><td data-l="Una clase">$280</td><td data-l="Unas ocho clases al mes">$1,600</td><td data-l="Plan más alto">$3,800, ilimitado</td></tr>
+    <tr><td>Eleva Fitness</td><td data-l="Qué vende">Reformer, funcional, box, bici y pádel</td><td data-l="Dónde">San Lucas, 2.2 km</td><td data-l="Una clase">$350</td><td data-l="Unas ocho clases al mes">$2,099 por nueve</td><td data-l="Plan más alto">$3,999 por 50 clases</td></tr>
+    <tr><td>Commando</td><td data-l="Qué vende">Caminadora con pesas, fuerza y bici</td><td data-l="Dónde">Miguel Ángel de Quevedo 520, 3.4 km</td><td data-l="Una clase">$365</td><td data-l="Unas ocho clases al mes">$2,599 a $2,999: un estudio, 20 clases</td><td data-l="Plan más alto">$4,720, todos los estudios</td></tr>
+    <tr><td>Inpeak</td><td data-l="Qué vende">Funcional; afiliado a HYROX</td><td data-l="Dónde">General Anaya, 3.8 km</td><td data-l="Una clase">$500</td><td data-l="Unas ocho clases al mes">$2,650 a $2,790, hasta cuatro por semana</td><td data-l="Plan más alto">$3,100 a $3,250, ilimitado</td></tr>
+    <tr><td>Sports Hub</td><td data-l="Qué vende">Club deportivo con clases HYROX</td><td data-l="Dónde">Tizapán San Ángel, 6 km</td><td data-l="Una clase">$300</td><td data-l="Unas ocho clases al mes">$1,490 a $1,990, plan HYROX</td><td data-l="Plan más alto">$2,790 a $3,840, con todo el club</td></tr>
+    <tr><td>The Jab</td><td data-l="Qué vende">Box en formato de estudio</td><td data-l="Dónde">Pedregal, 6.1 km; Del Valle, 7 km</td><td data-l="Una clase">$300</td><td data-l="Unas ocho clases al mes">$2,430 por nueve; $2,500 ilimitadas en una sede</td><td data-l="Plan más alto">$3,000, las dos sedes</td></tr>
+    <tr><td>Orangetheory</td><td data-l="Qué vende">Intervalos con pulso en pantalla</td><td data-l="Dónde">Pedregal, 7.4 km</td><td data-l="Una clase">$500</td><td data-l="Unas ocho clases al mes">$2,384</td><td data-l="Plan más alto">$3,499, ilimitado</td></tr>
+    <tr><td>Síclo</td><td data-l="Qué vende">Bici con música</td><td data-l="Dónde">Artz Pedregal, 8.3 km</td><td data-l="Una clase">$335</td><td data-l="Unas ocho clases al mes">$2,520, de un paquete de diez</td><td data-l="Plan más alto">No publica</td></tr>
+    </tbody>
+  </table></div>
+<ul>
+  <li><strong>Commando es la referencia.</strong> Abrió en Coyoacán en mayo de 2025, su estudio 17. Comercial cuesta 31% menos que su pase más barato de un solo estudio y 40% menos que el más caro, y no limita las clases.</li>
+  <li><strong>The Jab es el más parecido.</strong> Enseña box en formato de estudio y cobra $2,500 por clases ilimitadas en una sede. Comercial queda 28% abajo.</li>
+  <li><strong>Con $1,799 se compran cinco clases en Commando o en Síclo.</strong> En Unbroken se entrena todo el mes. Es la comparación más fácil de contar.</li>
+  <li><strong>La costumbre de pagar un estudio ya existe.</strong> A menos de 3 km el mapa abierto lista cerca de 20 estudios de pilates, yoga y ciclismo. Be Studio, a 800 m, cobra $1,600 por ocho clases de pilates y $3,800 por el plan ilimitado.</li>
+  <li><strong>Hay espacio hacia arriba.</strong> De $1,799 a los $2,500 de The Jab quedan $701. Usarlo depende de que la sala, el trato y los coaches se vean a la altura: en este grupo, el precio más bajo también puede leerse como que vale menos.</li>
+  <li><strong>Quien tiene Wellhub entra por menos.</strong> Esa plataforma se contrata a través de la empresa donde trabajas y abre Commando Coyoacán y Síclo por $1,300 a $1,400 al mes.</li>
+</ul>
+
+  <h3>Rentas e ingresos de la zona</h3>
+  <div class="kpis">
+    <div class="kpi"><b>+49%</b><span>gana un hogar de Coyoacán sobre el promedio nacional; es la quinta alcaldía de la ciudad</span><small>INEGI, 2024</small></div>
+    <div class="kpi"><b>$17,876</b><span>renta anunciada de un departamento de 65 m²</span><small>Inmuebles24, oct 2026</small></div>
+    <div class="kpi"><b>+16.2%</b><span>subió esa renta en un año; en la ciudad subió 7%</span><small>Inmuebles24, oct 2026</small></div>
+    <div class="kpi"><b>$59,600</b><span>gana al mes quien la paga sin pasar de 30% de su ingreso</span><small>Cálculo propio</small></div>
+  </div>
+<figure>
+  <figcaption><b>En Coyoacán la renta equivale a 46% del ingreso de un hogar promedio</b><span>Departamento de 65 m² e ingreso del hogar, en pesos al mes; el porcentaje es la renta entre el ingreso</span></figcaption>
+  <div class="leg"><span><i style="--c:#6a6a6a"></i>Renta anunciada</span><span><i></i>Ingreso promedio del hogar</span></div>
+    <div class="pair" style="--lab:62px">
+    <div><span>Benito Juárez<small>35%</small></span><div class="g"><div class="dim"><i style="--v:0.348"></i><b>$20,519</b></div><div><i style="--v:1.000"></i><b>$58,900</b></div></div></div>
+    <div><span>Miguel Hidalgo<small>53%</small></span><div class="g"><div class="dim"><i style="--v:0.465"></i><b>$27,402</b></div><div><i style="--v:0.879"></i><b>$51,800</b></div></div></div>
+    <div><span>Cuauhtémoc<small>69%</small></span><div class="g"><div class="dim"><i style="--v:0.505"></i><b>$29,722</b></div><div><i style="--v:0.736"></i><b>$43,300</b></div></div></div>
+    <div><span>Coyoacán<small>46%</small></span><div class="g"><div class="dim"><i style="--v:0.304"></i><b>$17,876</b></div><div><i style="--v:0.658"></i><b>$38,700</b></div></div></div>
+    <div><span>Álvaro Obregón<small>56%</small></span><div class="g"><div class="dim"><i style="--v:0.349"></i><b>$20,525</b></div><div><i style="--v:0.628"></i><b>$37,000</b></div></div></div>
+    <div><span>Tlalpan<small>41%</small></span><div class="g"><div class="dim"><i style="--v:0.249"></i><b>$14,671</b></div><div><i style="--v:0.608"></i><b>$35,800</b></div></div></div>
+  </div>
+  <p>Pesa menos que en Cuauhtémoc, Álvaro Obregón o Miguel Hidalgo, y más que en Benito Juárez y Tlalpan. The Jab, Síclo y Orangetheory ya cobran sus precios en Álvaro Obregón, donde el hogar promedio gana menos: cuenta más la colonia que la alcaldía.</p>
+  <p class="src">Renta: índice de Inmuebles24, octubre de 2026, precio pedido en anuncios. Ingreso: INEGI, 2024, dividido entre tres meses. El hogar promedio no siempre renta; la comparación sirve para ver la holgura de cada alcaldía.</p>
+</figure>
+
+<figure>
+  <figcaption><b>Comercial se lleva 4.6% del ingreso mensual de un hogar promedio de Coyoacán</b><span>Qué parte de $38,700 al mes cuesta cada mensualidad</span></figcaption>
+  <div class="bars">
+    <div class="dim"><span>Smart Fit<small>$599</small></span><i style="--w:12.7%"></i><b>1.5%</b></div>
+    <div class="dim"><span>Academia de la zona<small>$1,000</small></span><i style="--w:21.2%"></i><b>2.6%</b></div>
+    <div><span>Unbroken, 2x1<small>$1,299</small></span><i style="--w:27.5%"></i><b>3.4%</b></div>
+    <div><span>Unbroken, Comercial<small>$1,799</small></span><i style="--w:38.1%"></i><b>4.6%</b></div>
+    <div class="dim"><span>The Jab, una sede<small>$2,500</small></span><i style="--w:53.0%"></i><b>6.5%</b></div>
+    <div class="dim"><span>Commando, un estudio<small>$2,599</small></span><i style="--w:55.1%"></i><b>6.7%</b></div>
+    <div class="dim"><span>Orangetheory, ilimitado<small>$3,499</small></span><i style="--w:74.1%"></i><b>9.0%</b></div>
+    <div class="dim"><span>Commando, todos<small>$4,720</small></span><i style="--w:100.0%"></i><b>12.2%</b></div>
+  </div>
+  <p>Para el hogar que paga la renta de referencia sin pasar de 30%, Comercial es 3.0% y el pase de un estudio de Commando, 4.4%.</p>
+  <p class="src">Cálculo propio con el ingreso de INEGI y los precios anunciados.</p>
+</figure>
+
+<div class="tw stack"><table>
+    <thead><tr><th scope="col">Público a 1–2 km</th><th scope="col">Colonias</th><th scope="col">Señales</th></tr></thead>
+    <tbody>
+    <tr><td>Residencial medio y medio-alto</td><td data-l="Colonias">Xotepingo, Ciudad Jardín, Residencial Coyoacán, Avante, El Rosario, Educación, Atlántida, El Rosedal, Campestre Churubusco</td><td data-l="Señales">Departamentos anunciados en $4.1 a $5.3 millones; rentas de $10,000 a $27,500 al mes</td></tr>
+    <tr><td>Popular y unidades habitacionales</td><td data-l="Colonias">La Candelaria, San Pablo Tepetlapa, Díaz Ordaz, Ajusco, Santo Domingo, Santa Úrsula, CTM Culhuacán</td><td data-l="Señales">Alta densidad; el sustituto natural es el gimnasio de $299 a $599</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">El estudio se dirige al primer público. Precios pedidos en portales inmobiliarios, diciembre de 2026. No hay nivel socioeconómico publicado por colonia: la clasificación es una lectura a partir de esos precios.</p>
   <h3>La zona</h3>
 <figure>
   <figcaption><b>Cerca de 320 mil personas viven a menos de 3 km</b><span>Población estimada por anillo alrededor del local</span></figcaption>
@@ -789,35 +909,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <figcaption><b>El hospital, el Tren Ligero y tres universidades quedan a menos de 2 km</b><span>Distancia en línea recta desde el local</span></figcaption>
   <div class="dots">
     <div><span>HMG Hospital Coyoacán</span><div class="trk"><i class="w" style="--x:4%"></i></div><b>200 m</b></div>
-    <div><span>Tren Ligero<small>La Virgen y Xotepingo</small></span><div class="trk"><i class="w" style="--x:7%"></i></div><b>350 m</b></div>
+    <div><span>Tren Ligero<small>La Virgen y Xotepingo</small></span><div class="trk"><i class="w" style="--x:8%"></i></div><b>350 a 450 m</b></div>
     <div><span>Metro Tasqueña<small>y terminal de autobuses</small></span><div class="trk"><i class="w" style="--x:32%"></i></div><b>1.6 km</b></div>
-    <div><span>Tres universidades<small>Latina, UNID y UVM</small></span><div class="trk"><u style="--x:32%;--w:8%"></u></div><b>1.6 a 2 km</b></div>
+    <div><span>Tres universidades<small>Latina, UNID y UVM</small></span><div class="trk"><u style="--x:30%;--w:8%"></u></div><b>1.5 a 1.9 km</b></div>
     <div><span>Naval e ISSSTE Churubusco<small>hospitales</small></span><div class="trk"><i class="w" style="--x:38%"></i></div><b>1.9 km</b></div>
     <div><span>Estadio Banorte</span><div class="trk"><i class="w" style="--x:60%"></i></div><b>3 km</b></div>
     <div><span>Galerías Coapa y Gran Sur</span><div class="trk"><i class="w" style="--x:72%"></i></div><b>3.6 km</b></div>
     <div><span>Ciudad Universitaria</span><div class="trk"><u style="--x:68%;--w:30%"></u></div><b>3.4 a 4.9 km</b></div>
   </div>
   <div class="axis"><div><span>Local</span><span>5 km</span></div></div>
-  <p class="src">Distancias sobre OpenStreetMap. El Tren Ligero se renovó en mayo de 2026 y llegó a 145 mil usuarios en un día. Junto al local, en División del Norte 3406, se entrega un edificio residencial hacia julio de 2027.</p>
-</figure>
-
-<div class="tw stack"><table>
-    <thead><tr><th scope="col">Público a 1–2 km</th><th scope="col">Colonias</th><th scope="col">Señales</th></tr></thead>
-    <tbody>
-    <tr><td>Residencial medio y medio-alto</td><td data-l="Colonias">Xotepingo, Ciudad Jardín, Residencial Coyoacán, Avante, El Rosario, Educación, Atlántida, El Rosedal, Campestre Churubusco</td><td data-l="Señales">Departamentos anunciados en $4.1 a $5.3 millones; rentas de $10,000 a $27,500 al mes</td></tr>
-    <tr><td>Popular y unidades habitacionales</td><td data-l="Colonias">La Candelaria, San Pablo Tepetlapa, Díaz Ordaz, Ajusco, Santo Domingo, Santa Úrsula, CTM Culhuacán</td><td data-l="Señales">Alta densidad; el sustituto natural es el gimnasio de $299 a $599</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Precios pedidos en portales inmobiliarios, diciembre de 2026. No hay nivel socioeconómico publicado por colonia: la clasificación es una lectura a partir de esos precios.</p>
-<figure>
-  <figcaption><b>Coyoacán gana 49% más que el promedio nacional</b><span>Ingreso promedio del hogar por trimestre, en pesos</span></figcaption>
-  <div class="bars">
-    <div class="dim"><span>Benito Juárez</span><i style="--w:100.0%"></i><b>$176,661</b></div>
-    <div><span>Coyoacán</span><i style="--w:65.8%"></i><b>$116,197</b></div>
-    <div class="dim"><span>Tlalpan</span><i style="--w:60.8%"></i><b>$107,473</b></div>
-    <div class="dim"><span>Promedio nacional</span><i style="--w:44.1%"></i><b>$77,864</b></div>
-  </div>
-  <p class="src">INEGI, ingreso corriente por municipio 2024. 34% de los mayores de 15 años en Coyoacán tiene licenciatura (Censo 2020).</p>
+  <p class="src">Distancias sobre OpenStreetMap y Overture Maps. El Tren Ligero se renovó en mayo de 2026 y llegó a 145 mil usuarios en un día. Junto al local, en División del Norte 3406, se entrega un edificio residencial hacia julio de 2027.</p>
 </figure>
 
   <div class="kpis">
@@ -872,68 +973,82 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <p class="src">Estimación con densidad promedio de la alcaldía, 81.4% de adultos, 44.5% de adultos activos y penetración de gimnasios de 4.5 a 7%. Por ingreso y escolaridad, la zona probablemente está arriba del promedio.</p>
 </figure>
 
-  <h3>La competencia</h3>
+  <h3>Las alternativas de barrio</h3>
+  <p>Son las más cercanas y las más baratas. No marcan el precio de Unbroken, pero son lo primero que alguien compara al pasar por la avenida.</p>
 <figure>
-  <figcaption><b>Entre $1,200 y $2,400 no hay nadie: ahí entran los planes de Unbroken</b><span>Precio mensual de los gimnasios a unos 4 km; la franja clara va de $1,300 a $1,800</span></figcaption>
+  <figcaption><b>Unbroken queda entre el barrio y los estudios aspiracionales</b><span>Precio mensual por tipo de gimnasio, en pesos; la franja clara va del 2x1 a Comercial</span></figcaption>
   <div class="dots">
-    <div><span>Smart Fit<small>misma avenida, 1.8 km</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><u style="--x:11.5%;--w:11.5%"></u></div><b>$299–599</b></div>
-    <div><span>OK Muay Thai Gym<small>1 a 1.5 km, Wellhub</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><i style="--x:21.9%"></i></div><b>$570</b></div>
-    <div><span>Chilango Box<small>2 a 3 km, Wellhub</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><i style="--x:21.9%"></i></div><b>$570</b></div>
-    <div><span>Coyoacán Boxing<small>2 a 3 km</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><i style="--x:30.8%"></i></div><b>$800</b></div>
-    <div><span>Galaxy Fitness<small>3 km, plan de box</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><i style="--x:34.6%"></i></div><b>$899</b></div>
-    <div><span>Soul Punch Club<small>3.5 a 4 km, Wellhub</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><i style="--x:38.5%"></i></div><b>$1,000</b></div>
-    <div><span>TOA MMA<small>4 km, Wellhub</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><i style="--x:38.5%"></i></div><b>$1,000</b></div>
-    <div><span>Anytime Fitness<small>Coyoacán, sin medir</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><i style="--x:46.0%"></i></div><b>$1,197</b></div>
-    <div><span class="us">Unbroken<small>2x1 y Kids, Élite, Comercial</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><i class="w" style="--x:50.0%"></i><i class="w" style="--x:57.7%"></i><i class="w" style="--x:69.2%"></i></div><b>$1,300–1,800</b></div>
-    <div><span>La Vieja Guardia Coapa<small>4 km, Wellhub</small></span><div class="trk" style="--a:50.0%;--z:69.2%"><i style="--x:92.3%"></i></div><b>$2,400</b></div>
+    <div><span>Cadena de bajo costo<small>Smart Fit</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:6.0%;--w:6.0%"></u></div><b>$299–599</b></div>
+    <div><span>Academia de striking<small>la zona</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:11.4%;--w:8.6%"></u></div><b>$570–1,000</b></div>
+    <div><span>Gimnasio medio<small>Galaxy, Round 12, Anytime</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:18.0%;--w:6.0%"></u></div><b>$899–1,197</b></div>
+    <div><span>CrossFit<small>la ciudad</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:16.0%;--w:24.0%"></u></div><b>$800–2,000</b></div>
+    <div><span class="us">Unbroken</span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:26.0%;--w:10.0%;background:#fff"></u></div><b>$1,299–1,799</b></div>
+    <div><span>Club deportivo<small>Sports Hub, Sport City, Sports World</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:29.8%;--w:47.0%"></u></div><b>$1,490–3,840</b></div>
+    <div><span>Estudio aspiracional<small>los de la comparativa</small></span><div class="trk" style="--a:26.0%;--z:36.0%"><u style="--x:32.0%;--w:62.4%"></u></div><b>$1,600–4,720</b></div>
   </div>
-  <div class="axis"><div><span>$0</span><span>$2,600</span></div></div>
-  <p class="src">El precio en Wellhub es el del plan de la plataforma que da acceso, no la mensualidad propia. Distancias aproximadas por colonia. 9Round (Mixcoac, 6 a 7 km) no publica precio. Faltan calificaciones de Google: se cierran con una visita.</p>
+  <div class="axis"><div><span>$0</span><span>$5,000</span></div></div>
+  <p class="src">Precios publicados y listados de prensa y directorios, 2026. En las academias que solo aparecen en Wellhub es el plan de la plataforma que da acceso, no la mensualidad propia. En esa misma plataforma, La Vieja Guardia Coapa pide un plan de $2,400.</p>
 </figure>
 
+<ul>
+  <li><strong>Striking hay mucho; estudio de striking, ninguno.</strong> El mapa abierto lista 28 lugares de box, muay thai o artes marciales mixtas a 4 km. Los revisados venden «aprender a pelear»; ninguno comunica una experiencia de estudio ni un programa para principiantes.</li>
+  <li><strong>Los dos más cercanos</strong> son OK Muay Thai, a 400 m, desde $570 en Wellhub, y Perro Negro, a 300 m sobre División del Norte, que no publica precio ni horario.</li>
+</ul>
+
 <figure>
-  <figcaption><b>Mediodía y domingo están casi libres</b><span>Quién abre en cada franja</span></figcaption>
+  <figcaption><b>De los que publican horario, en domingo solo abren Commando y Eleva</b><span>Quién abre en cada franja</span></figcaption>
   <div class="leg"><span><i></i>Abre</span><span><i style="--c:#1b1b1b;--b:#444"></i>Cierra</span><span><i style="--c:transparent;--b:#777"></i>? Sin dato</span></div>
-  <table class="mx" style="--first:38%" aria-label="Horario de seis competidores por franja">
+  <table class="mx" style="--first:38%" aria-label="Horario de Unbroken y nueve estudios y academias por franja">
     <thead><tr><th scope="col"></th><th scope="col"><span class="w">Mañana</span><span class="n" aria-hidden="true">Mañ.</span></th><th scope="col"><span class="w">Mediodía</span><span class="n" aria-hidden="true">Med.</span></th><th scope="col"><span class="w">Noche</span><span class="n" aria-hidden="true">Noc.</span></th><th scope="col"><span class="w">Sábado</span><span class="n" aria-hidden="true">Sáb.</span></th><th scope="col"><span class="w">Domingo</span><span class="n" aria-hidden="true">Dom.</span></th></tr></thead>
     <tbody>
+    <tr><th scope="row">Unbroken<small>horario de arranque, desde las 7:00</small></th><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td></tr>
+    <tr><th scope="row">Commando Coyoacán<small>desde las 5:00</small></th><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td></tr>
+    <tr><th scope="row">Eleva Fitness<small>desde las 7:00</small></th><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td></tr>
+    <tr><th scope="row">The Jab Pedregal<small>desde las 6:00</small></th><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td></tr>
     <tr><th scope="row">Chilango Box<small>box y acondi&shy;cionamiento</small></th><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td></tr>
     <tr><th scope="row">TOA MMA<small>muay thai y jiu-jitsu</small></th><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td><td><span class="vh">cierra</span></td></tr>
-    <tr><th scope="row">OK Muay Thai Gym<small>muay thai, adultos y niños</small></th><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td></tr>
+    <tr><th scope="row">OK Muay Thai Gym<small>muay thai, adultos y niños</small></th><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td><td class="on"><span class="vh">abre</span></td><td class="na">?</td><td><span class="vh">cierra</span></td></tr>
     <tr><th scope="row">Coyoacán Boxing<small>box, prueba gratis</small></th><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td><td class="on"><span class="vh">abre</span></td><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td></tr>
     <tr><th scope="row">La Vieja Guardia Coapa<small>box, funcional y cafetería</small></th><td class="on"><span class="vh">abre</span></td><td><span class="vh">cierra</span></td><td class="on"><span class="vh">abre</span></td><td class="na">?</td><td class="na">?</td></tr>
     <tr><th scope="row">Soul Punch Club<small>muay thai, HIIT y box</small></th><td class="na">?</td><td class="na">?</td><td class="na">?</td><td><span class="vh">cierra</span></td><td><span class="vh">cierra</span></td></tr>
     </tbody>
   </table>
+  <p>Commando abre a las 5:00 y The Jab a las 6:00. Una clase a las 6:00 y otra en domingo son las dos horas que conviene probar primero.</p>
   <p class="src">Horarios publicados, diciembre de 2026. Smart Fit (horario amplio) y Anytime (24 horas) no aparecen porque son gimnasios de aparatos.</p>
 </figure>
 
-<ul>
-  <li><strong>Hay tres escalones de precio en la zona:</strong> academias de $570 a $900, estudios de $1,000 y un solo jugador premium de $2,400 en Coapa.</li>
-  <li><strong>Todos venden «aprender a pelear».</strong> Ninguno comunica una experiencia de estudio ni un programa para principiantes.</li>
-</ul>
-
+  <h3>La renta del local y el ingreso del estudio</h3>
 <figure>
-  <figcaption><b>En la ciudad, un estudio boutique llega a cobrar el doble</b><span>Rango de precio mensual por tipo de gimnasio, en pesos</span></figcaption>
-  <div class="dots">
-    <div><span>Gimnasio de bajo costo</span><div class="trk" style="--a:34.2%;--z:47.4%"><u style="--x:7.9%;--w:7.9%"></u></div><b>$299–599</b></div>
-    <div><span>Academia de striking</span><div class="trk" style="--a:34.2%;--z:47.4%"><u style="--x:17.1%;--w:22.4%"></u></div><b>$650–1,500</b></div>
-    <div><span>Gimnasio medio</span><div class="trk" style="--a:34.2%;--z:47.4%"><u style="--x:18.4%;--w:26.3%"></u></div><b>$700–1,700</b></div>
-    <div><span>CrossFit ilimitado</span><div class="trk" style="--a:34.2%;--z:47.4%"><u style="--x:21.1%;--w:31.6%"></u></div><b>$800–2,000</b></div>
-    <div><span class="us">Unbroken</span><div class="trk" style="--a:34.2%;--z:47.4%"><u style="--x:34.2%;--w:13.2%;background:#fff"></u></div><b>$1,300–1,800</b></div>
-    <div><span>Boutique ilimitado</span><div class="trk" style="--a:34.2%;--z:47.4%"><u style="--x:39.5%;--w:55.3%"></u></div><b>$1,500–3,600</b></div>
+  <figcaption><b>Cada 50 m² de local piden unos 67 socios más</b><span>Socios que hacen falta para que la renta no pase de 20% del ingreso, a $420 por m²</span></figcaption>
+  <div class="bars">
+    <div><span>100 m²<small>$42,000 de renta</small></span><i style="--w:40.0%"></i><b>134</b></div>
+    <div><span>150 m²<small>$63,000 de renta</small></span><i style="--w:60.0%"></i><b>201</b></div>
+    <div><span>200 m²<small>$84,000 de renta</small></span><i style="--w:80.0%"></i><b>268</b></div>
+    <div><span>250 m²<small>$105,000 de renta</small></span><i style="--w:100.0%"></i><b>335</b></div>
   </div>
-  <p class="src">Listados y prensa 2024–2026; los de boutique son de 2024 y sirven como piso.</p>
+  <p>El horario de arranque tiene 26 clases de UBKN 12 a la semana, con 14 lugares para socios en cada una. Llenas, alcanzan para unos 182 socios que vengan dos veces por semana, y eso sostiene cerca de $57,000 de renta: unos 136 m² a ese precio. Un local más grande pide más clases, más lugares por clase o un precio de lista más alto.</p>
+  <p class="src">En Coyoacán se piden de $330 a $500 por m² al mes, con mediana de $420 (Spot2, diciembre de 2026); lo mismo pide una plaza sobre División del Norte a 600 m, más mantenimiento. En estudios boutique, una renta sana es de 10 a 15% del ingreso y 20% es el tope. Ingreso promedio por socio: $1,569, con la mezcla de planes de la parte 3.</p>
 </figure>
 
-  <h3>El box fitness de franquicia</h3>
+  <h3>Marca con comunidad contra franquicia</h3>
+<figure>
+  <figcaption><b>Commando creció 73% en ocho meses; 9Round perdió tres de cada cuatro estudios</b><span>Número de estudios</span></figcaption>
+  <div class="leg"><span><i style="--c:#6a6a6a"></i>Antes</span><span><i></i>Dato más reciente</span></div>
+    <div class="pair" style="--lab:28px">
+    <div><span>Commando<small>nov 2024 a jul 2025</small></span><div class="g"><div class="dim"><i style="--v:0.275"></i><b>11</b></div><div><i style="--v:0.475"></i><b>19</b></div></div></div>
+    <div><span>9Round en México<small>2019 a 2026</small></span><div class="g"><div class="dim"><i style="--v:1.000"></i><b>40</b></div><div><i style="--v:0.225"></i><b>9</b></div></div></div>
+  </div>
+  <p class="src">Commando: ACON, noviembre de 2024, y El Financiero, julio de 2025. 9Round: Expansión, 2019, y estudios localizados en Wellhub, 2026.</p>
+</figure>
+
   <div class="kpis">
+    <div class="kpi"><b>× 4.8</b><span>participantes de HYROX en México en una temporada: de 2,800 a más de 13,500</span><small>Crónica Puebla, 2023–24 a 2024–25</small></div>
     <div class="kpi"><b>−24%</b><span>unidades de 9Round en tres años</span><small>Entrepreneur</small></div>
     <div class="kpi"><b>148 mil</b><span>dólares al año de ingreso promedio por estudio 9Round en EE. UU.</span><small>Resumen de su FDD 2024</small></div>
-    <div class="kpi"><b>40 → 9</b><span>estudios 9Round en México: los de 2019 contra los localizados hoy</span><small>Expansión; Wellhub</small></div>
     <div class="kpi"><b>5</b><span>sedes de UFC Gym en México; planeaba 35</span><small>México Emprende</small></div>
   </div>
 <ul>
+  <li><strong>Lo que hace crecer a Commando y a HYROX:</strong> coach al centro, un ambiente propio y gente que presume que va.</li>
   <li><strong>9Round quitó al coach del centro.</strong> Desde 2023 empuja un formato de autoservicio 24/7 con el coach opcional, y compró una marca de clases grupales para recuperar comunidad.</li>
   <li><strong>Sus quejas públicas son de cobros y cancelaciones</strong>, no del entrenamiento.</li>
   <li><strong>No es solo 9Round.</strong> Rumble se vendió por 6.7 millones de dólares junto con otra marca en 2025 y Title Boxing perdió más de 50 unidades.</li>
@@ -943,20 +1058,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   <h3>Los huecos que puede ocupar Unbroken</h3>
 <ol>
-  <li>Una hora de striking para quien empieza de cero, con sparring opcional.</li>
-  <li>Una marca de estudio, con reserva, seguimiento y comunidad, a precio intermedio.</li>
-  <li>Horarios de mediodía y domingo.</li>
+  <li>Un estudio aspiracional de striking en Coyoacán, hecho para quien empieza de cero y con sparring opcional.</li>
+  <li>El oriente de Calzada de Tlalpan y Coapa, donde ninguna de estas marcas tiene sede.</li>
+  <li>Clases ilimitadas por lo que otros cobran por cinco a ocho clases.</li>
   <li>Un programa pensado para mujeres principiantes.</li>
   <li>Clase de Kids en la tarde, cuando el estudio estaría vacío.</li>
   <li>Cobro y cancelación claros.</li>
 </ol>
 
-  <p><strong>Conclusión:</strong> hay hueco en la zona, pero el box fitness sin comunidad ya demostró que no se sostiene. La ventaja se construye en la marca y en el Customer Experience, que son las partes 3 y 7.</p>
+  <p><strong>Conclusión:</strong> el lugar está libre. Para ocuparlo, Unbroken tiene que verse, sonar y tratar a la gente como los estudios a los que hoy aspira. Eso se construye en la marca y en el Customer Experience, que son las partes 3 y 7.</p>
 </section>
 
 <section id="cliente">
   <h2><span class="rd">Parte 02</span>Cliente y segmentación</h2>
-  <p class="lead">El cliente ideal es una profesionista de 25 a 40 años que vive o trabaja a menos de 3 km, ya pagó un gimnasio y lo dejó, y nunca ha entrado a una academia de box o muay thai porque le intimida.</p>
+  <p class="lead">El cliente ideal es una profesionista de 25 a 40 años que vive o trabaja a menos de 3 km, ya pagó un gimnasio o un estudio y lo dejó, y nunca ha entrado a una academia de box o muay thai porque le intimida.</p>
 
   <h3>El ICP principal</h3>
 <div class="tw stack"><table>
@@ -965,8 +1080,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <tr><td>Quién</td><td data-l="Definición">Mujer en primer lugar; hombre profesionista en segundo</td><td data-l="Por qué">52.9% de la alcaldía son mujeres y su actividad física es la que más crece. 28% se siente intimidada en el gimnasio, contra 16% de los hombres</td></tr>
     <tr><td>Edad</td><td data-l="Definición">25 a 40 años</td><td data-l="Por qué">Los grupos de 20 a 29 son los más grandes de la alcaldía; el socio típico de gimnasio en México tiene de 26 a 35</td></tr>
     <tr><td>Dónde vive o trabaja</td><td data-l="Definición">A menos de 3 km: Xotepingo, Ciudad Jardín, Residencial Coyoacán, Avante, Educación, Atlántida, El Rosedal, Campestre Churubusco</td><td data-l="Por qué">Con 40 minutos de traslado al trabajo, nadie cruza la ciudad para una clase de una hora</td></tr>
-    <tr><td>Ingreso</td><td data-l="Definición">Hogar de ingreso medio-alto; profesionista o con carrera en curso</td><td data-l="Por qué">Ingreso promedio del hogar cercano a $38,700 al mes y 34% con licenciatura</td></tr>
+    <tr><td>Ingreso</td><td data-l="Definición">Hogar de ingreso medio-alto; profesionista o con carrera en curso</td><td data-l="Por qué">El hogar promedio de Coyoacán gana cerca de $38,700 al mes; Comercial es 4.6% de eso. 34% tiene licenciatura</td></tr>
     <tr><td>Historia con el ejercicio</td><td data-l="Definición">Ya pagó gimnasio, clases o un estudio y lo dejó</td><td data-l="Por qué">Sabe pagar una mensualidad; le faltó tiempo y algo que la hiciera volver</td></tr>
+    <tr><td>Con qué nos compara</td><td data-l="Definición">Commando, Síclo, un gimnasio HYROX o un estudio de pilates; no con la academia de box</td><td data-l="Por qué">Commando abrió en Coyoacán en 2025 y a menos de 3 km hay cerca de 20 estudios de pilates, yoga y ciclismo. Es hipótesis: se confirma en el formulario</td></tr>
     <tr><td>Qué busca</td><td data-l="Definición">Descargar estrés, sentirse fuerte y pertenecer a un grupo</td><td data-l="Por qué">Son los motivos que la prensa recoge entre mujeres que boxean. Se confirma con datos propios</td></tr>
     <tr><td>Qué la frena</td><td data-l="Definición">Miedo al golpe y a no estar a la altura</td><td data-l="Por qué">Las academias cercanas venden «aprender a pelear»</td></tr>
     <tr><td>Cuándo entrena</td><td data-l="Definición">Antes de las 9 de la mañana o de 6 a 9 de la noche</td><td data-l="Por qué">Vive en la zona y trabaja fuera</td></tr>
@@ -1044,6 +1160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <tr><td>La mayoría son mujeres</td><td data-l="Se confirma si">Más de 55% de los socios a 90 días</td><td data-l="De dónde sale el dato">Registro en el CRM</td></tr>
     <tr><td>Viven o trabajan cerca</td><td data-l="Se confirma si">70% a menos de 3 km</td><td data-l="De dónde sale el dato">Colonia o código postal en el formulario</td></tr>
     <tr><td>Vienen de otro gimnasio</td><td data-l="Se confirma si">60% ya había pagado uno</td><td data-l="De dónde sale el dato">Pregunta del formulario</td></tr>
+    <tr><td>Nos comparan con un estudio</td><td data-l="Se confirma si">Más de la mitad ha tomado clase en uno o lo menciona</td><td data-l="De dónde sale el dato">Formulario y plática de ventas</td></tr>
     <tr><td>Buscan descargar estrés</td><td data-l="Se confirma si">Es el motivo más repetido</td><td data-l="De dónde sale el dato">Plática de ventas y carta</td></tr>
     <tr><td>El miedo es el freno</td><td data-l="Se confirma si">Aparece en más de la mitad de las pláticas</td><td data-l="De dónde sale el dato">Resumen de llamadas con IA</td></tr>
     <tr><td>Entrenan temprano y de noche</td><td data-l="Se confirma si">Esas franjas se llenan primero</td><td data-l="De dónde sale el dato">Calendario de reservas</td></tr>
@@ -1052,7 +1169,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <ul>
   <li><strong>Lo que Meta sí dice:</strong> edad, sexo, zona y ubicación del anuncio, siempre en grupo. No dice quién es cada seguidor.</li>
-  <li><strong>Lo que dice el formulario:</strong> bastan cuatro preguntas: tu meta, si has entrenado antes, qué te ha frenado y tu colonia.</li>
+  <li><strong>Lo que dice el formulario:</strong> bastan cuatro preguntas: tu meta, dónde has entrenado antes, qué te ha frenado y tu colonia.</li>
   <li><strong>Lo que dicen la plática y la carta:</strong> el motivo de fondo, con sus palabras. Es lo más valioso y solo el estudio lo tiene.</li>
   <li><strong>La unidad de medida es el socio que sigue a los 90 días</strong>, no el lead barato.</li>
 </ul>
@@ -1064,7 +1181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   <h3>El sistema</h3>
 <figure>
-  <figcaption><b>Tres cosas que juntas nadie ofrece en la zona</b><span>Qué recibe un socio de Unbroken</span></figcaption>
+  <figcaption><b>Un entrenamiento, un coach que te acompaña y un grupo que te espera</b><span>Qué recibe un socio de Unbroken</span></figcaption>
   <div class="pil">
     <div><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M33.7,7.1 A25,25 0 0 1 43.0,9.5" stroke-width="7" stroke-linecap="butt"/><path d="M46.0,11.3 A25,25 0 0 1 52.7,18.0" stroke-width="7" stroke-linecap="butt"/><path d="M54.5,21.0 A25,25 0 0 1 56.9,30.3" stroke-width="7" stroke-linecap="butt"/><path d="M56.9,33.7 A25,25 0 0 1 54.5,43.0" stroke-width="7" stroke-linecap="butt"/><path d="M52.7,46.0 A25,25 0 0 1 46.0,52.7" stroke-width="7" stroke-linecap="butt"/><path d="M43.0,54.5 A25,25 0 0 1 33.7,56.9" stroke-width="7" stroke-linecap="butt"/><path d="M30.3,56.9 A25,25 0 0 1 21.0,54.5" stroke-width="7" stroke-linecap="butt"/><path d="M18.0,52.7 A25,25 0 0 1 11.3,46.0" stroke-width="7" stroke-linecap="butt"/><path d="M9.5,43.0 A25,25 0 0 1 7.1,33.7" stroke-width="7" stroke-linecap="butt"/><path d="M7.1,30.3 A25,25 0 0 1 9.5,21.0" stroke-width="7" stroke-linecap="butt"/><path d="M11.3,18.0 A25,25 0 0 1 18.0,11.3" stroke-width="7" stroke-linecap="butt"/><path d="M21.0,9.5 A25,25 0 0 1 30.3,7.1" stroke-width="7" stroke-linecap="butt"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="800" stroke="none" style="fill:#fff">12</text></svg><b>Entrenas</b><span>Doce HITs en 60 minutos: puños, patadas, rodillazos y acondicionamiento. El sparring es opcional.</span></div>
     <div><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 10h52v34H30L18 56V44H6z"/><path d="M19 27l9 9 17-17" stroke-width="4"/></svg><b>Te acompañan</b><span>Un coach conoce tu meta, te escribe cada dos semanas y nota cada avance.</span></div>
@@ -1077,26 +1194,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   <h3>Dónde nos paramos</h3>
 <figure>
-  <figcaption><b>Unbroken junta conocimiento real con una entrada fácil</b><span>Mapa de posicionamiento</span></figcaption>
+  <figcaption><b>Striking real con experiencia de estudio: el lugar que busca Unbroken</b><span>Mapa de posicionamiento</span></figcaption>
   <p class="axy">↑ Más conocimiento real de striking</p>
-  <div class="pos" role="img" aria-label="Unbroken queda solo arriba a la derecha: mucho conocimiento de striking y fácil de empezar. Las academias saben pero intimidan. Las franquicias y los gimnasios de bajo costo son accesibles pero sin ese conocimiento.">
-    <div style="--x:10%;--y:16%;--w:250px;--xm:9%;--ym:30%;--wm:118px"><span>Academias de box y muay thai<small>Saben, pero intimidan</small></span></div>
-    <div class="l us" style="--x:90%;--y:12%;--w:240px;--xm:90%;--ym:8%;--wm:190px"><span>UNBROKEN<small>Sistema de peleadores, hecho para principiantes</small></span></div>
-    <div class="l" style="--x:86%;--y:66%;--w:220px;--xm:90%;--ym:60%;--wm:140px"><span>Box fitness de franquicia<small>Accesible, sin coach al centro</small></span></div>
-    <div class="l" style="--x:77%;--y:86%;--w:200px;--xm:66%;--ym:86%;--wm:150px"><span>Gimnasios de bajo costo</span></div>
+  <div class="pos" role="img" aria-label="Unbroken busca el lugar de arriba a la derecha: striking real con experiencia de estudio. The Jab es el más cercano. Commando, Síclo y HYROX son la referencia en experiencia y entrenan otra cosa. Las academias saben de striking sin ser estudio.">
+    <div style="--x:7%;--y:13%;--w:260px;--xm:8%;--ym:21%;--wm:142px"><span>Academias de box y muay thai<small>Técnica real, sin experiencia de estudio</small></span></div>
+    <div class="l us" style="--x:93%;--y:8%;--w:260px;--xm:92%;--ym:4%;--wm:210px"><span>UNBROKEN<small>Sistema avalado por peleadores, con experiencia de estudio</small></span></div>
+    <div class="l" style="--x:76%;--y:36%;--w:190px;--xm:88%;--ym:36%;--wm:120px"><span>The Jab<small>Box en formato de estudio</small></span></div>
+    <div class="l" style="--x:74%;--y:57%;--w:190px;--xm:74%;--ym:51%;--wm:140px"><span>Eleva<small>Box entre cinco disciplinas</small></span></div>
+    <div style="--x:14%;--y:57%;--w:220px;--xm:9%;--ym:65%;--wm:126px"><span>Box fitness de franquicia<small>Circuito, sin coach al centro</small></span></div>
+    <div class="l" style="--x:95%;--y:80%;--w:250px;--xm:95%;--ym:73%;--wm:140px"><span>Commando, Síclo y HYROX<small>La referencia en experiencia</small></span></div>
+    <div style="--x:7%;--y:86%;--w:200px;--xm:8%;--ym:87%;--wm:110px"><span>Gimnasios de bajo costo</span></div>
   </div>
-  <p class="axx">Más fácil para quien nunca ha entrenado →</p>
-  <p class="src">Lectura cualitativa propia a partir de la investigación de competencia; no es una medición.</p>
+  <p class="axx">Más experiencia de estudio: marca, sala y comunidad →</p>
+  <p>La técnica está en las academias y la experiencia está en estudios que entrenan otra cosa. The Jab es el que más se acerca y queda a más de 6 km.</p>
+  <p class="src">Lectura cualitativa propia a partir de la investigación del mercado; no es una medición. La posición de Unbroken es la meta.</p>
 </figure>
 
 <div class="tw stack"><table>
-    <thead><tr><th scope="col">Diferenciador</th><th scope="col">Box fitness de franquicia</th><th scope="col">Unbroken</th><th scope="col">Se replica con</th></tr></thead>
+    <thead><tr><th scope="col">Lo que hace aspiracional a un estudio</th><th scope="col">Commando, Síclo y HYROX</th><th scope="col">Unbroken</th><th scope="col">Se replica con</th></tr></thead>
     <tbody>
-    <tr><td>Quién enseña</td><td data-l="Box fitness de franquicia">Entrenador de piso, hoy opcional</td><td data-l="Unbroken">Coaches formados en un sistema avalado por peleadores profesionales</td><td data-l="Se replica con">Certificación interna de coaches</td></tr>
-    <tr><td>Formato</td><td data-l="Box fitness de franquicia">Circuito sin horario, cada quien solo</td><td data-l="Unbroken">Una hora en grupo, doce HITs, con hora y coach</td><td data-l="Se replica con">Planes de clase escritos por semana</td></tr>
-    <tr><td>Venta</td><td data-l="Box fitness de franquicia">Clase gratis y contrato</td><td data-l="Unbroken">Una plática que escucha la meta de fondo</td><td data-l="Se replica con">Guion y embudo en el CRM</td></tr>
-    <tr><td>Permanencia</td><td data-l="Box fitness de franquicia">Depende del hábito de cada quien</td><td data-l="Unbroken">Seguimiento personal, carta, hitos y eventos</td><td data-l="Se replica con">Calendario de Customer Experience</td></tr>
-    <tr><td>Apoyo</td><td data-l="Box fitness de franquicia">Guía de nutrición genérica</td><td data-l="Unbroken">Nutrición y apoyo psicológico con aliados</td><td data-l="Se replica con">Convenio por local</td></tr>
+    <tr><td>Un entrenamiento con nombre</td><td data-l="Commando, Síclo y HYROX">Bootcamp, Taller y Bici en Commando; HYROX es la misma prueba en todo el mundo</td><td data-l="Unbroken">UBKN 12: doce HITs en 60 minutos</td><td data-l="Se replica con">Planes de clase escritos por semana</td></tr>
+    <tr><td>Un lenguaje propio</td><td data-l="Commando, Síclo y HYROX">Síclo usa frases de canciones mexicanas</td><td data-l="Unbroken">HIT 1, HIT 2 y «Hoy le ganas al de ayer»</td><td data-l="Se replica con">Guía de palabras para coaches, página y anuncios</td></tr>
+    <tr><td>Una sala que se siente</td><td data-l="Commando, Síclo y HYROX">Commando nació de la vida nocturna: música fuerte y barra de bebidas</td><td data-l="Unbroken">Propuesta: luz, música y un contador de HITs en pantalla</td><td data-l="Se replica con">Plano de sala, equipo de sonido y listas de música</td></tr>
+    <tr><td>Un número para presumir</td><td data-l="Commando, Síclo y HYROX">El tiempo de la carrera HYROX</td><td data-l="Unbroken">HITs acumulados: 100, 500 y 1,000</td><td data-l="Se replica con">Registro en recepción y en la app</td></tr>
+    <tr><td>Un coach con nombre</td><td data-l="Commando, Síclo y HYROX">Commando presenta a cada coach en su página</td><td data-l="Unbroken">Coaches formados en un sistema avalado por peleadores profesionales; leen tu carta y te escriben cada dos semanas</td><td data-l="Se replica con">Certificación interna de coaches</td></tr>
+    <tr><td>Un grupo</td><td data-l="Commando, Síclo y HYROX">HYROX se corre solo, en dobles o en relevos</td><td data-l="Unbroken">Running club, un evento cada trimestre y 2x1</td><td data-l="Se replica con">Calendario de Customer Experience</td></tr>
     </tbody>
   </table></div>
   <p>El conocimiento de los fundadores del estudio no se copia a un segundo local; un sistema escrito sí. La última columna es el manual de la futura expansión.</p>
@@ -1131,26 +1253,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <p class="note">«Ponte chingón» se queda fuera de los anuncios porque Meta prohíbe el lenguaje vulgar en la pauta. Entre las opciones en inglés conviene «Never Yield»: «Never Back Down» es el título de una película de artes marciales de 2008 y regresa la conversación a la pelea.</p>
 
   <h3>La oferta</h3>
-  <p>Las academias de la zona cobran de $570 a $1,000. Unbroken cobra $1,800, y esa diferencia se sostiene con cuatro cosas.</p>
+  <p>Por clases ilimitadas, un estudio de este tipo cobra $2,500 o más; una academia de la zona, de $570 a $1,000. Unbroken cobra $1,799. Quien viene de un estudio lo ve accesible. Quien viene de una academia necesita ver la diferencia, y esa diferencia se sostiene con cuatro cosas.</p>
 <figure>
-  <figcaption><b>Se cobra más porque da más certeza y cuesta menos esfuerzo</b><span>Arriba, lo que hay que subir; abajo, lo que hay que bajar</span></figcaption>
+  <figcaption><b>Vale más que una academia porque da más certeza y cuesta menos esfuerzo</b><span>Arriba, lo que hay que subir; abajo, lo que hay que bajar</span></figcaption>
   <div class="val"><b>Valor =</b><div class="frac">
-    <div><div class="c"><em>↑</em><b>El resultado que quiere</b>Sentirse fuerte, soltar el estrés y tener un grupo.</div><span>×</span><div class="c"><em>↑</em><b>Qué tan seguro lo ve</b>Avalado por peleadores, garantía de las primeras 8 clases y avances de socios reales.</div></div>
+    <div><div class="c"><em>↑</em><b>El resultado que quiere</b>Sentirse fuerte, soltar el estrés y tener un grupo.</div><span>×</span><div class="c"><em>↑</em><b>Qué tan seguro lo ve</b>Avalado por peleadores, garantía del primer mes y avances de socios reales.</div></div>
     <hr>
     <div><div class="c"><em>↓</em><b>Cuánto tarda</b>Una hora por clase y la primera recompensa cerca de la cuarta semana.</div><span>×</span><div class="c"><em>↓</em><b>Cuánto le cuesta empezar</b>Guantes incluidos, hora fija, cerca de casa y alguien que le escribe si falta.</div></div>
   </div></div>
   <p class="src">Ecuación de valor de Alex Hormozi, $100M Offers.</p>
 </figure>
 
+  <div class="call"><p><strong>El precio no va en el anuncio.</strong> Un estudio aspiracional enseña su sala, a sus coaches y a su gente. El precio se dice en la página y en la plática, junto con todo lo que incluye.</p></div>
 
   <h3>Planes y precios</h3>
 <figure>
-  <figcaption><b>Comercial pone la referencia y Élite es la mejor compra</b><span>Precios propuestos</span></figcaption>
+  <figcaption><b>Comercial pone la referencia y Élite es la mejor compra</b><span>Precios del estudio; Integral es propuesta</span></figcaption>
   <div class="plans">
-    <div class="plan full"><div class="row"><div><h4>Comercial</h4><div class="p">$1,800<small>al mes</small></div></div><ul><li>Clases ilimitadas de UBKN 12</li><li>Carta, seguimiento del coach, running club y eventos</li><li>Para quien quiere empezar mes a mes</li></ul></div></div>
-    <div class="plan"><h4>2x1</h4><div class="p">$1,300<small>por persona al mes</small></div><ul><li>Lo mismo que Comercial para dos personas que se inscriben juntas</li><li>$2,600 al mes entre las dos</li></ul><div class="who">Parejas, amistades, compañeros de trabajo</div></div>
-    <div class="plan"><h4>Kids</h4><div class="p">$1,300<small>al mes</small></div><ul><li>Clase en la tarde con su propio grupo</li><li>Técnica, juego y disciplina</li></ul><div class="who">Niñas y niños de la zona; edades por definir</div></div>
-    <div class="plan full inv"><div class="row"><div><h4>Élite, plan anual</h4><div class="p">$1,500<small>al mes, $18,000 al año</small></div></div><ul><li><strong>Paga 10 meses y entrena 12</strong></li><li>Inscripción, guantes y playera incluidos</li><li>En un pago o hasta 6 meses sin intereses</li></ul></div></div>
+    <div class="plan full"><div class="row"><div><h4>Comercial</h4><div class="p">$1,799<small>al mes</small></div></div><ul><li>Clases ilimitadas de UBKN 12</li><li>Carta, seguimiento del coach, running club y eventos</li><li>Para quien quiere empezar mes a mes</li></ul></div></div>
+    <div class="plan"><h4>2x1</h4><div class="p">$1,299<small>por persona al mes</small></div><ul><li>Lo mismo que Comercial para dos personas que se inscriben juntas</li><li>$2,598 al mes entre las dos</li></ul><div class="who">Parejas, amistades, compañeros de trabajo</div></div>
+    <div class="plan"><h4>Kids</h4><div class="p">$1,299<small>al mes</small></div><ul><li>Clase en la tarde con su propio grupo</li><li>Técnica, juego y disciplina</li></ul><div class="who">Niñas y niños de la zona; edades por definir</div></div>
+    <div class="plan full inv"><div class="row"><div><h4>Élite, plan anual</h4><div class="p">$1,500<small>al mes, $17,999 al año</small></div></div><ul><li><strong>Paga 10 meses y entrena 12</strong></li><li>Inscripción, guantes y playera incluidos</li><li>En un pago o hasta 6 meses sin intereses</li></ul></div></div>
     <div class="plan"><h4>Integral</h4><div class="p">$4,500+<small>al mes, hasta $5,500</small></div><ul><li>Comercial más nutrición cada mes y dos sesiones de apoyo psicológico</li><li>Plan personal revisado cada 90 días</li></ul><div class="who">Opcional; el precio depende de los aliados</div></div>
     <div class="plan"><h4>Primera clase</h4><div class="p">Gratis</div><ul><li>Una clase de UBKN 12 con guantes prestados</li><li>Antes, diez minutos de plática sobre tu meta</li></ul><div class="who">Todo interesado, una sola vez</div></div>
   </div>
@@ -1160,70 +1283,70 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <li><strong>2x1:</strong> un solo anuncio trae dos socios, así que el costo de traerlos se divide entre dos. Además se acompañan: quien hace un amigo en el gimnasio se queda más, con 40% menos riesgo de cancelar (TRP, 10,000 socios).</li>
   <li><strong>Kids:</strong> ocupa de 4 a 6 de la tarde, cuando el estudio estaría casi vacío, y pone a los papás dentro del estudio una hora por clase.</li>
   <li><strong>Integral:</strong> se ofrece en la plática del día 30, cuando la meta lo pide. Sube el ingreso por socio sin ocupar más lugares.</li>
-  <li><strong>Equipo de pelea:</strong> va aparte y por invitación. No es un plan comercial.</li>
+  <li><strong>Equipo de pelea:</strong> va aparte, por invitación, y cuesta $1,499 al mes. No es un plan comercial.</li>
 </ul>
 
   <h3>Socio fundador</h3>
 <figure>
-  <figcaption><b>Un fundador entra con $2,498 y precio fijo por un año</b><span>Primer pago de lista contra primer pago de fundador</span></figcaption>
+  <figcaption><b>Un fundador entra con $1,799 y precio fijo por un año</b><span>Primer pago de lista contra primer pago de fundador</span></figcaption>
   <table class="cmp">
     <thead><tr><th scope="col">Plan Comercial</th><th scope="col">Precio de lista</th><th scope="col">Socio fundador</th></tr></thead>
     <tbody>
-    <tr><td>Inscripción</td><td>$1,000</td><td>$699</td></tr>
-    <tr><td>Primera mensualidad</td><td>$1,800</td><td>$1,799</td></tr>
+    <tr><td>Inscripción</td><td>$999</td><td>Sin costo</td></tr>
+    <tr><td>Primera mensualidad</td><td>$1,799</td><td>$1,799</td></tr>
     <tr><td>Guantes</td><td>Incluidos</td><td>Incluidos</td></tr>
     <tr><td>Mismo precio por 12 meses</td><td>No</td><td>Sí</td></tr>
-    <tr><td>Garantía de las primeras 8 clases</td><td>No</td><td>Sí</td></tr>
-    <tr class="tot"><td>Hoy paga</td><td>$2,800</td><td>$2,498</td></tr>
+    <tr><td>Garantía del primer mes</td><td>No</td><td>Sí</td></tr>
+    <tr class="tot"><td>Hoy paga</td><td>$2,798</td><td>$1,799</td></tr>
     </tbody>
   </table>
-  <p class="src">Cupo propuesto: 50 lugares o hasta el 31 de enero de 2027, lo que ocurra primero.</p>
+  <p class="src">Cupo: 50 lugares o hasta el 31 de enero de 2027, lo que ocurra primero.</p>
 </figure>
 
-  <p>La rebaja es chica a propósito: $302 en total. Lo que hace atractivo entrar hoy son los guantes, el precio fijo, la garantía y un cupo que sí se cierra. Una rebaja grande se vuelve el precio que todos esperan después.</p>
-  <div class="say1"><p>«Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos la inscripción.»</p></div>
-  <p>Esa es la garantía propuesta. Quita el riesgo de empezar y empuja lo que más hace que alguien se quede: venir dos veces por semana.</p>
+  <p>El fundador se ahorra la inscripción, $999. La mensualidad no se rebaja, porque un precio rebajado se vuelve el que todos esperan después. Lo que hace atractivo entrar hoy son los guantes, el precio fijo, la garantía y un cupo que sí se cierra.</p>
+  <div class="say1"><p>«Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos tu primer mes.»</p></div>
+  <p>Esa es la garantía. Quita el riesgo de empezar y empuja lo que más hace que alguien se quede: venir dos veces por semana.</p>
 
   <h3>Por qué el anual va primero</h3>
 <figure>
-  <figcaption><b>El primer pago de Élite deja nueve veces más que el de una mensualidad</b><span>En qué se va el primer pago, en pesos; las dos barras usan la misma escala</span></figcaption>
+  <figcaption><b>El primer pago de Élite deja más de dieciséis veces lo que deja una mensualidad</b><span>En qué se va el primer pago, en pesos; las dos barras usan la misma escala</span></figcaption>
   <div class="leg"><span><i style="--c:#3f3f3f;--b:#666"></i>Anuncios</span><span><i style="--c:#747474;--b:#666"></i>Comisión de venta</span><span><i style="--c:#adadad;--b:#666"></i>Comisión de cobro</span><span><i style="--c:#ffffff;--b:#666"></i>Queda en el estudio</span></div>
   <div class="stk">
-    <div><div class="hd"><span>Élite, anual a 6 meses sin intereses</span><b>$18,000</b></div><div class="b" style="--w:100.0%"><i style="--f:800;--c:#3f3f3f" data-t="Anuncios: $800"></i><i style="--f:720;--c:#747474" data-t="Venta: $720"></i><i style="--f:2339;--c:#adadad" data-t="Cobro: $2,339"></i><i style="--f:14141;--c:#ffffff" data-t="Queda: $14,141"></i></div><dl><div style="display:contents"><dt>Anuncios</dt><dd>$800</dd></div><div style="display:contents"><dt>Venta</dt><dd>$720</dd></div><div style="display:contents"><dt>Cobro</dt><dd>$2,339</dd></div><div style="display:contents"><dt>Queda</dt><dd>$14,141</dd></div></dl></div>
-    <div><div class="hd"><span>Comercial, primer pago de fundador</span><b>$2,498</b></div><div class="b" style="--w:13.9%"><i style="--f:800;--c:#3f3f3f" data-t="Anuncios: $800"></i><i style="--f:100;--c:#747474" data-t="Venta: $100"></i><i style="--f:106;--c:#adadad" data-t="Cobro: $106"></i><i style="--f:1492;--c:#ffffff" data-t="Queda: $1,492"></i></div><dl><div style="display:contents"><dt>Anuncios</dt><dd>$800</dd></div><div style="display:contents"><dt>Venta</dt><dd>$100</dd></div><div style="display:contents"><dt>Cobro</dt><dd>$106</dd></div><div style="display:contents"><dt>Queda</dt><dd>$1,492</dd></div></dl></div>
+    <div><div class="hd"><span>Élite, anual a 6 meses sin intereses</span><b>$17,999</b></div><div class="b" style="--w:100.0%"><i style="--f:800;--c:#3f3f3f" data-t="Anuncios: $800"></i><i style="--f:720;--c:#747474" data-t="Venta: $720"></i><i style="--f:2339;--c:#adadad" data-t="Cobro: $2,339"></i><i style="--f:14140;--c:#ffffff" data-t="Queda: $14,140"></i></div><dl><div style="display:contents"><dt>Anuncios</dt><dd>$800</dd></div><div style="display:contents"><dt>Venta</dt><dd>$720</dd></div><div style="display:contents"><dt>Cobro</dt><dd>$2,339</dd></div><div style="display:contents"><dt>Queda</dt><dd>$14,140</dd></div></dl></div>
+    <div><div class="hd"><span>Comercial, primer pago de fundador</span><b>$1,799</b></div><div class="b" style="--w:10.0%"><i style="--f:800;--c:#3f3f3f" data-t="Anuncios: $800"></i><i style="--f:72;--c:#747474" data-t="Venta: $72"></i><i style="--f:77;--c:#adadad" data-t="Cobro: $77"></i><i style="--f:850;--c:#ffffff" data-t="Queda: $850"></i></div><dl><div style="display:contents"><dt>Anuncios</dt><dd>$800</dd></div><div style="display:contents"><dt>Venta</dt><dd>$72</dd></div><div style="display:contents"><dt>Cobro</dt><dd>$77</dd></div><div style="display:contents"><dt>Queda</dt><dd>$850</dd></div></dl></div>
   </div>
-  <p>Los $14,141 que deja Élite pagan los anuncios de 17 socios más. Los $1,492 de la mensualidad, los de uno.</p>
+  <p>Los $14,140 que deja Élite pagan los anuncios de 17 socios más. Los $850 de la mensualidad, los de uno.</p>
   <p class="src">Supuestos: $800 de anuncios por socio (escenario moderado), 4% de comisión de venta y tarifas de Mercado Pago (3.49% + $4; a 6 meses, 7.69% adicional; más IVA). Faltan por restar guantes, playera y operación.</p>
 </figure>
 
 <figure>
-  <figcaption><b>A $18,000 el anual cobra más que el promedio mes a mes; a $15,600 cobra menos</b><span>Mensualidades de $1,800 que paga en promedio un socio durante su primer año</span></figcaption>
+  <figcaption><b>A $17,999 el anual cobra más que el promedio mes a mes; a $15,600 cobra menos</b><span>Mensualidades de $1,799 que paga en promedio un socio durante su primer año</span></figcaption>
   <div class="bars">
     <div class="dim"><span>Mes a mes<small>con 90% de permanencia</small></span><i style="--w:70.3%"></i><b>7.2</b></div>
-    <div class="dim"><span>Anual de $15,600</span><i style="--w:84.9%"></i><b>8.7</b></div>
+    <div class="dim"><span>Anual de $15,600</span><i style="--w:85.0%"></i><b>8.7</b></div>
     <div class="dim"><span>Mes a mes<small>con 95% de permanencia</small></span><i style="--w:90.1%"></i><b>9.2</b></div>
-    <div><span>Anual de $18,000</span><i style="--w:98.0%"></i><b>10.0</b></div>
+    <div><span>Anual de $17,999</span><i style="--w:98.0%"></i><b>10.0</b></div>
     <div class="dim"><span>Mes a mes<small>con 97% de permanencia</small></span><i style="--w:100.0%"></i><b>10.2</b></div>
   </div>
-  <p>Con 95% de permanencia, un socio mes a mes paga en promedio 9.2 mensualidades en el año. Élite a $18,000 cobra 10 y por adelantado, así que el descuento no cuesta. A $15,600 cobraría 8.7. Por eso la propuesta es $18,000.</p>
+  <p>Con 95% de permanencia, un socio mes a mes paga en promedio 9.2 mensualidades en el año. Élite cobra 10 y por adelantado, así que el descuento no cuesta. A $15,600 cobraría 8.7. Por eso el precio es $17,999.</p>
   <p class="src">Cálculo propio: suma de la probabilidad de seguir activo cada mes durante doce meses.</p>
 </figure>
 
 <figure>
-  <figcaption><b>Hasta 6 meses sin intereses, Élite sigue siendo buen negocio</b><span>Lo que recibe el estudio de una anualidad de $18,000 según la forma de pago</span></figcaption>
+  <figcaption><b>Hasta 6 meses sin intereses, Élite sigue siendo buen negocio</b><span>Lo que recibe el estudio de una anualidad de $17,999 según la forma de pago</span></figcaption>
   <div class="bars">
-    <div><span>Transferencia</span><i style="--w:100.0%"></i><b>$18,000</b></div>
-    <div><span>Tarjeta, un pago</span><i style="--w:95.9%"></i><b>$17,267</b></div>
-    <div><span>3 meses sin intereses</span><i style="--w:90.5%"></i><b>$16,287</b></div>
-    <div><span>6 meses sin intereses</span><i style="--w:87.0%"></i><b>$15,661</b></div>
-    <div class="dim"><span>9 meses sin intereses</span><i style="--w:82.9%"></i><b>$14,930</b></div>
-    <div class="dim"><span>12 meses sin intereses</span><i style="--w:81.0%"></i><b>$14,575</b></div>
+    <div><span>Transferencia</span><i style="--w:100.0%"></i><b>$17,999</b></div>
+    <div><span>Tarjeta, un pago</span><i style="--w:95.9%"></i><b>$17,266</b></div>
+    <div><span>3 meses sin intereses</span><i style="--w:90.5%"></i><b>$16,286</b></div>
+    <div><span>6 meses sin intereses</span><i style="--w:87.0%"></i><b>$15,660</b></div>
+    <div class="dim"><span>9 meses sin intereses</span><i style="--w:82.9%"></i><b>$14,929</b></div>
+    <div class="dim"><span>12 meses sin intereses</span><i style="--w:81.0%"></i><b>$14,574</b></div>
   </div>
   <p>A 12 meses la comisión se lleva casi dos mensualidades. La propuesta es ofrecer transferencia, un pago o hasta 6 meses.</p>
   <p class="src">Tarifas publicadas por Mercado Pago, más IVA; se confirman en la cuenta del estudio. El estudio recibe el total aunque el socio pague a meses.</p>
 </figure>
 
-  <div class="call"><p><strong>Cuidado con la caja:</strong> el anual se cobra hoy y se entrega en doce meses. Para decidir cuánto gastar, cada anualidad cuenta como $1,500 al mes, no como $18,000 de golpe.</p></div>
+  <div class="call"><p><strong>Cuidado con la caja:</strong> el anual se cobra hoy y se entrega en doce meses. Para decidir cuánto gastar, cada anualidad cuenta como $1,500 al mes, no como $17,999 de golpe.</p></div>
 
   <h3>Cuántos socios pagan la operación</h3>
 <figure>
@@ -1232,15 +1355,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <label for="costo-fijo"><span>Costo fijo del estudio al mes</span><output id="costo-ver" for="costo-fijo">$120,000</output></label>
     <input type="range" id="costo-fijo" min="60000" max="240000" step="5000" value="120000" aria-describedby="costo-min">
     <div class="bars" id="costo-bars">
-      <div class="dim"><span>Todos en 2x1 o Kids<small>$1,300 por socio</small></span><i data-p="1300" style="--w:50.4%"></i><b>93</b></div>
+      <div class="dim"><span>Todos en 2x1 o Kids<small>$1,299 por socio</small></span><i data-p="1299" style="--w:50.3%"></i><b>93</b></div>
       <div class="dim"><span>Todos en Élite<small>$1,500 por socio</small></span><i data-p="1500" style="--w:43.3%"></i><b>80</b></div>
-      <div><span>Mezcla de planes<small>$1,570 por socio</small></span><i data-p="1570" style="--w:41.7%"></i><b>77</b></div>
-      <div class="dim"><span>Todos en Comercial<small>$1,800 por socio</small></span><i data-p="1800" style="--w:36.3%"></i><b>67</b></div>
+      <div><span>Mezcla de planes<small>$1,569 por socio</small></span><i data-p="1569" style="--w:41.7%"></i><b>77</b></div>
+      <div class="dim"><span>Todos en Comercial<small>$1,799 por socio</small></span><i data-p="1799" style="--w:36.3%"></i><b>67</b></div>
     </div>
     <p id="costo-min" style="margin:0;font-size:14px;max-width:none">Con 100 socios, el precio que apenas cubre la operación es <strong id="costo-precio">$1,200</strong> al mes.</p>
   </div>
-  <p>Con esa mezcla, $80,000 de costo piden 51 socios; $160,000 piden 102, y $200,000 piden 128. El precio mínimo sale de dividir el costo entre los socios que caben; el máximo lo pone el mercado, que en la zona llega a $2,400.</p>
-  <p class="src">Mezcla supuesta: 40% Comercial, 35% Élite, 25% 2x1 y Kids, que da $1,570 por socio al mes. No incluye ventas de tienda ni Integral.</p>
+  <p>Con esa mezcla, $80,000 de costo piden 51 socios; $160,000 piden 102, y $200,000 piden 128. El precio mínimo sale de dividir el costo entre los socios que caben; el máximo lo pone el mercado, y el estudio más parecido cobra $2,500.</p>
+  <p class="src">Mezcla supuesta: 40% Comercial, 35% Élite, 25% 2x1 y Kids, que da $1,569 por socio al mes. No incluye ventas de tienda ni Integral.</p>
 </figure>
 
 
@@ -1420,12 +1543,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <tr class="big"><th scope="row">Costo por socio<small>solo anuncios</small></th><td>$2,500</td><td class="m">$800</td><td>$400</td></tr>
     <tr><th scope="row">Socios al mes con $6,000</th><td>2</td><td class="m">7</td><td>15</td></tr>
     <tr><th scope="row">Socios al mes con $10,000</th><td>4</td><td class="m">12</td><td>25</td></tr>
-    <tr><th scope="row">Queda del primer pago<small>fundador, $2,498</small></th><td>−$208</td><td class="m">$1,492</td><td>$1,892</td></tr>
-    <tr><th scope="row">Queda si paga el año<small>Élite, $18,000</small></th><td>$12,441</td><td class="m">$14,141</td><td>$14,541</td></tr>
+    <tr><th scope="row">Queda del primer pago<small>fundador, $1,799</small></th><td>−$850</td><td class="m">$850</td><td>$1,250</td></tr>
+    <tr><th scope="row">Queda si paga el año<small>Élite, $17,999</small></th><td>$12,440</td><td class="m">$14,140</td><td>$14,540</td></tr>
     <tr class="use"><th scope="row">Para qué se usa</th><td>Calcular el dinero de enero y febrero</td><td class="m">Fijar las metas de este plan</td><td>Saber hasta dónde se puede llegar</td></tr>
     </tbody>
   </table>
-  <p>En el conservador, el anuncio se paga con la segunda mensualidad del socio. Si se queda 12 meses paga $21,600, más de ocho veces lo que costó traerlo. El riesgo es la velocidad: 4 socios al mes.</p>
+  <p>En el conservador, el anuncio se paga con la segunda mensualidad del socio. Si se queda 12 meses paga $21,588, más de ocho veces lo que costó traerlo. El riesgo es la velocidad: 4 socios al mes.</p>
   <p class="src">Lo que queda es después de anuncio, comisión de venta y comisión de cobro; falta restar guantes, playera y operación. Los costos van redondeados (el moderado da $786) y Meta cobra IVA aparte. Los 12 meses son la mediana de un estudio boutique (HFA 2026).</p>
 </figure>
 
@@ -1465,12 +1588,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <figcaption><b>La zona ayuda; ser nuevos y abrir en enero encarece</b><span>Qué mueve el costo de un socio alrededor del estudio</span></figcaption>
   <div class="lanes zf">
     <div class="lane"><h4>↓ Abarata</h4><ul>
-      <li><strong>No hay competencia directa.</strong> Ningún estudio a 4 km anuncia striking para principiantes.</li>
+      <li><strong>Hay poca competencia directa.</strong> A menos de 5 km ningún estudio tiene el striking como centro; Eleva ofrece box entre otras cuatro disciplinas.</li>
       <li><strong>El ingreso.</strong> Los hogares de Coyoacán ganan 49% más que el promedio nacional.</li>
       <li><strong>Hay público cerca.</strong> Unas 320 mil personas viven a menos de 3 km; el Tren Ligero y tres universidades quedan a menos de 2 km.</li>
     </ul></div>
     <div class="lane"><h4>↑ Encarece</h4><ul>
-      <li><strong>El precio.</strong> $1,800 contra $570 a $1,000 de las academias cercanas. Se responde con el coach que da seguimiento y con el plan anual.</li>
+      <li><strong>Verse como academia.</strong> Junto a una de $570 a $1,000, $1,799 parece caro; junto a un estudio de $2,500 o más, no. El anuncio enseña sala, coach y grupo.</li>
       <li><strong>La marca nueva.</strong> Aún no hay reseñas. Se le pide una a cada fundador en su primera semana.</li>
       <li><strong>Enero.</strong> Todos los gimnasios se anuncian a la vez. Se arranca con $6,000 y se sube al encontrar el anuncio ganador.</li>
     </ul></div>
@@ -1520,7 +1643,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div><i style="--h:180px;--c:#fff;--t:#000">$20,000 a $25,000</i><b>Al llegar a 80 socios</b><span>Llenar las horas que sigan con lugares.</span></div>
   </div>
   <p>Regla: los anuncios no pasan de 20% del ingreso mensual por membresías, y solo se sube si el costo por socio está debajo de $1,000.</p>
-  <p class="src">Con $1,570 de ingreso promedio por socio, 50 socios dan $78,500 al mes, y 20% son $15,700.</p>
+  <p class="src">Con $1,569 de ingreso promedio por socio, 50 socios dan unos $78,500 al mes, y 20% son unos $15,700.</p>
 </figure>
 
 <figure>
@@ -1558,8 +1681,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <s style="--x:96.15%;--c:#6a6a6a"></s><s style="--x:30.77%;--c:#a8a8a8"></s><s style="--x:15.38%;--c:#ffffff"></s>
     <div class="pin l" style="--x:15.38%"><span>Optimista</span> <span>$400</span></div><div class="pin" style="--x:30.77%"><span>Moderado</span> <span>$800</span></div><div class="pin r"><span>Conservador</span> <span>$2,500</span></div>
     <div><i style="--c:#fff"></i><b>Menos de $1,000</b>Se sube al siguiente escalón cuando se cumple la meta de socios.</div>
-    <div><i style="--c:#8a8a8a"></i><b>$1,000 a $1,800</b>Se mantiene el gasto y se arregla el paso más débil.</div>
-    <div><i style="--c:#3f3f3f"></i><b>Más de $1,800</b>El primer mes es parte de la prueba. Si el segundo sigue igual, se detiene y se revisan respuesta, guion y oferta.</div>
+    <div><i style="--c:#8a8a8a"></i><b>$1,000 a $1,799</b>Se mantiene el gasto y se arregla el paso más débil.</div>
+    <div><i style="--c:#3f3f3f"></i><b>Más de $1,799</b>El primer mes es parte de la prueba. Si el segundo sigue igual, se detiene y se revisan respuesta, guion y oferta.</div>
   </div>
   <p>El tope es una mensualidad por socio nuevo.</p>
 </figure>
@@ -1649,11 +1772,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <figure>
   <figcaption><b>Élite siempre va primero; nunca se baja el precio del mismo plan</b><span>Orden en que se ofrecen los planes</span></figcaption>
   <div class="dwn">
-    <div class="on" style="--i:0"><b>Élite<small>$18,000 al año</small></b><span>«Tu meta es a seis meses. Te conviene el año completo: pagas diez y entrenas doce.»</span></div>
+    <div class="on" style="--i:0"><b>Élite<small>$17,999 al año</small></b><span>«Tu meta es a seis meses. Te conviene el año completo: pagas diez y entrenas doce.»</span></div>
     <span style="--i:1">Si hoy no puede</span>
-    <div style="--i:1"><b>Comercial<small>$1,800 al mes</small></b><span>«Empieza mes a mes. En tu plática del día 30 vemos si te conviene el año.»</span></div>
+    <div style="--i:1"><b>Comercial<small>$1,799 al mes</small></b><span>«Empieza mes a mes. En tu plática del día 30 vemos si te conviene el año.»</span></div>
     <span style="--i:2">Si el precio pesa</span>
-    <div style="--i:2"><b>2x1<small>$1,300 por persona</small></b><span>«¿Con quién te gustaría venir?»</span></div>
+    <div style="--i:2"><b>2x1<small>$1,299 por persona</small></b><span>«¿Con quién te gustaría venir?»</span></div>
     <span style="--i:3">Si todavía no decide</span>
     <div style="--i:3"><b>Fecha de seguimiento</b><span>«¿Te marco el jueves para ver cómo te sientes después de la clase?»</span></div>
   </div>
@@ -1662,7 +1785,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="tw stack"><table>
     <thead><tr><th scope="col">Lo que dice</th><th scope="col">Lo que hay detrás</th><th scope="col">Qué se responde</th></tr></thead>
     <tbody>
-    <tr><td>«Está caro»</td><td data-l="Lo que hay detrás">Lo compara con un gimnasio de aparatos</td><td data-l="Qué se responde">«¿Comparado con qué? Aquí hay un coach que te da seguimiento, guantes y eventos. En Élite sale en $1,500 al mes.»</td></tr>
+    <tr><td>«Está caro»</td><td data-l="Lo que hay detrás">Lo compara con un gimnasio de aparatos</td><td data-l="Qué se responde">«¿Comparado con qué? Un estudio de este tipo cobra $2,500 o más por clases ilimitadas. Aquí son $1,799, con guantes y un coach que te da seguimiento.»</td></tr>
+    <tr><td>«Ya voy a otro estudio»</td><td data-l="Lo que hay detrás">Le gusta lo que hace y busca algo distinto</td><td data-l="Qué se responde">«Qué bueno, no tienes que dejarlo. Ven a tu primera clase: aquí además aprendes técnica.»</td></tr>
     <tr><td>«No tengo tiempo»</td><td data-l="Lo que hay detrás">Teme fallar otra vez</td><td data-l="Qué se responde">«Son dos horas a la semana. ¿Qué dos días te quedan mejor? Te los aparto.»</td></tr>
     <tr><td>«Lo tengo que pensar»</td><td data-l="Lo que hay detrás">Falta una respuesta</td><td data-l="Qué se responde">«Claro. ¿Qué te falta saber para decidir?» Y se agenda fecha.</td></tr>
     <tr><td>«Nunca he entrenado»</td><td data-l="Lo que hay detrás">Miedo a hacer el ridículo</td><td data-l="Qué se responde">«Para eso está hecho. Tu primera clase es a tu nivel y con un coach al lado.»</td></tr>
@@ -1672,17 +1796,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   <h3>Lo que cambia con el anual</h3>
 <figure>
-  <figcaption><b>Tres anualidades por cada doce socios nuevos multiplican la caja por 2.5</b><span>Dinero cobrado en el mes con 12 socios nuevos</span></figcaption>
+  <figcaption><b>Tres anualidades por cada doce socios nuevos multiplican la caja por más de tres</b><span>Dinero cobrado en el mes con 12 socios nuevos</span></figcaption>
   <div class="bars">
-    <div class="dim"><span>Ninguno en Élite</span><i style="--w:24.4%"></i><b>$29,976</b></div>
-    <div><span>3 de 12 en Élite</span><i style="--w:62.2%"></i><b>$76,482</b></div>
-    <div><span>6 de 12 en Élite</span><i style="--w:100.0%"></i><b>$122,988</b></div>
+    <div class="dim"><span>Ninguno en Élite</span><i style="--w:18.2%"></i><b>$21,588</b></div>
+    <div><span>3 de 12 en Élite</span><i style="--w:59.1%"></i><b>$70,188</b></div>
+    <div><span>6 de 12 en Élite</span><i style="--w:100.0%"></i><b>$118,788</b></div>
   </div>
   <p>Una sola anualidad cubre casi dos meses de anuncios a $10,000.</p>
-  <p class="src">Primer pago de fundador, $2,498; Élite, $18,000, antes de comisiones.</p>
+  <p class="src">Primer pago de fundador, $1,799; Élite, $17,999, antes de comisiones.</p>
 </figure>
 
-  <p><strong>Comisión propuesta:</strong> 4% del primer pago, es decir $100 por una mensualidad y $720 por una anualidad. La mitad se paga al inscribir y la otra mitad cuando ese socio llega a su octava clase. Así conviene vender el anual y conviene que el socio venga.</p>
+  <p><strong>Comisión propuesta:</strong> 4% del primer pago, es decir $72 por una mensualidad y $720 por una anualidad. La mitad se paga al inscribir y la otra mitad cuando ese socio llega a su octava clase. Así conviene vender el anual y conviene que el socio venga.</p>
 
   <h3>Preparación de Charly</h3>
 <figure>
@@ -1691,7 +1815,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div><b>El sistema</b>Explicarlo en un minuto, sin hablar de pelea.</div>
     <div><b>El guion</b>Los seis pasos, en orden y sin leer.</div>
     <div><b>Élite</b>Precio, formas de pago y por qué conviene el año.</div>
-    <div><b>Las dudas</b>Las cuatro respuestas, con sus palabras.</div>
+    <div><b>Las dudas</b>Las seis respuestas, con sus palabras.</div>
     <div><b>Simulacro</b>Una venta completa, grabada y comentada.</div>
   </div>
   <p>Después, cada semana se escuchan dos llamadas reales y se corrige una sola cosa.</p>
@@ -1728,11 +1852,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="top"><i></i><i></i><i></i></div>
       <nav><div class="lg"><img src="logo.jpg" alt=""></div><span>Quiénes somos</span><span>Agenda</span><span>Tienda</span><span>Promociones</span><span>Blog</span><span class="k nb" style="position:static">5</span></nav>
       <div class="hero an"><span class="nb">1</span><b>Ven y conoce el sistema inquebrantable.</b><span>60 minutos de box, muay thai, kickboxing y acondicionamiento. Tú decides hasta dónde llegas.</span><span class="wbtn">Agenda tu primera clase</span></div>
-      <div class="wpl an"><span class="nb">2</span><div class="f">Comercial <b style="margin-right:26px">$1,800</b></div><div>2x1 <b>$1,300</b></div><div>Kids <b>$1,300</b></div><div class="f i">Élite, anual <b>$1,500</b></div></div>
+      <div class="wpl an"><span class="nb">2</span><div class="f">Comercial <b style="margin-right:26px">$1,799</b></div><div>2x1 <b>$1,299</b></div><div>Kids <b>$1,299</b></div><div class="f i">Élite, anual <b>$17,999</b></div></div>
       <div class="wag an"><span class="nb" style="top:-3px">3</span><b>Agenda de la semana</b><div><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i class="o"></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i class="o"></i><i class="o"></i><i></i><i></i><i class="o"></i><i class="o"></i></div></div>
       <div class="wsh an"><span class="nb" style="top:-3px">4</span><b>Tienda</b><div><img src="playera-ubkn.jpg" alt=""><img src="playera-unbroken.jpg" alt=""><img src="playera-negra.jpg" alt=""></div></div>
     </div>
-    <div class="phn" aria-hidden="true"><div class="lg"><img src="logo.jpg" alt=""></div><b class="t">Ven y conoce el sistema inquebrantable.</b><span>60 minutos. Tú decides hasta dónde llegas.</span><span class="wbtn">Agenda tu primera clase</span><div class="wpl"><div>Comercial <b>$1,800</b></div><div>2x1 <b>$1,300</b></div><div>Kids <b>$1,300</b></div><div class="i">Élite <b>$1,500</b></div></div></div>
+    <div class="phn" aria-hidden="true"><div class="lg"><img src="logo.jpg" alt=""></div><b class="t">Ven y conoce el sistema inquebrantable.</b><span>60 minutos. Tú decides hasta dónde llegas.</span><span class="wbtn">Agenda tu primera clase</span><div class="wpl"><div>Comercial <b>$1,799</b></div><div>2x1 <b>$1,299</b></div><div>Kids <b>$1,299</b></div><div class="i">Élite <b>$17,999</b></div></div></div>
   </div>
   <ol class="key">
     <li>Una promesa y un botón. Todo lleva a agendar la primera clase.</li>
@@ -1793,11 +1917,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <figure>
   <figcaption><b>De 90% a 97% de permanencia, un mismo socio vale más del triple</b><span>Ingreso que deja un socio según cuántos siguen de un mes al otro</span></figcaption>
   <div class="bars">
-    <div class="dim"><span>90% cada mes<small>10 meses en promedio</small></span><i style="--w:30.0%"></i><b>$18,000</b></div>
-    <div><span>95% cada mes<small>20 meses</small></span><i style="--w:60.0%"></i><b>$36,000</b></div>
-    <div><span>97% cada mes<small>33 meses</small></span><i style="--w:100.0%"></i><b>$60,000</b></div>
+    <div class="dim"><span>90% cada mes<small>10 meses en promedio</small></span><i style="--w:30.0%"></i><b>$17,990</b></div>
+    <div><span>95% cada mes<small>20 meses</small></span><i style="--w:60.0%"></i><b>$35,980</b></div>
+    <div><span>97% cada mes<small>33 meses</small></span><i style="--w:100.0%"></i><b>$59,967</b></div>
   </div>
-  <p class="src">Mensualidad de $1,800, antes de costos. Como referencia, la mediana de un estudio boutique es de 12 meses (HFA 2026).</p>
+  <p class="src">Mensualidad de $1,799, antes de costos. Como referencia, la mediana de un estudio boutique es de 12 meses (HFA 2026).</p>
 </figure>
 
 <figure>
@@ -2136,7 +2260,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <tr><td>Conoce el sistema</td><td>Citas que llegan</td><td>65%, luego 70%</td></tr>
     <tr><td>Se inscribe</td><td>Primeras clases que terminan en inscripción</td><td>50%</td></tr>
     <tr><td><span class="rep">Se inscribe</span></td><td>Leads que terminan inscritos</td><td>14%, luego 20%</td></tr>
-    <tr><td><span class="rep">Se inscribe</span></td><td>Costo por socio nuevo</td><td>$800, tope $1,800</td></tr>
+    <tr><td><span class="rep">Se inscribe</span></td><td>Costo por socio nuevo</td><td>$800, tope $1,799</td></tr>
     <tr><td><span class="rep">Se inscribe</span></td><td>Inscripciones en Élite</td><td>3 de cada 12</td></tr>
     <tr><td>Arranca</td><td>Socios nuevos con 8 clases en el mes</td><td>70%</td></tr>
     <tr><td><span class="rep">Arranca</span></td><td>Cartas escritas en la primera semana</td><td>80%</td></tr>
@@ -2155,14 +2279,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="tw stack"><table>
     <thead><tr><th scope="col">Decisión</th><th scope="col">Propuesta</th><th scope="col">Quién</th></tr></thead>
     <tbody>
-    <tr><td>Precio del plan anual</td><td data-l="Propuesta">$18,000, que son 10 mensualidades. A $15,600 cada anualidad deja $2,400 menos</td><td data-l="Quién">Raúl</td></tr>
-    <tr><td>Primer pago de fundador</td><td data-l="Propuesta">$2,498, que es la suma de $699 y $1,799. Para anunciar $2,399, la inscripción tendría que bajar a $600</td><td data-l="Quién">Raúl</td></tr>
-    <tr><td>Cómo funciona el 2x1</td><td data-l="Propuesta">$1,300 por persona. Conviene llamarlo Dúo en público, porque «2x1» promete que uno de los dos no paga</td><td data-l="Quién">Raúl y Arturo</td></tr>
+    <tr><td>Cuándo sube el precio de lista</td><td data-l="Propuesta">Hay espacio hasta unos $2,500, lo que cobra The Jab. Subirlo solo para socios nuevos cuando las clases de la noche pasen de 80% de ocupación; los fundadores conservan el suyo 12 meses</td><td data-l="Quién">Raúl</td></tr>
+    <tr><td>Cómo se ve y suena la sala</td><td data-l="Propuesta">Luz, música y un contador de HITs en pantalla, listos antes de la primera clase</td><td data-l="Quién">Momentu y Raúl</td></tr>
+    <tr><td>Clase a las 6:00 y en domingo</td><td data-l="Propuesta">Commando abre a las 5:00 y en domingo; The Jab, a las 6:00. Probar primero las 6:00, dos días por semana durante un mes; el domingo, después</td><td data-l="Quién">Arturo</td></tr>
+    <tr><td>Cómo funciona el 2x1</td><td data-l="Propuesta">$1,299 por persona. Conviene llamarlo Dúo en público, porque «2x1» promete que uno de los dos no paga</td><td data-l="Quién">Raúl y Arturo</td></tr>
     <tr><td>Sparring opcional</td><td data-l="Propuesta">Definir desde cuándo, en qué horario, con qué protección y responsiva, y si va incluido en la mensualidad</td><td data-l="Quién">Arturo</td></tr>
-    <tr><td>Cupo de fundadores</td><td data-l="Propuesta">50 lugares o hasta el 31 de enero, lo que ocurra primero</td><td data-l="Quién">Arturo</td></tr>
-    <tr><td>Garantía</td><td data-l="Propuesta">Devolver la inscripción a quien venga 8 veces en 4 semanas y no quiera seguir</td><td data-l="Quién">Raúl</td></tr>
+    <tr><td>Cuándo se pide la garantía</td><td data-l="Propuesta">En recepción o al cancelar en la app, antes del segundo cobro</td><td data-l="Quién">Raúl</td></tr>
     <tr><td>Comisión de venta</td><td data-l="Propuesta">4% del primer pago, mitad al inscribir y mitad en la octava clase</td><td data-l="Quién">Raúl</td></tr>
-    <tr><td>Costo fijo, metros y cupo por clase</td><td data-l="Propuesta">Con esos tres datos salen el punto de equilibrio y el tope de socios</td><td data-l="Quién">Raúl</td></tr>
+    <tr><td>Costo fijo, metros y cupo por clase</td><td data-l="Propuesta">Con esos tres datos salen el punto de equilibrio y el tope de socios. La renta no debe pasar de 20% del ingreso</td><td data-l="Quién">Raúl</td></tr>
     <tr><td>Fecha del evento de apertura</td><td data-l="Propuesta">Primer sábado con el estudio listo</td><td data-l="Quién">Arturo</td></tr>
     <tr><td>Coordenadas de las playeras</td><td data-l="Propuesta">19.42847, −99.12766 marca el Centro, a unos 10 km. Si deben señalar el estudio, se cambian antes de imprimir</td><td data-l="Quién">Momentu</td></tr>
     </tbody>
@@ -2170,7 +2294,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
   <h3>Durante enero</h3>
   <ul class="todo">
-    <li>Kids: edades, horario, coach, si hay sparring y responsiva de los papás, antes de vender el primer lugar</li><li>Línea para la ropa: Never Yield o Ponte chingón</li><li>Costo de guantes y playeras, para saber cuánto cuesta cada recompensa</li><li>Reto de noviembre: Nevado de Toluca si reabre, o Ajusco con guía</li><li>Devolución del plan anual y aviso de cobros recurrentes, con un abogado</li><li>Aviso de privacidad y los tres permisos, con un abogado</li><li>Búsqueda de la marca «Unbroken» en el IMPI</li><li>Plan de Go High Level contratado y si se suma un sistema de membresías</li><li>Tarifa de los aliados para el plan Integral</li><li>Esquema de pago y bono de permanencia de los coaches</li><li>Visita a los competidores: precios, calificaciones y horarios</li><li>Diseño y proveedor de los shorts blancos y negros</li><li>Estacionamiento propio o convenio cercano</li><li>Código postal correcto del local: 04610 o 04380</li><li>Cotejo de las frases con una edición publicada en español</li>
+    <li>Kids: edades, horario, coach, si hay sparring y responsiva de los papás, antes de vender el primer lugar</li><li>Línea para la ropa: Never Yield o Ponte chingón</li><li>Costo de guantes y playeras, para saber cuánto cuesta cada recompensa</li><li>Reto de noviembre: Nevado de Toluca si reabre, o Ajusco con guía</li><li>Devolución del plan anual y aviso de cobros recurrentes, con un abogado</li><li>Aviso de privacidad y los tres permisos, con un abogado</li><li>Búsqueda de la marca «Unbroken» en el IMPI</li><li>Plan de Go High Level contratado y si se suma un sistema de membresías</li><li>Tarifa de los aliados para el plan Integral</li><li>Esquema de pago y bono de permanencia de los coaches</li><li>Una clase en Commando Coyoacán, Eleva, Inpeak y The Jab para comparar precio, sala, música y trato. Commando no publica el precio de Coyoacán</li><li>Visita a las academias cercanas, incluido Perro Negro, en División del Norte 3442</li><li>Wellhub y TotalPass: si el estudio entra, en qué plan y cuánto recibe por visita</li><li>Diseño y proveedor de los shorts blancos y negros</li><li>Estacionamiento propio o convenio cercano</li><li>Código postal correcto del local: 04610 o 04380</li><li>Cotejo de las frases con una edición publicada en español</li>
   </ul>
 </section>
 
@@ -2178,7 +2302,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <h2><span class="rd">Cierre</span>Fuentes en línea</h2>
   <p class="note">Consultadas a través de buscador en diciembre de 2026. Las cifras de INEGI, HFA, Glofox, Metricool y prensa se citan junto a cada dato.</p>
   <ul class="src2">
-    <li><a href="https://podscripts.co/podcasts/the-game-with-alex-hormozi/changed-the-entire-gym-industry-ep-358" rel="noopener">Los factores de permanencia, The Game ep. 358</a> <span>Alex Hormozi</span></li><li><a href="https://podscripts.co/podcasts/the-game-with-alex-hormozi/cost-of-retention-broken-down-dollars-cents-send-to-yo-ops-manager-ep-113" rel="noopener">Costo de cada práctica, The Game ep. 113</a> <span>Alex Hormozi</span></li><li><a href="https://www.supersummary.com/100m-money-models/summary/" rel="noopener">Modelos de dinero, resumen</a> <span>Alex Hormozi</span></li><li><a href="https://www.retentionguru.com/blog/4" rel="noopener">Interacción del equipo y visitas</a> <span>Paul Bedford</span></li><li><a href="https://www.healthclubmanagement.co.uk/health-club-management-features/What-do-10000-members-say/29553" rel="noopener">Amistades y permanencia, TRP 10,000</a> <span>Health Club Management</span></li><li><a href="https://www.mercadopago.com.mx/herramientas-para-vender/link-de-pago" rel="noopener">Comisiones y meses sin intereses</a> <span>Mercado Pago</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000007562" rel="noopener">Mercado Pago dentro del CRM</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000003417-whatsapp-coexistence-feature" rel="noopener">Un número de WhatsApp en teléfono y CRM</a> <span>Go High Level</span></li><li><a href="https://bird.com/docs/knowledge-base/whatsapp/customer-service-window" rel="noopener">Ventana de 24 horas de WhatsApp</a> <span>Bird</span></li><li><a href="https://agenciamarketboost.com/preguntas-marketing-digital-ciudad-de-mexico" rel="noopener">Costo por lead en la Ciudad de México</a> <span>Marketboost</span></li><li><a href="https://klasius.com/blog/programa-referidos-gimnasio-sistema-socios-felices" rel="noopener">Conversión y costo por socio con anuncios</a> <span>Klasius</span></li><li><a href="https://shortway.com.mx/publicidad-para/gimnasios" rel="noopener">Publicidad para gimnasios</a> <span>Shortway</span></li><li><a href="https://mhaconsulting.mx/blogs/blog-mha/meta-ads-para-gimnasios-que-quieren-captar-clientes-en-un-radio-de-5-km" rel="noopener">Anuncios para gimnasios a 5 km</a> <span>MHA Consulting</span></li><li><a href="https://baitana.com/calculadora-meta-ads.html" rel="noopener">Costos de Meta Ads en México</a> <span>Baitana</span></li><li><a href="https://fitma.app/blog/metricas-clave-para-gimnasios" rel="noopener">Métricas clave para gimnasios</a> <span>Fitma</span></li><li><a href="https://gymni.mx/blog/kpis-para-gimnasios" rel="noopener">Indicadores para gimnasios</a> <span>Gym&amp;i</span></li><li><a href="https://twobrainbusiness.com/4-c-framework/" rel="noopener">De 420 leads a 84 pláticas</a> <span>Two-Brain Business</span></li><li><a href="https://twobrainbusiness.com/gym-funnel-gap/" rel="noopener">Tasa de cierre promedio, 2026</a> <span>Two-Brain Business</span></li><li><a href="https://www.glofox.com/blog/gym-sales-funnel/" rel="noopener">Del lead al socio</a> <span>Glofox</span></li><li><a href="https://pilotium.cc/en/blog/gym-cost-per-lead-benchmarks-2026/" rel="noopener">Costo por lead mes a mes</a> <span>Pilotium</span></li><li><a href="https://transparency.meta.com/es-la/policies/ad-standards" rel="noopener">Normas de publicidad</a> <span>Meta</span></li><li><a href="https://idconline.mx/finanzas/2025/12/12/membresias-podran-cancelarse-inmediatamente" rel="noopener">Cancelación inmediata de membresías</a> <span>IDC Online</span></li><li><a href="https://www.nmas.com.mx/estado-de-mexico/sociedad/nevado-de-toluca-cerrado-en-diciembre-2026-cuando-reabre-al-publico/" rel="noopener">Cierre del Nevado de Toluca</a> <span>N+</span></li><li><a href="https://www.revistaazimut.com/montanismo/subir-pico-del-aguila-ajusco/" rel="noopener">Pico del Águila, Ajusco</a> <span>Revista Azimut</span></li><li><a href="https://running.life/es/carrera/carrera-dia-del-padre-21k-cdmx" rel="noopener">Medio maratón del Día del Padre</a> <span>running.life</span></li>
+    <li><a href="https://commandostudio.com/pricing" rel="noopener">Precios de Commando</a> <span>Commando Studio</span></li><li><a href="https://www.elfinanciero.com.mx/estilo/2026/01/15/cuanto-cuesta-una-clase-en-commando-studio-el-gimnasio-de-erik-rubin-y-andrea-legarreta/" rel="noopener">Cuánto cuesta una clase en Commando</a> <span>El Financiero</span></li><li><a href="https://www.elfinanciero.com.mx/estilo/2025/07/12/la-historia-de-commando-studio-gym-boutique-fundado-por-erik-rubin-y-pedro-pico-garcia/" rel="noopener">Historia de Commando y sus 19 estudios</a> <span>El Financiero</span></li><li><a href="https://aconinvestments.com/news/acon-invests-in-mexican-fitness-studio-chain-commando/" rel="noopener">Commando con 11 estudios en 2024</a> <span>ACON</span></li><li><a href="https://www.tvazteca.com/aztecanoticias/commando-redefine-el-entrenamiento-en-coyoacan" rel="noopener">Apertura de Commando Coyoacán</a> <span>TV Azteca</span></li><li><a href="https://wellhub.com/es-mx/search/partners/commando-coyoacan-santa-catarina/" rel="noopener">Horario de Commando Coyoacán</a> <span>Wellhub</span></li><li><a href="https://www.siclo.com/purchases" rel="noopener">Paquetes de Síclo</a> <span>Síclo</span></li><li><a href="https://www.quien.com/circulos/2025/07/03/una-decada-de-siclo-el-estudio-de-ejercicio-que-lo-cambio-todo" rel="noopener">Una década de Síclo</a> <span>Quién</span></li><li><a href="https://cronicapuebla.com/deportes/hyrox-llegara-al-parque-del-arte" rel="noopener">Participantes de HYROX en México</a> <span>Crónica Puebla</span></li><li><a href="https://inpeak.fit/collections/all" rel="noopener">Membresías de Inpeak</a> <span>Inpeak</span></li><li><a href="https://www.sportshub.mx/membresias/" rel="noopener">Membresías y plan HYROX</a> <span>Sports Hub</span></li><li><a href="https://thejab.odoo.com/" rel="noopener">Membresías de The Jab</a> <span>The Jab</span></li><li><a href="https://elevafitness.com.mx/" rel="noopener">Paquetes de Eleva Fitness</a> <span>Eleva Fitness</span></li><li><a href="https://shop.orangetheoryfitnessmexico.com/products/membresia-premier" rel="noopener">Membresía ilimitada</a> <span>Orangetheory</span></li><li><a href="https://chismecitopilates.com/estudios/be-studio-pilates-yoga-barre" rel="noopener">Paquetes de Be Studio</a> <span>Chismecito Pilates</span></li><li><a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/icmm/ICMM2024_CP.pdf" rel="noopener">Ingreso de los hogares por municipio, 2024</a> <span>INEGI</span></li><li><a href="https://obras.expansion.mx/inmobiliario/2026/11/13/rentas-en-cdmx-precios-por-alcaldia" rel="noopener">Rentas por alcaldía, octubre de 2026</a> <span>Obras</span></li><li><a href="https://www.inmuebles24.com/blog/wp-content/uploads/2026/11/INDEX_CDMX_REPORTE_2026-10.pdf" rel="noopener">Índice de rentas de la ciudad</a> <span>Inmuebles24</span></li><li><a href="https://spot2.mx/locales-comerciales/renta/ciudad-de-mexico/coyoacan" rel="noopener">Locales en renta en Coyoacán</a> <span>Spot2</span></li><li><a href="https://spot2.mx/spots/local-comercial-en-renta-xotepingo-coyoacan-plaza-punta-museo/117270" rel="noopener">Local en Plaza Punta Museo</a> <span>Spot2</span></li><li><a href="https://thebusinessofpilates.substack.com/p/rent-to-revenue-ratio-the-number" rel="noopener">Renta contra ingreso en un estudio</a> <span>The Business of Pilates</span></li><li><a href="https://overturemaps.org" rel="noopener">Mapa abierto de lugares</a> <span>Overture Maps</span></li><li><a href="https://podscripts.co/podcasts/the-game-with-alex-hormozi/changed-the-entire-gym-industry-ep-358" rel="noopener">Los factores de permanencia, The Game ep. 358</a> <span>Alex Hormozi</span></li><li><a href="https://podscripts.co/podcasts/the-game-with-alex-hormozi/cost-of-retention-broken-down-dollars-cents-send-to-yo-ops-manager-ep-113" rel="noopener">Costo de cada práctica, The Game ep. 113</a> <span>Alex Hormozi</span></li><li><a href="https://www.supersummary.com/100m-money-models/summary/" rel="noopener">Modelos de dinero, resumen</a> <span>Alex Hormozi</span></li><li><a href="https://www.retentionguru.com/blog/4" rel="noopener">Interacción del equipo y visitas</a> <span>Paul Bedford</span></li><li><a href="https://www.healthclubmanagement.co.uk/health-club-management-features/What-do-10000-members-say/29553" rel="noopener">Amistades y permanencia, TRP 10,000</a> <span>Health Club Management</span></li><li><a href="https://www.mercadopago.com.mx/herramientas-para-vender/link-de-pago" rel="noopener">Comisiones y meses sin intereses</a> <span>Mercado Pago</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000007562" rel="noopener">Mercado Pago dentro del CRM</a> <span>Go High Level</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000003417-whatsapp-coexistence-feature" rel="noopener">Un número de WhatsApp en teléfono y CRM</a> <span>Go High Level</span></li><li><a href="https://bird.com/docs/knowledge-base/whatsapp/customer-service-window" rel="noopener">Ventana de 24 horas de WhatsApp</a> <span>Bird</span></li><li><a href="https://agenciamarketboost.com/preguntas-marketing-digital-ciudad-de-mexico" rel="noopener">Costo por lead en la Ciudad de México</a> <span>Marketboost</span></li><li><a href="https://klasius.com/blog/programa-referidos-gimnasio-sistema-socios-felices" rel="noopener">Conversión y costo por socio con anuncios</a> <span>Klasius</span></li><li><a href="https://shortway.com.mx/publicidad-para/gimnasios" rel="noopener">Publicidad para gimnasios</a> <span>Shortway</span></li><li><a href="https://mhaconsulting.mx/blogs/blog-mha/meta-ads-para-gimnasios-que-quieren-captar-clientes-en-un-radio-de-5-km" rel="noopener">Anuncios para gimnasios a 5 km</a> <span>MHA Consulting</span></li><li><a href="https://baitana.com/calculadora-meta-ads.html" rel="noopener">Costos de Meta Ads en México</a> <span>Baitana</span></li><li><a href="https://fitma.app/blog/metricas-clave-para-gimnasios" rel="noopener">Métricas clave para gimnasios</a> <span>Fitma</span></li><li><a href="https://gymni.mx/blog/kpis-para-gimnasios" rel="noopener">Indicadores para gimnasios</a> <span>Gym&amp;i</span></li><li><a href="https://twobrainbusiness.com/4-c-framework/" rel="noopener">De 420 leads a 84 pláticas</a> <span>Two-Brain Business</span></li><li><a href="https://twobrainbusiness.com/gym-funnel-gap/" rel="noopener">Tasa de cierre promedio, 2026</a> <span>Two-Brain Business</span></li><li><a href="https://www.glofox.com/blog/gym-sales-funnel/" rel="noopener">Del lead al socio</a> <span>Glofox</span></li><li><a href="https://pilotium.cc/en/blog/gym-cost-per-lead-benchmarks-2026/" rel="noopener">Costo por lead mes a mes</a> <span>Pilotium</span></li><li><a href="https://transparency.meta.com/es-la/policies/ad-standards" rel="noopener">Normas de publicidad</a> <span>Meta</span></li><li><a href="https://idconline.mx/finanzas/2025/12/12/membresias-podran-cancelarse-inmediatamente" rel="noopener">Cancelación inmediata de membresías</a> <span>IDC Online</span></li><li><a href="https://www.nmas.com.mx/estado-de-mexico/sociedad/nevado-de-toluca-cerrado-en-diciembre-2026-cuando-reabre-al-publico/" rel="noopener">Cierre del Nevado de Toluca</a> <span>N+</span></li><li><a href="https://www.revistaazimut.com/montanismo/subir-pico-del-aguila-ajusco/" rel="noopener">Pico del Águila, Ajusco</a> <span>Revista Azimut</span></li><li><a href="https://running.life/es/carrera/carrera-dia-del-padre-21k-cdmx" rel="noopener">Medio maratón del Día del Padre</a> <span>running.life</span></li>
   </ul>
 </section>
 
@@ -2204,7 +2328,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   addEventListener('scroll', hide, { passive: true });
 
   // Barra de costo fijo: cuántos socios pagan la operación
-  const inp = document.getElementById('costo-fijo'), top = 240000 / 1300;
+  const inp = document.getElementById('costo-fijo'), top = 240000 / 1299;
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const draw = () => {
     const f = +inp.value;

@@ -43,7 +43,8 @@ def ventas():
     def caja(a): return a * ANUAL + (12 - a) * PRIMER_F
     cj = bars([("Ninguno en Élite", caja(0), money(caja(0)), False), ("3 de 12 en Élite", caja(3), money(caja(3))), ("6 de 12 en Élite", caja(6), money(caja(6)))])
     dudas = table(["Lo que dice", "Lo que hay detrás", "Qué se responde"], [
-        ["«Está caro»", "Lo compara con un gimnasio de aparatos", "«¿Comparado con qué? Aquí hay un coach que te da seguimiento, guantes y eventos. En Élite sale en $1,500 al mes.»"],
+        ["«Está caro»", "Lo compara con un gimnasio de aparatos", "«¿Comparado con qué? Un estudio de este tipo cobra $2,500 o más por clases ilimitadas. Aquí son $1,799, con guantes y un coach que te da seguimiento.»"],
+        ["«Ya voy a otro estudio»", "Le gusta lo que hace y busca algo distinto", "«Qué bueno, no tienes que dejarlo. Ven a tu primera clase: aquí además aprendes técnica.»"],
         ["«No tengo tiempo»", "Teme fallar otra vez", "«Son dos horas a la semana. ¿Qué dos días te quedan mejor? Te los aparto.»"],
         ["«Lo tengo que pensar»", "Falta una respuesta", "«Claro. ¿Qué te falta saber para decidir?» Y se agenda fecha."],
         ["«Nunca he entrenado»", "Miedo a hacer el ridículo", "«Para eso está hecho. Tu primera clase es a tu nivel y con un coach al lado.»"],
@@ -57,11 +58,11 @@ def ventas():
       <div class="top"><i></i><i></i><i></i></div>
       <nav><div class="lg"><img src="logo.jpg" alt=""></div><span>Quiénes somos</span><span>Agenda</span><span>Tienda</span><span>Promociones</span><span>Blog</span><span class="k nb" style="position:static">5</span></nav>
       <div class="hero an"><span class="nb">1</span><b>Ven y conoce el sistema inquebrantable.</b><span>60 minutos de box, muay thai, kickboxing y acondicionamiento. Tú decides hasta dónde llegas.</span><span class="wbtn">Agenda tu primera clase</span></div>
-      <div class="wpl an"><span class="nb">2</span><div class="f">Comercial <b style="margin-right:26px">$1,800</b></div><div>2x1 <b>$1,300</b></div><div>Kids <b>$1,300</b></div><div class="f i">Élite, anual <b>$1,500</b></div></div>
+      <div class="wpl an"><span class="nb">2</span><div class="f">Comercial <b style="margin-right:26px">$1,799</b></div><div>2x1 <b>$1,299</b></div><div>Kids <b>$1,299</b></div><div class="f i">Élite, anual <b>$17,999</b></div></div>
       <div class="wag an"><span class="nb" style="top:-3px">3</span><b>Agenda de la semana</b><div>{ag}</div></div>
       <div class="wsh an"><span class="nb" style="top:-3px">4</span><b>Tienda</b><div>{shop}</div></div>
     </div>
-    <div class="phn" aria-hidden="true"><div class="lg"><img src="logo.jpg" alt=""></div><b class="t">Ven y conoce el sistema inquebrantable.</b><span>60 minutos. Tú decides hasta dónde llegas.</span><span class="wbtn">Agenda tu primera clase</span><div class="wpl"><div>Comercial <b>$1,800</b></div><div>2x1 <b>$1,300</b></div><div>Kids <b>$1,300</b></div><div class="i">Élite <b>$1,500</b></div></div></div>
+    <div class="phn" aria-hidden="true"><div class="lg"><img src="logo.jpg" alt=""></div><b class="t">Ven y conoce el sistema inquebrantable.</b><span>60 minutos. Tú decides hasta dónde llegas.</span><span class="wbtn">Agenda tu primera clase</span><div class="wpl"><div>Comercial <b>$1,799</b></div><div>2x1 <b>$1,299</b></div><div>Kids <b>$1,299</b></div><div class="i">Élite <b>$17,999</b></div></div></div>
   </div>
   <ol class="key">
     <li>Una promesa y un botón. Todo lleva a agendar la primera clase.</li>
@@ -93,7 +94,7 @@ def ventas():
 {fig("Élite siempre va primero; nunca se baja el precio del mismo plan", "Orden en que se ofrecen los planes", dwn)}
 {dudas}
   <h3>Lo que cambia con el anual</h3>
-{fig("Tres anualidades por cada doce socios nuevos multiplican la caja por 2.5", "Dinero cobrado en el mes con 12 socios nuevos", cj,
+{fig("Tres anualidades por cada doce socios nuevos multiplican la caja por más de tres", "Dinero cobrado en el mes con 12 socios nuevos", cj,
      f"Primer pago de fundador, {money(PRIMER_F)}; Élite, {money(ANUAL)}, antes de comisiones.",
      "Una sola anualidad cubre casi dos meses de anuncios a $10,000.")}
   <p><strong>Comisión propuesta:</strong> 4% del primer pago, es decir {money(COM*PRIMER_F)} por una mensualidad y {money(COM*ANUAL)} por una anualidad. La mitad se paga al inscribir y la otra mitad cuando ese socio llega a su octava clase. Así conviene vender el anual y conviene que el socio venga.</p>
@@ -103,7 +104,7 @@ def ventas():
     ("El sistema", "Explicarlo en un minuto, sin hablar de pelea."),
     ("El guion", "Los seis pasos, en orden y sin leer."),
     ("Élite", "Precio, formas de pago y por qué conviene el año."),
-    ("Las dudas", "Las cuatro respuestas, con sus palabras."),
+    ("Las dudas", "Las seis respuestas, con sus palabras."),
     ("Simulacro", "Una venta completa, grabada y comentada."),
 ]), "", "Después, cada semana se escuchan dos llamadas reales y se corrige una sola cosa.")}
   <h3>Go High Level</h3>
