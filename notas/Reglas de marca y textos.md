@@ -26,6 +26,8 @@ Valen para todo lo que lee un cliente o un socio del proyecto: página, app, men
 
 En Google se usan las palabras que la gente busca: box, kickboxing y muay thai.
 
+El protagonista siempre es el cliente. No los coaches, ni los peleadores o competidores activos.
+
 ## Qué no va
 
 - «Aquí nadie te pega» ni frases parecidas: «no combates», «sin combatir», «sin contacto», «sin golpes».
@@ -39,12 +41,14 @@ En Google se usan las palabras que la gente busca: box, kickboxing y muay thai.
 
 ## Datos que no cambian
 
-- La clase dura una hora.
-- La mensualidad base es de $1,799, en pesos mexicanos. Los planes y la inscripción terminan en 99.
-- La clase de prueba es gratis y hay una por persona.
+- Los packs se escriben 12 HITS, Fighter, 12 Kids, Élite y 2x1.
+- Las clases de 12 HITS y de 12 Kids duran una hora. Las de Fighters, hora y media entre semana y dos horas el sábado.
+- La mensualidad base es de $1,799, en pesos mexicanos. Todos los precios terminan en 99.
+- La clase de muestra es gratis y hay una por persona en cada pack.
+- A cada clase le llamamos pulso; en 12 Kids, pulsito.
 - Son cinco corazones por semana. Cada corazón son 12 HITs, lo que suma una clase.
-- El equipo de pelea va aparte y por invitación.
-- Shorts blancos para principiantes, a la venta. Shorts negros para peleadores, no se venden.
+- El equipo de pelea va aparte. Falta decidir si el pack Fighter se anuncia o solo se entra por invitación.
+- Shorts blancos para principiantes. Shorts negros para peleadores, no se venden.
 - La atención a los socios se llama Customer Experience.
 
 ## Cómo se ve

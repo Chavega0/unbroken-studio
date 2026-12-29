@@ -29,6 +29,7 @@ La comparativa de estudios, las rentas y los ingresos de la zona están en `s1.p
 ## Qué revisar
 
 - El sistema y el wireframe todavía dicen Stripe. Los pagos van con [Mercado Pago](Mercado%20Pago.md).
+- El plan de marketing lleva otros nombres de planes, horario, lugares por clase y meses sin intereses. Se cambia si el estudio lo pide.
 - El sistema, el wireframe y la demostración del área de socios llevan otros precios. Los que valen están en [Planes y horarios](Planes%20y%20horarios.md).
 - El sistema describe el área de socios sobre Supabase. Hoy la información de cada persona vive en [Go High Level](Go%20High%20Level.md).
 

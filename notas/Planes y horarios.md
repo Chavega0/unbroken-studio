@@ -1,65 +1,90 @@
 # Planes y horarios
 
-## Planes
+Lo que definió el estudio en las [respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md). La página, la app y Go High Level todavía llevan otros nombres, horario y premios: lo que falta pasarles está en [Pendientes](Pendientes.md).
 
-| Plan | Precio | Inscripción | Lo que lo distingue |
-| --- | --- | --- | --- |
-| Socio fundador | $1,799 al mes | Sin inscripción | Mismo precio por 12 meses y guantes incluidos. 50 lugares o hasta el 31 de enero de 2027 |
-| Comercial | $1,799 al mes | $999 | Clases ilimitadas de UBKN 12, guantes, carta, coach, running club y eventos |
-| 2x1 | $1,299 al mes por persona | $999 | Dos personas que se inscriben juntas |
-| Kids | $1,299 al mes | $999 | Clase en la tarde con su propio grupo |
-| Élite, anual | $17,999 al año | Incluida | Un solo pago: diez meses pagados, doce de clases. Guantes y playera incluidos |
-| Fighters | $1,499 al mes | Por definir | Para el equipo de pelea, por invitación |
-| Primera clase | Gratis | | Una hora de UBKN 12 con guantes prestados y diez minutos de plática sobre la meta |
+## Packs
 
-- Los planes y la inscripción terminan en 99.
-- Al entrar se pagan la inscripción y el primer mes: $2,798 en Comercial y $2,298 en 2x1 y en Kids. El fundador paga $1,799.
-- **Garantía del fundador.** A quien vino ocho veces en sus primeras cuatro semanas y no quiere seguir se le devuelve su primer mes, $1,799. Por aprobar: se pide en recepción o al cancelar en la app, antes del segundo cobro.
-- **Fighters** no sale en la página ni se ofrece en la app. La app sí reconoce a quien ya lo tiene. Faltan su inscripción, sus clases y sus beneficios.
+| Pack | Precio | Clases incluidas |
+| --- | --- | --- |
+| 12 HITS | $1,799 al mes | Hasta dos al día |
+| Fighter | $1,499 al mes | Hasta dos sesiones de striking al día |
+| 12 Kids | $1,299 al mes | Una al día, con su propio grupo |
+| Élite | $17,999 al año | Las de 12 HITS. Un solo pago, con la inscripción incluida: diez meses pagados, doce de clases |
+| 2x1 | $1,299 al mes por persona | Las de 12 HITS, para dos personas que se inscriben juntas |
+| Clase de muestra | Gratis | Una por persona en cada pack, con guantes prestados |
+
+- Todos los precios terminan en 99.
+- **Socio fundador:** 50 lugares o hasta el 31 de enero de 2027. Entra sin inscripción y conserva su precio doce meses.
+- **Inscripción:** $999, con vendas, guantes y playera básica de bienvenida. Junto con el primer mes son $2,798 en 12 HITS, $2,498 en Fighter y $2,298 en 12 Kids y en 2x1.
+- **«No te des por vencido»:** volver al programa cuesta $499.
+- Los packs duran un año. Los mensuales se cobran solos; Élite no se renueva solo.
+- Las clases que no se usan se pierden.
+- No hay meses sin intereses ni días de tolerancia. Con la membresía vencida no se reserva.
+- Se congela solo en casos extraordinarios.
+
+Por aprobar o confirmar:
+
+- Cobro del 1 al 5 de cada mes, y cuánto paga quien entra a mitad de mes.
+- Cancelar la inscripción de quien pasa dos meses sin asistir.
+- Clases particulares en las horas sin grupo.
+- **Garantía del fundador:** a quien vino ocho veces en sus primeras cuatro semanas y no quiere seguir se le devuelve su primer mes, $1,799. Se pide en recepción o al cancelar en la app, antes del segundo cobro.
+- Si Fighter se vende en la página o solo por invitación.
 - El plan de marketing propone además Integral, desde $4,500 al mes, con nutrición y apoyo psicológico. Depende de los aliados y no está en la página ni en la app.
-- Cada plan mensual se cobra solo hasta que la persona cancela. Élite no se renueva solo.
-- Hay dos pausas al año.
-- Quien regresa no vuelve a pagar inscripción.
 
 ## Clases
 
-| Día | Hora | Clase |
-| --- | --- | --- |
-| Lunes a viernes | 7:00 am, 8:00 am, 6:00 pm, 7:00 pm y 8:00 pm | UBKN 12 |
-| Lunes a jueves | 5:00 pm | Kids |
-| Sábado | 8:00 am | Running club |
-| Sábado | 10:00 am | UBKN 12 |
+| Clase | Días | Empieza | Dura |
+| --- | --- | --- | --- |
+| 12 HITS | Lunes a viernes | 6:00, 7:00, 8:00, 9:00 y 10:00 am; 5:00, 6:00, 7:00 y 8:00 pm | 60 min |
+| Fighters | Lunes a viernes | 11:00 am y 9:00 pm | 90 min |
+| Fighters | Sábado | 8:00 am | 2 horas |
+| 12 Kids | Lunes a viernes | 4:00 pm | 60 min |
 
-- Cada clase dura una hora y tiene 16 lugares; Kids, 12. Dos lugares de cada clase se guardan para quien viene a probar.
-- En la app se aparta hasta con siete días de anticipación.
-- El estudio atiende de lunes a viernes de 7:00 am a 9:00 pm y el sábado desde las 8:00 am.
+- Son diez personas por clase, como máximo.
+- Se reserva hasta cinco días hábiles antes.
+- La asistencia la registra recepción, junto con el coach en turno. También se registra sola con el código de la entrada.
+- Por confirmar: la hora de 10:00 a 11:00 am. En el horario es de 12 HITS, que así suma 45 horas por semana, y Fighter 17. El estudio pide 40 y 22, y eso sale si esa hora es de Fighter.
+- Por confirmar: coach de cada clase, edades de 12 Kids, running club y la política para cancelar.
 
-## HITs y premios
+## Puntos y ranking
 
-UBKN 12 son doce HITs en 60 minutos. Cada clase suma 12.
+A cada clase le llamamos pulso; en 12 Kids, pulsito.
 
-| HITs | Premio |
+| Qué hace la persona | Puntos |
+| --- | --- |
+| Toma un pulso | 2 |
+| Completa cinco pulsos en la semana | 6 extra |
+| Reserva y no llega | −4 |
+
+- Una semana de cinco pulsos suma 16 puntos.
+- Los puntos dan un lugar en el ranking del mes. No se canjean y cada mes empiezan de cero.
+- Al cerrar el mes se premia al podio: primero, segundo y tercer lugar.
+- Comprar no da puntos.
+- Por aprobar: descuentos en la mensualidad, mercancía y beneficios de marcas aliadas como recompensas, y el ranking en la página con nombre e inicial de quien dé permiso.
+
+## Corazones y HITs
+
+Cada pulso llena un corazón y son 12 HITs. Son cinco corazones por semana, de lunes a domingo. Quien toma dos clases el mismo día llena dos. Cada lunes empiezan de cero; los HITs se acumulan siempre.
+
+| HITs | Premio, por confirmar |
 | --- | --- |
 | 100 | Playera UBKN, se entrega en recepción |
 | 500 | Reconocimiento frente al grupo |
 | 1,000 | Playera negra, que no se vende |
 
-## Corazones
-
-Cada corazón son 12 HITs, lo que suma una clase. Son cinco por semana, de lunes a domingo; en Kids, cuatro. Quien toma dos clases el mismo día llena dos. Cada lunes empiezan de cero; los HITs se acumulan siempre.
-
 ## La carta
 
 Cada socio le escribe a la persona que va a ser en un año. Puede escribirla, grabarla o subirla. La lee su coach. Con permiso, sus palabras aparecen en los mensajes que recibe.
 
-## Tienda
+## Tienda UBKN
 
-| Producto | Cómo se consigue |
-| --- | --- |
-| Guantes | Se compran |
-| Playera Unbroken | Se compra |
-| Shorts blancos | Se compran |
-| Playera UBKN | Se gana con 100 HITs |
-| Playera negra | Se gana con 1,000 HITs |
+| Producto | Precio | Tallas |
+| --- | --- | --- |
+| Playera dry fit | $499 | Niño, CH, M, G y XL |
+| Playera oversize | $799 | Niño, CH, M, G y XL |
+| Top de mujer | Por definir | X, M y L, por confirmar |
 
-Faltan los precios y las ligas de compra.
+- Todo en negro o blanco. Compra cualquier persona, no solo socios.
+- Se entrega en el estudio o con envío local.
+- La preventa es solo para ediciones especiales.
+- Faltan piezas, fotos, descripciones, costo del envío, política de cambios y ligas de compra.

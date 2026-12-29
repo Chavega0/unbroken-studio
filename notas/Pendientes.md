@@ -1,6 +1,6 @@
 # Pendientes
 
-Al 28 de diciembre de 2026. Va en orden.
+Al 29 de diciembre de 2026. Va en orden.
 
 ## 1. Página web
 
@@ -62,29 +62,38 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las ligas de pago.
 
 ## 5. Documentos
 
-- [x] Responder las 70 preguntas del lanzamiento: [Respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md).
+- [x] Poner en el documento lo que contestó el estudio a las 70 preguntas: [Respuestas para el lanzamiento](Respuestas%20para%20el%20lanzamiento.md).
 - [x] Comparar a Unbroken en el plan con Commando, Síclo, HYROX y los estudios de la zona, con rentas e ingresos.
 - [x] Poner en el plan los precios de hoy, al socio fundador sin inscripción y su garantía.
 - [ ] Confirmar en persona lo que se publicó de los otros estudios: precio de Commando Coyoacán, los dos precios de Sports Hub, los paquetes de Be Studio y si Síclo Altavista sigue abierto.
-- [ ] Pasar a la página, a la app y a Go High Level lo que se apruebe o cambie en esas respuestas.
 - [ ] Cambiar Stripe por Mercado Pago en la página del sistema y en el wireframe, si el estudio lo pide.
+
+## 6. Pasar las respuestas del estudio
+
+Todo está en [Planes y horarios](Planes%20y%20horarios.md). Falta el visto bueno del estudio para cambiarlo.
+
+- [ ] **Página:** packs, inscripción con su kit, horario, una clase de muestra por pack, puntos con el ranking del mes, y la tienda de ropa con sus precios. Quiénes somos va desde la portada, con el cliente como protagonista.
+- [ ] **App:** lo mismo, más diez lugares por clase, reservar hasta cinco días hábiles antes, dos clases al día como máximo (12 Kids, una), sin días de tolerancia y sin las dos pausas al año.
+- [ ] **Go High Level:** calendarios de 12 HITS, Fighters y 12 Kids, lugares, productos y los datos para puntos y ranking.
+- [ ] **Automatizaciones:** aviso de una a dos semanas sin asistir para el Director de Marketing, «No te des por vencido», cobros sin días de tolerancia, y los premios del podio.
+- [ ] **Indicadores:** calificación de los coaches, horarios más frecuentados, proyección de ventas y presupuesto.
+- [ ] **Plan de marketing:** nombres de los packs, horario, diez lugares por clase, sin meses sin intereses y la reinscripción.
 
 ## Lo que hace falta del estudio
 
 - [ ] Encender en Go High Level, Settings, Labs, la opción «Workflows API & MCP». Si no aparece, la enciende alguien con cuenta de administrador de la agencia.
 - [ ] Conectar [Mercado Pago](Mercado%20Pago.md) en Go High Level y crear las seis ligas de pago.
-- [ ] Aprobar hasta cuándo se pide la garantía del socio fundador. La app dice que antes del segundo cobro.
-- [ ] Fighters: inscripción, clases, beneficios y el horario del equipo de pelea.
-- [ ] Completar las 28 [respuestas](Respuestas%20para%20el%20lanzamiento.md) que tienen algo pendiente y aprobar las propuestas. Al final de la nota está quién contesta cada una.
+- [ ] Confirmar la garantía del socio fundador y hasta cuándo se pide. La app dice que antes del segundo cobro.
+- [ ] Completar las 22 [respuestas](Respuestas%20para%20el%20lanzamiento.md) que tienen algo pendiente y aprobar las propuestas. Al final de la nota está la lista de lo que falta.
 - [ ] Fecha exacta de apertura. Se habla del 15 de enero de 2027 y falta confirmarla. Los calendarios ya aceptan reservas desde el lunes 28 de diciembre: con la fecha se cierran los días anteriores. También hay que revisar si la oferta de socio fundador sigue hasta el 31 de enero.
 - [ ] Metros y renta del local. Con eso sale cuántos socios lo pagan: el plan calcula que la renta no pase de 20% del ingreso.
-- [ ] Decidir cuándo sube el precio de lista, si hay clase a las 6:00 y en domingo, y cómo se ve y suena la sala. Las propuestas están en el plan, en «Decisiones pendientes».
+- [ ] Decidir cuándo sube el precio de lista, si hay clase en domingo, y cómo se ve y suena la sala. Las propuestas están en el plan, en «Decisiones pendientes».
 - [ ] Decidir si el estudio entra a Wellhub y a TotalPass.
-- [ ] Quién da cada clase.
+- [ ] La tabla de horario con el coach de cada clase.
 - [ ] WhatsApp del estudio.
 - [ ] Dominio de la página.
 - [ ] Fotos reales del estudio, los coaches y las clases.
-- [ ] Precios y ligas de guantes, shorts y playeras.
+- [ ] Fotos, descripciones, piezas y ligas de compra de la ropa. También el precio del top de mujer y si los shorts blancos se venden al abrir.
 - [ ] Fecha del reto anual y del evento de apertura.
 - [ ] **Nombre legal y correo de contacto.** Con eso se abren las cuentas en la página. El aviso y los términos completos son un borrador: los revisa alguien de confianza antes de abrirlas.
 - [ ] Confirmar los datos escritos en la página. La lista está en [Página web](Página%20web.md).

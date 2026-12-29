@@ -17,7 +17,7 @@ const linea = (t) => limpia(t)
   .replace(/\*\*(Propuesta|Falta):\*\*/g, (_, x) => `<span class="${x === 'Falta' ? 'falta' : 'propuesta'}">${x}</span>`)
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   .replace(/\[(.+?)\]\((.+?)\)/g, (_, t, a) => `<a href="${a.startsWith('http') ? a : PAGINA}">${t}</a>`)
-  .replace(/(\$?\d[\d,:]*) (am|pm|HITs|al)\b/g, '$1&nbsp;$2')
+  .replace(/(\$?\d[\d,:]*) (am|pm|HITs|HITS|Kids|al)\b/g, '$1&nbsp;$2')
 
 /** Párrafos, listas y tablas: lo único que usa la nota. */
 function bloques(texto) {
@@ -46,7 +46,7 @@ function respuestas({ nombre, texto }) {
   return `<section><h2>${linea(nombre)}</h2>${antes ? bloques(antes) : ''}${filas.join('')}</section>`
 }
 
-// La nota tiene que traer las 70, en orden, y el reparto tiene que nombrar justo las que dicen «Falta».
+// La nota tiene que traer las 70, en orden, y la lista final tiene que nombrar justo las que dicen «Falta».
 const items = [...nota.matchAll(/^\*\*(\d+)\. [^\n]*(?:\n(?!\*\*\d+\. |## )[^\n]*)*/gm)].map((m) => ({ n: Number(m[1]), t: m[0] }))
 const faltan = items.filter((x) => x.t.includes('**Falta:**')).map((x) => x.n)
 const proponen = items.filter((x) => !x.t.includes('**Falta:**') && x.t.includes('**Propuesta:**')).map((x) => x.n)
@@ -55,7 +55,7 @@ const reparto = [...secciones.at(-1).texto.matchAll(/^- .*\((.+)\)\.$/gm)].flatM
   return / a /.test(x) ? Array.from({ length: n[1] - n[0] + 1 }, (_, i) => n[0] + i) : n
 }).sort((a, b) => a - b)
 if (items.length !== 70 || items.some((x, i) => x.n !== i + 1)) throw new Error(`No están las 70 en orden: ${items.map((x) => x.n)}`)
-if (String(reparto) !== String(faltan)) throw new Error(`El reparto no coincide.\nFaltan: ${faltan}\nReparto: ${reparto}`)
+if (String(reparto) !== String(faltan)) throw new Error(`La lista final no coincide.\nFaltan: ${faltan}\nLista: ${reparto}`)
 
 const [leer, tenemos, ...temas] = secciones
 const quien = temas.pop()
@@ -91,14 +91,15 @@ a { color: inherit; font-weight: 600; text-underline-offset: 2pt }
 .falta { background: #161616; color: #fff }
 table { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.4; margin: 1.5mm 0 4mm; break-inside: avoid }
 article table { margin: 2mm 0 0 }
+article td:not(:nth-child(3)) { white-space: nowrap }
 th { text-align: left; font-weight: 600; border-bottom: 1pt solid #161616; padding: 0 2.4mm 1.4mm 0; vertical-align: bottom }
 td { border-bottom: .6pt solid #cfcfcf; padding: 1.5mm 2.4mm 1.5mm 0; vertical-align: top }
 td:first-child { font-weight: 600 }
-.precios td:nth-child(-n+4) { white-space: nowrap }
+.precios td:nth-child(-n+2) { white-space: nowrap }
 .precios td, .precios th { padding-right: 3.4mm }
 .precios td:last-child, .precios th:last-child { padding-right: 0 }
 .quien { break-inside: avoid }
-.quien p { margin-top: 4mm }
+.quien p { margin-top: 3.4mm }
 .quien ul { margin-top: 1mm }
 </style></head><body>
 <div class="uno"><header class="portada">${logo}<h1>${titulo}</h1><p>${linea(bajo)}</p></header>

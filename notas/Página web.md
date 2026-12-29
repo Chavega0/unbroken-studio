@@ -45,7 +45,7 @@ Los dos quedan a la vista en la página. La fecha de apertura no las detiene: si
 
 ## Datos que confirma el estudio
 
-Están escritos en la página:
+El estudio ya definió otros packs, horario, congelamientos y premios: están en [Planes y horarios](Planes%20y%20horarios.md) y falta pasarlos a la página. Esto es lo que hoy dice:
 
 - Abre en enero de 2027.
 - La oferta de socio fundador termina el 31 de enero de 2027.

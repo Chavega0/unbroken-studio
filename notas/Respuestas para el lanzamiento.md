@@ -1,238 +1,245 @@
 # Respuestas para el lanzamiento
 
-Unbroken Studio, al 28 de diciembre de 2026.
+Unbroken Studio, al 29 de diciembre de 2026.
 
 ## Cómo leerlas
 
-- Sin marca: ya está decidido o publicado en la página.
-- **Propuesta:** así lo planeamos y falta aprobarlo.
+- Sin marca: ya está decidido.
+- **Propuesta:** está a consideración y falta aprobarlo.
 - **Falta:** todavía no está definido.
 
 ## Con qué contamos
 
-- La [página web](Página%20web.md) está publicada, con planes, horario y ubicación. Todavía no se crean cuentas, no se aparta y no se cobra.
-- En Go High Level ya están los calendarios de las clases, los seis planes con su precio y los datos que se guardan de cada persona. Sigue conectar Mercado Pago.
-- La app de socios está hecha y probada con datos de ejemplo. Sigue ponerla en internet.
-- Están escritas 28 automatizaciones, con sus mensajes. Sigue crearlas.
+- La [página web](Página%20web.md) está publicada. Sigue ponerle los packs, el horario y el ranking de este documento, y abrir cuentas, reservaciones y cobros.
+- En Go High Level están los calendarios, los planes y los datos que se guardan de cada persona. Sigue ajustarlos a este horario y conectar Mercado Pago.
+- La app de socios está hecha y probada con datos de ejemplo. Sigue agregarle el ranking y ponerla en internet.
+- Están escritas 28 automatizaciones, con sus mensajes. Sigue ajustarlas y crearlas.
 - El nombre corto es **UBKN**, como en el logo.
 
-## 1. Membresías y paquetes
+## 1. Membresías y packs
 
-| Plan | Precio | Inscripción | Al entrar | Clases |
-| --- | --- | --- | --- | --- |
-| Socio fundador | $1,799 al mes | Sin inscripción | $1,799 | Ilimitadas |
-| Comercial | $1,799 al mes | $999 | $2,798 | Ilimitadas |
-| 2x1, cada persona | $1,299 al mes | $999 | $2,298 | Ilimitadas |
-| Kids | $1,299 al mes | $999 | $2,298 | Hasta cuatro por semana |
-| Élite | $17,999 al año | Incluida | $17,999 | Ilimitadas |
-| Fighters | $1,499 al mes | Por definir | Por definir | Por definir |
+| Pack | Precio | Clases incluidas |
+| --- | --- | --- |
+| 12 HITS | $1,799 al mes | Hasta dos al día |
+| Fighter | $1,499 al mes | Hasta dos sesiones de striking al día |
+| 12 Kids | $1,299 al mes | Una al día |
+| Élite | $17,999 al año | Las de 12 HITS |
+| 2x1, cada persona | $1,299 al mes | Las de 12 HITS |
 
-**1. Planes.** Seis: Socio fundador, Comercial, 2x1, Kids, Élite y Fighters. Élite es anual. Fighters es para el equipo de pelea y se entra por invitación. Además, la primera clase es gratis. **Propuesta:** no poner Fighters en la página. **Falta:** su inscripción, y qué clases y beneficios incluye.
+**1. Packs.** Cinco: 12 HITS, Fighter, 12 Kids, Élite y 2x1. Élite es 12 HITS por un año, en un solo pago. 2x1 es 12 HITS para dos personas que se inscriben juntas. **Falta:** decidir si Fighter se vende en la página o solo por invitación.
 
-**2. Precios.** Los de la tabla, en pesos mexicanos. Los planes y la inscripción terminan en 99. En Élite se pagan diez meses y se entrenan doce.
+**2. Precios.** Los de la tabla, en pesos mexicanos y terminados en 99. Son los de socio fundador, que entra sin inscripción.
 
-**3. Clases incluidas.** Las de la tabla. No hay paquetes por número de clases.
+**3. Clases incluidas.** Las de la tabla. A cada clase le llamamos pulso y, en 12 Kids, pulsito. En horas por semana son 40 de 12 HITS, 22 de Fighter y 5 de 12 Kids. **Falta:** confirmar de quién es la hora de 10:00 a 11:00 am. En el horario es de 12 HITS, que así suma 45 horas, y Fighter 17. Si es de Fighter, quedan en 40 y 22.
 
-**4. Vigencia.** Los planes mensuales duran un mes y se renuevan solos hasta que la persona cancela. Al socio fundador se le respeta su precio doce meses. Élite dura un año y no se renueva solo.
+**4. Vigencia.** Un año en todos los packs. Élite se paga completo al entrar; los demás, cada mes. **Falta:** qué pasa si alguien cancela antes del año.
 
-**5. Clases sin usar.** No se acumulan: Kids ya incluye las cuatro de su semana, y Socio fundador, Comercial, 2x1 y Élite son ilimitados. Lo que se acumula son los HITs.
+**5. Clases sin usar.** Se pierden. No pasan a otro día ni a otra semana.
 
-**6. Clase de prueba y promociones.** La clase de prueba es gratis, una por persona, con guantes prestados. La promoción es la de socio fundador: sin inscripción, para 50 lugares o hasta el 31 de enero de 2027. **Propuesta:** no vender clases sueltas.
+**6. Inscripción y clases particulares.** La inscripción cuesta $999 e incluye vendas, guantes y una playera básica de bienvenida. El socio fundador no la paga: son 50 lugares o hasta el 31 de enero de 2027, y conserva su precio doce meses. **Propuesta:** dar clases particulares en las horas sin grupo. **Falta:** su precio, y si el socio fundador también recibe vendas, guantes y playera.
 
-**7. Beneficios.** Socio fundador, Comercial, 2x1 y Élite incluyen un coach que conoce su meta, una carta para dentro de un año, running club y eventos. Cada plan suma lo suyo:
+**7. Beneficios adicionales.** Élite incluye la inscripción: se pagan diez meses y se entrenan doce. **Propuesta:** en todos los packs, un coach que conoce su meta, una carta para dentro de un año y eventos.
 
-- Socio fundador: sin inscripción, guantes, garantía y el mismo precio por doce meses.
-- Comercial: guantes.
-- Élite: inscripción, guantes y playera UBKN.
-- Kids: su propio grupo y un coach que conoce su avance.
-- Fighters: los shorts negros, que se entregan al entrar al equipo.
-
-**Falta:** si 2x1 y Kids también llevan guantes.
-
-**8. Garantía.** Para socio fundador: «Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos tu primer mes.» Las ocho visitas se cuentan con la asistencia registrada. **Propuesta:** se pide en recepción o al cancelar en la app, antes del segundo cobro.
+**8. Clase de muestra y garantía.** Cada persona tiene una sola clase de muestra gratis por pack. **Falta:** confirmar la garantía de socio fundador que anuncia la página: «Ven ocho veces en tus primeras cuatro semanas. Si el sistema no es para ti, te devolvemos tu primer mes.»
 
 ## 2. Mercado Pago y pagos
 
-**9. Cuenta de Mercado Pago.** Se va a cobrar con Mercado Pago, conectado dentro de Go High Level. **Falta:** confirmar si la cuenta es empresarial y ya está verificada.
+**9. Cuenta de Mercado Pago.** Sí: es empresarial, está activa y verificada. Sigue conectarla dentro de Go High Level.
 
-**10. Cobros de hoy.** En Go High Level todavía no hay ninguno. **Falta:** confirmar si ya se cobró algo directo en Mercado Pago.
+**10. Cobros de hoy.** Ya se cobra con Mercado Pago. No hay mensualidades que pasar a Go High Level, porque todavía no hay socios activos.
 
-**11. Cobros automáticos.** Sí, en los planes mensuales: Socio fundador, Comercial, 2x1, Kids y Fighters. Élite es un solo pago. Antes hay que pedirle a Mercado Pago que active en la cuenta los cobros sin CVV.
+**11. Cobros automáticos.** Sí, en los packs que se pagan cada mes. Élite es un solo pago. Antes hay que pedirle a Mercado Pago que active en la cuenta los cobros sin CVV.
 
-**12. Efectivo y transferencia.** **Propuesta:** sí. Se paga el mes completo por adelantado y recepción lo anota en Go High Level.
+**12. Efectivo y transferencia.** Sí, en el estudio. Recepción los registra en Go High Level.
 
-**13. Meses sin intereses.** **Propuesta:** Élite, hasta en seis meses. **Falta:** que Mercado Pago confirme que se puede dentro de Go High Level, y decidir si aplican en mercancía.
+**13. Meses sin intereses.** No, ni en anualidades ni en mercancía.
 
-**14. Día de cobro.** **Propuesta:** el mismo día del mes en que se inscribió cada quien.
+**14. Día de cobro.** **Propuesta:** los primeros días del mes, del 1 al 5. **Falta:** cuánto paga quien entra a mitad de mes.
 
-**15. Días de tolerancia.** **Propuesta:** cinco, y en esos días entrena normal. El aviso sale cinco días antes del cobro. Si la tarjeta no pasa, se intenta otra vez el tercer y el quinto día.
+**15. Días de tolerancia.** Cero. Si el pago no pasa, la membresía queda vencida.
 
-**16. Membresía vencida.** **Propuesta:** desde el sexto día ya no puede apartar. En cuanto paga, aparta otra vez.
+**16. Membresía vencida.** No se puede reservar hasta que se pague. La persona recibe un aviso con su situación y también la ve en su cuenta.
 
-**17. Pausar, cancelar o transferir.** Se puede pausar dos veces al año: la fecha de cobro se recorre y los HITs se conservan. Quien se va y regresa no vuelve a pagar inscripción. **Propuesta:** cada pausa dura un mes, y quien cancela entrena hasta el último día que pagó. **Falta:** decidir si un plan se puede transferir.
+**17. Congelar, cancelar o transferir.** Se congela solo en casos extraordinarios. **Propuesta:** cancelar la inscripción de quien pasa dos meses sin asistir. **Falta:** quién autoriza un congelamiento y si un pack se puede transferir.
 
-**18. Quién administra los pagos.** **Propuesta:** Raúl administra la cuenta y valida los cobros. Charly da seguimiento a los que no pasan.
+**18. Quién administra los pagos.** Claudio, encargado de recepción, CRM y contabilidad.
 
-**19. Factura.** **Falta:** definirla con el contador, con la razón social y el RFC. **Propuesta:** al abrir, el contador la emite a quien la pida. Más adelante se hace automática.
+**19. Factura.** Sí, para membresías y mercancía. **Falta:** la razón social, el RFC y quién las emite.
 
 ## 3. Clases, reservaciones y asistencia
 
-**20. Tipos de clase.** Son tres:
+**20. Tipos de clase.** Tres:
 
-- UBKN 12: una hora de box, muay thai, kickboxing y acondicionamiento, a su nivel y con sparring opcional.
-- Kids: técnica, juego y disciplina, con su propio grupo.
-- Running club: abierto al público.
+- 12 HITS: box, muay thai, kickboxing y acondicionamiento, al nivel de cada persona y con sparring opcional.
+- Fighters: sesiones de striking.
+- 12 Kids: técnica, juego y disciplina, con su propio grupo.
 
-El equipo de pelea va aparte, por invitación y con el plan Fighters. **Falta:** las edades de Kids, el horario del equipo de pelea, y desde cuándo y a qué hora se toma el sparring opcional.
+**Falta:** las edades de 12 Kids y decidir si hay running club.
 
-**21. Horario.** El estudio abre de lunes a viernes de 7:00 am a 9:00 pm y el sábado de 8:00 a 11:00 am.
+**21. Horario.** Lunes a viernes de 6:00 am a 12:30 pm y de 4:00 a 10:30 pm. Sábado de 8:00 a 10:00 am.
 
-| Días | Hora | Clase |
-| --- | --- | --- |
-| Lunes a viernes | 7:00 y 8:00 am; 6:00, 7:00 y 8:00 pm | UBKN 12 |
-| Lunes a jueves | 5:00 pm | Kids |
-| Sábado | 8:00 am | Running club |
-| Sábado | 10:00 am | UBKN 12 |
+| Clase | Días | Empieza | Dura |
+| --- | --- | --- | --- |
+| 12 HITS | Lunes a viernes | 6:00, 7:00, 8:00, 9:00 y 10:00 am; 5:00, 6:00, 7:00 y 8:00 pm | 60 min |
+| Fighters | Lunes a viernes | 11:00 am y 9:00 pm | 90 min |
+| Fighters | Sábado | 8:00 am | 2 horas |
+| 12 Kids | Lunes a viernes | 4:00 pm | 60 min |
 
-**22. Lugares por clase.** **Propuesta:** 16 en UBKN 12 y 12 en Kids. De cada clase se guardan dos para quien viene a probar. **Falta:** confirmarlo con las medidas del local.
+**22. Lugares por clase.** Diez, como máximo.
 
-**23. Coaches.** **Falta:** quién da cada clase.
+**23. Coaches.** **Falta:** la tabla de horario con el coach de cada clase.
 
-**24. Anticipación para apartar.** Hasta siete días antes.
+**24. Anticipación para reservar.** Hasta cinco días hábiles antes.
 
-**25. Cancelar una clase.** **Propuesta:** se cancela desde la cuenta, sin costo, hasta que empieza la clase. El lugar pasa a la lista de espera. **Falta:** decidir si se pide un mínimo de horas.
+**25. Cancelar una clase.** **Falta:** definir la política. **Propuesta:** cancelar desde la cuenta hasta dos horas antes, sin perder puntos. El lugar pasa a la lista de espera.
 
-**26. Quien aparta y no llega.** **Propuesta:** no suma HITs y no hay multa. Si era uno de sus días fijos, cuenta como falta y se le escribe. Si era su clase de prueba, Charly le llama y la reactiva.
+**26. Quien reserva y no llega.** Pierde cuatro puntos en el ranking del mes. La asistencia suma, y se premia con descuentos y mercancía.
 
-**27. Quién registra la asistencia.** Recepción, en el calendario de Go High Level.
+**27. Quién registra la asistencia.** El encargado de recepción, junto con el coach en turno.
 
 **28. Código QR.** Sí, y la app ya lo tiene: la persona escanea el código de la entrada y su asistencia queda registrada. Empieza a usarse cuando la app esté en internet.
 
-## 4. Recompensas
+## 4. Puntos y recompensas
 
-**29. Tres clases consecutivas.** Hoy se premia cada clase, sin pedir que sean seguidas. **Falta:** definir la regla. **Propuesta:** si hay un bono, contar tres clases en la misma semana.
+| Qué hace la persona | Puntos |
+| --- | --- |
+| Toma un pulso | 2 |
+| Completa cinco pulsos en la semana | 6 extra |
+| Reserva y no llega | −4 |
 
-**30. Premio directo o puntos.** Se acumulan puntos, que se llaman HITs. Al llegar a cada meta se entrega el premio.
+**29. Secuencia.** Son cinco pulsos en la misma semana y dan una recompensa más alta. En la app se ven como cinco corazones llenos.
 
-**31. HITs por clase.** Doce, que llenan un corazón. Son cinco corazones por semana y, en Kids, cuatro.
+**30. Recompensa directa o puntos.** Las dos. Los pulsos dan puntos, los puntos dan un lugar en el ranking y a fin de mes se premia a los primeros. **Propuesta:** mostrar el ranking en la página, con nombre e inicial, solo de quien dé permiso.
 
-**32. Bono por tres clases.** Hoy no existe. **Falta:** decidir si lo hay y de cuánto.
+**31. Puntos por clase.** Dos por cada pulso. Quien reserva y no llega pierde cuatro.
 
-**33. Qué más se premia.** El running club suma como una clase. **Propuesta:** referidos sí, con un beneficio para los dos. Retos, eventos, renovaciones y compras, por ahora no. **Falta:** el beneficio por referir.
+**32. Bono por secuencia.** Seis puntos extra. Una semana de cinco pulsos suma 16 en total.
 
-**34. Premios.** Con 100 HITs, la playera UBKN. Con 500, reconocimiento frente al grupo. Con 1,000, la playera negra, que no se vende.
+**33. Qué más se premia.** Cada actividad y cada evento personalizado tendrá sus propias recompensas. **Falta:** decidir si también se premian los referidos y las renovaciones.
 
-**35. Costo de cada premio.** **Falta:** el costo de las dos playeras que se ganan.
+**34. Recompensas.** **Propuesta:** descuentos en la mensualidad, mercancía UBKN y beneficios de marcas aliadas. **Falta:** qué gana cada lugar del podio, y si además se entregan las playeras de 100 y 1,000 HITs que anuncia la página.
 
-**36. HITs para cada premio.** No hay canje: el premio se entrega al llegar a la meta y la cuenta sigue. Son 9 clases para 100 HITs, 42 para 500 y 84 para 1,000.
+**35. Costo de cada recompensa.** Se toma de los precios de la Tienda UBKN. **Falta:** actualizarlos con lo que cuesta cada pieza.
 
-**37. Vencimiento.** Los HITs no vencen. Se conservan en una pausa y también si la persona se va y regresa. Los corazones empiezan de cero cada lunes.
+**36. Canje.** Los puntos no se canjean: con ellos se sube o se baja en el ranking del mes. La recompensa es para el podio: primero, segundo y tercer lugar.
 
-**38. Descuentos con HITs.** **Propuesta:** no. Los HITs no se gastan.
+**37. Vencimiento.** Los puntos valen en el mes en que se ganan. Cada mes el ranking empieza de cero.
 
-**39. Quién entrega los premios.** Recepción. **Propuesta:** nadie los autoriza a mano. El sistema cuenta los HITs con la asistencia y recepción anota la entrega.
+**38. Descuentos en la tienda.** **Propuesta:** sí, como recompensa para quien queda en el podio.
 
-**40. Presupuesto mensual.** **Falta:** definirlo con el costo de las playeras.
+**39. Quién entrega las recompensas.** El encargado de recepción, junto con su supervisor.
 
-## 5. Tienda y mercancía
+**40. Presupuesto mensual.** Por ahora no hay. Se empieza con colaboraciones y descuentos, y más adelante se define.
 
-**41. Productos.** A la venta: guantes, playera Unbroken y shorts blancos. La playera UBKN y la playera negra no se venden: se ganan. Los shorts negros son del equipo de pelea.
+## 5. Tienda UBKN
 
-**42. Precios de venta.** **Falta:** el de los tres productos.
+**41. Productos.** Ropa, para empezar: playera dry fit, playera oversize y top de mujer.
 
-**43. Tallas, colores y modelos.** Las tres playeras son negras: la Unbroken y la UBKN con letras blancas, y la de 1,000 HITs con letras negras. **Propuesta:** tallas de XS a XXL y, en Kids, de 4 a 14. **Falta:** las medidas de los guantes y el diseño de los shorts.
+**42. Precios de venta.** Playera dry fit, $499. Playera oversize, $799. **Falta:** el precio del top de mujer.
 
-**44. Piezas disponibles.** **Falta:** cuántas hay por talla y modelo.
+**43. Tallas, colores y modelos.** En negro o blanco. Playeras en niño, CH, M, G y XL. **Falta:** confirmar las tallas del top de mujer, que están como X, M y L.
 
-**45. Fotos.** Hay imagen de frente y espalda de las tres playeras. **Falta:** guantes y shorts.
+**44. Piezas disponibles.** **Falta:** cuántas hay de cada modelo, talla y color.
 
-**46. Descripciones.** **Falta:** material, medidas y cuidados de cada producto.
+**45. Fotos.** Sí, de cada producto. **Falta:** enviarlas para subirlas a la tienda.
 
-**47. Quién puede comprar.** Todo público. Las playeras que se ganan son solo para socios.
+**46. Descripciones.** Sí, con sus especificaciones. **Falta:** enviarlas junto con las fotos.
 
-**48. Precio para socios.** **Falta:** decidir si lo hay.
+**47. Quién puede comprar.** Todo público.
 
-**49. Entrega.** En el estudio, de lunes a sábado. **Propuesta:** agregar envíos después de abrir.
+**48. Precio para socios.** Sí, en ocasiones y actividades especiales.
 
-**50. Alcance de los envíos.** **Falta:** decidir si son locales o a toda la República.
+**49. Entrega.** En el estudio y con envío.
+
+**50. Alcance de los envíos.** Locales. **Falta:** hasta dónde llegan y cuánto cuestan.
 
 **51. Cambios y devoluciones.** **Falta:** escribir la política y revisarla con un abogado.
 
-**52. Preventa.** **Propuesta:** vender solo lo que haya en inventario.
+**52. Preventa.** Solo en ediciones especiales. Lo demás se vende con lo que haya en inventario.
 
-**53. Inventario y pedidos.** **Propuesta:** recepción prepara y entrega los pedidos. **Falta:** quién actualiza el inventario.
+**53. Inventario y pedidos.** El encargado de recepción y el supervisor de ventas.
 
-**54. Sistema de inventario.** **Propuesta:** llevarlo en la tienda de Go High Level. **Falta:** confirmar si ya hay un sistema o un punto de venta.
+**54. Sistema de inventario.** No hay. **Propuesta:** llevarlo en la tienda de Go High Level.
 
-**55. HITs por comprar.** **Propuesta:** no. Los HITs se ganan entrenando.
+**55. Puntos por comprar.** No. Los puntos se ganan entrenando.
 
-**56. Membresía con mercancía.** Ya la hay: Socio fundador y Comercial incluyen guantes; Élite, guantes y playera UBKN; Fighters, los shorts negros.
+**56. Membresía con mercancía.** Sí, en la inscripción: vendas, guantes y playera básica de bienvenida.
 
 ## 6. Portal del socio
 
-**57. Lo indispensable.** Su estatus y su próximo pago, su próxima clase, los corazones de la semana y cuántos HITs le faltan para el siguiente premio.
+**57. Lo primero que ve.** Quiénes somos, qué hacemos y cómo funciona el programa. El protagonista siempre es el cliente, no los coaches ni los peleadores o competidores activos.
 
-**58. Qué más ve.** Sí: membresía, clases, asistencia, pagos y recompensas. También su carta.
+**58. Qué más ve.** Todo: su membresía, sus clases disponibles, su asistencia, sus pagos y sus recompensas. También su lugar en el ranking y su carta.
 
-**59. Apartar y cancelar.** Sí. En la app hay además lista de espera.
+**59. Reservar y cancelar.** Sí, desde el portal. En la app hay además lista de espera.
 
-**60. Sus compras.** **Propuesta:** sí, cuando abra la tienda en línea.
+**60. Sus compras.** Sí, las de la Tienda UBKN.
 
 **61. App para iPhone y Android.** Sí. Ya está hecha, con datos de ejemplo. Sigue ponerla en internet, probarla en celulares reales y abrir las cuentas de Apple y Google a nombre del estudio.
 
 ## 7. Seguimiento y comunicación
 
-**62. Cuándo ponerle atención.** Se cuentan faltas, no días. Cada socio tiene sus días fijos: con una falta recibe un mensaje y con dos seguidas, más o menos una semana sin venir, le marca su coach.
+**62. Cuándo ponerle atención.** Después de una a dos semanas sin asistir.
 
-**63. Quién le marca.** Con dos faltas, su coach. Con tres, Charly. Con cuatro, Raúl o Arturo. Además, su coach le escribe cada dos semanas, aunque no falte.
+**63. Quién le contacta.** El Director de Marketing.
 
 **64. WhatsApp o correo.** Los dos. WhatsApp para citas, seguimiento y pagos; correo para entrar a su cuenta. **Falta:** el número de WhatsApp del estudio.
 
-**65. Promociones para volver.** Quien regresa no paga inscripción y conserva sus HITs. **Propuesta:** no bajar la mensualidad. Se le ofrece otro horario, una pausa o el 2x1 con alguien cercano, y se le escribe a los 30 y a los 90 días de cancelar.
+**65. Promociones para volver.** «No te des por vencido»: volver al programa cuesta $499.
 
-**66. Indicadores.** **Propuesta:**
+**66. Indicadores.** En número y en porcentaje:
 
-- Cada semana: quién preguntó y en cuánto tiempo se le contestó, clases de prueba agendadas y tomadas, inscripciones, a quién hay que marcarle y pagos pendientes.
-- Cada mes: socios activos y cuántos siguen de un mes a otro, ingreso por plan, costo por socio nuevo, inscripciones en Élite y socios que llegan por otro socio.
+- Socios: atletas activos, asistencias, cancelaciones y horarios más frecuentados.
+- Coaches: la calificación que recibe cada quien.
+- Dinero: proyección de ventas, objetivos y presupuesto.
+
+**Propuesta:** ver los de socios cada semana y los demás cada mes.
 
 ## 8. Prioridades
 
-**67. Socios activos.** En Go High Level no hay ninguna membresía activa y el estudio todavía no abre. **Falta:** confirmar con cuántos se abre.
+**67. Socios activos.** Cero. El estudio todavía no abre.
 
-**68. Base de datos.** Todavía no. En Go High Level hay unos cuantos contactos, sin membresías ni pagos. Ahí se captura todo desde el primer día.
+**68. Base de datos.** No hay. Todo se captura en Go High Level desde el primer día.
 
-**69. Quién aprueba.** **Propuesta:** Raúl, lo de precios, pagos y tienda. Arturo, lo de clases, coaches y recompensas.
+**69. Quién aprueba.** El Director de Marketing.
 
-**70. Qué va primero.** **Propuesta:**
+**70. Qué va primero.** Todo tiene que estar implementado y operando en el lanzamiento, incluidos los diferenciales, como el sistema de puntos.
 
-- Para abrir: página con cuentas y clase de prueba, reservaciones, cobros con Mercado Pago, asistencia con HITs, y mensajes de citas y pagos.
-- Con los primeros socios entrenando: tienda con entrega en el estudio, mensajes de seguimiento, carta y app en App Store y Google Play.
-- Después: envíos, factura automática y tableros por coach.
+## Lo que falta
 
-## Quién completa lo que falta
+**Packs y pagos**
 
-**Raúl**
+- Si Fighter se vende en la página o solo por invitación (1).
+- De quién es la hora de 10:00 a 11:00 am (3).
+- Qué pasa si alguien cancela antes del año (4).
+- Precio de las clases particulares y lo que recibe el socio fundador (6).
+- La garantía de socio fundador (8).
+- Cuánto paga quien entra a mitad de mes (14).
+- Quién autoriza un congelamiento y si un pack se transfiere (17).
+- Razón social, RFC y quién emite las facturas (19).
 
-- Mercado Pago: tipo de cuenta, cobros ya hechos y meses sin intereses (9, 10 y 13).
-- Factura (19).
-- Medidas del local, para los lugares por clase (22).
-- Costo de las playeras y presupuesto de premios (35 y 40).
-- Productos: precios, medidas, piezas, fotos y descripciones (42 a 46).
-- Tienda: precio para socios, envíos, cambios e inventario (48, 50, 51, 53 y 54).
-- Con cuántos socios se abre (67).
+**Clases**
 
-**Arturo**
+- Edades de 12 Kids y running club (20).
+- Tabla de horario con el coach de cada clase (23).
+- Política para cancelar una clase (25).
 
-- Edades de Kids, sparring opcional y horario del equipo de pelea (20).
-- Coach de cada clase (23).
-- Horas mínimas para cancelar (25).
-- Bono por tres clases y beneficio por referir (29, 32 y 33).
+**Puntos y recompensas**
 
-**Los dos**
+- Premios por referidos y renovaciones (33).
+- Lo que gana cada lugar del podio y las playeras por HITs (34).
+- Lo que cuesta cada pieza (35).
 
-- Fighters: inscripción, clases y beneficios (1).
-- Guantes en 2x1 y Kids (7).
-- Si un plan se puede transferir (17).
+**Tienda**
+
+- Precio y tallas del top de mujer (42 y 43).
+- Piezas, fotos y descripciones (44 a 46).
+- Alcance y costo de los envíos (50).
+- Cambios y devoluciones (51).
+
+**Para abrir**
+
 - WhatsApp del estudio (64).
-
-Para abrir las cuentas también hacen falta la razón social y un correo para el aviso de privacidad. Para la página, el dominio y fotos reales del estudio.
+- Fecha exacta de apertura, para las reservaciones.
+- Correo para el aviso de privacidad, para las cuentas.
+- Dominio y fotos reales del estudio, para la página.

@@ -26,7 +26,7 @@ La liga acepta los datos de la persona ya puestos: `firstName`, `lastName`, `ema
 - La liga para cambiar de tarjeta no menciona a Mercado Pago: en la app, ese botón lleva a escribirle al estudio.
 - Pausar o cancelar una suscripción lo hace una persona en Go High Level.
 - Comisión usada en el plan: 3.49% más $4, y 7.69% adicional a seis meses, más IVA.
-- Falta confirmar con Mercado Pago los meses sin intereses para Élite dentro de Go High Level.
+- El estudio no ofrece meses sin intereses.
 
 ## Fuentes
 
