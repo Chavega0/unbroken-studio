@@ -2,6 +2,7 @@
 
 | Documento | Para leer | En línea | Para editar |
 | --- | --- | --- | --- |
+| Guía para construir el CRM y la página | [PDF](../documentos/guia/Guía%20para%20construir%20Unbroken.pdf) | [Abrir](https://claude.ai/artifact/BYTPYjK3eWChoRRETmNYwZ) | `documentos/guia/fuente` |
 | Plan de marketing 2027 | [PDF](../documentos/plan/Unbroken-Studio-plan-de-marketing-2027.pdf) · [texto](../documentos/plan/Plan%20de%20marketing.md) | [Abrir](https://claude.ai/artifact/1uf3fmkEJZZEsuitmqXfLy) | `documentos/plan/index.html` y `documentos/plan/fuente` |
 | Sistema | [texto](../documentos/sistema/Sistema.md) | [Abrir](https://claude.ai/artifact/V6gA9cXWoqbcJ6boxJBw2N) | `documentos/sistema/index.html` y `documentos/sistema/fuente` |
 | Respuestas para el lanzamiento | [PDF](../documentos/respuestas/Unbroken%20Studio,%20respuestas%20para%20el%20lanzamiento.pdf) · [texto](Respuestas%20para%20el%20lanzamiento.md) | [Abrir](https://claude.ai/artifact/WfaUmfx1S6o3jQkgXF8mVB) | La nota y `documentos/respuestas/pdf.cjs`, que arma el PDF |
@@ -10,7 +11,18 @@
 | Área de socios, demostración | | [Abrir](https://claude.ai/artifact/6e6RmUAtWg6uisALzyFW22) | `socios/demo` |
 | Presentación | | [Abrir](https://claude.ai/artifact/RmAr5XtodtqCzzL2wVH4rv) | No está al día con el plan |
 
+La portada y el video del moodboard, como los hizo el estudio, están en `documentos/diseno`.
+
 El wireframe también está en Vercel: [abrir](https://claude-design-7de4a2ace07c6783665b592ca419bce2-re2frop8h.vercel.app). Solo entra quien tiene acceso a esa cuenta de Vercel.
+
+## Cómo se arma la guía
+
+Los datos están en `documentos/guia/fuente/datos.py` y cada parte en `partes`. Las 70 respuestas salen solas de su [nota](Respuestas%20para%20el%20lanzamiento.md). Desde `documentos/guia/fuente`:
+
+| Comando | Hace |
+| --- | --- |
+| `python3 armar.py` | Arma `index.html` y revisa que existan sus ligas e imágenes |
+| `node pdf.cjs` | Saca el PDF, con su índice numerado. Necesita Playwright, `pypdf` y las dependencias de `app` instaladas |
 
 ## Cómo se arma el plan
 

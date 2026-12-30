@@ -2,6 +2,19 @@
 
 Es lo principal del proyecto y vive dentro de Go High Level, en su constructor de apps para clientes (Client App Builder).
 
+## El diseño que se construye ahora
+
+El estudio ya tiene su propio diseño. Todo está en la [Guía para construir](../documentos/guia/Guía%20para%20construir%20Unbroken.pdf), en «El diseño de la página». Los archivos, en `documentos/diseno`.
+
+- **Portada:** fondo negro, el nombre UNBROKEN con «STRIKING - HITT - MINDSET», foto en blanco y negro de gente entrenando, el logo al centro y abajo una banda con HITTS y PULSOS.
+- **Menú:** Home, Quiénes somos, Metodología, Membresías, Tienda, Blog y Tu portal.
+- **Botón principal:** «Apartar mi primer pulso». En 12 Kids, «Apartar su primer pulsito».
+- **Referencia:** [BXR London](https://www.bxrlondon.com/). De ahí sale el acomodo: fondo negro, fotos de lado a lado y poco texto. No se copian sus fotos, sus textos ni sus colores.
+- **Moodboard:** blanco y negro, luz de ventana y un solo gesto. La ropa es de muay thai, sin kimonos. El samurái se queda.
+- **Dominio en el diseño:** ubknstudio.com. Falta confirmar que ya es del estudio.
+
+Lo que sigue describe la página que está publicada hoy.
+
 ## Cómo está
 
 - **Está publicada desde el 27 de diciembre de 2026:** [0d72ca71-04e2-4364-b1dc-53085c040b01.app.clientclub.net](https://0d72ca71-04e2-4364-b1dc-53085c040b01.app.clientclub.net)

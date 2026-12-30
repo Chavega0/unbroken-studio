@@ -11,7 +11,7 @@ Este repositorio es público. No se guardan aquí claves, datos de clientes ni i
 | Carpeta | Contiene |
 | --- | --- |
 | `notas` | Cómo va cada parte, decisiones, pendientes, reglas y guías para continuar |
-| `documentos` | Plan de marketing, página del sistema y wireframe, con los archivos para editarlos |
+| `documentos` | Guía para construir el CRM y la página, plan de marketing, página del sistema y wireframe, con los archivos para editarlos |
 | `pagina` | Lo que se usa para construir la página web dentro de Go High Level |
 | `app` | La app de clientes para iPhone y Android, y su servidor |
 | `socios` | El área de socios para navegador, con Supabase y Stripe |

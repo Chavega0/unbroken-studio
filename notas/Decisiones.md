@@ -10,6 +10,10 @@
 | La página se publica sin crear cuentas | Enseña precios, horario y ubicación desde antes. Las cuentas se abren con el nombre legal y el correo, porque el aviso de privacidad los necesita |
 | Las reservas se abren al poner la fecha de apertura | Nadie aparta una clase que todavía no existe |
 | El botón principal dice «Agenda tu primera clase» desde antes de abrir | Lleva a la clase de prueba, donde se elige el día en cuanto haya fecha |
+| La página nueva sigue el diseño del estudio, con BXR London como referencia | Lo pidió el estudio. La publicada se queda hasta que la nueva esté lista |
+| Su botón principal dice «Apartar mi primer pulso» | Es el del diseño del estudio |
+| Las imágenes llevan ropa de muay thai, sin kimonos, y el samurái se queda | Así lo pidió el estudio sobre su moodboard |
+| Si la guía y una nota no coinciden, vale la guía | Junta las respuestas del estudio y su diseño |
 | La app sale para iPhone y Android | La misma app también abre como página en el navegador |
 | Página y app comparten calendarios y contacto | Las dos reconocen a la persona por su correo |
 

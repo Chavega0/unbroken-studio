@@ -8,6 +8,8 @@ Antes de trabajar lee, en este orden:
 2. `notas/Pendientes.md`: qué sigue.
 3. `notas/Reglas de marca y textos.md`: obligatoria antes de escribir cualquier texto del proyecto.
 
+La guía para quien construye el CRM y la página está en `documentos/guia`. Si una nota dice algo distinto, vale la guía.
+
 Las guías técnicas son `notas/Guía técnica de la página.md`, `notas/Guía técnica de la app.md` y `notas/Guía técnica de Go High Level.md`.
 
 ## Cómo se trabaja

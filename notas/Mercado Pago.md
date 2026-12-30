@@ -14,6 +14,8 @@ Las claves se pegan solo en Go High Level.
 
 ## Crear las ligas
 
+**Con los packs de hoy son trece.** Su nombre, su monto y el valor donde se pega están en la [Guía para construir](../documentos/guia/Guía%20para%20construir%20Unbroken.pdf), en «Packs, ligas y cobros». Los pasos son estos:
+
 1. En **Payments**, **Payment Links**, crea una liga con cada producto: Élite, Fundador, Comercial, 2x1, Kids y Fighters. **Cada liga lleva el nombre de su plan:** Fundador y Comercial cobran lo mismo al mes y la app los distingue por el nombre.
 2. En **Settings**, **Custom Values**, pega cada una en su valor: App Liga Élite, App Liga Fundador, App Liga Comercial, App Liga 2x1 y App Liga Kids. La de Fighters no lleva valor: el estudio se la manda a quien invita al equipo.
 

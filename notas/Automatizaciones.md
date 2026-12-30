@@ -4,6 +4,8 @@ Son 28: 8 para vender, 11 para cuidar y 9 para cobrar y para volver. Los nombres
 
 **Cómo están:** escritas y sin crear. Go High Level las acepta en cuanto se encienda «Workflows API & MCP» en Settings, Labs. Se crean como borrador; el estudio las revisa y las enciende.
 
+**Para construirlas se usa la [Guía para construir](../documentos/guia/Guía%20para%20construir%20Unbroken.pdf):** trae 32, con los packs, los puntos, el podio y el mensaje de cada una. Aquí quedan las 28 de las que salieron.
+
 ## Reglas para todos los mensajes
 
 - Salen de 8:00 am a 9:00 pm. Si la clase es temprano, basta el mensaje de un día antes.

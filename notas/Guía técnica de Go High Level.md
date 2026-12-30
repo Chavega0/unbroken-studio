@@ -69,6 +69,8 @@ Sin opciones solo dice qué falta y si algún precio no cuadra con la app. Con `
 
 Con `--precios` pone en los productos «Plan …» el precio, la inscripción y la descripción que dice la app, y los lee de regreso. Es lo único que cambia algo que ya existe, y solo en esos productos.
 
+**Por ahora no se corre con `--crea` ni con `--precios`.** El 29 de diciembre de 2026 el estudio ajustó productos a mano, y los dos les pondrían el nombre, el precio y la descripción que trae la app. Primero se pasan los packs de la guía a `app/compartido/reglas.ts` y `app/compartido/campos.ts`.
+
 ## La hoja de llegada
 
 `herramientas/entrada/hoja.mjs` lee «App Código de entrada» y hace un PDF tamaño carta para pegar en recepción. Antes de darlo por bueno lo lee con el mismo lector de la app. El PDF lleva el código, así que nunca se guarda en este proyecto. Si cambia el código en Go High Level, se vuelve a sacar la hoja.

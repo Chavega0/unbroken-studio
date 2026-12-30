@@ -13,10 +13,12 @@ Todo se leyó de regreso después de crearlo.
 | Etiquetas | 11 | Empiezan con `app-` y sirven para arrancar automatizaciones |
 | Calendarios de clase | 5 | UBKN 12 Mañanas, Tardes y Sábado; UBKN Kids; Running club. Se pueden apartar desde la página |
 | Horarios de atención | 5 | Uno por calendario |
-| Productos con precio | 6 | Élite, Fundador, Comercial, 2x1, Kids y Fighters |
+| Productos con precio | 6 | Plan Élite, Plan Fundador, Plan 12 HITS, Plan 2x1, Plan 12 Kids y Plan Fighters. El 29 de diciembre el estudio ajustó tres a mano |
 | Proyecto de la página | 1 | Publicada, sin crear cuentas todavía |
 
-Cómo leerlo y crear lo que falte: [Guía técnica de Go High Level](Guía%20técnica%20de%20Go%20High%20Level.md).
+Qué se ajusta y qué se crea para los packs, el horario y los puntos de hoy: [Guía para construir](../documentos/guia/Guía%20para%20construir%20Unbroken.pdf).
+
+Cómo leerlo desde fuera: [Guía técnica de Go High Level](Guía%20técnica%20de%20Go%20High%20Level.md).
 
 ## Lo que ya tenía el estudio
 
@@ -24,8 +26,8 @@ Seis campos (Meta, Horario preferido, Experiencia previa, Origen, Camino y Plan)
 
 ## Lo que falta
 
-- [ ] **Permiso para las automatizaciones.** Settings, Labs, «Workflows API & MCP». Sin eso no se pueden crear las [28 automatizaciones](Automatizaciones.md).
-- [ ] **Mercado Pago** y las seis ligas de pago: [cómo se hace](Mercado%20Pago.md).
+- [ ] **Permiso para las automatizaciones.** Settings, Labs, «Workflows API & MCP». Sin eso, las 32 [automatizaciones](Automatizaciones.md) se arman a mano.
+- [ ] **Mercado Pago** y las trece ligas de pago de la guía: [cómo se hace](Mercado%20Pago.md).
 - [ ] Valores por llenar: App WhatsApp, App Tienda, App Página, App Cambiar tarjeta, App Apertura de cartas, App Días cerrados y las cinco App Liga.
 - [ ] Coach de cada clase. Se ve en la app si la descripción del calendario dice «Coach: Nombre».
 

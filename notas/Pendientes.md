@@ -1,10 +1,23 @@
 # Pendientes
 
-Al 29 de diciembre de 2026. Va en orden.
+Al 30 de diciembre de 2026. Va en orden.
+
+## Para quien construye el CRM y la página
+
+Todo está en la [Guía para construir](../documentos/guia/Guía%20para%20construir%20Unbroken.pdf), con su plan de trabajo, sus pruebas y lo que falta decidir.
+
+- [x] Hacer la guía con el diseño del estudio, BXR London como referencia, el moodboard y las 70 respuestas.
+- [ ] Compartirla. Lo hace el estudio, con el botón Share de la página o con el PDF.
+- [ ] Dar a esa persona su propio usuario en Go High Level: Settings, My Staff.
+- [ ] Pasarle los archivos originales del diseño: el nombre UNBROKEN, los íconos de pixeles y la foto de la portada.
+- [ ] Confirmar que ubknstudio.com ya es del estudio.
+- [ ] Confirmar que la foto de la portada se puede usar al publicar, o cambiarla por una del estudio.
+- [ ] Confirmar dónde sale el samurái. La guía propone una escena en Quiénes somos y otra al cerrar Home.
+- [ ] Decidir si se escribe HITTS en todo. El diseño y la guía dicen HITTS; la app, el plan y Go High Level dicen HITS.
 
 ## 1. Página web
 
-Está publicada, sin crear cuentas todavía. Dirección y qué lleva: [Página web](Página%20web.md). Cómo se cambia: [Guía técnica de la página](Guía%20técnica%20de%20la%20página.md).
+Hay una publicada, sin crear cuentas todavía. La nueva se construye con el diseño de la guía. Dirección y qué lleva la de hoy: [Página web](Página%20web.md). Cómo se cambia: [Guía técnica de la página](Guía%20técnica%20de%20la%20página.md).
 
 - [x] Escribir las páginas y pasar al español entrar, crear cuenta y recuperar contraseña.
 - [x] Revisarla en celular y computadora.
@@ -56,7 +69,7 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las ligas de pago.
 
 ## 4. Go High Level
 
-- [ ] Crear las 28 [automatizaciones](Automatizaciones.md) como borrador en cuanto se encienda el permiso.
+- [ ] Crear como borrador las 32 [automatizaciones](Automatizaciones.md) de la guía en cuanto se encienda el permiso.
 - [ ] Enseñar a recepción a registrar la asistencia y a copiar el WhatsApp de quien aparta su prueba: [Go High Level](Go%20High%20Level.md).
 - [x] Hacer la hoja imprimible con el código para registrar la llegada. No se guarda aquí porque lleva el código; se vuelve a sacar con `herramientas/entrada/hoja.mjs`.
 
@@ -70,7 +83,7 @@ Listo y con sus pruebas. Empieza a funcionar en cuanto estén las ligas de pago.
 
 ## 6. Pasar las respuestas del estudio
 
-Todo está en [Planes y horarios](Planes%20y%20horarios.md). Falta el visto bueno del estudio para cambiarlo.
+Todo está en [Planes y horarios](Planes%20y%20horarios.md). La guía ya lo lleva: la página nueva y el CRM se construyen así desde el principio. Falta el visto bueno del estudio para cambiar lo que ya existe.
 
 - [ ] **Página:** packs, inscripción con su kit, horario, una clase de muestra por pack, puntos con el ranking del mes, y la tienda de ropa con sus precios. Quiénes somos va desde la portada, con el cliente como protagonista.
 - [ ] **App:** lo mismo, más diez lugares por clase, reservar hasta cinco días hábiles antes, dos clases al día como máximo (12 Kids, una), sin días de tolerancia y sin las dos pausas al año.
@@ -82,7 +95,7 @@ Todo está en [Planes y horarios](Planes%20y%20horarios.md). Falta el visto buen
 ## Lo que hace falta del estudio
 
 - [ ] Encender en Go High Level, Settings, Labs, la opción «Workflows API & MCP». Si no aparece, la enciende alguien con cuenta de administrador de la agencia.
-- [ ] Conectar [Mercado Pago](Mercado%20Pago.md) en Go High Level y crear las seis ligas de pago.
+- [ ] Conectar [Mercado Pago](Mercado%20Pago.md) en Go High Level y crear las trece ligas de pago de la guía.
 - [ ] Confirmar la garantía del socio fundador y hasta cuándo se pide. La app dice que antes del segundo cobro.
 - [ ] Completar las 22 [respuestas](Respuestas%20para%20el%20lanzamiento.md) que tienen algo pendiente y aprobar las propuestas. Al final de la nota está la lista de lo que falta.
 - [ ] Fecha exacta de apertura. Se habla del 15 de enero de 2027 y falta confirmarla. Los calendarios ya aceptan reservas desde el lunes 28 de diciembre: con la fecha se cierran los días anteriores. También hay que revisar si la oferta de socio fundador sigue hasta el 31 de enero.
@@ -91,7 +104,7 @@ Todo está en [Planes y horarios](Planes%20y%20horarios.md). Falta el visto buen
 - [ ] Decidir si el estudio entra a Wellhub y a TotalPass.
 - [ ] La tabla de horario con el coach de cada clase.
 - [ ] WhatsApp del estudio.
-- [ ] Dominio de la página.
+- [ ] Dominio de la página. En el diseño aparece ubknstudio.com.
 - [ ] Fotos reales del estudio, los coaches y las clases.
 - [ ] Fotos, descripciones, piezas y ligas de compra de la ropa. También el precio del top de mujer y si los shorts blancos se venden al abrir.
 - [ ] Fecha del reto anual y del evento de apertura.

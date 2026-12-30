@@ -51,6 +51,13 @@ El protagonista siempre es el cliente. No los coaches, ni los peleadores o compe
 - Shorts blancos para principiantes. Shorts negros para peleadores, no se venden.
 - La atención a los socios se llama Customer Experience.
 
+## En la página nueva
+
+- El diseño del estudio escribe **HITTS** y, en singular, **HITT**. La [Guía para construir](../documentos/guia/Guía%20para%20construir%20Unbroken.pdf) también. Falta que el estudio confirme si cambia en la app, el plan y Go High Level; mientras, ahí se queda HITS.
+- El botón principal dice «Apartar mi primer pulso».
+- Las fotos y los videos van en blanco y negro, con ropa de muay thai: short, vendas y guantes. Sin kimonos. El samurái sí va.
+- Letras blancas en Helvetica sobre negro. Los colores están en la guía.
+
 ## Cómo se ve
 
 | Pieza | Valor |
